@@ -248,10 +248,10 @@ static void redirect_init(HMODULE module) {
     notes_ready = 1;
     n = GetEnvironmentVariableW(L"BH_PORT_MODS_DIR", mods_dir, MAX_PATH * 2);
     if (n == 0 || n >= MAX_PATH * 2) {
-        wchar_t docs[MAX_PATH];
+        wchar_t app[MAX_PATH];
+        DWORD a = GetEnvironmentVariableW(L"BH_PORT_APP_DIR", app, MAX_PATH);
         mods_dir[0] = 0;
-        if (SUCCEEDED(SHGetFolderPathW(NULL, CSIDL_PERSONAL, NULL, SHGFP_TYPE_CURRENT, docs)))
-            swprintf_s(mods_dir, MAX_PATH * 2, L"%s\\Bifrost\\Mods", docs);
+        if (a > 0 && a < MAX_PATH) swprintf_s(mods_dir, MAX_PATH * 2, L"%s\\mods", app);
     }
     n = (DWORD)wcslen(mods_dir);
     while (n > 0 && (mods_dir[n - 1] == L'\\' || mods_dir[n - 1] == L'/')) mods_dir[--n] = 0;

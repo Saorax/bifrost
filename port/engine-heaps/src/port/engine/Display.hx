@@ -63,6 +63,15 @@ class Display {
 		return change(s -> s.monitor = index, persist);
 	}
 
+	public static function setSpecialK(on:Bool, persist:Bool = true):Bool {
+		settings.specialK = on;
+		if (persist) {
+			saved.specialK = on;
+			if (path != null) saved.save(path);
+		}
+		return true;
+	}
+
 	public static function setRenderer(name:String, persist:Bool = true):Bool {
 		if (EngineSettings.RENDERERS.indexOf(name) < 0) return false;
 		settings.renderer = name;

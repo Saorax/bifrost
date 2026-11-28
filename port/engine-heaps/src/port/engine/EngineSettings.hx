@@ -8,6 +8,7 @@ class EngineSettings {
 	public var displayMode:String = "game";
 	public var vsync:Bool = true;
 	public var monitor:Int = -1;
+	public var specialK:Bool = false;
 
 	public function new() {}
 
@@ -17,6 +18,7 @@ class EngineSettings {
 		s.displayMode = displayMode;
 		s.vsync = vsync;
 		s.monitor = monitor;
+		s.specialK = specialK;
 		return s;
 	}
 
@@ -33,11 +35,13 @@ class EngineSettings {
 		if (Std.isOfType(vsync, Bool)) s.vsync = vsync;
 		var monitor:Dynamic = Reflect.field(data, "monitor");
 		if (Std.isOfType(monitor, Int) && (monitor : Int) >= -1) s.monitor = monitor;
+		var specialK:Dynamic = Reflect.field(data, "specialK");
+		if (Std.isOfType(specialK, Bool)) s.specialK = specialK;
 		return s;
 	}
 
 	public function toJson():String {
-		return haxe.Json.stringify({renderer: renderer, displayMode: displayMode, vsync: vsync, monitor: monitor}, null, "  ");
+		return haxe.Json.stringify({renderer: renderer, displayMode: displayMode, vsync: vsync, monitor: monitor, specialK: specialK}, null, "  ");
 	}
 
 	public static function load(path:String):EngineSettings {

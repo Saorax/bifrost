@@ -896,6 +896,10 @@ HEAPS_PATCHES: dict[str, list[tuple[str, str]]] = {
          "\t\t\tvar portPad = haxe.Timer.stamp();\n\t\t\tp.d.update();\n"
          "\t\t\tport.engine.LoopTimes.pads += haxe.Timer.stamp() - portPad;"),
     ],
+    "h3d/impl/DX12Driver.hx": [
+        ("\t\tresize(window.width, window.height);\n",
+         "\t\tresize(window.width < 32 ? 32 : window.width, window.height < 32 ? 32 : window.height);\n"),
+    ],
     "h3d/mat/Texture.hx": [
         ("\tvar bits : Int;\n", "\tvar bits : Int;\n\tvar portMemIndex : Int = -1;\n"),
     ],

@@ -12,7 +12,8 @@ compiles with the local MSVC (``vcvars64.bat`` of Visual Studio, found under Pro
   with ``port/native/fre/bhmath.c``, the Math functions as AIR rounds them (msvcr120.dll, ``port.runtime.As3``), and
   ``port/native/fre/bhprobe.c``, the main thread's CPU time and page faults for the long-frame line
   (``port.engine.ThreadProbe``);
-  ``port/native/fre/bhgpu.c``, DXGI's Trim of the Direct3D 11 driver's own memory (``port.engine.GpuTrim``);
+  ``port/native/fre/bhgpu.c``, DXGI's Trim of the Direct3D 11 driver's own memory (``port.engine.GpuTrim``) and
+  the Special K load (``port.engine.SpecialK``);
   ``port/native/fre/bhjpeg.c``, JPEG encoding (stb_image_write, public domain) for ``BitmapData.encode``;
   ``port/native/fre/bhshell.c``, ShellExecute for ``File.openWithDefaultApplication`` (the opened window can come to
   the front over the game).

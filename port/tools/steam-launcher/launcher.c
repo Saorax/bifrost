@@ -562,10 +562,10 @@ static int saves_folder(wchar_t *storage, int official)
         SetEnvironmentVariableW(L"BH_PORT_CACHE_DIR", cache);
     }
     if (profile_folder(real)) SetEnvironmentVariableW(L"BH_PORT_USER_DIR", real);
-    if (!official && documents_folder(real)) {
+    if (!official && documents_folder(real)) SetEnvironmentVariableW(L"BH_PORT_DOCUMENTS_DIR", real);
+    if (!official) {
         wchar_t mods[MAX_PATH + 32];
-        SetEnvironmentVariableW(L"BH_PORT_DOCUMENTS_DIR", real);
-        wsprintfW(mods, L"%s\\Bifrost\\Mods", real);
+        wsprintfW(mods, L"%s\\mods", dir);
         SetEnvironmentVariableW(L"BH_PORT_MODS_DIR", mods);
     }
     return 1;

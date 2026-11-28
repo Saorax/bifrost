@@ -63,7 +63,6 @@ AIR_TOOLCHAIN = {".tools/ffdec": ".tools/ffdec", ".tools/rabcdasm/bin": ".tools/
 ENGINE_SKIP = {"bifrost-src", "install", "storage", "README.md", engine_stamp.STAMP,
                "boot.txt", "boot-previous.txt", "bh-bifrost-engine.txt", "run.bat", "build-gl.hxml"}
 ENGINE_DROP = ("bin/SDL2.dll", "bin/sdl.hdll", "lib/hlsdl")
-LAUNCHER = ["build/steam-launcher/Brawlhalla.exe", "build/steam-launcher/bifrost-vm.dll"]
 RUNTIMES = {"python": ".tools/player-runtime-dl/python-3.13.5-embed-amd64.zip",
             "jre": ".tools/player-runtime-dl/temurin-21-jre-x64.zip"}
 AIR_ENTRY = "tools/export_as3.py"
@@ -119,6 +118,15 @@ def air_tool_closure(repo: Path, commit: str, entry: str = AIR_ENTRY) -> dict[st
                 elif node.module and node.module.split(".")[0] in names:
                     todo.append(node.module.split(".")[0])
     return {f"tools/{n}.py": data for n, data in sorted(found.items())}
+
+
+def launcher() -> list[Path]:
+    from tools import port_steam_install
+    try:
+        stub = port_steam_install.build_stub()
+    except port_steam_install.InstallError as e:
+        raise KitError(f"the launcher did not build: {e}")
+    return [stub, port_steam_install.VM_DLL]
 
 
 def copy(src: Path, dst: Path) -> None:
@@ -224,10 +232,8 @@ def build(out: Path, engine: Path, server: str | None = None, release: str | Non
     for item in (out / "engine" / "bin-vulkan").iterdir():
         if item.name not in ("d3d11.dll", "dxgi.dll"):
             shutil.rmtree(item) if item.is_dir() else item.unlink()
-    for rel in LAUNCHER:
-        if not (ROOT / rel).exists():
-            raise KitError(f"missing {rel} (python tools/port_steam_install.py stub)")
-        copy(ROOT / rel, out / "launcher" / Path(rel).name)
+    for built in launcher():
+        copy(built, out / "launcher" / built.name)
     unpack_runtime(ROOT / RUNTIMES["python"], out / "python")
     if not jlink_runtime(out / "jre"):
         unpack_runtime(ROOT / RUNTIMES["jre"], out / "jre")

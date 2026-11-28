@@ -516,16 +516,16 @@ def report_file(documents: Path, name: str) -> Path:
     return days[-1] / name if days else documents / name
 
 
-def merge_into(src: Path, dst: Path, old: Path, moved: list[str]) -> None:
+def merge_into(src: Path, dst: Path, old: Path, moved: list[str], newer_wins: bool = False) -> None:
     if not src.exists():
         return
     if src.is_dir() and not src.is_symlink():
         if dst.exists() and not dst.is_dir():
-            merge_into(src, old / src.name, old.parent / (old.name + "-more"), moved)
+            merge_into(src, old / src.name, old.parent / (old.name + "-more"), moved, newer_wins)
             return
         dst.mkdir(parents=True, exist_ok=True)
         for child in sorted(src.iterdir()):
-            merge_into(child, dst / child.name, old / child.name, moved)
+            merge_into(child, dst / child.name, old / child.name, moved, newer_wins)
         try:
             src.rmdir()
         except OSError:
@@ -534,6 +534,9 @@ def merge_into(src: Path, dst: Path, old: Path, moved: list[str]) -> None:
     if dst.is_file() and filecmp.cmp(src, dst, shallow=False):
         src.unlink()
         return
+    if (newer_wins and dst.is_file() and src.stat().st_mtime > dst.stat().st_mtime
+            and not any(m.endswith(f" -> {dst}") for m in moved)):
+        merge_into(dst, old, old, moved)
     target = dst if not dst.exists() else old
     n = 1
     while target.exists():
@@ -557,13 +560,13 @@ def adopt_storage(storage: Path, saves: Path, cache: Path, documents: Path | Non
     for home in homes:
         for child in sorted(home.iterdir()):
             if child.name == "Cache":
-                merge_into(child, cache, old / home.name / "Cache", moved)
+                merge_into(child, cache, old / home.name / "Cache", moved, True)
             elif child.name == "Documents" and documents is not None:
                 for doc in sorted(child.iterdir()):
                     if doc.name == "Bifrost" and doc.is_dir():
-                        merge_into(doc, documents, saves / "Old" / "Documents-Bifrost" / home.name, moved)
+                        merge_into(doc, documents, saves / "Old" / "Documents-Bifrost" / home.name, moved, True)
                     else:
-                        merge_into(doc, saves / "Documents" / doc.name, old / home.name / "Documents" / doc.name, moved)
+                        merge_into(doc, saves / "Documents" / doc.name, old / home.name / "Documents" / doc.name, moved, True)
                 try:
                     child.rmdir()
                 except OSError:
@@ -571,21 +574,21 @@ def adopt_storage(storage: Path, saves: Path, cache: Path, documents: Path | Non
             elif child.name == "User" and replays is not None:
                 for item in sorted(child.iterdir()):
                     if item.name == "BrawlhallaReplays" and item.is_dir():
-                        merge_into(item, replays, saves / "Old" / "BrawlhallaReplays" / home.name, moved)
+                        merge_into(item, replays, saves / "Old" / "BrawlhallaReplays" / home.name, moved, True)
                     else:
-                        merge_into(item, saves / "User" / item.name, old / home.name / "User" / item.name, moved)
+                        merge_into(item, saves / "User" / item.name, old / home.name / "User" / item.name, moved, True)
                 try:
                     child.rmdir()
                 except OSError:
                     pass
             else:
-                merge_into(child, saves / child.name, old / home.name / child.name, moved)
+                merge_into(child, saves / child.name, old / home.name / child.name, moved, True)
         try:
             home.rmdir()
         except OSError:
             pass
     for child in sorted(storage.iterdir()):
-        merge_into(child, saves / child.name, old / child.name, moved)
+        merge_into(child, saves / child.name, old / child.name, moved, True)
     try:
         storage.rmdir()
     except OSError:
@@ -602,27 +605,30 @@ def clear_documents(documents: Path, moved: list[str]) -> None:
 
 
 def adopt_mods(game: Path, documents: Path, moved: list[str]) -> None:
-    mods = documents / "Mods"
-    aside = documents / "Old" / "Mods"
     stamp = int(time.time() * 1000)
-    src = game / "mods"
+    src, mods = documents / "Mods", game / "mods"
     if src.is_dir() and not src.is_symlink():
         mods.mkdir(parents=True, exist_ok=True)
         for child in sorted(src.iterdir()):
             dst = mods / child.name
             if child.is_dir() and dst.exists():
-                target = aside / "Replaced" / f"{child.name}-{stamp}"
+                target = game / "mods-replaced" / f"{child.name}-{stamp}"
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(child), str(target))
                 moved.append(f"{child} -> {target}")
             else:
-                merge_into(child, dst, aside / "Replaced" / f"{child.name}-{stamp}", moved)
+                merge_into(child, dst, game / "mods-replaced" / f"{child.name}-{stamp}", moved)
         try:
             src.rmdir()
         except OSError:
             pass
+    aside = documents / "Old" / "Mods"
     for kind in ("removed", "replaced"):
-        merge_into(game / f"mods-{kind}", aside / kind.capitalize(), aside / f"{kind.capitalize()}-{stamp}", moved)
+        merge_into(aside / kind.capitalize(), game / f"mods-{kind}", game / f"mods-{kind}" / f"documents-{stamp}", moved)
+    try:
+        aside.rmdir()
+    except OSError:
+        pass
 
 
 def adopt_saves(game: Path, owner_folder: bool = False) -> str:

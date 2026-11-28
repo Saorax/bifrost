@@ -90,6 +90,10 @@ run.bat
 
 - The renderer is `storage\\engine.json`'s (`{{"renderer": "dx11"}}`: `dx11` default, `dx12`, `vulkan`),
   taken at the next start; the game's own Options set it too.
+- `"specialK": true` in the same file loads Special K (`%LOCALAPPDATA%\\Bifrost\\SpecialK\\SpecialK64.dll`, or
+  `BIFROST_SPECIALK_DLL`) before the game makes its DirectX 11 or 12 device. Never with `vulkan`. The app's Graphics
+  page sets it and downloads Special K. Special K only runs in a game under a `SteamApps` folder (or one it
+  whitelists), so it likely won't start in this standalone folder.
 - Server: {server}. Edit `storage\\{storage_dir}\\Documents\\Bifrost\\bh-server.json` (`host`, `port`) for another, or
   delete it to play offline. Sign in with Discord in Options > SERVERS.
 - Content mods go in `install\\mods\\` (as in the AIR build's `mods` folder). Saves, settings and the sign-in are in
