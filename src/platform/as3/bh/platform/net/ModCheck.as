@@ -88,7 +88,7 @@ package bh.platform.net
          entries = [];
          for each(var mod:Object in ContentMods.mods)
          {
-            if(!isGameplay(mod))
+            if(!isGameplay(mod) || mod.legendMoves != null && !ContentMods.movesOn(mod.id) || mod.legendMoves == null && mod.dormant === true)
             {
                continue;
             }

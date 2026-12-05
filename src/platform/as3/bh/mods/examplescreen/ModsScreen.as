@@ -594,7 +594,7 @@ package bh.mods.examplescreen
             var changes:int = 0;
             for each(var mod:Object in ContentMods.all)
             {
-               if(!ContentMods.isLive(mod) && ModSettings.isDisabled(mod.id) == ContentMods.isLoaded(mod.id))
+               if(!ContentMods.switchesLive(mod) && ModSettings.isDisabled(mod.id) == ContentMods.isLoaded(mod.id))
                {
                   changes++;
                }
@@ -1847,6 +1847,7 @@ package bh.mods.examplescreen
          {
             audioChanged();
          }
+         ContentMods.switched(mod);
          paintToggle(rows[i].toggle,!ModSettings.isDisabled(mod.id));
          showDetails();
          updateStatus();
@@ -1855,7 +1856,7 @@ package bh.mods.examplescreen
       private static function stateOf(mod:Object) : String
       {
          var on:Boolean = !ModSettings.isDisabled(mod.id);
-         if(ContentMods.isLive(mod))
+         if(ContentMods.switchesLive(mod))
          {
             return on ? "On" : "Off";
          }

@@ -2624,6 +2624,41 @@
    "args": [
     "this"
    ]
+  },
+  {
+   "id": "hook-legend-move",
+   "file": "class_81.as",
+   "function": "i/method/method_2253",
+   "where": "before",
+   "anchor": "^callproperty\\s+QName\\(PackageNamespace\\(\"\"\\), \"{{method_6087}}\"\\), 1$",
+   "occurrence": 1,
+   "offset": -2,
+   "mode": "bytecode",
+   "call": "bh.platform:LegendMoves.power",
+   "sets_param": 6,
+   "args": [
+    "local4",
+    "local5",
+    "param2",
+    "local6",
+    "this"
+   ]
+  },
+  {
+   "id": "hook-legend-move-slot",
+   "file": "class_81.as",
+   "function": "i/method/method_6459",
+   "where": "after",
+   "anchor": "^setlocal3$",
+   "occurrence": 1,
+   "mode": "bytecode",
+   "call": "bh.platform:LegendMoves.slotFor",
+   "returns": "nonzero",
+   "args": [
+    "local2",
+    "local3",
+    "param1"
+   ]
   }
  ]
 }

@@ -8,6 +8,7 @@ package bh.platform
    import flash.utils.Dictionary;
    import flash.utils.Endian;
    import flash.utils.setTimeout;
+   import bh.platform.net.ModCheck;
    import haxe.ds.StringMap;
 
    public final class ContentMods
@@ -29,6 +30,10 @@ package bh.platform
       private static var stringsApplied:int = 0;
 
       public static var added:Object = {};
+
+      private static var changes:Object = {};
+
+      private static var dormantIds:Object = {};
 
       public static var ids:Object = {};
 
@@ -65,6 +70,8 @@ package bh.platform
          mods = [];
          report = [];
          added = {};
+         changes = {};
+         dormantIds = {};
          granted = {};
          assets = {};
          swfAssets = null;
@@ -87,8 +94,18 @@ package bh.platform
          resolveDuplicateNames();
          for each(var mod:Object in mods)
          {
-            report.push("loaded " + mod.id + " " + mod.version + " (" + mod.name + ") from " + mod.folder);
+            report.push("loaded " + mod.id + " " + mod.version + " (" + mod.name + ") from " + mod.folder +
+               (mod.dormant ? ", switched off: only its new rows and animations, for its legend moves" : ""));
          }
+         LegendMoves.clear();
+         for each(var withMoves:Object in mods)
+         {
+            if(withMoves.legendMoves != null)
+            {
+               report.push("legend moves " + withMoves.id + ": " + LegendMoves.add(withMoves,report) + (withMoves.dormant ? " (switched off)" : ""));
+            }
+         }
+         LegendMoves.refresh();
          report.unshift("content mods: " + mods.length + " loaded from " + root.nativePath);
          checkStringConflicts();
          writeReport();
@@ -161,12 +178,95 @@ package bh.platform
             if(reason != null)
             {
                off[mod.id] = true;
+               if(mod.legendMoves != null && ModSettings.isDisabled(mod.id) && !requiresOff(mod,off))
+               {
+                  dormantIds[mod.id] = true;
+                  kept.push(dormant(mod));
+                  continue;
+               }
                report.push("off " + mod.id + ": " + reason);
                continue;
             }
             kept.push(mod);
          }
          return kept;
+      }
+
+      private static function requiresOff(mod:Object, off:Object) : Boolean
+      {
+         for each(var need:String in mod.requires)
+         {
+            if(off[need])
+            {
+               return true;
+            }
+         }
+         return false;
+      }
+
+      private static function dormant(mod:Object) : Object
+      {
+         var out:Object = {};
+         for(var k:String in mod)
+         {
+            out[k] = mod[k];
+         }
+         out.strings = {};
+         out.files = [];
+         out.assets = {};
+         out.palette = null;
+         out.animationAliases = {};
+         out.soundBanks = [];
+         out.mapArt = null;
+         out.music = null;
+         out.sounds = null;
+         out.dormant = true;
+         return out;
+      }
+
+      public static function switchesLive(mod:Object) : Boolean
+      {
+         if(isLive(mod))
+         {
+            return true;
+         }
+         if(mod.legendMoves == null || loadedCopy(mod.id) == null || changes[mod.id] || mod.palette != null || mod.mapArt != null ||
+            mod.music != null || mod.sounds != null || (mod.files is Array && mod.files.length > 0) ||
+            (mod.soundBanks is Array && mod.soundBanks.length > 0))
+         {
+            return false;
+         }
+         for each(var part:Object in [mod.strings,mod.assets,mod.animationAliases])
+         {
+            for(var any:String in part)
+            {
+               return false;
+            }
+         }
+         return true;
+      }
+
+      public static function movesOn(id:String) : Boolean
+      {
+         var mod:Object = loadedCopy(id);
+         if(mod == null)
+         {
+            return false;
+         }
+         return switchesLive(mod) ? !ModSettings.isDisabled(id) : mod.dormant !== true;
+      }
+
+      public static function switched(mod:Object) : void
+      {
+         if(mod == null || !switchesLive(mod))
+         {
+            return;
+         }
+         ModCheck.refresh();
+         if(!Platform.matchRunning)
+         {
+            LegendMoves.refresh();
+         }
       }
 
       public static function isLive(mod:Object) : Boolean
@@ -188,14 +288,20 @@ package bh.platform
 
       public static function isLoaded(id:String) : Boolean
       {
+         var mod:Object = loadedCopy(id);
+         return mod != null && mod.dormant !== true;
+      }
+
+      private static function loadedCopy(id:String) : Object
+      {
          for each(var mod:Object in mods)
          {
             if(mod.id == id)
             {
-               return true;
+               return mod;
             }
          }
-         return false;
+         return null;
       }
 
       private static function collectAssets() : void
@@ -651,6 +757,15 @@ package bh.platform
                      fields[c] = String(nextIds[gk]++);
                      report.push("id " + tableName + "/" + header[c] + " = " + fields[c] + " for " + key + " (next free for " +
                         (g == null ? "the whole table" : header[g] + " " + gv) + ", " + mod.id + ")");
+                  }
+               }
+               if(byKey[key] != null && mod.legendMoves != null)
+               {
+                  changes[mod.id] = true;
+                  if(mod.dormant)
+                  {
+                     report.push("row skipped " + tableName + "/" + key + " (" + mod.id + " is off, and the row changes the game's own)");
+                     continue;
                   }
                }
                if(touched[key] != null)
@@ -1534,6 +1649,11 @@ package bh.platform
             {
                continue;
             }
+            if(was != null && animationState[id] == null && dormantIds[owner.mod])
+            {
+               changes[owner.mod] = true;
+               continue;
+            }
             game.var_14598.h[owner.name] = owner.move;
             var list:Object = game.var_11823;
             var at:int = -1;
@@ -2127,6 +2247,15 @@ package bh.platform
                return null;
             }
          }
+         if(data.legendMoves != null)
+         {
+            var movesProblem:String = LegendMoves.problem(data.legendMoves);
+            if(movesProblem != null)
+            {
+               report.push("skipped " + folder + ": " + movesProblem);
+               return null;
+            }
+         }
          var setting:Object = null;
          if(data.setting != null)
          {
@@ -2140,7 +2269,7 @@ package bh.platform
          }
          return {"id":data.id,"name":data.name,"version":data.version,"requires":requires,"strings":strings,"tables":tables,
                  "files":files,"assets":assetMap,"palette":data.palette,"animationAliases":aliases,"soundBanks":banks,
-                 "animations":animationFiles,"animationBones":data.animationBones,"setting":setting,
+                 "animations":animationFiles,"animationBones":data.animationBones,"setting":setting,"legendMoves":data.legendMoves,
                  "mapArt":mapArt,"music":music,"sounds":sounds,"description":data.description is String ? data.description : "",
                  "preview":data.preview is String && FILE.test(data.preview) && String(data.preview).indexOf("..") < 0 ?
                     data.preview : null,
@@ -2272,6 +2401,14 @@ package bh.platform
                var row:Xml;
                if(!(text is String) && text.stance is String)
                {
+                  if(mod.legendMoves != null)
+                  {
+                     changes[mod.id] = true;
+                  }
+                  if(mod.dormant)
+                  {
+                     continue;
+                  }
                   if(setStance(root as Xml,text,mod.id,tableName))
                   {
                      changedRows++;
@@ -2426,8 +2563,17 @@ package bh.platform
                   changedRows++;
                   report.push("row added " + tableName + "/" + key + " (" + mod.id + ")");
                }
+               else if(mod.dormant)
+               {
+                  changes[mod.id] = true;
+                  report.push("row skipped " + tableName + "/" + key + " (" + mod.id + " is off, and the row changes the game's own)");
+               }
                else
                {
+                  if(mod.legendMoves != null)
+                  {
+                     changes[mod.id] = true;
+                  }
                   mergeRow(existing,row);
                   changedRows++;
                   report.push("row changed " + tableName + "/" + key + " (" + mod.id + ")");

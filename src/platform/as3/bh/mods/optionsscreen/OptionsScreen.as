@@ -566,9 +566,11 @@ package bh.mods.optionsscreen
          for each(var m:Object in mine)
          {
             var on:Boolean = !ModSettings.isDisabled(m.id);
-            var later:Boolean = on != ContentMods.isLoaded(m.id);
+            var live:Boolean = ContentMods.switchesLive(m);
+            var later:Boolean = !live && on != ContentMods.isLoaded(m.id);
             colRow(String(m.setting.label).toUpperCase(),(on ? "On" : "Off") + (later ? " (next start)" : ""),
-               (m.setting.about != "" ? m.setting.about + " " : "") + "Changes apply the next time the game starts. " +
+               (m.setting.about != "" ? m.setting.about + " " : "") +
+               (live ? "Changes apply from the next match. " : "Changes apply the next time the game starts. ") +
                "This is the switch of the " + m.name + " mod in Mods.",modSettingChanger(m));
          }
          sectionEnd();
@@ -579,6 +581,11 @@ package bh.mods.optionsscreen
          return function(dir:int):void
          {
             ModSettings.setDisabled(mod.id,!ModSettings.isDisabled(mod.id));
+            if(ContentMods.switchesLive(mod))
+            {
+               ContentMods.switched(mod);
+               return;
+            }
             restartNote = String(mod.setting.label).toUpperCase() + " changes the next time the game starts.";
          };
       }
