@@ -13,8 +13,11 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "build" / "port-haxe" / "10.11" / "src"
-VERSION = "10.11"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools import port_base
+DEFAULT_OUTPUT = ROOT / "build" / "port-haxe" / port_base.BASE / "src"
+VERSION = port_base.BASE
 DEOBFUSCATED_CLASSES = ""
 ALIASED_CLASSES = ""
 
@@ -407,345 +410,345 @@ def haxe_type(match: re.Match[str]) -> str:
 
 
 AUDITED_PSEUDO_TYPED_VECTOR_LOCALS = {
-    ("class_637", "method_6511", "_loc3_", "Vector.<String>"),
+    ("class_666", "method_6650", "_loc3_", "Vector.<String>"),
 }
 
 AUDITED_PSEUDO_TYPED_REFERENCE_LOCALS: dict[tuple[str, str], tuple[tuple[str, str], ...]] = {
-    ("CompanionType", "method_8827"): (("_loc6_", "Xml"),),
-    ("LevelType", "method_8827"): (("_loc3_", "Xml"),),
-    ("ScoringType", "method_8827"): (("_loc6_", "Xml"),),
-    ("StoreEventType", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_116", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_118", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_119", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_12", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_120", "method_7242"): (("_loc3_", "class_95"),),
-    ("class_266", "method_684"): (("_loc8_", "GfxType"),),
-    ("CTFState", "method_4418"): (("_loc2_", "class_123"),),
-    ("CTFState", "method_8808"): (("_loc2_", "class_123"), ("_loc3_", "class_123"),),
-    ("EntitlementType", "method_7995"): (("_loc2_", "class_574"), ("_loc7_", "HeroType"), ("_loc10_", "class_725"),),
-    ("GameCore", "method_390"): (("_loc10_", "class_5"),),
-    ("GameCore", "method_5765"): (("_loc4_", "ByteArray"),),
-    ("GameCore", "method_6021"): (("_loc3_", "class_87"), ("_loc4_", "class_314"),),
-    ("GameCore", "method_7922"): (("_loc12_", "class_634"),),
-    ("LinkUpdater", "method_2602"): (("_loc13_", "class_123"), ("_loc14_", "class_295"),),
-    ("LinkUpdater", "method_289"): (("_loc12_", "class_123"), ("_loc13_", "class_368"),),
-    ("LinkUpdater", "method_2976"): (("_loc13_", "class_123"), ("_loc14_", "class_295"),),
-    ("LinkUpdater", "method_4130"): (("_loc15_", "class_107"),),
-    ("LinkUpdater", "method_4221"): (("_loc6_", "class_189"), ("_loc7_", "class_189"),),
-    ("LinkUpdater", "method_4479"): (("_loc7_", "HeroType"),),
-    ("LinkUpdater", "method_6328"): (("_loc13_", "class_123"), ("_loc14_", "class_295"),),
-    ("ScreenBase", "method_1280"): (("_loc13_", "class_669"),),
-    ("ScreenBase", "method_1792"): (("_loc5_", "class_87"), ("_loc7_", "class_314"), ("_loc8_", "class_230"),),
-    ("ScreenBase", "method_900"): (("_loc2_", "PaperDoll"),),
-    ("ScreenMatchPreviewRanked1v1", "method_3237"): (("_loc8_", "class_564"),),
-    ("ScreenPopUpLegal", "method_3913"): (("_loc5_", "TextFormat"),),
-    ("StoreType", "method_6727"): (("_loc6_", "class_95"),),
-    ("class_104", "method_2344"): (("_loc15_", "CostumeType"), ("_loc16_", "class_76"),),
-    ("class_104", "method_3772"): (("_loc8_", "CostumeType"),),
-    ("class_104", "method_5629"): (("_loc11_", "CostumeType"), ("_loc12_", "HeroType"), ("_loc18_", "CostumeType"),),
-    ("class_104", "method_7007"): (("_loc11_", "HeroType"),),
-    ("class_114", "method_7698"): (("_loc12_", "class_650"), ("_loc14_", "class_574"), ("_loc15_", "class_629"),),
-    ("class_123", "method_736"): (("_loc5_", "PowerType"),),
-    ("class_169", "method_6047"): (("_loc8_", "class_725"),),
-    ("class_182", "method_677"): (("_loc8_", "class_182"),),
-    ("class_235", "method_4275"): (("_loc7_", "PowerType"),),
-    ("class_25", "method_6308"): (("_loc1_", "class_629"),),
-    ("class_266", "method_8605"): (("_loc7_", "class_650"),),
-    ("class_268", "method_1321"): (("_loc5_", "class_16"),),
-    ("class_278", "method_8450"): (("_loc10_", "class_123"), ("_loc11_", "class_123"),),
-    ("class_295", "method_5584"): (("_loc7_", "class_224"),),
-    ("class_304", "method_4446"): (("_loc2_", "GfxType"), ("_loc5_", "GfxType"),),
-    ("class_310", "method_3817"): (("_loc4_", "class_87"),),
-    ("class_313", "method_4603"): (("_loc4_", "class_123"),),
-    ("class_317", "method_49"): (("_loc5_", "class_37"),),
-    ("class_320", "method_3543"): (("_loc3_", "class_294"),),
-    ("class_328", "method_6308"): (("_loc1_", "class_629"),),
-    ("class_344", "method_8301"): (("_loc6_", "class_123"),),
-    ("class_345", "method_2896"): (("_loc5_", "Hazard"), ("_loc6_", "LevelSound"), ("_loc7_", "class_246"),),
-    ("class_349", "method_4185"): (("_loc9_", "class_123"),),
-    ("class_349", "method_448"): (("_loc5_", "class_123"), ("_loc6_", "class_123"), ("_loc9_", "Volume"),),
-    ("class_363", "method_865"): (("_loc7_", "Point"),),
-    ("class_367", "method_685"): (("_loc6_", "Matrix"), ("_loc7_", "ColorTransform"),),
-    ("class_382", "method_7607"): (("_loc7_", "CostumeType"), ("_loc9_", "class_302"),),
-    ("class_39", "method_7901"): (("_loc17_", "PowerType"),),
-    ("class_402", "method_4508"): (("_loc4_", "class_403"),),
-    ("class_404", "UpdateHighlighter"): (("_loc1_", "DisplayObject"),),
-    ("class_405", "method_2827"): (("_loc9_", "StoreType"),),
-    ("class_409", "UpdateHighlighter"): (("_loc1_", "MovieClip"),),
-    ("class_40", "method_1360"): (("_loc5_", "PowerType"), ("_loc6_", "PowerType"),),
-    ("class_40", "method_7574"): (("_loc10_", "SpawnBot"),),
-    ("class_410", "OnDestroyScreen"): (("_loc3_", "class_668"),),
-    ("class_410", "method_224"): (("_loc2_", "class_314"),),
-    ("class_410", "method_6178"): (("_loc2_", "class_314"), ("_loc3_", "class_87"),),
-    ("class_410", "method_7585"): (("_loc5_", "class_314"),),
-    ("class_411", "OnDestroyScreen"): (("_loc3_", "class_668"),),
-    ("class_444", "method_4050"): (("_loc4_", "class_445"),),
-    ("class_448", "method_102"): (("_loc12_", "HeroType"), ("_loc13_", "CostumeType"),),
-    ("class_451", "method_1178"): (("_loc3_", "class_190"), ("_loc4_", "class_190"),),
-    ("class_454", "method_2060"): (("_loc4_", "ItemType"),),
-    ("class_462", "method_501"): (("_loc3_", "StoreType"), ("_loc8_", "EntitlementType"),),
-    ("class_480", "method_8839"): (("_loc4_", "EntitlementType"),),
-    ("class_51", "method_3645"): (("_loc13_", "SpawnBot"),),
-    ("class_525", "method_6844"): (("_loc6_", "class_368"),),
-    ("class_526", "method_2913"): (("_loc5_", "CostumeType"),),
-    ("class_526", "method_5381"): (("_loc36_", "CostumeType"),),
-    ("class_526", "method_7275"): (("_loc4_", "class_107"),),
-    ("class_528", "method_6520"): (("_loc4_", "class_567"),),
-    ("class_535", "OnRefreshScreen"): (("_loc8_", "class_536"),),
-    ("class_535", "method_4508"): (("_loc4_", "class_536"),),
-    ("class_538", "method_1159"): (("_loc3_", "StoreType"),),
-    ("class_544", "OnRefreshScreen"): (("_loc5_", "class_109"), ("_loc9_", "HeroType"), ("_loc10_", "CostumeType"), ("_loc13_", "class_76"),),
-    ("class_545", "method_819"): (("_loc5_", "class_676"),),
-    ("class_590", "method_4018"): (("_loc10_", "CompanionType"), ("_loc13_", "class_120"), ("_loc14_", "class_650"), ("_loc20_", "class_574"), ("_loc21_", "class_629"),),
-    ("class_590", "method_8056"): (("_loc10_", "class_574"),),
-    ("class_594", "method_4013"): (("_loc6_", "class_316"),),
-    ("class_595", "method_1899"): (("_loc5_", "class_120"),),
-    ("class_598", "OnRefreshScreen"): (("_loc6_", "class_62"),),
-    ("class_5", "method_5925"): (("_loc5_", "GfxType"),),
-    ("class_5", "method_6391"): (("_loc2_", "PowerType"),),
-    ("class_601", "method_2650"): (("_loc10_", "MovieClip"), ("_loc12_", "CostumeType"),),
-    ("class_618", "method_2267"): (("_loc13_", "class_629"),),
-    ("class_618", "method_3062"): (("_loc2_", "class_629"),),
-    ("class_618", "method_3373"): (("_loc11_", "class_650"),),
-    ("class_618", "method_5002"): (("_loc6_", "class_120"),),
-    ("class_618", "method_5301"): (("_loc11_", "class_559"),),
-    ("class_618", "method_5566"): (("_loc12_", "class_302"),),
-    ("class_618", "method_7628"): (("_loc11_", "class_120"),),
-    ("class_618", "method_778"): (("_loc11_", "class_297"),),
-    ("class_618", "method_8980"): (("_loc7_", "class_629"),),
-    ("class_622", "UpdateHighlighter"): (("_loc2_", "MovieClip"),),
-    ("class_626", "ShowAndHideAsymBones3D"): (("_loc26_", "class_36"),),
-    ("class_627", "method_5518"): (("_loc5_", "Sprite"),),
-    ("class_628", "method_7010"): (("_loc20_", "Point"), ("_loc21_", "Point"),),
-    ("class_660", "method_7317"): (("_loc5_", "class_424"),),
-    ("class_660", "method_8081"): (("_loc5_", "class_424"),),
-    ("class_666", "method_2811"): (("_loc6_", "class_725"),),
-    ("class_666", "method_408"): (("_loc2_", "class_725"),),
-    ("class_670", "method_4011"): (("_loc2_", "DragEvent"),),
-    ("class_670", "method_6938"): (("_loc3_", "DragEvent"),),
-    ("class_672", "UpdateHighlighter"): (("_loc2_", "MovieClip"),),
-    ("class_687", "method_1024"): (("_loc3_", "class_95"), ("_loc6_", "class_92"),),
-    ("class_707", "method_2565"): (("_loc2_", "MovieClip"),),
-    ("class_719", "method_1730"): (("_loc5_", "class_302"),),
-    ("class_719", "method_6840"): (("_loc2_", "StoreType"), ("_loc3_", "EntitlementType"),),
-    ("class_719", "method_7099"): (("_loc5_", "class_57"),),
-    ("class_719", "method_7353"): (("_loc4_", "class_192"),),
-    ("class_719", "method_8017"): (("_loc4_", "StoreType"), ("_loc5_", "class_56"),),
-    ("class_719", "method_851"): (("_loc4_", "class_57"),),
-    ("class_726", "method_4771"): (("_loc6_", "class_123"),),
-    ("class_726", "method_6268"): (("_loc3_", "class_123"),),
-    ("class_726", "method_6277"): (("_loc5_", "class_123"),),
-    ("class_73", "method_7818"): (("_loc6_", "class_72"),),
-    ("class_76", "method_6314"): (("_loc9_", "class_76"),),
-    ("class_81", "method_2253"): (("_loc10_", "class_629"), ("_loc12_", "class_629"),),
-    ("class_81", "method_5849"): (("_loc4_", "ItemType"),),
-    ("class_83", "method_6208"): (("_loc2_", "SpawnBot"),),
-    ("class_85", "method_4191"): (("_loc3_", "class_95"),),
-    ("class_121", "method_7242"): (("_loc6_", "class_95"),),
-    ("class_163", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_16", "method_7242"): (("_loc3_", "class_95"),),
-    ("class_181", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_182", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_186", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_210", "method_7242"): (("_loc6_", "class_95"),),
-    ("class_245", "method_1926"): (("_loc8_", "Volume"),),
-    ("class_245", "method_4562"): (("_loc7_", "Volume"),),
-    ("class_228", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_234", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_243", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_248", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_27", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_279", "method_7242"): (("_loc3_", "class_95"),),
-    ("class_306", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_356", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_38", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_564", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_567", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_568", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_574", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_581", "method_7242"): (("_loc6_", "class_95"),),
-    ("class_585", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_629", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_639", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_640", "method_8827"): (("_loc3_", "Xml"),),
-    ("class_650", "method_8827"): (("_loc6_", "Xml"),),
-    ("class_717", "method_8827"): (("_loc3_", "Xml"),),
-    ("ItemType", "method_7242"): (("_loc6_", "class_95"),),
-    ("class_193", "method_47"): (("_loc4_", "Array"),),
-    ("class_193", "method_2567"): (("_loc4_", "Array"),),
-    ("PowerType", "method_5429"): (("_loc1_", "PowerType"), ("_loc2_", "PowerType")),
-    ("class_182", "method_1998"): (("_loc5_", "Vector.<class_182>"),),
-    ("class_511", "method_6981"): (("_loc6_", "Point"),),
-    ("class_321", "method_237"): (("_loc4_", "class_301"),),
-    ("class_310", "method_8008"): (("_loc2_", "class_309"),),
-    ("class_104", "method_6585"): (("_loc6_", "class_333"),),
-    ("class_683", "Tick"): (("_loc9_", "class_224"),),
-    ("ItemType", "method_7970"): (("_loc4_", "CustomArt"),),
-    ("class_116", "method_3340"): (("_loc5_", "class_116"),),
-    ("class_123", "method_5297"): (("_loc1_", "class_116"),),
-    ("class_123", "method_4398"): (("_loc3_", "RollbackEvent"),),
-    ("LinkUpdater", "method_2780"): (("_loc2_", "class_365"),),
-    ("class_112", "method_5916"): (("_loc6_", "class_223"),),
-    ("class_112", "method_2454"): (("_loc6_", "class_223"),),
-    ("class_579", "method_1024"): (
-        ("_loc3_", "class_95"),
+    ("CompanionType", "method_9011"): (("_loc6_", "Xml"),),
+    ("LevelType", "method_9011"): (("_loc3_", "Xml"),),
+    ("ScoringType", "method_9011"): (("_loc6_", "Xml"),),
+    ("StoreEventType", "method_9011"): (("_loc6_", "Xml"),),
+    ("DodgeType", "method_9011"): (("_loc3_", "Xml"),),
+    ("class_125", "method_9011"): (("_loc6_", "Xml"),),
+    ("EmitterType", "method_9011"): (("_loc6_", "Xml"),),
+    ("class_10", "method_9011"): (("_loc3_", "Xml"),),
+    ("class_127", "method_7395"): (("_loc3_", "class_97"),),
+    ("class_272", "method_693"): (("_loc8_", "GfxType"),),
+    ("CTFState", "method_4510"): (("_loc2_", "Entity"),),
+    ("CTFState", "method_8992"): (("_loc2_", "Entity"), ("_loc3_", "Entity"),),
+    ("EntitlementType", "method_8168"): (("_loc2_", "SpawnBotType"), ("_loc7_", "HeroType"), ("_loc10_", "WeaponSkinType"),),
+    ("GameCore", "method_396"): (("_loc10_", "ActivePower"),),
+    ("GameCore", "method_5892"): (("_loc4_", "ByteArray"),),
+    ("GameCore", "AttachDeviceToEntity"): (("_loc3_", "ControllerInput"), ("_loc4_", "RawKeyboardInput"),),
+    ("GameCore", "method_8095"): (("_loc12_", "TextFloater"),),
+    ("LinkUpdater", "method_2650"): (("_loc13_", "Entity"), ("_loc14_", "PlayerInput"),),
+    ("LinkUpdater", "ReadWinState"): (("_loc12_", "Entity"), ("_loc13_", "Scorecard"),),
+    ("LinkUpdater", "method_3031"): (("_loc13_", "Entity"), ("_loc14_", "PlayerInput"),),
+    ("LinkUpdater", "ReadGroupHeroData"): (("_loc15_", "CustomGamePlayer"),),
+    ("LinkUpdater", "ReadCustomGameRankedStats"): (("_loc6_", "RatingInfo"), ("_loc7_", "RatingInfo"),),
+    ("LinkUpdater", "ReadGroupChatList"): (("_loc7_", "HeroType"),),
+    ("LinkUpdater", "method_6464"): (("_loc13_", "Entity"), ("_loc14_", "PlayerInput"),),
+    ("ScreenBase", "method_1296"): (("_loc13_", "class_699"),),
+    ("ScreenBase", "method_1820"): (("_loc5_", "ControllerInput"), ("_loc7_", "RawKeyboardInput"), ("_loc8_", "KeybindManager"),),
+    ("ScreenBase", "method_913"): (("_loc2_", "PaperDoll"),),
+    ("ScreenMatchPreviewRanked1v1", "method_3300"): (("_loc8_", "class_586"),),
+    ("ScreenPopUpLegal", "method_3990"): (("_loc5_", "TextFormat"),),
+    ("StoreType", "ParsePromoTypesXML"): (("_loc6_", "class_97"),),
+    ("CustomGameData", "IsThereColorConflict"): (("_loc15_", "CostumeType"), ("_loc16_", "ColorSchemeType"),),
+    ("CustomGameData", "method_3848"): (("_loc8_", "CostumeType"),),
+    ("CustomGameData", "method_5752"): (("_loc11_", "CostumeType"), ("_loc12_", "HeroType"), ("_loc18_", "CostumeType"),),
+    ("CustomGameData", "method_7156"): (("_loc11_", "HeroType"),),
+    ("DnaBuilder", "method_7868"): (("_loc12_", "TrailEffectType"), ("_loc14_", "SpawnBotType"), ("_loc15_", "TauntType"),),
+    ("Entity", "method_745"): (("_loc5_", "PowerType"),),
+    ("GfxHelper", "ApplyWeaponToGfxType"): (("_loc8_", "WeaponSkinType"),),
+    ("class_188", "method_686"): (("_loc8_", "class_188"),),
+    ("class_241", "method_4365"): (("_loc7_", "PowerType"),),
+    ("class_23", "method_6444"): (("_loc1_", "TauntType"),),
+    ("class_272", "method_8786"): (("_loc7_", "TrailEffectType"),),
+    ("MatchPreviewPlayer", "method_1339"): (("_loc5_", "AvatarType"),),
+    ("MomentManager", "GetAllMomentsOfType"): (("_loc10_", "Entity"), ("_loc11_", "Entity"),),
+    ("PlayerInput", "method_5705"): (("_loc7_", "InputState"),),
+    ("class_310", "method_4539"): (("_loc2_", "GfxType"), ("_loc5_", "GfxType"),),
+    ("ProfileManager", "method_3894"): (("_loc4_", "ControllerInput"),),
+    ("class_319", "method_4699"): (("_loc4_", "Entity"),),
+    ("RenderCache", "DumpCachedSuperAnimTextures"): (("_loc5_", "class_35"),),
+    ("ReplayData", "DestroyReplayData"): (("_loc3_", "PlayerData"),),
+    ("class_334", "method_6444"): (("_loc1_", "TauntType"),),
+    ("class_350", "method_8481"): (("_loc6_", "Entity"),),
+    ("RulesManager", "TickRulesManager"): (("_loc5_", "Hazard"), ("_loc6_", "LevelSound"), ("_loc7_", "class_252"),),
+    ("class_355", "method_4272"): (("_loc9_", "Entity"),),
+    ("class_355", "method_454"): (("_loc5_", "Entity"), ("_loc6_", "Entity"), ("_loc9_", "Volume"),),
+    ("SavedGameState", "method_877"): (("_loc7_", "Point"),),
+    ("SceneManager", "method_694"): (("_loc6_", "Matrix"), ("_loc7_", "ColorTransform"),),
+    ("class_394", "method_7774"): (("_loc7_", "CostumeType"), ("_loc9_", "class_308"),),
+    ("class_37", "method_8074"): (("_loc17_", "PowerType"),),
+    ("class_414", "method_4604"): (("_loc4_", "class_415"),),
+    ("ScreenBuyIdols", "UpdateHighlighter"): (("_loc1_", "DisplayObject"),),
+    ("class_417", "OnInitDisplayWithParams"): (("_loc9_", "StoreType"),),
+    ("ScreenConfigureRegions", "UpdateHighlighter"): (("_loc1_", "MovieClip"),),
+    ("Brain", "method_1378"): (("_loc5_", "PowerType"), ("_loc6_", "PowerType"),),
+    ("Brain", "CheckNeedToDodge"): (("_loc10_", "SpawnBot"),),
+    ("ScreenControllerDevices", "OnDestroyScreen"): (("_loc3_", "class_697"),),
+    ("ScreenControllerDevices", "EnterKeyboardBindingMode"): (("_loc2_", "RawKeyboardInput"),),
+    ("ScreenControllerDevices", "IsLightAttackOnly"): (("_loc2_", "RawKeyboardInput"), ("_loc3_", "ControllerInput"),),
+    ("ScreenControllerDevices", "OnPickUpWithLightAttackHelper"): (("_loc5_", "RawKeyboardInput"),),
+    ("ScreenControllerKeybinds", "OnDestroyScreen"): (("_loc3_", "class_697"),),
+    ("class_466", "method_4132"): (("_loc4_", "class_467"),),
+    ("ScreenHUD", "CacheOutHeads"): (("_loc12_", "HeroType"), ("_loc13_", "CostumeType"),),
+    ("class_473", "method_1193"): (("_loc3_", "HeroRatingInfo"), ("_loc4_", "HeroRatingInfo"),),
+    ("class_476", "method_2097"): (("_loc4_", "ItemType"),),
+    ("ScreenLoading", "DoTileSelection"): (("_loc3_", "StoreType"), ("_loc8_", "EntitlementType"),),
+    ("class_502", "OnItemDisplay"): (("_loc4_", "EntitlementType"),),
+    ("GameUtil", "method_3719"): (("_loc13_", "SpawnBot"),),
+    ("ScreenScoreboard", "UpdateScorecard"): (("_loc6_", "Scorecard"),),
+    ("ScreenSelectCharacter", "EnableHumanMode"): (("_loc5_", "CostumeType"),),
+    ("ScreenSelectCharacter", "LockInHero"): (("_loc36_", "CostumeType"),),
+    ("ScreenSelectCharacter", "ClearRandomData"): (("_loc4_", "CustomGamePlayer"),),
+    ("class_550", "method_6659"): (("_loc4_", "class_589"),),
+    ("class_557", "OnRefreshScreen"): (("_loc8_", "class_558"),),
+    ("class_557", "method_4604"): (("_loc4_", "class_558"),),
+    ("ScreenStorePurchaseFeedback", "OnClose"): (("_loc3_", "StoreType"),),
+    ("ScreenTournament", "OnRefreshScreen"): (("_loc5_", "CustomTournamentPlayer"), ("_loc9_", "HeroType"), ("_loc10_", "CostumeType"), ("_loc13_", "ColorSchemeType"),),
+    ("class_567", "method_830"): (("_loc5_", "class_706"),),
+    ("class_612", "method_4099"): (("_loc10_", "CompanionType"), ("_loc13_", "class_127"), ("_loc14_", "TrailEffectType"), ("_loc20_", "SpawnBotType"), ("_loc21_", "TauntType"),),
+    ("class_612", "method_8228"): (("_loc10_", "SpawnBotType"),),
+    ("SubScreenEditServers", "InitSecondaryServers"): (("_loc6_", "RegionType"),),
+    ("class_624", "method_1929"): (("_loc5_", "class_127"),),
+    ("class_627", "OnRefreshScreen"): (("_loc6_", "class_64"),),
+    ("ActivePower", "method_6053"): (("_loc5_", "GfxType"),),
+    ("ActivePower", "EndCastLoop"): (("_loc2_", "PowerType"),),
+    ("class_630", "method_2701"): (("_loc10_", "MovieClip"), ("_loc12_", "CostumeType"),),
+    ("SubScreenInventory", "method_2309"): (("_loc13_", "TauntType"),),
+    ("SubScreenInventory", "method_3118"): (("_loc2_", "TauntType"),),
+    ("SubScreenInventory", "method_3440"): (("_loc11_", "TrailEffectType"),),
+    ("SubScreenInventory", "method_5113"): (("_loc6_", "class_127"),),
+    ("SubScreenInventory", "method_5417"): (("_loc11_", "class_581"),),
+    ("SubScreenInventory", "method_5685"): (("_loc12_", "class_308"),),
+    ("SubScreenInventory", "method_7796"): (("_loc11_", "class_127"),),
+    ("SubScreenInventory", "method_788"): (("_loc11_", "PlayerThemeType"),),
+    ("SubScreenInventory", "UpdateEquippedTaunt"): (("_loc7_", "TauntType"),),
+    ("SubScreenReplays", "UpdateHighlighter"): (("_loc2_", "MovieClip"),),
+    ("SuperAnimData", "ShowAndHideAsymBones3D"): (("_loc26_", "class_34"),),
+    ("SuperMoveData", "ClearSpriteCache"): (("_loc5_", "Sprite"),),
+    ("class_657", "TickState"): (("_loc20_", "Point"), ("_loc21_", "Point"),),
+    ("class_689", "UpdateEquipmentSlotSelector"): (("_loc5_", "class_429"),),
+    ("class_689", "method_8254"): (("_loc5_", "class_429"),),
+    ("UICharacterSlot", "method_2862"): (("_loc6_", "WeaponSkinType"),),
+    ("UICharacterSlot", "method_414"): (("_loc2_", "WeaponSkinType"),),
+    ("class_700", "method_4092"): (("_loc2_", "DragEvent"),),
+    ("class_700", "method_7085"): (("_loc3_", "DragEvent"),),
+    ("UIDropdownMenu", "UpdateHighlighter"): (("_loc2_", "MovieClip"),),
+    ("UIManager", "method_1037"): (("_loc3_", "class_97"), ("_loc6_", "class_94"),),
+    ("class_738", "method_2613"): (("_loc2_", "MovieClip"),),
+    ("UnlockManager", "method_1757"): (("_loc5_", "class_308"),),
+    ("UnlockManager", "method_6984"): (("_loc2_", "StoreType"), ("_loc3_", "EntitlementType"),),
+    ("UnlockManager", "method_7249"): (("_loc5_", "class_59"),),
+    ("UnlockManager", "method_7513"): (("_loc4_", "HeroUnlockInfo"),),
+    ("UnlockManager", "ReadSaleItems"): (("_loc4_", "StoreType"), ("_loc5_", "ChanceBoxType"),),
+    ("UnlockManager", "method_863"): (("_loc4_", "class_59"),),
+    ("WorldItem", "SetThrown"): (("_loc6_", "Entity"),),
+    ("WorldItem", "TickWorldItem"): (("_loc3_", "Entity"),),
+    ("WorldItem", "UpdatePos"): (("_loc5_", "Entity"),),
+    ("CollisionManager", "method_7990"): (("_loc6_", "CollisionLine"),),
+    ("ColorSchemeType", "method_6450"): (("_loc9_", "ColorSchemeType"),),
+    ("CombatState", "method_2294"): (("_loc10_", "TauntType"), ("_loc12_", "TauntType"),),
+    ("CombatState", "RemoveItem"): (("_loc4_", "ItemType"),),
+    ("class_85", "method_6341"): (("_loc2_", "SpawnBot"),),
+    ("class_87", "method_4278"): (("_loc3_", "class_97"),),
+    ("class_128", "method_7395"): (("_loc6_", "class_97"),),
+    ("GameModeType", "method_9011"): (("_loc3_", "Xml"),),
+    ("AvatarType", "method_7395"): (("_loc3_", "class_97"),),
+    ("class_187", "method_9011"): (("_loc3_", "Xml"),),
+    ("class_188", "method_9011"): (("_loc3_", "Xml"),),
+    ("class_192", "method_9011"): (("_loc6_", "Xml"),),
+    ("HurtboxType", "method_7395"): (("_loc6_", "class_97"),),
+    ("Level", "CheckInsideVolumeOfType"): (("_loc8_", "Volume"),),
+    ("Level", "GatherVolumes"): (("_loc7_", "Volume"),),
+    ("class_234", "method_9011"): (("_loc6_", "Xml"),),
+    ("class_240", "method_9011"): (("_loc3_", "Xml"),),
+    ("class_249", "method_9011"): (("_loc6_", "Xml"),),
+    ("LevelSetType", "method_9011"): (("_loc6_", "Xml"),),
+    ("class_25", "method_9011"): (("_loc6_", "Xml"),),
+    ("class_285", "method_7395"): (("_loc3_", "class_97"),),
+    ("class_312", "method_9011"): (("_loc6_", "Xml"),),
+    ("RuneType", "method_9011"): (("_loc3_", "Xml"),),
+    ("class_36", "method_9011"): (("_loc3_", "Xml"),),
+    ("class_586", "method_9011"): (("_loc3_", "Xml"),),
+    ("class_589", "method_9011"): (("_loc3_", "Xml"),),
+    ("class_590", "method_9011"): (("_loc6_", "Xml"),),
+    ("SpawnBotType", "method_9011"): (("_loc6_", "Xml"),),
+    ("class_603", "method_7395"): (("_loc6_", "class_97"),),
+    ("class_607", "method_9011"): (("_loc3_", "Xml"),),
+    ("TauntType", "method_9011"): (("_loc6_", "Xml"),),
+    ("class_668", "method_9011"): (("_loc6_", "Xml"),),
+    ("class_669", "method_9011"): (("_loc3_", "Xml"),),
+    ("TrailEffectType", "method_9011"): (("_loc6_", "Xml"),),
+    ("class_748", "method_9011"): (("_loc3_", "Xml"),),
+    ("ItemType", "method_7395"): (("_loc6_", "class_97"),),
+    ("HighScoreData", "AddEvent"): (("_loc4_", "Array"),),
+    ("HighScoreData", "AddChallenge"): (("_loc4_", "Array"),),
+    ("PowerType", "method_5546"): (("_loc1_", "PowerType"), ("_loc2_", "PowerType")),
+    ("class_188", "method_2035"): (("_loc5_", "Vector.<class_188>"),),
+    ("ScreenPowerEditor", "method_7130"): (("_loc6_", "Point"),),
+    ("ReplayWrite", "WriteReplayStartGame"): (("_loc4_", "PlaylistType"),),
+    ("ProfileManager", "method_8181"): (("_loc2_", "ProfileData"),),
+    ("CustomGameData", "method_6726"): (("_loc6_", "class_339"),),
+    ("UIInputDisplay", "Tick"): (("_loc9_", "InputState"),),
+    ("ItemType", "method_8143"): (("_loc4_", "CustomArt"),),
+    ("DodgeType", "method_3405"): (("_loc5_", "DodgeType"),),
+    ("Entity", "method_5413"): (("_loc1_", "DodgeType"),),
+    ("Entity", "RollbackPostProcess"): (("_loc3_", "RollbackEvent"),),
+    ("LinkUpdater", "TickPacketQueue"): (("_loc2_", "SavedPacket"),),
+    ("DeviceManager", "RemoveController"): (("_loc6_", "InputDevice"),),
+    ("DeviceManager", "method_2500"): (("_loc6_", "InputDevice"),),
+    ("class_601", "method_1037"): (
+        ("_loc3_", "class_97"),
         ("_loc6_", "SpriteData"),
-        ("_loc8_", "class_92"),
+        ("_loc8_", "class_94"),
     ),
-    ("class_193", "method_7204"): (
-        ("_loc5_", "class_136"),
+    ("HighScoreData", "AddOrUpdateEventHighScore"): (
+        ("_loc5_", "EventData"),
         ("_loc7_", "Array"),
     ),
-    ("class_618", "method_7115"): (("_loc11_", "class_574"),),
-    ("class_719", "method_5901"): (("_loc7_", "class_107"),),
-    ("class_719", "method_7286"): (("_loc9_", "Vector.<class_107>"),),
-    ("VolleyBattleState", "method_7677"): (("_loc2_", "Volume"),),
-    ("VolleyBattleState", "method_8433"): (("_loc2_", "Volume"),),
-    ("CTFState", "method_1945"): (("_loc2_", "Volume"),),
-    ("CTFState", "method_3593"): (("_loc2_", "Volume"),),
-    ("class_313", "method_1612"): (("_loc5_", "Volume"),),
-    ("class_313", "method_335"): (("_loc4_", "Volume"),),
-    ("class_313", "method_3593"): (("_loc5_", "Volume"),),
-    ("class_157", "method_4457"): (("_loc9_", "class_245"),),
-    ("SubScreenEventTimedEvent", "GetAvailableFocuses"): (("_loc5_", "class_596"),),
-    ("class_325", "method_7088"): (
-        ("_loc7_", "class_148"),
-        ("_loc8_", "class_123"),
+    ("SubScreenInventory", "method_7265"): (("_loc11_", "SpawnBotType"),),
+    ("UnlockManager", "EquipAvatar"): (("_loc7_", "CustomGamePlayer"),),
+    ("UnlockManager", "method_7441"): (("_loc9_", "Vector.<CustomGamePlayer>"),),
+    ("VolleyBattleState", "method_7847"): (("_loc2_", "Volume"),),
+    ("VolleyBattleState", "method_8614"): (("_loc2_", "Volume"),),
+    ("CTFState", "method_1977"): (("_loc2_", "Volume"),),
+    ("CTFState", "method_3667"): (("_loc2_", "Volume"),),
+    ("class_319", "method_1638"): (("_loc5_", "Volume"),),
+    ("class_319", "method_340"): (("_loc4_", "Volume"),),
+    ("class_319", "method_3667"): (("_loc5_", "Volume"),),
+    ("class_163", "method_4550"): (("_loc9_", "Level"),),
+    ("SubScreenEventTimedEvent", "GetAvailableFocuses"): (("_loc5_", "class_625"),),
+    ("class_331", "method_7238"): (
+        ("_loc7_", "class_154"),
+        ("_loc8_", "Entity"),
     ),
-    ("class_344", "method_6903"): (("_loc7_", "Volume"),),
-    ("class_146", "method_6509"): (("_loc5_", "class_123"),),
-    ("class_344", "method_5727"): (("_loc5_", "class_123"),),
-    ("class_394", "Tick"): (("_loc5_", "class_395"),),
-    ("class_457", "method_5937"): (("_loc4_", "String"),),
-    ("class_418", "method_2099"): (("_loc2_", "String"),),
-    ("class_604", "method_5669"): (("_loc4_", "String"),),
-    ("class_200", "method_5325"): (("_loc3_", "class_142"),),
-    ("class_200", "method_5327"): (("_loc3_", "class_142"),),
-    ("class_200", "OnRefreshScreen"): (("_loc3_", "class_142"),),
-    ("class_479", "OnTickScreen"): (("_loc9_", "class_480"),),
-    ("class_479", "OnClearScreen"): (("_loc5_", "class_480"),),
-    ("class_479", "method_4748"): (("_loc2_", "class_480"),),
-    ("class_479", "method_4927"): (("_loc2_", "class_480"),),
-    ("UdpConnection", "method_4048"): (("_loc5_", "NetPacket"),),
-    ("UdpConnection", "method_5534"): (("_loc5_", "NetPacket"),),
-    ("UdpConnection", "method_4146"): (("_loc4_", "NetPacket"),),
-    ("UdpConnection", "method_514"): (("_loc6_", "NetPacket"),),
-    ("class_622", "OnDestroyScreen"): (("_loc3_", "class_138"),),
-    ("class_250", "method_1442"): (
-        ("_loc13_", "Vector.<class_280>"),
+    ("class_350", "method_7049"): (("_loc7_", "Volume"),),
+    ("class_152", "method_6648"): (("_loc5_", "Entity"),),
+    ("class_350", "method_5852"): (("_loc5_", "Entity"),),
+    ("class_406", "Tick"): (("_loc5_", "class_407"),),
+    ("ScreenWatchGame", "OnClickBackspace"): (("_loc4_", "String"),),
+    ("ScreenEnterClanName", "WriteCreateClan"): (("_loc2_", "String"),),
+    ("class_633", "method_5792"): (("_loc4_", "String"),),
+    ("HubScreenFriends", "OptionCallback_OnSpectate"): (("_loc3_", "Friend"),),
+    ("HubScreenFriends", "OptionCallback_OnJoin"): (("_loc3_", "Friend"),),
+    ("HubScreenFriends", "OnRefreshScreen"): (("_loc3_", "Friend"),),
+    ("class_501", "OnTickScreen"): (("_loc9_", "class_502"),),
+    ("class_501", "OnClearScreen"): (("_loc5_", "class_502"),),
+    ("class_501", "SetNeedUpdateFromPurchase"): (("_loc2_", "class_502"),),
+    ("class_501", "method_5034"): (("_loc2_", "class_502"),),
+    ("UdpConnection", "method_4130"): (("_loc5_", "NetPacket"),),
+    ("UdpConnection", "FlushSocketQueue"): (("_loc5_", "NetPacket"),),
+    ("UdpConnection", "ClearSockets"): (("_loc4_", "NetPacket"),),
+    ("UdpConnection", "method_521"): (("_loc6_", "NetPacket"),),
+    ("SubScreenReplays", "OnDestroyScreen"): (("_loc3_", "FileShell"),),
+    ("class_256", "method_1460"): (
+        ("_loc13_", "Vector.<class_286>"),
         ("_loc15_", "Xml"),
     ),
-    ("class_281", "method_4374"): (("_loc10_", "NavNode"),),
-    ("class_579", "GetSwappedBone2D"): (("_loc6_", "Bitmap"),),
-    ("class_579", "method_4088"): (
+    ("NavMesh", "GetNextNode"): (("_loc10_", "NavNode"),),
+    ("class_601", "GetSwappedBone2D"): (("_loc6_", "Bitmap"),),
+    ("class_601", "method_4170"): (
         ("_loc3_", "Bitmap"),
         ("_loc4_", "Bitmap"),
         ("_loc8_", "Vector.<Bitmap>"),
     ),
-    ("class_579", "method_5587"): (("_loc4_", "Vector.<Bitmap>"),),
-    ("class_579", "method_4716"): (
+    ("class_601", "method_5708"): (("_loc4_", "Vector.<Bitmap>"),),
+    ("class_601", "method_4814"): (
         ("_loc9_", "CustomArt"),
         ("_loc10_", "String"),
         ("_loc11_", "SpriteData"),
     ),
-    ("class_579", "method_2002"): (("_loc5_", "String"),),
-    ("class_579", "Reset"): (
+    ("class_601", "method_2039"): (("_loc5_", "String"),),
+    ("class_601", "Reset"): (
         ("_loc3_", "String"),
         ("_loc5_", "SpriteData"),
     ),
-    ("UiClip", "method_1864"): (
+    ("UiClip", "method_1894"): (
         ("_loc2_", "String"),
         ("_loc3_", "FrameLabel"),
     ),
-    ("UiClip", "method_3716"): (("_loc2_", "DisplayObject"),),
-    ("ControllerMappingType", "method_6672"): (
+    ("UiClip", "UpdateSimpleCache"): (("_loc2_", "DisplayObject"),),
+    ("ControllerMappingType", "DuplicateInputs"): (
         ("_loc8_", "Array"),
         ("_loc9_", "Array"),
     ),
-    ("ControllerMappingType", "method_8682"): (
+    ("ControllerMappingType", "CheckForChanges"): (
         ("_loc8_", "Array"),
         ("_loc9_", "Array"),
     ),
-    ("ControllerMappingType", "method_5498"): (("_loc5_", "Array"),),
-    ("ScreenLevelSelect", "method_3752"): (("_loc4_", "Vector.<class_107>"),),
-    ("class_243", "method_4478"): (("_loc5_", "Vector.<class_243>"),),
-    ("class_493", "method_7984"): (("_loc7_", "class_107"),),
-    ("class_493", "method_1197"): (("_loc2_", "class_107"),),
-    ("class_73", "method_5030"): (("_loc4_", "Vector.<class_72>"),),
-    ("class_73", "method_6884"): (("_loc4_", "Vector.<class_72>"),),
-    ("class_554", "method_8432"): (("_loc3_", "ScreenBase"),),
-    ("class_45", "Destroy"): (("_loc2_", "class_46"),),
-    ("StoreType", "method_620"): (("_loc3_", "HeroType"),),
-    ("class_444", "method_4864"): (("_loc5_", "Vector.<uint>"),),
-    ("class_501", "method_6381"): (("_loc1_", "MovieClip"),),
-    ("class_510", "method_6381"): (("_loc1_", "MovieClip"),),
-    ("class_538", "method_543"): (("_loc1_", "StoreType"),),
-    ("class_222", "method_1994"): (("_loc2_", "class_217"),),
-    ("class_112", "method_3249"): (("_loc6_", "class_223"),),
-    ("class_355", "method_5605"): (("_loc6_", "class_123"),),
-    ("class_339", "method_7207"): (("_loc2_", "class_123"),),
-    ("class_278", "method_3682"): (("_loc5_", "class_123"),),
-    ("class_719", "method_8460"): (("_loc4_", "class_56"),),
-    ("class_458", "method_3828"): (("_loc5_", "GlowFilter"),),
-    ("class_666", "method_490"): (("_loc3_", "class_526"),),
-    ("class_698", "method_1813"): (("_loc3_", "class_525"),),
-    ("class_719", "method_2876"): (("_loc2_", "NetPacket"),),
-    ("class_415", "method_8430"): (
+    ("ControllerMappingType", "method_5617"): (("_loc5_", "Array"),),
+    ("ScreenLevelSelect", "PopulateLevelNomineesList"): (("_loc4_", "Vector.<CustomGamePlayer>"),),
+    ("class_249", "method_4573"): (("_loc5_", "Vector.<class_249>"),),
+    ("ScreenParty", "OptionCallback_OnTeam"): (("_loc7_", "CustomGamePlayer"),),
+    ("ScreenParty", "OptionCallback_OnReport"): (("_loc2_", "CustomGamePlayer"),),
+    ("CollisionManager", "method_5141"): (("_loc4_", "Vector.<CollisionLine>"),),
+    ("CollisionManager", "LockCollisionGrid"): (("_loc4_", "Vector.<CollisionLine>"),),
+    ("ScreenUserAccount", "HideAllSubScreens"): (("_loc3_", "ScreenBase"),),
+    ("class_46", "Destroy"): (("_loc2_", "BulletWave"),),
+    ("StoreType", "method_628"): (("_loc3_", "HeroType"),),
+    ("class_466", "method_4968"): (("_loc5_", "Vector.<uint>"),),
+    ("class_523", "method_6518"): (("_loc1_", "MovieClip"),),
+    ("class_532", "method_6518"): (("_loc1_", "MovieClip"),),
+    ("ScreenStorePurchaseFeedback", "EnableButtons"): (("_loc1_", "StoreType"),),
+    ("class_228", "method_2031"): (("_loc2_", "class_223"),),
+    ("DeviceManager", "GetInputIndexFromEvent"): (("_loc6_", "InputDevice"),),
+    ("class_361", "method_5726"): (("_loc6_", "Entity"),),
+    ("class_345", "method_7359"): (("_loc2_", "Entity"),),
+    ("MomentManager", "method_3757"): (("_loc5_", "Entity"),),
+    ("UnlockManager", "method_8641"): (("_loc4_", "ChanceBoxType"),),
+    ("ScreenKeybind", "SetTextColor"): (("_loc5_", "GlowFilter"),),
+    ("UICharacterSlot", "method_497"): (("_loc3_", "ScreenSelectCharacter"),),
+    ("UIPodiumMenu", "OverOptionButton"): (("_loc3_", "ScreenScoreboard"),),
+    ("UnlockManager", "method_2928"): (("_loc2_", "NetPacket"),),
+    ("class_440", "method_8611"): (
         ("_loc4_", "MovieClip"),
         ("_loc7_", "String"),
     ),
-    ("class_317", "method_4029"): (
-        ("_loc2_", "class_172"),
-        ("_loc4_", "class_84"),
-        ("_loc5_", "class_84"),
+    ("RenderCache", "method_4111"): (
+        ("_loc2_", "class_178"),
+        ("_loc4_", "ConcreteTex"),
+        ("_loc5_", "ConcreteTex"),
     ),
-    ("class_375", "HandleInput"): (("_loc3_", "class_376"),),
-    ("class_601", "Reset"): (("_loc4_", "MovieClip"),),
-    ("GameCore", "method_6207"): (("_loc2_", "class_298"),),
-    ("class_44", "method_7010"): (("_loc15_", "class_123"),),
-    ("class_199", "method_619"): (("_loc4_", "DisplayObject"),),
-    ("class_200", "UpdateHighlighter"): (("_loc1_", "DisplayObject"),),
-    ("class_201", "UpdateHighlighter"): (("_loc1_", "DisplayObject"),),
-    ("class_687", "method_4088"): (("_loc4_", "Bitmap"),),
-    ("class_50", "method_2212"): (("_loc3_", "FrameLabel"),),
-    ("class_64", "method_4152"): (("_loc7_", "class_66"),),
-    ("LinkUpdater", "method_2593"): (("_loc18_", "class_293"),),
-    ("StoreType", "method_7558"): (("_loc3_", "class_588"),),
-    ("StoreType", "method_2100"): (
+    ("class_387", "HandleInput"): (("_loc3_", "class_388"),),
+    ("class_630", "Reset"): (("_loc4_", "MovieClip"),),
+    ("GameCore", "method_6340"): (("_loc2_", "class_304"),),
+    ("class_45", "TickState"): (("_loc15_", "Entity"),),
+    ("HubScreenClan", "UpdateDropdownOptions"): (("_loc4_", "DisplayObject"),),
+    ("HubScreenFriends", "UpdateHighlighter"): (("_loc1_", "DisplayObject"),),
+    ("HubScreenLobby", "UpdateHighlighter"): (("_loc1_", "DisplayObject"),),
+    ("UIManager", "method_4170"): (("_loc4_", "Bitmap"),),
+    ("MathUtil", "GetFrameFromLabel"): (("_loc3_", "FrameLabel"),),
+    ("ClanData", "method_4238"): (("_loc7_", "ClanMemberData"),),
+    ("LinkUpdater", "ReadReceiveClanAdded"): (("_loc18_", "class_299"),),
+    ("StoreType", "method_7723"): (("_loc3_", "class_610"),),
+    ("StoreType", "method_2138"): (
         ("_loc22_", "CostumeType"),
         ("_loc23_", "HeroType"),
         ("_loc27_", "Vector.<uint>"),
     ),
     ("WorldHotkey", "Destroy"): (("_loc4_", "MovieClip"),),
-    ("SubScreenEventTimedEvent", "GetDefaultFocus"): (("_loc4_", "class_596"),),
-    ("class_281", "method_8787"): (("_loc3_", "NavNode"),),
-    ("ScreenBase", "method_8649"): (("_loc3_", "ScreenBase"),),
-    ("class_245", "method_2305"): (("_loc3_", "class_246"),),
-    ("class_358", "method_8869"): (("_loc3_", "class_19"),),
-    ("ClientManager", "method_1939"): (("_loc3_", "class_639"),),
-    ("LinkUpdater", "method_5121"): (("_loc3_", "class_576"),),
-    ("class_330", "method_8856"): (("_loc8_", "class_21"),),
-    ("PaperDoll", "method_7915"): (("_loc5_", "GfxType"),),
-    ("class_697", "method_2222"): (("_loc3_", "MovieClip"),),
-    ("class_388", "method_8145"): (("_loc3_", "MovieClip"),),
-    ("class_423", "method_8162"): (("_loc3_", "SubScreenStaticEvent"),),
-    ("class_345", "method_9057"): (("_loc4_", "Hazard"),),
-    ("class_406", "method_2623"): (("_loc3_", "String"),),
-    ("class_634", "method_2944"): (
+    ("SubScreenEventTimedEvent", "GetDefaultFocus"): (("_loc4_", "class_625"),),
+    ("NavMesh", "method_8971"): (("_loc3_", "NavNode"),),
+    ("ScreenBase", "CloseAllChildren"): (("_loc3_", "ScreenBase"),),
+    ("Level", "method_2348"): (("_loc3_", "class_252"),),
+    ("class_364", "method_9053"): (("_loc3_", "SuperAnimInstance"),),
+    ("ClientManager", "method_1971"): (("_loc3_", "class_668"),),
+    ("LinkUpdater", "ReadReceiveSpectateList"): (("_loc3_", "SpectateListData"),),
+    ("class_336", "method_9040"): (("_loc8_", "class_19"),),
+    ("PaperDoll", "method_8088"): (("_loc5_", "GfxType"),),
+    ("UIOptionList", "PlaySelectionAnimation"): (("_loc3_", "MovieClip"),),
+    ("class_400", "method_8321"): (("_loc3_", "MovieClip"),),
+    ("class_447", "method_8338"): (("_loc3_", "SubScreenStaticEvent"),),
+    ("RulesManager", "SetupGame"): (("_loc4_", "Hazard"),),
+    ("ScreenChatBox", "IgnoreIsTyping"): (("_loc3_", "String"),),
+    ("TextFloater", "DestroyTextFloater"): (
         ("_loc1_", "DisplayObject"),
         ("_loc2_", "Bitmap"),
     ),
-    ("class_259", "method_5156"): (
+    ("MagicCacher", "method_5267"): (
         ("_loc3_", "MovieClip"),
         ("_loc4_", "MovieClip"),
         ("_loc5_", "MovieClip"),
     ),
-    ("class_74", "method_5356"): (("_loc9_", "DisplayObject"),),
-    ("CostumeType", "method_7242"): (
+    ("CollisionObject", "method_5473"): (("_loc9_", "DisplayObject"),),
+    ("CostumeType", "method_7395"): (
         ("_loc3_", "Vector.<CostumeType>"),
         ("_loc4_", "CostumeType"),
-        ("_loc6_", "class_95"),
+        ("_loc6_", "class_97"),
         ("_loc9_", "CostumeType"),
         ("_loc10_", "CostumeType"),
     ),
@@ -754,22 +757,22 @@ AUDITED_PSEUDO_TYPED_REFERENCE_LOCALS: dict[tuple[str, str], tuple[tuple[str, st
 
 MINED_PSEUDO_TYPED_REFERENCE_LOCALS = True
 MINED_PSEUDO_TYPED_SKIPS: set[tuple[str, str, str]] = {
-    ("GameCore", "method_7719", "_loc13_"),
-    ("GameCore", "method_7719", "_loc14_"),
-    ("class_180", "method_7635", "_loc7_"),
-    ("class_638", "method_8827", "_loc5_"),
-    ("class_725", "method_8668", "_loc19_"),
-    ("class_725", "method_8668", "_loc21_"),
-    ("CostumeType", "method_5047", "_loc19_"),
-    ("CostumeType", "method_5047", "_loc21_"),
-    ("class_104", "method_4034", "_loc9_"),
-    ("class_529", "OnInitDisplay", "_loc4_"),
-    ("class_529", "OnInitDisplay", "_loc5_"),
-    ("class_512", "method_4679", "_loc14_"),
-    ("class_512", "method_4679", "_loc15_"),
-    ("class_389", "method_8799", "_loc8_"),
-    ("class_74", "method_8965", "_loc15_"),
-    ("class_668", "class_668", "_loc8_"),
+    ("GameCore", "method_7889", "_loc13_"),
+    ("GameCore", "method_7889", "_loc14_"),
+    ("class_186", "method_7803", "_loc7_"),
+    ("class_667", "method_9011", "_loc5_"),
+    ("WeaponSkinType", "method_8849", "_loc19_"),
+    ("WeaponSkinType", "method_8849", "_loc21_"),
+    ("CostumeType", "method_5158", "_loc19_"),
+    ("CostumeType", "method_5158", "_loc21_"),
+    ("CustomGameData", "GetPlayerIndex", "_loc9_"),
+    ("class_551", "OnInitDisplay", "_loc4_"),
+    ("class_551", "OnInitDisplay", "_loc5_"),
+    ("ScreenPowersViewer", "BuildCastTimeAsset", "_loc14_"),
+    ("ScreenPowersViewer", "BuildCastTimeAsset", "_loc15_"),
+    ("class_401", "method_8983", "_loc8_"),
+    ("CollisionObject", "method_9151", "_loc15_"),
+    ("class_697", "class_697", "_loc8_"),
 }
 
 
@@ -887,9 +890,9 @@ def restore_audited_pseudo_typed_reference_locals(span: str) -> str:
 
 def restore_audited_native_date_construction(span: str) -> str:
     class_match = CLASS_RE.search(span)
-    if not class_match or class_match.group(1) != "class_641":
+    if not class_match or class_match.group(1) != "class_670":
         return span
-    signature = re.search(r"\bfunction\s+method_6948\s*\([^)]*\)\s*:\s*UInt\s*\{", span)
+    signature = re.search(r"\bfunction\s+method_7096\s*\([^)]*\)\s*:\s*UInt\s*\{", span)
     if not signature:
         return span
     body_open = span.find("{", signature.start())
@@ -908,7 +911,7 @@ def restore_audited_bombsketball_relational_branch(span: str) -> str:
     class_match = CLASS_RE.search(span)
     if not class_match or class_match.group(1) != "BombsketballState":
         return span
-    signature = re.search(r"\bfunction\s+method_7010\s*\([^)]*\)\s*:\s*Class(?:<Dynamic>)?\s*\{", span)
+    signature = re.search(r"\bfunction\s+TickState\s*\([^)]*\)\s*:\s*Class(?:<Dynamic>)?\s*\{", span)
     if not signature:
         return span
     body_open = span.find("{", signature.start())
@@ -916,7 +919,7 @@ def restore_audited_bombsketball_relational_branch(span: str) -> str:
     if body_close < 0:
         return span
     body = span[body_open + 1:body_close]
-    expression = "_loc24_.var_10228.method_113(_loc24_.var_13590)"
+    expression = "_loc24_.var_6320.GetFloat(_loc24_.mPhysPosY_index)"
     original = f"if({expression} <= 2800)"
     replacement = f"if(!({expression} > 2800))"
     if body.count(original) != 1 or body.count(expression) != 1:
@@ -928,54 +931,54 @@ def restore_audited_bombsketball_relational_branch(span: str) -> str:
 AUDITED_RELATIONAL_BRANCH_REWRITES: dict[
     tuple[str, str], tuple[tuple[str, str, int], ...]
 ] = {
-    ("class_235", "method_7552"): ((
-        "if(var_4583[_loc2_] <= param1)",
-        "if(!(var_4583[_loc2_] > param1))",
+    ("class_241", "method_7717"): ((
+        "if(var_4662[_loc2_] <= param1)",
+        "if(!(var_4662[_loc2_] > param1))",
         1,
     ),),
-    ("class_189", "method_5563"): ((
-        "if(param1 < class_189.var_2469[_loc4_])",
-        "if(!(param1 >= class_189.var_2469[_loc4_]))",
+    ("RatingInfo", "CalculateStarRating"): ((
+        "if(param1 < RatingInfo.STAR_RANKING[_loc4_])",
+        "if(!(param1 >= RatingInfo.STAR_RANKING[_loc4_]))",
         1,
     ),),
-    ("class_81", "method_3163"): ((
-        "if(_loc3_.method_6881(var_13518,_loc4_.var_14247.var_3888) <= 12100)",
-        "if(!(_loc3_.method_6881(var_13518,_loc4_.var_14247.var_3888) > 12100))",
+    ("CombatState", "method_3221"): ((
+        "if(_loc3_.method_7026(var_13764,_loc4_.mPowerType.mHoldOffsetX) <= 12100)",
+        "if(!(_loc3_.method_7026(var_13764,_loc4_.mPowerType.mHoldOffsetX) > 12100))",
         1,
     ),),
-    ("class_5", "method_4521"): ((
-        "if(_loc6_.method_6881(var_13518) <= 22500)",
-        "if(!(_loc6_.method_6881(var_13518) > 22500))",
+    ("ActivePower", "method_4617"): ((
+        "if(_loc6_.method_7026(var_13764) <= 22500)",
+        "if(!(_loc6_.method_7026(var_13764) > 22500))",
         1,
     ),),
-    ("class_651", "method_7010"): ((
-        "if(_loc4_.var_10228.method_113(_loc4_.var_13590) <= 50 + var_790.var_11702.var_14639)",
-        "if(!(_loc4_.var_10228.method_113(_loc4_.var_13590) > 50 + var_790.var_11702.var_14639))",
+    ("TrainerState", "TickState"): ((
+        "if(_loc4_.var_6320.GetFloat(_loc4_.mPhysPosY_index) <= 50 + brain.mNavMesh.mGroundLine)",
+        "if(!(_loc4_.var_6320.GetFloat(_loc4_.mPhysPosY_index) > 50 + brain.mNavMesh.mGroundLine))",
         1,
     ),),
-    ("MovingPlatform", "method_641"): ((
-        "if(_loc8_ >= param1.var_1211)",
-        "if(!(_loc8_ < param1.var_1211))",
+    ("MovingPlatform", "method_650"): ((
+        "if(_loc8_ >= param1.mLocalPosY)",
+        "if(!(_loc8_ < param1.mLocalPosY))",
         1,
     ),),
-    ("class_41", "method_7010"): ((
-        "if(_loc13_.var_10228.method_113(_loc13_.var_13590) <= var_790.var_11702.var_14639 + 300)",
-        "if(!(_loc13_.var_10228.method_113(_loc13_.var_13590) > var_790.var_11702.var_14639 + 300))",
+    ("BrawlballPursuitState", "TickState"): ((
+        "if(_loc13_.var_6320.GetFloat(_loc13_.mPhysPosY_index) <= brain.mNavMesh.mGroundLine + 300)",
+        "if(!(_loc13_.var_6320.GetFloat(_loc13_.mPhysPosY_index) > brain.mNavMesh.mGroundLine + 300))",
         1,
     ),),
-    ("class_555", "method_8269"): ((
-        "if(class_555.var_12013[param1] < 0)",
-        "if(!(class_555.var_12013[param1] >= 0))",
+    ("class_577", "method_8447"): ((
+        "if(class_577.var_12232[param1] < 0)",
+        "if(!(class_577.var_12232[param1] >= 0))",
         1,
     ),),
-    ("Companion", "method_7770"): ((
+    ("Companion", "method_7942"): ((
         "if(_loc6_ <= Math.abs(_loc7_))",
         "if(!(_loc6_ > Math.abs(_loc7_)))",
         1,
     ),),
-    ("class_71", "method_833"): ((
-        "if(_loc8_.var_10228.method_113(_loc8_.var_4461) < 0)",
-        "if(!(_loc8_.var_10228.method_113(_loc8_.var_4461) >= 0))",
+    ("class_73", "method_844"): ((
+        "if(_loc8_.var_6320.GetFloat(_loc8_.var_957) < 0)",
+        "if(!(_loc8_.var_6320.GetFloat(_loc8_.var_957) >= 0))",
         2,
     ),),
 }
@@ -984,7 +987,7 @@ AUDITED_RELATIONAL_BRANCH_REWRITES: dict[
 AUDITED_NATIVE_ERROR_MESSAGE_REWRITES: dict[
     tuple[str, str], tuple[tuple[str, str, int], ...]
 ] = {
-    ("GameCore", "method_2673"): ((
+    ("GameCore", "LogErrorReport"): ((
         "_loc2_ = param1.message;",
         "_loc2_ = (cast param1:flash.errors.Error).message;",
         1,
@@ -1070,9 +1073,9 @@ def drop_string_literal_wrappers(text: str) -> str:
 
 def remove_audited_unused_number_local(span: str) -> str:
     class_match = CLASS_RE.search(span)
-    if not class_match or class_match.group(1) != "class_389":
+    if not class_match or class_match.group(1) != "class_401":
         return span
-    signature = re.search(r"\bfunction\s+method_8359\s*\([^)]*\)\s*:\s*void\s*\{", span)
+    signature = re.search(r"\bfunction\s+method_8540\s*\([^)]*\)\s*:\s*void\s*\{", span)
     if not signature:
         return span
     body_open = span.find("{", signature.start())
@@ -1567,40 +1570,40 @@ LEADING_VAR_RE = re.compile(r"[ \t]*var\s+[^;\n]*;[ \t]*\n")
 
 
 SINK_HOISTED_SKIPS = {
-    ('GameCore', 'method_7719', '_loc14_'),
-    ('LocalizedText', 'method_939', '_loc3_'),
-    ('LocalizedText', 'method_939', '_loc4_'),
-    ('class_167', 'method_4967', '_loc8_'),
-    ('class_167', 'method_4967', '_loc9_'),
-    ('class_167', 'method_7806', '_loc17_'),
-    ('class_167', 'method_7806', '_loc24_'),
-    ('class_176', 'method_6868', '_loc21_'),
-    ('class_176', 'method_6868', '_loc22_'),
-    ('class_176', 'method_6868', '_loc24_'),
-    ('class_176', 'method_8959', '_loc7_'),
-    ('class_176', 'method_8959', '_loc8_'),
-    ('class_176', 'method_8959', '_loc9_'),
-    ('class_180', 'method_7635', '_loc7_'),
-    ('class_389', 'method_8799', '_loc8_'),
-    ('class_512', 'method_4679', '_loc14_'),
-    ('class_512', 'method_4679', '_loc15_'),
-    ('class_512', 'method_4679', '_loc16_'),
-    ('class_638', 'method_8827', '_loc5_'),
-    ('class_668', 'class_668', '_loc8_'),
-    ('class_714', 'method_939', '_loc4_'),
-    ('class_714', 'method_939', '_loc5_'),
-    ('class_74', 'method_8965', '_loc15_'),
-    ('class_74', 'method_8965', '_loc20_'),
-    ('class_74', 'method_8965', '_loc21_'),
-    ('class_81', 'method_2712', '_loc11_'),
-    ('class_81', 'method_2712', '_loc9_'),
-    ('class_81', 'method_8716', '_loc18_'),
-    ('class_81', 'method_8716', '_loc26_'),
+    ('GameCore', 'method_7889', '_loc14_'),
+    ('LocalizedText', 'SetColor', '_loc3_'),
+    ('LocalizedText', 'SetColor', '_loc4_'),
+    ('class_173', 'method_5076', '_loc8_'),
+    ('class_173', 'method_5076', '_loc9_'),
+    ('class_173', 'method_7978', '_loc17_'),
+    ('class_173', 'method_7978', '_loc24_'),
+    ('GraphicsRender', 'CreateSrcBitmap', '_loc21_'),
+    ('GraphicsRender', 'CreateSrcBitmap', '_loc22_'),
+    ('GraphicsRender', 'CreateSrcBitmap', '_loc24_'),
+    ('GraphicsRender', 'method_9144', '_loc7_'),
+    ('GraphicsRender', 'method_9144', '_loc8_'),
+    ('GraphicsRender', 'method_9144', '_loc9_'),
+    ('class_186', 'method_7803', '_loc7_'),
+    ('class_401', 'method_8983', '_loc8_'),
+    ('ScreenPowersViewer', 'BuildCastTimeAsset', '_loc14_'),
+    ('ScreenPowersViewer', 'BuildCastTimeAsset', '_loc15_'),
+    ('ScreenPowersViewer', 'BuildCastTimeAsset', '_loc16_'),
+    ('class_667', 'method_9011', '_loc5_'),
+    ('class_697', 'class_697', '_loc8_'),
+    ('UITextField', 'SetColor', '_loc4_'),
+    ('UITextField', 'SetColor', '_loc5_'),
+    ('CollisionObject', 'method_9151', '_loc15_'),
+    ('CollisionObject', 'method_9151', '_loc20_'),
+    ('CollisionObject', 'method_9151', '_loc21_'),
+    ('CombatState', 'method_2763', '_loc11_'),
+    ('CombatState', 'method_2763', '_loc9_'),
+    ('CombatState', 'method_8898', '_loc18_'),
+    ('CombatState', 'method_8898', '_loc26_'),
 }
 
 
 SINK_HOISTED_DEFAULTS = {
-    ('class_274', 'method_7616', '_loc29_'),
+    ('MissionManager', 'ReadRewardsUpdatePacket', '_loc29_'),
 }
 
 
@@ -2124,12 +2127,12 @@ def order_field_initializers(text: str, class_name: str | None) -> str:
     return text[:class_open + 1] + "".join(out) + text[class_close:]
 
 
-FIELD_INIT_ORDER_PATH = ROOT / "build" / "port-haxe" / "10.11" / "field-init-order.json"
-HOISTED_LOCALS_PATH = ROOT / "build" / "port-haxe" / "10.11" / "hoisted-locals.json"
+FIELD_INIT_ORDER_PATH = ROOT / "build" / "port-haxe" / port_base.BASE / "field-init-order.json"
+HOISTED_LOCALS_PATH = ROOT / "build" / "port-haxe" / port_base.BASE / "hoisted-locals.json"
 _HOISTED_LOCALS: dict[str, dict[str, str]] | None = None
 
 
-TEMP_RECEIVERS_PATH = ROOT / "build" / "port-haxe" / "10.11" / "temp-receivers.json"
+TEMP_RECEIVERS_PATH = ROOT / "build" / "port-haxe" / port_base.BASE / "temp-receivers.json"
 _TEMP_RECEIVERS: dict[str, dict[str, list[str | None]]] | None = None
 RESTORE_TEMP_RECEIVERS = True
 
@@ -2267,7 +2270,7 @@ def load_hoisted_locals(table: dict[str, dict[str, str]] | None = None) -> dict[
     return _HOISTED_LOCALS
 
 
-ELEMENT_TYPES_PATH = ROOT / "build" / "port-haxe" / "10.11" / "element-types.json"
+ELEMENT_TYPES_PATH = ROOT / "build" / "port-haxe" / port_base.BASE / "element-types.json"
 _ELEMENT_TYPES: dict[str, dict[str, str]] | None = None
 
 
@@ -2287,8 +2290,8 @@ ELEMENT_TYPED_CONTAINERS = True
 IMAP_ELEMENT = "haxe.Constraints.IMap<Dynamic, Dynamic>"
 WIDE_ELEMENTS = {"EnumValue", "Array<Dynamic>", IMAP_ELEMENT}
 ELEMENT_TYPE_SKIPS = {
-    ("StoreType", "method_7344", "13"),
-    ("HotkeyType", "method_1041", "21"),
+    ("StoreType", "method_7504", "13"),
+    ("HotkeyType", "method_1054", "21"),
 }
 PARAM_ELEMENT_SKIPS: dict[tuple[str, str], tuple[str, ...]] = {}
 
@@ -2630,19 +2633,19 @@ UNINIT_DECL_RE = re.compile(
     r"|(?P<typed>\*|[A-Za-z_][\w.]*(?:\.<[^;\n=]+>)?)\s*=\s*(?P<value>null|NaN|false|0))\s*;"
 )
 UNINIT_HOISTED_SKIPS = {
-    ('class_79', 'method_7724', '_loc14_'),
-    ('class_423', 'method_8162', '_loc3_'),
-    ('class_715', 'Initialize', '_loc7_'),
-    ('class_74', 'method_8965', '_loc6_'),
-    ('class_123', 'method_2080', '_loc7_'),
-    ('class_666', 'method_1299', '_loc10_'),
-    ('class_666', 'method_490', '_loc3_'),
-    ('class_698', 'method_1813', '_loc3_'),
-    ('CostumeType', 'method_7242', '_loc3_'),
-    ('class_182', 'method_1998', '_loc5_'),
-    ('class_525', 'method_4838', '_loc5_'),
-    ('class_529', 'OnInitDisplay', '_loc5_'),
-    ('ControllerMappingType', 'method_8682', '_loc8_'),
+    ('CombatManager', 'method_7895', '_loc14_'),
+    ('class_447', 'method_8338', '_loc3_'),
+    ('UITopRankedTeams', 'Initialize', '_loc7_'),
+    ('CollisionObject', 'method_9151', '_loc6_'),
+    ('Entity', 'TickNameFloater', '_loc7_'),
+    ('UICharacterSlot', 'method_1317', '_loc10_'),
+    ('UICharacterSlot', 'method_497', '_loc3_'),
+    ('UIPodiumMenu', 'OverOptionButton', '_loc3_'),
+    ('CostumeType', 'method_7395', '_loc3_'),
+    ('class_188', 'method_2035', '_loc5_'),
+    ('ScreenScoreboard', 'method_4940', '_loc5_'),
+    ('class_551', 'OnInitDisplay', '_loc5_'),
+    ('ControllerMappingType', 'CheckForChanges', '_loc8_'),
 }
 UNINIT_PRIMITIVES = {("Number", "NaN"): "nan", ("Boolean", "false"): "false", ("int", "0"): "int",
                      ("uint", "0"): "uint"}
@@ -2839,9 +2842,9 @@ def _first_use_at_top_level(body: str, name: str, start: int) -> bool:
 
 RESCOPE_HOISTED_LOCALS = True
 RESCOPE_HOISTED_SKIPS = {
-    ('class_104', 'method_4034'),
-    ('class_526', 'method_5381'),
-    ('class_713', 'method_4023'),
+    ('CustomGameData', 'GetPlayerIndex'),
+    ('ScreenSelectCharacter', 'LockInHero'),
+    ('UIStatMeter', 'UpdateMeter'),
 }
 ELSE_WRAP_HOISTED_LOCALS = True
 _ENDS_RETURN_RE = re.compile(r"^[ \t]*(?:return|throw)\b[^\n]*;[ \t]*$")
@@ -3176,14 +3179,14 @@ def add_default_constructor(text: str, class_name: str | None, class_extends: bo
 
 
 def add_known_interface_dynamic_members(text: str, class_name: str | None) -> str:
-    if class_name not in {"class_122", "Class_122"} or "interface Class_122" not in text or "mHeldByPower" in text:
+    if class_name not in {"class_129", "Class_129"} or "interface Class_129" not in text or "mHeldByPower" in text:
         return text
-    class_match = re.search(r"\binterface\s+Class_122\b[^\{]*\{", text)
+    class_match = re.search(r"\binterface\s+Class_129\b[^\{]*\{", text)
     if not class_match:
         return text
     class_open = text.find("{", class_match.start())
     indent = line_indent(text, class_open) + "   "
-    return text[:class_open + 1] + f"\n{indent}var mHeldByPower:Class_5;\n" + text[class_open + 1:]
+    return text[:class_open + 1] + f"\n{indent}var mHeldByPower:ActivePower;\n" + text[class_open + 1:]
 
 
 def normalize_primitive_null_defaults(text: str) -> str:
@@ -3625,9 +3628,9 @@ def restore_literal_comparisons(span: str) -> str:
 
 
 AUDITED_FUNCTION_VECTOR_FIELDS: dict[str, tuple[tuple[str, str], ...]] = {
-    "class_135": (("var_13379", "method_4638"), ("var_10004", "method_4559")),
-    "ArchiveLoader": (("var_14576", "method_6703"),),
-    "class_697": (("var_11827", "Initialize"), ("var_7499", "Initialize")),
+    "ErrorManager": (("var_13624", "method_4734"), ("var_10187", "method_4655")),
+    "ArchiveLoader": (("mReloadHandlers", "AddReloadCheck"),),
+    "UIOptionList": (("mListOptionOverCallbacks", "Initialize"), ("mListOptionClickCallbacks", "Initialize")),
 }
 
 
@@ -3671,63 +3674,63 @@ def restore_audited_function_vector_types(span: str) -> str:
 
 def restore_known_string_array_literal_comparisons(span: str) -> str:
     initializer = re.compile(
-        r"\bpublic\s+static\s+var\s+var_6566\s*:\s*Array<Dynamic>\s*=\s*\[\s*"
+        r"\bpublic\s+static\s+var\s+var_6684\s*:\s*Array<Dynamic>\s*=\s*\[\s*"
         r'"Idle"\s*,\s*"Selected"\s*,\s*"Emote"\s*,\s*"Attack"\s*,\s*"Movement"\s*'
         r"\]\s*;"
     )
-    key_declaration = re.compile(r"\bpublic\s+var\s+var_2196\s*:\s*UInt\s*;")
+    key_declaration = re.compile(r"\bpublic\s+var\s+var_2235\s*:\s*UInt\s*;")
     if len(initializer.findall(span)) != 1 or len(key_declaration.findall(span)) != 1:
         return span
     comparison = re.compile(
-        rf"{re.escape(AS3_HELPER)}\.index\(((?P<owner>class_454|Class_454))\.var_6566,\s*"
-        rf"var_2196\)(?P<operator>\s*==\s*)(?P<literal>\"(?:Emote|Attack|Movement)\")"
+        rf"{re.escape(AS3_HELPER)}\.index\(((?P<owner>class_476|Class_476))\.var_6684,\s*"
+        rf"var_2235\)(?P<operator>\s*==\s*)(?P<literal>\"(?:Emote|Attack|Movement)\")"
     )
     return comparison.sub(
-        lambda match: (f"(cast {match.group('owner')}.var_6566[var_2196] : String)"
+        lambda match: (f"(cast {match.group('owner')}.var_6684[var_2235] : String)"
                        f"{match.group('operator')}{match.group('literal')}"),
         span,
     )
 
 
 AUDITED_MATH_FLOOR_NUMBER_INITIALIZERS: dict[tuple[str, str], str] = {
-    ("class_494", "method_6480"): "class_727.var_7091",
-    ("class_494", "method_2263"): "class_727.var_13292",
-    ("class_540", "method_6480"): "class_727.var_7091",
-    ("class_540", "method_2263"): "class_727.var_13292",
+    ("ScreenPause", "method_6619"): "SoundManager.mSoundVolume",
+    ("ScreenPause", "method_2305"): "SoundManager.var_13534",
+    ("class_562", "method_6619"): "SoundManager.mSoundVolume",
+    ("class_562", "method_2305"): "SoundManager.var_13534",
 }
 
 
 AUDITED_MATH_FLOOR_NUMBER_USES: dict[
     tuple[str, str], tuple[tuple[str, str], ...]
 ] = {
-    ("class_50", "method_2015"): (
+    ("MathUtil", "HSVtoRGB"): (
         (
             "var _loc10_:Float = param1 / 60 - Math.floor(param1 / 60);",
             "var _loc10_:Float = param1 / 60 - Math.ffloor(param1 / 60);",
         ),
     ),
-    ("class_706", "method_6386"): (
+    ("class_737", "UpdateCursor"): (
         (
-            "var _loc4_:Float = var_12422 + (var_8279.var_13462 + var_8279.var_5525) * "
-            "Math.floor(_loc2_ / var_8279.var_9733);",
-            "var _loc4_:Float = var_12422 + (var_8279.var_13462 + var_8279.var_5525) * "
-            "Math.ffloor(_loc2_ / var_8279.var_9733);",
+            "var _loc4_:Float = var_12648 + (var_8423.var_13708 + var_8423.var_5625) * "
+            "Math.floor(_loc2_ / var_8423.var_9909);",
+            "var _loc4_:Float = var_12648 + (var_8423.var_13708 + var_8423.var_5625) * "
+            "Math.ffloor(_loc2_ / var_8423.var_9909);",
         ),
     ),
-    ("class_706", "method_6799"): (
+    ("class_737", "method_6942"): (
         (
-            "var _loc5_:Float = var_12422 + (var_8279.var_13462 + var_8279.var_5525) * "
-            "Math.floor(_loc3_ / var_8279.var_9733);",
-            "var _loc5_:Float = var_12422 + (var_8279.var_13462 + var_8279.var_5525) * "
-            "Math.ffloor(_loc3_ / var_8279.var_9733);",
+            "var _loc5_:Float = var_12648 + (var_8423.var_13708 + var_8423.var_5625) * "
+            "Math.floor(_loc3_ / var_8423.var_9909);",
+            "var _loc5_:Float = var_12648 + (var_8423.var_13708 + var_8423.var_5625) * "
+            "Math.ffloor(_loc3_ / var_8423.var_9909);",
         ),
     ),
-    ("class_706", "method_5337"): (
+    ("class_737", "method_5453"): (
         (
-            "(var_8279.var_13462 + var_8279.var_5525) * "
-            "Math.floor(_loc7_ / var_8279.var_9733)",
-            "(var_8279.var_13462 + var_8279.var_5525) * "
-            "Math.ffloor(_loc7_ / var_8279.var_9733)",
+            "(var_8423.var_13708 + var_8423.var_5625) * "
+            "Math.floor(_loc7_ / var_8423.var_9909)",
+            "(var_8423.var_13708 + var_8423.var_5625) * "
+            "Math.ffloor(_loc7_ / var_8423.var_9909)",
         ),
     ),
 }
@@ -3736,173 +3739,173 @@ AUDITED_MATH_FLOOR_NUMBER_USES: dict[
 AUDITED_EXPRESSION_REWRITES: dict[
     tuple[str, str], tuple[tuple[str, str, int], ...]
 ] = {
-    ("SoccerState", "method_7010"): (
-        ("_loc14_ = _loc19_ <= _loc20_.var_10228.method_113(_loc20_.var_10836) + _loc12_;",
-         "_loc14_ = !(_loc19_ > _loc20_.var_10228.method_113(_loc20_.var_10836) + _loc12_);", 1),
+    ("SoccerState", "TickState"): (
+        ("_loc14_ = _loc19_ <= _loc20_.var_6320.GetFloat(_loc20_.mPhysPosX_index) + _loc12_;",
+         "_loc14_ = !(_loc19_ > _loc20_.var_6320.GetFloat(_loc20_.mPhysPosX_index) + _loc12_);", 1),
     ),
-    ("VolleyBattleState", "method_7010"): (
-        ("_loc14_ = _loc20_ <= _loc21_.var_10228.method_113(_loc21_.var_10836) + _loc12_;",
-         "_loc14_ = !(_loc20_ > _loc21_.var_10228.method_113(_loc21_.var_10836) + _loc12_);", 1),
+    ("VolleyBattleState", "TickState"): (
+        ("_loc14_ = _loc20_ <= _loc21_.var_6320.GetFloat(_loc21_.mPhysPosX_index) + _loc12_;",
+         "_loc14_ = !(_loc20_ > _loc21_.var_6320.GetFloat(_loc21_.mPhysPosX_index) + _loc12_);", 1),
     ),
-    ("VolleyballState", "method_7010"): (
-        ("_loc13_ = _loc17_ <= _loc10_.var_10228.method_113(_loc10_.var_10836) + 160;",
-         "_loc13_ = !(_loc17_ > _loc10_.var_10228.method_113(_loc10_.var_10836) + 160);", 1),
+    ("VolleyballState", "TickState"): (
+        ("_loc13_ = _loc17_ <= _loc10_.var_6320.GetFloat(_loc10_.mPhysPosX_index) + 160;",
+         "_loc13_ = !(_loc17_ > _loc10_.var_6320.GetFloat(_loc10_.mPhysPosX_index) + 160);", 1),
     ),
-    ("class_454", "method_4451"): (
+    ("class_476", "method_4544"): (
         (
-            "method_610(var_3041.method_4935(Class_453.ColorType));",
-            ("method_610((cast var_3041.method_4935("
-             "Class_453.ColorType) : Class_674));"),
+            "UpdateValuesFromExternalSource(var_3096.method_5042(Class_475.ColorType));",
+            ("UpdateValuesFromExternalSource((cast var_3096.method_5042("
+             "Class_475.ColorType) : Class_704));"),
             1,
         ),
     ),
-    ("class_454", "method_4503"): (
+    ("class_476", "method_4599"): (
         (
-            "method_610(var_3041.method_4935(Class_453.Bot));",
-            ("method_610((cast var_3041.method_4935("
-             "Class_453.Bot) : Class_674));"),
+            "UpdateValuesFromExternalSource(var_3096.method_5042(Class_475.Bot));",
+            ("UpdateValuesFromExternalSource((cast var_3096.method_5042("
+             "Class_475.Bot) : Class_704));"),
             1,
         ),
     ),
-    ("class_454", "method_5497"): (
+    ("class_476", "method_5616"): (
         (
-            "method_610(var_3041.method_4935(Class_453.Taunt));",
-            ("method_610((cast var_3041.method_4935("
-             "Class_453.Taunt) : Class_674));"),
+            "UpdateValuesFromExternalSource(var_3096.method_5042(Class_475.Taunt));",
+            ("UpdateValuesFromExternalSource((cast var_3096.method_5042("
+             "Class_475.Taunt) : Class_704));"),
             1,
         ),
     ),
-    ("class_454", "method_6018"): (
+    ("class_476", "method_6147"): (
         (
-            "method_610(var_3041.method_4935(Class_453.Legend));",
-            ("method_610((cast var_3041.method_4935("
-             "Class_453.Legend) : Class_674));"),
+            "UpdateValuesFromExternalSource(var_3096.method_5042(Class_475.Legend));",
+            ("UpdateValuesFromExternalSource((cast var_3096.method_5042("
+             "Class_475.Legend) : Class_704));"),
             1,
         ),
     ),
-    ("class_434", "method_6746"): (
+    ("class_456", "method_6889"): (
         (
-            ("var_3041.method_4935(Class_431.Game_Variation)."
-             "method_1352(_loc3_,_loc4_,true);"),
-            ("(cast var_3041.method_4935(Class_431.Game_Variation) : Class_674)."
-             "method_1352(_loc3_,_loc4_,true);"),
+            ("var_3096.method_5042(Class_453.Game_Variation)."
+             "method_1370(_loc3_,_loc4_,true);"),
+            ("(cast var_3096.method_5042(Class_453.Game_Variation) : Class_704)."
+             "method_1370(_loc3_,_loc4_,true);"),
             1,
         ),
     ),
-    ("class_434", "method_3453"): (
+    ("class_456", "method_3522"): (
         (
-            ("var_3041.method_4935(Class_431.Game_ScoringType)."
-             "method_1352(_loc4_,_loc5_);"),
-            ("(cast var_3041.method_4935(Class_431.Game_ScoringType) : Class_674)."
-             "method_1352(_loc4_,_loc5_);"),
+            ("var_3096.method_5042(Class_453.Game_ScoringType)."
+             "method_1370(_loc4_,_loc5_);"),
+            ("(cast var_3096.method_5042(Class_453.Game_ScoringType) : Class_704)."
+             "method_1370(_loc4_,_loc5_);"),
             1,
         ),
     ),
-    ("class_666", "method_1576"): (
+    ("UICharacterSlot", "method_1600"): (
         (
-            (f"PaperDoll.method_180(var_1313,{AS3_HELPER}.index("
-             "Class_120.var_14403, param1),false);"),
-            (f"PaperDoll.method_180(var_1313,(cast {AS3_HELPER}.index("
-             "Class_120.var_14403, param1) : Class_120),false);"),
+            (f"PaperDoll.method_180(var_1335,{AS3_HELPER}.index("
+             "Class_127.var_14667, param1),false);"),
+            (f"PaperDoll.method_180(var_1335,(cast {AS3_HELPER}.index("
+             "Class_127.var_14667, param1) : Class_127),false);"),
             1,
         ),
     ),
-    ("class_554", "OnInitDisplay"): (
+    ("ScreenUserAccount", "OnInitDisplay"): (
         (
-            f"{AS3_HELPER}.index(var_4328, var_3450).Display();",
-            (f"(cast {AS3_HELPER}.index(var_4328, var_3450) : "
+            f"{AS3_HELPER}.index(mSubScreenLookUp, var_3514).Display();",
+            (f"(cast {AS3_HELPER}.index(mSubScreenLookUp, var_3514) : "
              "ScreenBase).Display();"),
             1,
         ),
         (
-            'Std.string("Header" + Class_49.method_5298(var_3450))',
-            '"Header" + Class_49.method_5298(var_3450)',
+            'Std.string("Header" + Class_51.string(var_3514))',
+            '"Header" + Class_51.string(var_3514)',
             1,
         ),
     ),
-    ("class_625", "OnRefreshScreen"): (
+    ("SubScreenSummary", "OnRefreshScreen"): (
         (
-            "Std.string(owner.var_10500)",
-            f"{AS3_HELPER}.coerceUIntString(owner.var_10500)",
+            "Std.string(owner.mCharLevel)",
+            f"{AS3_HELPER}.coerceUIntString(owner.mCharLevel)",
             1,
         ),
         (
-            ("Std.string(Class_50.method_4979(port.runtime.As3.toInt("
-             "port.runtime.As3.toUInt(owner.var_13846 - owner.var_5583)),"
-             "false,10) + \" / \" + Class_50.method_4979("
+            ("Std.string(MathUtil.FormatNumber(port.runtime.As3.toInt("
+             "port.runtime.As3.toUInt(owner.mCharXp - owner.mCharXpToCurrLevel)),"
+             "false,10) + \" / \" + MathUtil.FormatNumber("
              "port.runtime.As3.toInt(port.runtime.As3.toUInt("
-             "owner.var_7677 - owner.var_5583)),false,10) + \" XP\")"),
-            ("Class_50.method_4979(port.runtime.As3.toInt("
-             "port.runtime.As3.toUInt(owner.var_13846 - owner.var_5583)),"
-             "false,10) + \" / \" + Class_50.method_4979("
+             "owner.mCharXpToNextLevel - owner.mCharXpToCurrLevel)),false,10) + \" XP\")"),
+            ("MathUtil.FormatNumber(port.runtime.As3.toInt("
+             "port.runtime.As3.toUInt(owner.mCharXp - owner.mCharXpToCurrLevel)),"
+             "false,10) + \" / \" + MathUtil.FormatNumber("
              "port.runtime.As3.toInt(port.runtime.As3.toUInt("
-             "owner.var_7677 - owner.var_5583)),false,10) + \" XP\""),
+             "owner.mCharXpToNextLevel - owner.mCharXpToCurrLevel)),false,10) + \" XP\""),
             1,
         ),
     ),
-    ("GameCore", "method_8678"): (
+    ("GameCore", "method_8859"): (
         (
             "Std.string(Context3DTextureFormat.BGRA_PACKED)",
             "(cast Context3DTextureFormat.BGRA_PACKED : String)",
             1,
         ),
     ),
-    ("class_194", "method_4689"): (
+    ("class_200", "method_4786"): (
         (
-            f"if(({AS3_HELPER}.isType(param1, Class_123)))",
-            "if(Std.isOfType(param1, Class_123))",
+            f"if(({AS3_HELPER}.isType(param1, Entity)))",
+            "if(Std.isOfType(param1, Entity))",
             1,
         ),
         (
-            f"return {AS3_HELPER}.asType(param1, Class_123);",
+            f"return {AS3_HELPER}.asType(param1, Entity);",
             "return cast param1;",
             1,
         ),
     ),
-    ("class_370", "method_6732"): (
+    ("ScreenArcadeEndMatch", "FormatTime"): (
         (
             f"return {AS3_HELPER}.stringSubstr(_loc3_, 0,_loc3_.length - 2);",
             "return _loc3_.substr(0,_loc3_.length - 2);",
             1,
         ),
     ),
-    ("class_21", "method_4533"): (
+    ("class_19", "method_4629"): (
         (
-            f"{AS3_HELPER}.valueIndexOf(GameApp.var_7247, var_6800)",
-            "GameApp.var_7247.indexOf(var_6800)",
+            f"{AS3_HELPER}.valueIndexOf(GameApp.var_7373, var_6920)",
+            "GameApp.var_7373.indexOf(var_6920)",
             1,
         ),
     ),
-    ("class_375", "method_4093"): (
+    ("class_387", "OnUpdateHotkeys"): (
         (
-            (f"var_10593 = {AS3_HELPER}.logicalOr({AS3_HELPER}.logicalOr(var_12421 == 0, "
-             "var_6921), Class_687.var_11971 == 0);"),
-            ("var_10593 = var_12421 == 0 || var_6921 || "
-             "Class_687.var_11971 == 0;"),
+            (f"var_10784 = {AS3_HELPER}.logicalOr({AS3_HELPER}.logicalOr(var_12647 == 0, "
+             "var_7041), UIManager.sInputMode == 0);"),
+            ("var_10784 = var_12647 == 0 || var_7041 || "
+             "UIManager.sInputMode == 0;"),
             1,
         ),
     ),
-    ("ScreenManager", "method_2726"): (
+    ("ScreenManager", "RefreshLobbyList"): (
         (
-            ("ScreenManager.var_3184.var_3507 = "
-             f"{AS3_HELPER}.logicalOr(ScreenManager.var_3184.var_3507, param1);"),
-            ("ScreenManager.var_3184.var_3507 = "
-             "ScreenManager.var_3184.var_3507 || param1;"),
+            ("ScreenManager.hubScreenLobby.mbRedrawLobbyList = "
+             f"{AS3_HELPER}.logicalOr(ScreenManager.hubScreenLobby.mbRedrawLobbyList, param1);"),
+            ("ScreenManager.hubScreenLobby.mbRedrawLobbyList = "
+             "ScreenManager.hubScreenLobby.mbRedrawLobbyList || param1;"),
             1,
         ),
     ),
-    ("class_377", "method_3476"): (
+    ("class_389", "method_3546"): (
         (
-            'return " " + ("" + param1.var_5566);',
-            'return " " + param1.var_5566;',
+            'return " " + ("" + param1.var_5668);',
+            'return " " + param1.var_5668;',
             1,
         ),
     ),
-    ("class_415", "method_8430"): (
+    ("class_440", "method_8611"): (
         (
-            f"_loc4_ = {AS3_HELPER}.index(var_1366, _loc3_).var_219.parent;",
-            (f"_loc4_ = cast({AS3_HELPER}.index(var_1366, "
-             "_loc3_).var_219.parent);"),
+            f"_loc4_ = {AS3_HELPER}.index(var_1389, _loc3_).mHolder.parent;",
+            (f"_loc4_ = cast({AS3_HELPER}.index(var_1389, "
+             "_loc3_).mHolder.parent);"),
             1,
         ),
         (
@@ -3916,22 +3919,22 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
         (
-            (f"{AS3_HELPER}.index(var_1366, _loc3_).var_12837."
-             "var_6514.remove(_loc7_);"),
-            (f"(cast {AS3_HELPER}.index(var_1366, _loc3_).var_12837."
-             "var_6514 : StringMap<Dynamic>).remove(_loc7_);"),
+            (f"{AS3_HELPER}.index(var_1389, _loc3_).mGfxType."
+             "var_6631.remove(_loc7_);"),
+            (f"(cast {AS3_HELPER}.index(var_1389, _loc3_).mGfxType."
+             "var_6631 : StringMap<Dynamic>).remove(_loc7_);"),
             1,
         ),
     ),
-    ("class_317", "method_4029"): (
+    ("RenderCache", "method_4111"): (
         (
-            (f"_loc2_.var_11420 = {AS3_HELPER}.numeric('-', "
-             "_loc2_.var_11420, _loc5_.GetSize());"),
-            "_loc2_.var_11420 -= _loc5_.GetSize();",
+            (f"_loc2_.var_11626 = {AS3_HELPER}.numeric('-', "
+             "_loc2_.var_11626, _loc5_.GetSize());"),
+            "_loc2_.var_11626 -= _loc5_.GetSize();",
             1,
         ),
     ),
-    ("class_458", "method_3828"): (
+    ("ScreenKeybind", "SetTextColor"): (
         (
             f"{AS3_HELPER}.isType(_loc4_, GlowFilter)",
             "Std.isOfType(_loc4_, GlowFilter)",
@@ -3943,84 +3946,84 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_666", "method_490"): (
+    ("UICharacterSlot", "method_497"): (
         (
-            f"{AS3_HELPER}.isType(var_6263, class_526)",
-            "Std.isOfType(var_6263, class_526)",
+            f"{AS3_HELPER}.isType(mParentScreen, ScreenSelectCharacter)",
+            "Std.isOfType(mParentScreen, ScreenSelectCharacter)",
             1,
         ),
     ),
-    ("class_698", "method_1813"): (
+    ("UIPodiumMenu", "OverOptionButton"): (
         (
-            f"{AS3_HELPER}.isType(var_6263, class_525)",
-            "Std.isOfType(var_6263, class_525)",
+            f"{AS3_HELPER}.isType(mParentScreen, ScreenScoreboard)",
+            "Std.isOfType(mParentScreen, ScreenScoreboard)",
             1,
         ),
     ),
-    ("class_278", "method_3682"): (
+    ("MomentManager", "method_3757"): (
         (
             f'{AS3_HELPER}.compare(param2, "!=", 0)',
             "param2 != 0",
             1,
         ),
     ),
-    ("class_726", "method_5695"): (
+    ("WorldItem", "method_5819"): (
         (
-            f"{AS3_HELPER}.isType(param2, class_123)",
-            "Std.isOfType(param2, class_123)",
+            f"{AS3_HELPER}.isType(param2, Entity)",
+            "Std.isOfType(param2, Entity)",
             1,
         ),
     ),
-    ("class_353", "method_46"): (
+    ("class_359", "method_46"): (
         (
-            f"{AS3_HELPER}.isType(param3, class_123)",
-            "Std.isOfType(param3, class_123)",
+            f"{AS3_HELPER}.isType(param3, Entity)",
+            "Std.isOfType(param3, Entity)",
             1,
         ),
     ),
-    ("class_155", "method_4030"): (
+    ("class_161", "method_4112"): (
         (
-            f"{AS3_HELPER}.isType(param1, class_123)",
-            "Std.isOfType(param1, class_123)",
+            f"{AS3_HELPER}.isType(param1, Entity)",
+            "Std.isOfType(param1, Entity)",
             1,
         ),
     ),
-    ("class_697", "method_1305"): (
+    ("UIOptionList", "IsValidMouseClick"): (
         (
-            f"{AS3_HELPER}.isType(param2, class_526)",
-            "Std.isOfType(param2, class_526)",
+            f"{AS3_HELPER}.isType(param2, ScreenSelectCharacter)",
+            "Std.isOfType(param2, ScreenSelectCharacter)",
             1,
         ),
     ),
-    ("class_457", "OnClearScreen"): (
+    ("ScreenWatchGame", "OnClearScreen"): (
         (
-            f"{AS3_HELPER}.isType(var_12672, TextField)",
-            "Std.isOfType(var_12672, TextField)",
+            f"{AS3_HELPER}.isType(mSelected, TextField)",
+            "Std.isOfType(mSelected, TextField)",
             1,
         ),
     ),
-    ("ArchiveFile", "method_6183"): (
-        (
-            f"{AS3_HELPER}.isType(_loc1_, Bitmap)",
-            "Std.isOfType(_loc1_, Bitmap)",
-            1,
-        ),
-    ),
-    ("class_634", "method_2944"): (
+    ("ArchiveFile", "GetBitmapData"): (
         (
             f"{AS3_HELPER}.isType(_loc1_, Bitmap)",
             "Std.isOfType(_loc1_, Bitmap)",
             1,
         ),
     ),
-    ("class_259", "method_5156"): (
+    ("TextFloater", "DestroyTextFloater"): (
+        (
+            f"{AS3_HELPER}.isType(_loc1_, Bitmap)",
+            "Std.isOfType(_loc1_, Bitmap)",
+            1,
+        ),
+    ),
+    ("MagicCacher", "method_5267"): (
         (
             f"{AS3_HELPER}.isType(param1, MovieClip)",
             "Std.isOfType(param1, MovieClip)",
             1,
         ),
     ),
-    ("class_74", "method_5356"): (
+    ("CollisionObject", "method_5473"): (
         (
             f"{AS3_HELPER}.isType(_loc9_, Shape)",
             "Std.isOfType(_loc9_, Shape)",
@@ -4032,145 +4035,145 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
         (
-            "Class_74.method_8965(_loc9_,param1,param2,param3,param4);",
-            "Class_74.method_8965(cast _loc9_,param1,param2,param3,param4);",
+            "CollisionObject.method_9151(_loc9_,param1,param2,param3,param4);",
+            "CollisionObject.method_9151(cast _loc9_,param1,param2,param3,param4);",
             1,
         ),
         (
-            "Class_74.method_5356(_loc9_,param2,param3,param4);",
-            "Class_74.method_5356(cast _loc9_,param2,param3,param4);",
+            "CollisionObject.method_5473(_loc9_,param2,param3,param4);",
+            "CollisionObject.method_5473(cast _loc9_,param2,param3,param4);",
             1,
         ),
     ),
-    ("class_112", "method_3249"): (
+    ("DeviceManager", "GetInputIndexFromEvent"): (
         (
             f"{AS3_HELPER}.isType(param1, ControllerEvent)",
             "Std.isOfType(param1, ControllerEvent)",
             1,
         ),
     ),
-    ("class_417", "method_7408"): (
+    ("ScreenEloChange", "PlayNextNotchDownAnimation"): (
         (
-            'method_1467(Std.string("Lose"),8)',
-            'method_1467("Lose",8)',
+            'PlayAnimation(Std.string("Lose"),8)',
+            'PlayAnimation("Lose",8)',
             1,
         ),
         (
-            ("var_3685.method_1467(Std.string(\"Notch\" + "
-             "Class_49.method_5298(port.runtime.As3.toUInt(param1 - 1))))"),
-            ("var_3685.method_1467(\"Notch\" + "
-             "Class_49.method_5298(port.runtime.As3.toUInt(param1 - 1)))"),
+            ("mNotches.PlayAnimation(Std.string(\"Notch\" + "
+             "Class_51.string(port.runtime.As3.toUInt(param1 - 1))))"),
+            ("mNotches.PlayAnimation(\"Notch\" + "
+             "Class_51.string(port.runtime.As3.toUInt(param1 - 1)))"),
             1,
         ),
     ),
-    ("class_708", "method_1722"): (
-        ("var_14255.method_1467(Std.string(param1))", "var_14255.method_1467(param1)", 1),
+    ("class_739", "method_1749"): (
+        ("var_14516.PlayAnimation(Std.string(param1))", "var_14516.PlayAnimation(param1)", 1),
     ),
-    ("class_455", "method_1728"): (
-        ("var_5923.method_4016(Std.string(param1))", "var_5923.method_4016(param1)", 1),
+    ("class_477", "method_1755"): (
+        ("var_6031.SetText(Std.string(param1))", "var_6031.SetText(param1)", 1),
     ),
-    ("class_418", "method_3968"): (
-        ("var_2112.method_4016(Std.string(param1))", "var_2112.method_4016(param1)", 1),
+    ("ScreenEnterClanName", "UpdateErrorText"): (
+        ("mHeaderClanNameTaken.SetText(Std.string(param1))", "mHeaderClanNameTaken.SetText(param1)", 1),
     ),
-    ("class_690", "method_650"): (
-        ("var_279.method_6032(Std.string(param1))", "var_279.method_6032(param1)", 1),
+    ("class_721", "method_659"): (
+        ("var_285.method_6162(Std.string(param1))", "var_285.method_6162(param1)", 1),
     ),
-    ("class_329", "method_4765"): (
+    ("class_335", "UpdateName"): (
         ("Std.string(param1)", "param1", 1),
         ("Std.string(param2)", "param2", 1),
         ("Std.string(param3)", "param3", 1),
     ),
-    ("class_706", "method_8028"): (
+    ("class_737", "method_8201"): (
         ("Std.string(param1)", "param1", 1),
         ("Std.string(param2)", "param2", 1),
         ("Std.string(param3)", "param3", 1),
     ),
-    ("class_329", "method_2746"): (
+    ("class_335", "method_2797"): (
         ("Std.string(param1)", "param1", 2),
         ("Std.string(param2)", "param2", 2),
         ("Std.string(param3)", "param3", 2),
     ),
-    ("class_329", "method_2238"): (
+    ("class_335", "method_2279"): (
         ("Std.string(param1)", "param1", 1),
         ("Std.string(param2)", "param2", 1),
     ),
-    ("class_527", "method_2827"): (
+    ("ScreenServerNotification", "OnInitDisplayWithParams"): (
         ("Std.string(param1)", "param1", 2),
     ),
-    ("class_690", "method_2565"): (
-        ("var_6308.method_1467(Std.string(param1))", "var_6308.method_1467(param1)", 1),
+    ("class_721", "method_2613"): (
+        ("var_6423.PlayAnimation(Std.string(param1))", "var_6423.PlayAnimation(param1)", 1),
     ),
-    ("class_690", "method_3882"): (
-        ("var_14490.method_4016(Std.string(param1))", "var_14490.method_4016(param1)", 1),
+    ("class_721", "method_3959"): (
+        ("var_14755.SetText(Std.string(param1))", "var_14755.SetText(param1)", 1),
     ),
-    ("class_664", "method_7868"): (
+    ("UICharacterPreview", "method_8041"): (
         ("Std.string(param1.mBaseWeapon1)", "param1.mBaseWeapon1", 1),
         ("Std.string(param1.mBaseWeapon2)", "param1.mBaseWeapon2", 1),
     ),
-    ("class_199", "method_7694"): (
-        ("Std.string(owner.var_12909.mName)", "owner.var_12909.mName", 1),
+    ("HubScreenClan", "UpdateClanNameHeader"): (
+        ("Std.string(owner.mClanData.mName)", "owner.mClanData.mName", 1),
     ),
-    ("class_460", "method_2827"): (
+    ("class_482", "OnInitDisplayWithParams"): (
         ("Std.string(param1)", "param1", 1),
         ("Std.string(param4)", "param4", 1),
         ("Std.string(param5)", "param5", 1),
     ),
-    ("class_329", "method_5372"): (
+    ("class_335", "SkinWeaponPreviews"): (
         ("Std.string(param2)", "param2", 2),
     ),
-    ("class_533", "method_6366"): (
-        ("var_2986.method_1467(Std.string(param1),8)", "var_2986.method_1467(param1,8)", 1),
+    ("ScreenSocialHub", "method_6503"): (
+        ("mListBase.PlayAnimation(Std.string(param1),8)", "mListBase.PlayAnimation(param1,8)", 1),
     ),
-    ("class_60", "method_3580"): (
-        ("var_5408.method_6032(Std.string(param2))", "var_5408.method_6032(param2)", 1),
+    ("class_62", "method_3654"): (
+        ("mHeaderText.method_6162(Std.string(param2))", "mHeaderText.method_6162(param2)", 1),
     ),
-    ("class_700", "method_1703"): (
-        ("var_3563.method_6032(Std.string(_loc2_))", "var_3563.method_6032(_loc2_)", 1),
+    ("UIRank", "method_1729"): (
+        ("var_3626.method_6162(Std.string(_loc2_))", "var_3626.method_6162(_loc2_)", 1),
     ),
-    ("class_390", "UpdateHighlighter"): (
-        ("Std.string(_loc3_.mType.var_9717)", "_loc3_.mType.var_9717", 1),
+    ("class_402", "UpdateHighlighter"): (
+        ("Std.string(_loc3_.mType.var_9893)", "_loc3_.mType.var_9893", 1),
     ),
-    ("class_385", "method_6386"): (
-        ("_loc1_.method_1467(Std.string(method_7316()))", "_loc1_.method_1467(method_7316())", 1),
+    ("class_397", "UpdateCursor"): (
+        ("_loc1_.PlayAnimation(Std.string(method_7475()))", "_loc1_.PlayAnimation(method_7475())", 1),
     ),
-    ("class_674", "method_5114"): (
-        ("var_3046.method_4016(Std.string(var_1544))", "var_3046.method_4016(var_1544)", 1),
+    ("class_704", "method_5226"): (
+        ("var_3102.SetText(Std.string(var_1571))", "var_3102.SetText(var_1571)", 1),
     ),
-    ("class_480", "method_7328"): (
-        ("Std.string(var_4464.var_6638)", "var_4464.var_6638", 1),
+    ("class_502", "method_7488"): (
+        ("Std.string(mStoreType.var_6756)", "mStoreType.var_6756", 1),
     ),
-    ("class_515", "method_5683"): (
+    ("ScreenRefundPrompt", "UpdateRefundInformation"): (
         (
-            "var_7965.method_4016(Std.string(var_3899.var_6925))",
-            f"var_7965.method_4016({AS3_HELPER}.coerceUIntString(var_3899.var_6925))",
+            "mRefundAmountText.SetText(Std.string(mRefundData.mAmountSpent))",
+            f"mRefundAmountText.SetText({AS3_HELPER}.coerceUIntString(mRefundData.mAmountSpent))",
             1,
         ),
     ),
     ("SubScreenEventTimedEvent", "RefreshColorProgress"): (
         (
-            'mColorSchemeCounter.method_4016(Std.string("" + _loc2_ + " / " + "45"))',
-            'mColorSchemeCounter.method_4016("" + _loc2_ + " / " + "45")',
+            'mColorSchemeCounter.SetText(Std.string("" + _loc2_ + " / " + "45"))',
+            'mColorSchemeCounter.SetText("" + _loc2_ + " / " + "45")',
             1,
         ),
     ),
-    ("class_329", "method_4067"): (
-        ("var_541.method_1467(Std.string(var_3479),8)", "var_541.method_1467(var_3479,8)", 1),
+    ("class_335", "method_4149"): (
+        ("var_551.PlayAnimation(Std.string(var_3543),8)", "var_551.PlayAnimation(var_3543,8)", 1),
     ),
-    ("class_524", "method_8312"): (
+    ("ScreenRewards", "method_8492"): (
         (
-            'Class_714.method_8170(var_10540,Std.string("" + param1),Localization.var_12101)',
-            'Class_714.method_8170(var_10540,"" + param1,Localization.var_12101)',
+            'UITextField.method_8346(mLevelText,Std.string("" + param1),Localization.var_12322)',
+            'UITextField.method_8346(mLevelText,"" + param1,Localization.var_12322)',
             1,
         ),
     ),
-    ("class_439", "method_68"): (
+    ("class_461", "method_68"): (
         (
             f'{AS3_HELPER}.stringReplace(_loc2_, param1," <font color=\\"#397FC7\\"><u><a href=\\"$1\\">$1</a></u></font> ")',
             '_loc2_.replace(param1," <font color=\\"#397FC7\\"><u><a href=\\"$1\\">$1</a></u></font> ")',
             1,
         ),
     ),
-    ("class_482", "method_68"): (
+    ("ScreenNewsPage", "method_68"): (
         (
             f'{AS3_HELPER}.stringReplace(_loc2_, param1," <font color=\\"#397FC7\\"><u><a href=\\"$1\\">$1</a></u></font> ")',
             '_loc2_.replace(param1," <font color=\\"#397FC7\\"><u><a href=\\"$1\\">$1</a></u></font> ")',
@@ -4184,21 +4187,21 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_593", "method_8983"): (
+    ("class_615", "method_9169"): (
         (
-            f"{AS3_HELPER}.stringReplace(class_593.var_15390, param1,param2)",
-            "class_593.var_15390.replace(param1,param2)",
+            f"{AS3_HELPER}.stringReplace(class_615.var_15677, param1,param2)",
+            "class_615.var_15677.replace(param1,param2)",
             1,
         ),
     ),
-    ("class_457", "method_5958"): (
+    ("ScreenWatchGame", "OnSpectateGame"): (
         (
             f'{AS3_HELPER}.stringReplace(_loc7_, _loc4_,"")',
             '_loc7_.replace(_loc4_,"")',
             1,
         ),
     ),
-    ("class_406", "method_5255"): (
+    ("ScreenChatBox", "IsNameAllowed"): (
         (
             f'{AS3_HELPER}.stringReplace(_loc2_, param1,"$1")',
             '_loc2_.replace(param1,"$1")',
@@ -4210,7 +4213,7 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_418", "method_2099"): (
+    ("ScreenEnterClanName", "WriteCreateClan"): (
         (
             f'{AS3_HELPER}.stringReplace(_loc5_, _loc2_," ")',
             '_loc5_.replace(_loc2_," ")',
@@ -4237,7 +4240,7 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_604", "method_5669"): (
+    ("class_633", "method_5792"): (
         (
             f'{AS3_HELPER}.stringReplace(_loc7_, _loc4_," ")',
             '_loc7_.replace(_loc4_," ")',
@@ -4264,233 +4267,233 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_592", "method_2169"): (
+    ("class_614", "rtrim"): (
         (
             f"{AS3_HELPER}.stringSubstr(param1, 0,_loc2_ - _loc3_)",
             "param1.substr(0,_loc2_ - _loc3_)",
             1,
         ),
     ),
-    ("class_700", "method_5033"): (
+    ("UIRank", "SetEloRatingForCharacterSelect"): (
         (
-            'param2.method_4016(Std.string("" + param1))',
-            'param2.method_4016("" + param1)',
+            'param2.SetText(Std.string("" + param1))',
+            'param2.SetText("" + param1)',
             1,
         ),
     ),
-    ("class_403", "method_2003"): (
+    ("class_415", "method_2040"): (
         (
-            "Class_714.method_8170(var_5918,Std.string(Class_50.method_4979(param2,false,10)),Localization.FONT_16_SLIMBOLD)",
-            "Class_714.method_8170(var_5918,Class_50.method_4979(param2,false,10),Localization.FONT_16_SLIMBOLD)",
+            "UITextField.method_8346(var_6026,Std.string(MathUtil.FormatNumber(param2,false,10)),Localization.FONT_16_SLIMBOLD)",
+            "UITextField.method_8346(var_6026,MathUtil.FormatNumber(param2,false,10),Localization.FONT_16_SLIMBOLD)",
             1,
         ),
     ),
     ("SubScreenEventTimedEvent", "OnRefreshScreen"): (
         (
-            "mOwnedTickets.method_4016(Std.string(Class_50.method_4979(owner.method_3669(),false,10)))",
-            "mOwnedTickets.method_4016(Class_50.method_4979(owner.method_3669(),false,10))",
+            "mOwnedTickets.SetText(Std.string(MathUtil.FormatNumber(owner.method_3744(),false,10)))",
+            "mOwnedTickets.SetText(MathUtil.FormatNumber(owner.method_3744(),false,10))",
             1,
         ),
     ),
-    ("ScreenBase", "method_1053"): (
-        ("var_2459.method_1467(Std.string(param1))", "var_2459.method_1467(param1)", 1),
+    ("ScreenBase", "method_1067"): (
+        ("mWindow.PlayAnimation(Std.string(param1))", "mWindow.PlayAnimation(param1)", 1),
     ),
-    ("PaperDoll", "method_1467"): (
+    ("PaperDoll", "PlayAnimation"): (
         (
-            "var_5070.method_1467(Std.string(param1),param2,param3,param4)",
-            "var_5070.method_1467(param1,param2,param3,param4)",
+            "var_5155.PlayAnimation(Std.string(param1),param2,param3,param4)",
+            "var_5155.PlayAnimation(param1,param2,param3,param4)",
             1,
         ),
     ),
-    ("class_479", "method_968"): (
+    ("class_501", "FormatThirdPartyLogo"): (
         (
-            "param1.method_1467(Std.string(param2.var_12788),8)",
-            "param1.method_1467(param2.var_12788,8)",
+            "param1.PlayAnimation(Std.string(param2.mThirdPartyLogo),8)",
+            "param1.PlayAnimation(param2.mThirdPartyLogo,8)",
             1,
         ),
     ),
-    ("class_663", "method_6445"): (
+    ("UICharacterMenu", "ResizeMenuCategories"): (
         (
-            "var_5653.method_1467(Std.string(var_235))",
-            f"var_5653.method_1467({AS3_HELPER}.coerceUIntString(var_235))",
+            "mVerticalContainer.PlayAnimation(Std.string(mCurrentNumModes))",
+            f"mVerticalContainer.PlayAnimation({AS3_HELPER}.coerceUIntString(mCurrentNumModes))",
             1,
         ),
     ),
-    ("class_618", "method_2311"): (
+    ("SubScreenInventory", "DisplayTauntPaperdollIcons"): (
         (
-            "var_338.method_1467(Std.string(var_13270))",
-            f"var_338.method_1467({AS3_HELPER}.coerceUIntString(var_13270))",
+            "var_346.PlayAnimation(Std.string(var_13512))",
+            f"var_346.PlayAnimation({AS3_HELPER}.coerceUIntString(var_13512))",
             1,
         ),
     ),
-    ("class_672", "method_7982"): (
-        ("var_10940.method_6032(Std.string(param1))", "var_10940.method_6032(param1)", 1),
+    ("UIDropdownMenu", "SetUserName"): (
+        ("mUserName.method_6162(Std.string(param1))", "mUserName.method_6162(param1)", 1),
     ),
-    ("ScreenLevelSelect", "method_1941"): (
-        ("_loc2_.method_1467(Std.string(_loc4_))", "_loc2_.method_1467(_loc4_)", 1),
+    ("ScreenLevelSelect", "method_1973"): (
+        ("_loc2_.PlayAnimation(Std.string(_loc4_))", "_loc2_.PlayAnimation(_loc4_)", 1),
     ),
-    ("class_376", "method_8135"): (
-        ("var_12712.method_6032(Std.string(param2))", "var_12712.method_6032(param2)", 1),
+    ("class_388", "method_8311"): (
+        ("var_12946.method_6162(Std.string(param2))", "var_12946.method_6162(param2)", 1),
     ),
-    ("class_416", "method_2827"): (
+    ("ScreenDialog", "OnInitDisplayWithParams"): (
         (
-            ('Class_714.method_9120(Class_51.method_2013(panelClip,"am_DialogText"),'
+            ('UITextField.SetTextForUI(GameUtil.GetTextField(panelClip,"am_DialogText"),'
              'Std.string(param1))'),
-            'Class_714.method_9120(Class_51.method_2013(panelClip,"am_DialogText"),param1)',
+            'UITextField.SetTextForUI(GameUtil.GetTextField(panelClip,"am_DialogText"),param1)',
             1,
         ),
     ),
-    ("class_440", "method_6837"): (
-        ("var_10490.method_4016(Std.string(param2))", "var_10490.method_4016(param2)", 1),
+    ("class_462", "DisplayWithParams"): (
+        ("var_10680.SetText(Std.string(param2))", "var_10680.SetText(param2)", 1),
     ),
-    ("class_458", "method_8115"): (
-        ("Class_714.method_9120(var_4747,Std.string(param1))", "Class_714.method_9120(var_4747,param1)", 1),
+    ("ScreenKeybind", "DisplayMiniPrompt"): (
+        ("UITextField.SetTextForUI(mMiniPromptMessage,Std.string(param1))", "UITextField.SetTextForUI(mMiniPromptMessage,param1)", 1),
     ),
-    ("class_532", "method_8120"): (
-        ("Class_714.method_9120(var_7892,Std.string(param1))", "Class_714.method_9120(var_7892,param1)", 1),
+    ("class_554", "ResetData"): (
+        ("UITextField.SetTextForUI(var_8031,Std.string(param1))", "UITextField.SetTextForUI(var_8031,param1)", 1),
     ),
-    ("class_534", "method_4299"): (
-        ("var_13426.method_1467(Std.string(_loc2_),true,true)", "var_13426.method_1467(_loc2_,true,true)", 1),
+    ("class_556", "method_4389"): (
+        ("mSplashArt.PlayAnimation(Std.string(_loc2_),true,true)", "mSplashArt.PlayAnimation(_loc2_,true,true)", 1),
     ),
-    ("class_552", "method_4052"): (
-        ("_loc9_.method_1467(Std.string(param4))", "_loc9_.method_1467(param4)", 1),
+    ("class_574", "method_4134"): (
+        ("_loc9_.PlayAnimation(Std.string(param4))", "_loc9_.PlayAnimation(param4)", 1),
     ),
-    ("class_552", "method_430"): (
-        ("_loc8_.method_1467(Std.string(param3))", "_loc8_.method_1467(param3)", 1),
+    ("class_574", "method_436"): (
+        ("_loc8_.PlayAnimation(Std.string(param3))", "_loc8_.PlayAnimation(param3)", 1),
     ),
-    ("class_557", "method_1588"): (
+    ("ScreenWaitingQueue", "DisplayServerMessage"): (
         (
-            ('Class_714.method_9120(Class_51.method_2013(var_9360.clip,"am_Header"),'
+            ('UITextField.SetTextForUI(GameUtil.GetTextField(mServerMessage.clip,"am_Header"),'
              'Std.string(param1))'),
-            'Class_714.method_9120(Class_51.method_2013(var_9360.clip,"am_Header"),param1)',
+            'UITextField.SetTextForUI(GameUtil.GetTextField(mServerMessage.clip,"am_Header"),param1)',
             1,
         ),
     ),
-    ("class_624", "method_4491"): (
-        ("var_4961.method_1467(Std.string(param1))", "var_4961.method_1467(param1)", 1),
+    ("SubScreenStorePrompt", "method_4586"): (
+        ("var_5045.PlayAnimation(Std.string(param1))", "var_5045.PlayAnimation(param1)", 1),
     ),
-    ("class_624", "method_9064"): (
-        ("var_541.method_1467(Std.string(_loc2_),8)", "var_541.method_1467(_loc2_,8)", 1),
+    ("SubScreenStorePrompt", "method_9252"): (
+        ("var_551.PlayAnimation(Std.string(_loc2_),8)", "var_551.PlayAnimation(_loc2_,8)", 1),
     ),
-    ("class_663", "method_6272"): (
+    ("UICharacterMenu", "method_6407"): (
         (f"param1.x = {AS3_HELPER}.numeric('-', param1.x, param1.width / 2)",
          "param1.x -= param1.width / 2", 1),
         (f"param1.y = {AS3_HELPER}.numeric('-', param1.y, param1.height / 2)",
          "param1.y -= param1.height / 2", 1),
     ),
-    ("class_689", "method_2847"): (
+    ("UIMenuBar", "SkinIconByBitmapData"): (
         (f"_loc5_.x = {AS3_HELPER}.numeric('-', _loc5_.x, param2.width * _loc5_.scaleX * 0.5)",
          "_loc5_.x -= param2.width * _loc5_.scaleX * 0.5", 1),
         (f"_loc5_.y = {AS3_HELPER}.numeric('-', _loc5_.y, param2.height * _loc5_.scaleY * 0.5)",
          "_loc5_.y -= param2.height * _loc5_.scaleY * 0.5", 1),
     ),
-    ("class_689", "method_7916"): (
+    ("UIMenuBar", "method_8089"): (
         (f"_loc6_.x = {AS3_HELPER}.numeric('-', _loc6_.x, _loc6_.bitmapData.width * _loc6_.scaleX * 0.5)",
          "_loc6_.x -= _loc6_.bitmapData.width * _loc6_.scaleX * 0.5", 1),
         (f"_loc6_.y = {AS3_HELPER}.numeric('-', _loc6_.y, _loc6_.bitmapData.height * _loc6_.scaleY * 0.5)",
          "_loc6_.y -= _loc6_.bitmapData.height * _loc6_.scaleY * 0.5", 1),
     ),
-    ("class_703", "method_1354"): (
-        (f"var_1002 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', var_1002, _loc1_))",
-         "var_1002 -= _loc1_", 1),
-        (f"var_2492 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', var_2492, _loc1_))",
-         "var_2492 -= _loc1_", 1),
+    ("class_734", "method_1372"): (
+        (f"mOffset = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', mOffset, _loc1_))",
+         "mOffset -= _loc1_", 1),
+        (f"var_2534 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', var_2534, _loc1_))",
+         "var_2534 -= _loc1_", 1),
     ),
-    ("class_697", "method_4875"): (
-        ("Class_714.method_9120(_loc5_,Std.string(param2))", "Class_714.method_9120(_loc5_,param2)", 1),
+    ("UIOptionList", "ChangeOptionsNameTo"): (
+        ("UITextField.SetTextForUI(_loc5_,Std.string(param2))", "UITextField.SetTextForUI(_loc5_,param2)", 1),
     ),
-    ("class_714", "method_7662"): (
+    ("UITextField", "SetTextAndColor"): (
         (
-            "Class_714.method_9120(param1,Std.string(param2),false,param5)",
-            "Class_714.method_9120(param1,param2,false,param5)",
+            "UITextField.SetTextForUI(param1,Std.string(param2),false,param5)",
+            "UITextField.SetTextForUI(param1,param2,false,param5)",
             1,
         ),
     ),
-    ("class_714", "method_8993"): (
+    ("UITextField", "method_9179"): (
         (
-            "Class_714.method_8170(param1,Std.string(param2),param3)",
-            "Class_714.method_8170(param1,param2,param3)",
+            "UITextField.method_8346(param1,Std.string(param2),param3)",
+            "UITextField.method_8346(param1,param2,param3)",
             1,
         ),
     ),
-    ("class_139", "method_2160"): (
+    ("FlashUtil", "method_2199"): (
         (
             f"_loc2_ = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('*', _loc2_, _loc3_.scaleX));",
             "_loc2_ *= _loc3_.scaleX;",
             1,
         ),
     ),
-    ("class_139", "method_7294"): (
+    ("FlashUtil", "method_7449"): (
         (
             f"_loc2_ = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('*', _loc2_, _loc3_.scaleY));",
             "_loc2_ *= _loc3_.scaleY;",
             1,
         ),
     ),
-    ("class_171", "method_5535"): (
+    ("class_177", "method_5654"): (
         (
-            f"var_11420 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('-', var_11420, "
+            f"var_11626 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('-', var_11626, "
             f"{AS3_HELPER}.toInt(_loc2_.GetSize())));",
-            f"var_11420 -= {AS3_HELPER}.toInt(_loc2_.GetSize());",
+            f"var_11626 -= {AS3_HELPER}.toInt(_loc2_.GetSize());",
             1,
         ),
     ),
-    ("class_171", "method_2704"): (
+    ("class_177", "method_2755"): (
         (
-            f"var_11420 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('-', var_11420, "
+            f"var_11626 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('-', var_11626, "
             f"{AS3_HELPER}.toInt(_loc4_.GetSize())));",
-            f"var_11420 -= {AS3_HELPER}.toInt(_loc4_.GetSize());",
+            f"var_11626 -= {AS3_HELPER}.toInt(_loc4_.GetSize());",
             1,
         ),
     ),
-    ("class_731", "method_1789"): (
+    ("class_762", "method_1817"): (
         (
-            f"var _loc2_:String = {AS3_HELPER}.coerceString(method_1824(param1));",
-            "var _loc2_:String = method_1824(param1);",
+            f"var _loc2_:String = {AS3_HELPER}.coerceString(method_1852(param1));",
+            "var _loc2_:String = method_1852(param1);",
             1,
         ),
     ),
-    ("class_96", "method_1789"): (
+    ("class_98", "method_1817"): (
         (
-            f"var _loc2_:String = {AS3_HELPER}.coerceString(method_1824(param1));",
-            "var _loc2_:String = method_1824(param1);",
+            f"var _loc2_:String = {AS3_HELPER}.coerceString(method_1852(param1));",
+            "var _loc2_:String = method_1852(param1);",
             1,
         ),
     ),
-    ("class_457", "method_7324"): (
+    ("ScreenWatchGame", "method_7484"): (
         (
-            f"var _loc3_:String = {AS3_HELPER}.coerceString(Class_51.method_298());",
-            "var _loc3_:String = Class_51.method_298();",
+            f"var _loc3_:String = {AS3_HELPER}.coerceString(GameUtil.method_300());",
+            "var _loc3_:String = GameUtil.method_300();",
             1,
         ),
     ),
-    ("ControllerMappingType", "method_7203"): (
+    ("ControllerMappingType", "SetButtonList"): (
         (
-            f"{AS3_HELPER}.setIndex(var_2970.h, param2, param3);",
-            f"{AS3_HELPER}.setIndex((cast var_2970 : IntMap<Dynamic>).h, param2, param3);",
+            f"{AS3_HELPER}.setIndex(mUIInputs.h, param2, param3);",
+            f"{AS3_HELPER}.setIndex((cast mUIInputs : IntMap<Dynamic>).h, param2, param3);",
             1,
         ),
         (
-            f"{AS3_HELPER}.setIndex(var_8548.h, param2, param3);",
-            f"{AS3_HELPER}.setIndex((cast var_8548 : IntMap<Dynamic>).h, param2, param3);",
+            f"{AS3_HELPER}.setIndex(mInputs.h, param2, param3);",
+            f"{AS3_HELPER}.setIndex((cast mInputs : IntMap<Dynamic>).h, param2, param3);",
             1,
         ),
     ),
-    ("ControllerMappingType", "method_5841"): (
+    ("ControllerMappingType", "GetButtonList"): (
         (
-            f"return {AS3_HELPER}.index(var_2970.h, param2);",
-            (f"return (cast {AS3_HELPER}.index((cast var_2970 : "
+            f"return {AS3_HELPER}.index(mUIInputs.h, param2);",
+            (f"return (cast {AS3_HELPER}.index((cast mUIInputs : "
              "IntMap<Dynamic>).h, param2) : Array<Dynamic>);"),
             1,
         ),
         (
-            f"return {AS3_HELPER}.index(var_8548.h, param2);",
-            (f"return (cast {AS3_HELPER}.index((cast var_8548 : "
+            f"return {AS3_HELPER}.index(mInputs.h, param2);",
+            (f"return (cast {AS3_HELPER}.index((cast mInputs : "
              "IntMap<Dynamic>).h, param2) : Array<Dynamic>);"),
             1,
         ),
     ),
-    ("ControllerMappingType", "method_6672"): (
+    ("ControllerMappingType", "DuplicateInputs"): (
         (
             f"_loc8_ = {AS3_HELPER}.index(param1.h, _loc7_);",
             (f"_loc8_ = (cast {AS3_HELPER}.index("
@@ -4498,21 +4501,21 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("ControllerMappingType", "method_8682"): (
+    ("ControllerMappingType", "CheckForChanges"): (
         (
-            f"_loc8_ = {AS3_HELPER}.index(param1.var_8548.h, _loc7_);",
-            (f"_loc8_ = (cast {AS3_HELPER}.index((cast param1.var_8548 : "
+            f"_loc8_ = {AS3_HELPER}.index(param1.mInputs.h, _loc7_);",
+            (f"_loc8_ = (cast {AS3_HELPER}.index((cast param1.mInputs : "
              "IntMap<Dynamic>).h, _loc7_) : Array<Dynamic>);"),
             1,
         ),
         (
-            f"_loc9_ = {AS3_HELPER}.index(param2.var_8548.h, _loc7_);",
-            (f"_loc9_ = (cast {AS3_HELPER}.index((cast param2.var_8548 : "
+            f"_loc9_ = {AS3_HELPER}.index(param2.mInputs.h, _loc7_);",
+            (f"_loc9_ = (cast {AS3_HELPER}.index((cast param2.mInputs : "
              "IntMap<Dynamic>).h, _loc7_) : Array<Dynamic>);"),
             1,
         ),
     ),
-    ("ControllerMappingType", "method_4012"): (
+    ("ControllerMappingType", "method_4093"): (
         (
             f"if({AS3_HELPER}.index(_loc3_.h, _loc8_) != null)",
             f"if((cast {AS3_HELPER}.index(_loc3_.h, _loc8_) : Array<Dynamic>) != null)",
@@ -4540,7 +4543,7 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("ControllerMappingType", "method_5498"): (
+    ("ControllerMappingType", "method_5617"): (
         (
             f"if({AS3_HELPER}.index(_loc4_.h, param2) == null)",
             f"if((cast {AS3_HELPER}.index(_loc4_.h, param2) : Array<Dynamic>) == null)",
@@ -4553,15 +4556,15 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_417", "method_4234"): (
+    ("ScreenEloChange", "TickStateChangeNotch"): (
         (
-            f"var_1144 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_1144, "
-            "owner.var_2172 * 1000 / 24 / 600));",
-            "var_1144 += owner.var_2172 * 1000 / 24 / 600;",
+            f"mLerpTime = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', mLerpTime, "
+            "owner.TIMESTEP * 1000 / 24 / 600));",
+            "mLerpTime += owner.TIMESTEP * 1000 / 24 / 600;",
             1,
         ),
     ),
-    ("ItemSpawn", "method_3131"): (
+    ("ItemSpawn", "method_3189"): (
         (
             f"_loc2_ = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', _loc2_, _loc3_));",
             "_loc2_ += _loc3_;",
@@ -4569,8 +4572,8 @@ AUDITED_EXPRESSION_REWRITES: dict[
         ),
         (
             (f"param1 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', param1, "
-             "_loc2_ * Class_51.var_12355));"),
-            "param1 -= _loc2_ * Class_51.var_12355;",
+             "_loc2_ * GameUtil.PHYSICS_TIMESTEP));"),
+            "param1 -= _loc2_ * GameUtil.PHYSICS_TIMESTEP;",
             1,
         ),
     ),
@@ -4582,34 +4585,34 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("StoreType", "method_2100"): (
+    ("StoreType", "method_2138"): (
         (
-            (f"var_575 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_575, "
-             "((_loc10_) ? 1 : 0) * Class_50.method_9093(10000,0,param6)));"),
-            "var_575 += ((_loc10_) ? 1 : 0) * Class_50.method_9093(10000,0,param6);",
+            (f"var_586 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_586, "
+             "((_loc10_) ? 1 : 0) * MathUtil.Lerp(10000,0,param6)));"),
+            "var_586 += ((_loc10_) ? 1 : 0) * MathUtil.Lerp(10000,0,param6);",
             1,
         ),
         (
-            (f"var_575 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_575, "
-             "_loc11_ * Class_50.method_9093(1000,0,param6)));"),
-            "var_575 += _loc11_ * Class_50.method_9093(1000,0,param6);",
+            (f"var_586 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_586, "
+             "_loc11_ * MathUtil.Lerp(1000,0,param6)));"),
+            "var_586 += _loc11_ * MathUtil.Lerp(1000,0,param6);",
             1,
         ),
         (
-            (f"var_575 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_575, "
-             "((_loc12_) ? 1 : 0) * Class_50.method_9093(10000,100,param6)));"),
-            "var_575 += ((_loc12_) ? 1 : 0) * Class_50.method_9093(10000,100,param6);",
+            (f"var_586 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_586, "
+             "((_loc12_) ? 1 : 0) * MathUtil.Lerp(10000,100,param6)));"),
+            "var_586 += ((_loc12_) ? 1 : 0) * MathUtil.Lerp(10000,100,param6);",
             1,
         ),
         *tuple(
             (
-                f"var_575 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_575, {rhs}));",
-                f"var_575 += {rhs};",
+                f"var_586 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_586, {rhs}));",
+                f"var_586 += {rhs};",
                 1,
             )
             for rhs in (
-                "20 * var_12418",
-                "(var_11307) ? 350 : 0",
+                "20 * var_12644",
+                "(var_11510) ? 350 : 0",
                 "(_loc13_) ? 0 : 0",
                 "285 * _loc15_",
                 "(_loc14_) ? 0 : 0",
@@ -4620,101 +4623,101 @@ AUDITED_EXPRESSION_REWRITES: dict[
             )
         ),
     ),
-    ("class_577", "method_8895"): (
+    ("SpectateListManager", "IncrementIndex"): (
         (
-            f"var_10616 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('+', var_10616, param1));",
-            "var_10616 += param1;",
+            f"mSpectateListIndex = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('+', mSpectateListIndex, param1));",
+            "mSpectateListIndex += param1;",
             1,
         ),
     ),
-    ("GameCore", "method_3044"): (
+    ("GameCore", "method_3100"): (
         (
-            f"var_7121 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('%', var_7121, 4));",
-            "var_7121 %= 4;",
+            f"mHitBoxState = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('%', mHitBoxState, 4));",
+            "mHitBoxState %= 4;",
             1,
         ),
     ),
-    ("GameCore", "method_1170"): (
+    ("GameCore", "GetScreenTopDuringGameplay"): (
         (
             f"_loc3_ = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', _loc3_, param2.y));",
             "_loc3_ -= param2.y;",
             1,
         ),
     ),
-    ("GameCore", "method_1454"): (
+    ("GameCore", "GetScreenLeftDuringGameplay"): (
         (
             f"_loc3_ = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', _loc3_, param2.x));",
             "_loc3_ -= param2.x;",
             1,
         ),
     ),
-    ("class_609", "method_5303"): (
+    ("class_638", "method_5419"): (
         (
-            f"var_8917 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('%', var_8917, 12));",
-            "var_8917 %= 12;",
+            f"var_9077 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('%', var_9077, 12));",
+            "var_9077 %= 12;",
             1,
         ),
     ),
-    ("class_614", "method_5303"): (
+    ("class_643", "method_5419"): (
         (
-            f"var_8917 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('%', var_8917, 4));",
-            "var_8917 %= 4;",
+            f"var_9077 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('%', var_9077, 4));",
+            "var_9077 %= 4;",
             1,
         ),
     ),
-    ("class_555", "method_8665"): (
+    ("class_577", "method_8846"): (
         (
-            f"var_13036 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('+', var_13036, param1));",
-            "var_13036 += param1;",
+            f"var_13278 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('+', var_13278, param1));",
+            "var_13278 += param1;",
             1,
         ),
     ),
-    ("MovingPlatform", "method_814"): (
+    ("MovingPlatform", "method_824"): (
         (
             f"{AS3_HELPER}.toUInt({AS3_HELPER}.toInt((Math.floor(_loc2_ + 1e-7))) % "
-            f"{AS3_HELPER}.toInt(var_13334.length))",
+            f"{AS3_HELPER}.toInt(var_13577.length))",
             f"{AS3_HELPER}.toUInt({AS3_HELPER}.toInt((Math.floor(_loc2_ + 1e-7)))) % "
-            f"{AS3_HELPER}.toInt(var_13334.length)",
+            f"{AS3_HELPER}.toInt(var_13577.length)",
             1,
         ),
     ),
-    ("class_394", "Tick"): (
+    ("class_406", "Tick"): (
         (
-            f"_loc5_.alpha = {AS3_HELPER}.numeric('-', _loc5_.alpha, _loc5_.var_4538 * _loc1_);",
-            "_loc5_.alpha -= _loc5_.var_4538 * _loc1_;",
+            f"_loc5_.alpha = {AS3_HELPER}.numeric('-', _loc5_.alpha, _loc5_.var_4615 * _loc1_);",
+            "_loc5_.alpha -= _loc5_.var_4615 * _loc1_;",
             1,
         ),
     ),
-    ("class_49", "parseFloat"): (
+    ("class_51", "parseFloat"): (
         (
             "return parseFloat(param1);",
             'return untyped __global__["parseFloat"](param1);',
             1,
         ),
     ),
-    ("class_411", "method_3730"): (
+    ("ScreenControllerKeybinds", "method_3805"): (
         ("param1 * 31", "param1 * 31.0", 1),
     ),
-    ("class_406", "method_4835"): (
+    ("ScreenChatBox", "ResetChannelText"): (
         ("Std.string(param1)", "param1", 1),
     ),
-    ("class_406", "method_5061"): (
+    ("ScreenChatBox", "AddChatToHistory"): (
         ('Std.string(param1 + "<br/>")', 'param1 + "<br/>"', 1),
     ),
-    ("class_406", "method_8544"): (
+    ("ScreenChatBox", "method_8724"): (
         ('Std.string(param1 + "<br/>")', 'param1 + "<br/>"', 1),
     ),
-    ("class_406", "method_7032"): (
+    ("ScreenChatBox", "GetTypingText"): (
         (
             'Std.string("<font color=\\\'#" + "DDDDDD" + "\\\'>")',
             '"<font color=\\\'#" + "DDDDDD" + "\\\'>"',
             1,
         ),
         (
-            ("Std.string(Class_50.method_765(port.runtime.As3.index("
-             'var_14473, 0)) + " is typing...")'),
-            ("Class_50.method_765(port.runtime.As3.index("
-             'var_14473, 0)) + " is typing..."'),
+            ("Std.string(MathUtil.EscapeHTML(port.runtime.As3.index("
+             'mNamesCurrentlyTyping, 0)) + " is typing...")'),
+            ("MathUtil.EscapeHTML(port.runtime.As3.index("
+             'mNamesCurrentlyTyping, 0)) + " is typing..."'),
             1,
         ),
         (
@@ -4728,162 +4731,162 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_451", "method_5877"): (
-        ("Std.string(var_484.mBaseWeapon1)", "var_484.mBaseWeapon1", 1),
-        ("Std.string(var_484.mBaseWeapon2)", "var_484.mBaseWeapon2", 1),
+    ("class_473", "method_6005"): (
+        ("Std.string(var_494.mBaseWeapon1)", "var_494.mBaseWeapon1", 1),
+        ("Std.string(var_494.mBaseWeapon2)", "var_494.mBaseWeapon2", 1),
         (
-            'Std.string("" + _loc4_.var_1076)',
-            '"" + _loc4_.var_1076',
+            'Std.string("" + _loc4_.mLevel)',
+            '"" + _loc4_.mLevel',
             2,
         ),
     ),
-    ("class_507", "method_1319"): (
-        ("Std.string(var_13881.var_4421)", "var_13881.var_4421", 1),
+    ("ScreenPopUpTileLarge", "SkinHeroTextFields"): (
+        ("Std.string(mHeroType.mBioName)", "mHeroType.mBioName", 1),
     ),
-    ("class_507", "method_5984"): (
-        ("Std.string(var_13881.mBaseWeapon1)", "var_13881.mBaseWeapon1", 1),
-        ("Std.string(var_13881.mBaseWeapon2)", "var_13881.mBaseWeapon2", 1),
+    ("ScreenPopUpTileLarge", "SkinWeaponIcons"): (
+        ("Std.string(mHeroType.mBaseWeapon1)", "mHeroType.mBaseWeapon1", 1),
+        ("Std.string(mHeroType.mBaseWeapon2)", "mHeroType.mBaseWeapon2", 1),
     ),
-    ("class_434", "HandleInput"): (
+    ("class_456", "HandleInput"): (
         (
             f"{AS3_HELPER}.toBool(super.HandleInput(param1))",
             "super.HandleInput(param1)",
             1,
         ),
     ),
-    ("class_479", "method_5588"): (
+    ("class_501", "ShouldHandleInput"): (
         (
-            f"{AS3_HELPER}.toBool(super.method_5588())",
-            "super.method_5588()",
+            f"{AS3_HELPER}.toBool(super.ShouldHandleInput())",
+            "super.ShouldHandleInput()",
             1,
         ),
     ),
-    ("class_622", "PageRight"): (
+    ("SubScreenReplays", "PageRight"): (
         (
             f"{AS3_HELPER}.toBool(super.PageRight(param1,param2))",
             "super.PageRight(param1,param2)",
             1,
         ),
     ),
-    ("class_622", "PageLeft"): (
+    ("SubScreenReplays", "PageLeft"): (
         (
             f"{AS3_HELPER}.toBool(super.PageLeft(param1,param2))",
             "super.PageLeft(param1,param2)",
             1,
         ),
     ),
-    ("class_511", "method_4279"): (
+    ("ScreenPowerEditor", "method_4369"): (
         (
-            "Std.string(Class_511.method_2784(param2,false))",
-            "Class_511.method_2784(param2,false)",
+            "Std.string(ScreenPowerEditor.method_2836(param2,false))",
+            "ScreenPowerEditor.method_2836(param2,false)",
             1,
         ),
     ),
-    ("class_533", "method_4819"): (
+    ("ScreenSocialHub", "method_4921"): (
         (
-            'Std.string(" " + Class_49.method_5298(owner.var_10500))',
-            '" " + Class_49.method_5298(owner.var_10500)',
+            'Std.string(" " + Class_51.string(owner.mCharLevel))',
+            '" " + Class_51.string(owner.mCharLevel)',
             1,
         ),
     ),
-    ("class_393", "method_421"): (
+    ("class_405", "method_427"): (
         (
-            'Std.string(" " + Class_49.method_5298(owner.var_12029.var_14921))',
-            '" " + Class_49.method_5298(owner.var_12029.var_14921)',
+            'Std.string(" " + Class_51.string(owner.var_12248.var_15198))',
+            '" " + Class_51.string(owner.var_12248.var_15198)',
             1,
         ),
     ),
-    ("class_393", "method_7394"): (
+    ("class_405", "method_7555"): (
         (
-            ("var _loc1_:DisplayObjectContainer = cast((ScreenManager.var_8129.panelClip != null ? "
-             "ScreenManager.var_8129.var_12792 : null));"),
-            ("var _loc1_:DisplayObjectContainer = ScreenManager.var_8129.panelClip != null ? "
-             "(cast ScreenManager.var_8129.var_12792 : DisplayObjectContainer) : "
+            ("var _loc1_:DisplayObjectContainer = cast((ScreenManager.var_8269.panelClip != null ? "
+             "ScreenManager.var_8269.var_13027 : null));"),
+            ("var _loc1_:DisplayObjectContainer = ScreenManager.var_8269.panelClip != null ? "
+             "(cast ScreenManager.var_8269.var_13027 : DisplayObjectContainer) : "
              "(cast null : DisplayObjectContainer);"),
             1,
         ),
     ),
-    ("class_393", "method_7459"): (
+    ("class_405", "method_7622"): (
         (
-            ("var _loc1_:DisplayObjectContainer = cast((ScreenManager.var_4095.panelClip != null ? "
-             "ScreenManager.var_4095.var_12792 : null));"),
-            ("var _loc1_:DisplayObjectContainer = ScreenManager.var_4095.panelClip != null ? "
-             "(cast ScreenManager.var_4095.var_12792 : DisplayObjectContainer) : "
+            ("var _loc1_:DisplayObjectContainer = cast((ScreenManager.var_4166.panelClip != null ? "
+             "ScreenManager.var_4166.var_13027 : null));"),
+            ("var _loc1_:DisplayObjectContainer = ScreenManager.var_4166.panelClip != null ? "
+             "(cast ScreenManager.var_4166.var_13027 : DisplayObjectContainer) : "
              "(cast null : DisplayObjectContainer);"),
             1,
         ),
     ),
-    ("class_434", "method_1382"): (
+    ("class_456", "method_1400"): (
         ('Std.string(" " + "15")', '" " + "15"', 1),
     ),
-    ("class_386", "method_6139"): (
+    ("class_398", "method_6272"): (
         ('Std.string("" + param2)', '"" + param2', 1),
     ),
-    ("class_25", "method_8445"): (
+    ("class_23", "method_8626"): (
         ('"color":16750876', f'"color":{AS3_HELPER}.toUInt(16750876)', 1),
     ),
-    ("class_598", "method_6775"): (
+    ("class_627", "method_6918"): (
         (
             f"{AS3_HELPER}.toInt(param1 % 2 == 0 ? 349 : {AS3_HELPER}.toInt(827))",
             f"{AS3_HELPER}.toInt(param1 % 2 == 0 ? 349.0 : {AS3_HELPER}.toInt(827.0))",
             1,
         ),
     ),
-    ("class_320", "method_4885"): (
+    ("ReplayData", "method_4989"): (
         (
-            (f"if({AS3_HELPER}.index(var_13290, param1) != null && "
-             f"{AS3_HELPER}.index(var_13290, param1) != \"\")"),
-            (f"if((cast {AS3_HELPER}.index(var_13290, param1) : String) != null && "
-             f"(cast {AS3_HELPER}.index(var_13290, param1) : String) != \"\")"),
+            (f"if({AS3_HELPER}.index(mCharacterName, param1) != null && "
+             f"{AS3_HELPER}.index(mCharacterName, param1) != \"\")"),
+            (f"if((cast {AS3_HELPER}.index(mCharacterName, param1) : String) != null && "
+             f"(cast {AS3_HELPER}.index(mCharacterName, param1) : String) != \"\")"),
             1,
         ),
     ),
-    ("class_680", "method_1055"): (
+    ("class_710", "method_1069"): (
         (
-            (f"return method_8905(param1.var_13723.method_4935(param2),param1.clipLibrary,"
-             f"{AS3_HELPER}.toFloat(param1.var_11561 != null && "
-             f"{AS3_HELPER}.toBool(param1.var_11561.exists(param2)) ? "
-             "param1.var_11561.method_4935(param2):0),null);"),
-            (f"return method_8905((cast param1.var_13723.method_4935(param2) : String),"
-             f"param1.clipLibrary,{AS3_HELPER}.toFloat(param1.var_11561 != null && "
-             f"{AS3_HELPER}.toBool(param1.var_11561.exists(param2)) ? "
-             "param1.var_11561.method_4935(param2):0.0),null);"),
+            (f"return method_9090(param1.var_13971.method_5042(param2),param1.clipLibrary,"
+             f"{AS3_HELPER}.toFloat(param1.var_11770 != null && "
+             f"{AS3_HELPER}.toBool(param1.var_11770.exists(param2)) ? "
+             "param1.var_11770.method_5042(param2):0),null);"),
+            (f"return method_9090((cast param1.var_13971.method_5042(param2) : String),"
+             f"param1.clipLibrary,{AS3_HELPER}.toFloat(param1.var_11770 != null && "
+             f"{AS3_HELPER}.toBool(param1.var_11770.exists(param2)) ? "
+             "param1.var_11770.method_5042(param2):0.0),null);"),
             1,
         ),
     ),
-    ("class_582", "method_8238"): (
-        (
-            "Std.string(Context3DTextureFormat.BGRA_PACKED)",
-            "(cast Context3DTextureFormat.BGRA_PACKED : String)",
-            1,
-        ),
-    ),
-    ("class_579", "method_4088"): (
+    ("Stage3DManager", "makeFakeUpdateRect"): (
         (
             "Std.string(Context3DTextureFormat.BGRA_PACKED)",
             "(cast Context3DTextureFormat.BGRA_PACKED : String)",
             1,
         ),
     ),
-    ("class_579", "method_4736"): (
+    ("class_601", "method_4170"): (
         (
             "Std.string(Context3DTextureFormat.BGRA_PACKED)",
             "(cast Context3DTextureFormat.BGRA_PACKED : String)",
             1,
         ),
     ),
-    ("UiClip", "method_1467"): (
+    ("class_601", "method_4834"): (
+        (
+            "Std.string(Context3DTextureFormat.BGRA_PACKED)",
+            "(cast Context3DTextureFormat.BGRA_PACKED : String)",
+            1,
+        ),
+    ),
+    ("UiClip", "PlayAnimation"): (
         (
             f"{AS3_HELPER}.toFloat(param2 & 2) != 0",
             "(param2 & 2) != 0",
             1,
         ),
     ),
-    ("UiClip", "method_3716"): (
+    ("UiClip", "UpdateSimpleCache"): (
         (
             f"_loc1_ = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('*', _loc1_, "
-            "Class_687.var_15040));",
-            "_loc1_ *= Class_687.var_15040;",
+            "UIManager.mRenderScale));",
+            "_loc1_ *= UIManager.mRenderScale;",
             1,
         ),
         (
@@ -4893,262 +4896,262 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("UiClip", "method_6266"): (
+    ("UiClip", "TickAnimMode"): (
         (
-            f"var_5718 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', var_5718, "
-            "Class_687.var_1459));",
-            "var_5718 -= Class_687.var_1459;",
+            f"mFrameTime = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', mFrameTime, "
+            "UIManager.var_1483));",
+            "mFrameTime -= UIManager.var_1483;",
             1,
         ),
         (
-            f"var_5718 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_5718, "
-            "Class_687.var_1459));",
-            "var_5718 += Class_687.var_1459;",
-            1,
-        ),
-    ),
-    ("UiClip", "method_6891"): (
-        (
-            f"var_6327 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', var_6327, "
-            "Class_687.var_1459 * var_13195));",
-            "var_6327 -= Class_687.var_1459 * var_13195;",
-            1,
-        ),
-        (
-            f"var_6327 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_6327, "
-            "Class_687.var_1459 * var_13195));",
-            "var_6327 += Class_687.var_1459 * var_13195;",
+            f"mFrameTime = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', mFrameTime, "
+            "UIManager.var_1483));",
+            "mFrameTime += UIManager.var_1483;",
             1,
         ),
     ),
-    ("class_664", "method_7191"): (
+    ("UiClip", "TickHealthMode"): (
         (
-            "Std.string(Class_49.method_5298(var_6716))",
-            "Class_49.method_5298(var_6716)",
+            f"mHealthFrameTime = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', mHealthFrameTime, "
+            "UIManager.var_1483 * mHealthMoveSpeed));",
+            "mHealthFrameTime -= UIManager.var_1483 * mHealthMoveSpeed;",
+            1,
+        ),
+        (
+            f"mHealthFrameTime = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', mHealthFrameTime, "
+            "UIManager.var_1483 * mHealthMoveSpeed));",
+            "mHealthFrameTime += UIManager.var_1483 * mHealthMoveSpeed;",
             1,
         ),
     ),
-    ("class_718", "method_7966"): (
+    ("UICharacterPreview", "method_7343"): (
         (
-            f"{AS3_HELPER}.valueToString(var_8024)",
-            "var_8024.toString()",
+            "Std.string(Class_51.string(var_6834))",
+            "Class_51.string(var_6834)",
             1,
         ),
     ),
-    ("class_672", "method_7011"): (
+    ("class_749", "method_8139"): (
         (
-            ("_loc3_.drawRect(11.5,2.5,var_7160 - 5,"
+            f"{AS3_HELPER}.valueToString(mPath)",
+            "mPath.toString()",
+            1,
+        ),
+    ),
+    ("UIDropdownMenu", "UpdateFrame"): (
+        (
+            ("_loc3_.drawRect(11.5,2.5,var_7286 - 5,"
              "port.runtime.As3.toUInt(port.runtime.As3.toUInt(_loc2_ * 20) + 50) - 5);"),
-            ("_loc3_.drawRect(11.5,2.5,var_7160 - 5,"
+            ("_loc3_.drawRect(11.5,2.5,var_7286 - 5,"
              "port.runtime.As3.toUInt(port.runtime.As3.toUInt(_loc2_ * 20) + 50) - 5.0);"),
             1,
         ),
     ),
-    ("class_219", "method_4302"): (
+    ("class_225", "method_4392"): (
         (
-            ("var_11751 = (var_12647 - 1) / var_12647 * "
-             "var_11751 + param1 * 1 / var_12647;"),
-            ("var_11751 = (var_12647 - 1.0) / var_12647 * "
-             "var_11751 + param1 * 1.0 / var_12647;"),
+            ("var_11966 = (var_12880 - 1) / var_12880 * "
+             "var_11966 + param1 * 1 / var_12880;"),
+            ("var_11966 = (var_12880 - 1.0) / var_12880 * "
+             "var_11966 + param1 * 1.0 / var_12880;"),
             1,
         ),
     ),
-    ("StoreType", "method_4675"): (
+    ("StoreType", "method_4772"): (
         (
             f"{AS3_HELPER}.toUInt(100000 + param1)",
             "100000 + param1",
             1,
         ),
     ),
-    ("class_454", "method_3940"): (
+    ("class_476", "UpdateHeader"): (
         (
-            ("Std.string(\" \" + class_256.method_1351("
-             f"{AS3_HELPER}.index(class_454.var_7633.h, var_5078)))"),
-            ("\" \" + class_256.method_1351((cast "
-             f"{AS3_HELPER}.index((cast class_454.var_7633 : "
-             "IntMap<Dynamic>).h, var_5078) : String))"),
+            ("Std.string(\" \" + class_262.method_1369("
+             f"{AS3_HELPER}.index(class_476.var_7769.h, var_5163)))"),
+            ("\" \" + class_262.method_1369((cast "
+             f"{AS3_HELPER}.index((cast class_476.var_7769 : "
+             "IntMap<Dynamic>).h, var_5163) : String))"),
             1,
         ),
     ),
-    ("class_479", "method_4097"): (
+    ("class_501", "method_4179"): (
         (
-            ("Type.createEnumIndex(untyped class_477,port.runtime.As3.toInt("
-             "port.runtime.As3.index(var_5056, var_1253)),null)"),
-            ("(cast Type.createEnumIndex(untyped class_477,port.runtime.As3.toInt("
-             "port.runtime.As3.index(var_5056, var_1253)),null) : class_477)"),
+            ("Type.createEnumIndex(untyped class_499,port.runtime.As3.toInt("
+             "port.runtime.As3.index(var_5140, var_1275)),null)"),
+            ("(cast Type.createEnumIndex(untyped class_499,port.runtime.As3.toInt("
+             "port.runtime.As3.index(var_5140, var_1275)),null) : class_499)"),
             1,
         ),
     ),
-    ("class_174", "method_2999"): (
+    ("GraphicsDebug", "InitMaps"): (
         (
             "new GlowFilter(0,1,4,4,10)",
             "new GlowFilter(0,1.0,4,4,10)",
             1,
         ),
         (
-            f"{AS3_HELPER}.setIndex(class_174.var_11873, 0, 0)",
-            f"{AS3_HELPER}.setIndex(class_174.var_11873, 0, 0.0)",
+            f"{AS3_HELPER}.setIndex(GraphicsDebug.TIMING_ALPHAS, 0, 0)",
+            f"{AS3_HELPER}.setIndex(GraphicsDebug.TIMING_ALPHAS, 0, 0.0)",
             1,
         ),
     ),
-    ("class_622", "method_1668"): (
+    ("SubScreenReplays", "method_1694"): (
         (
-            "Std.string(param1.method_4885(param3))",
-            "param1.method_4885(param3)",
+            "Std.string(param1.method_4989(param3))",
+            "param1.method_4989(param3)",
             1,
         ),
     ),
-    ("class_622", "method_4634"): (
+    ("SubScreenReplays", "RenderPlayerAtIndex"): (
         (
-            "Std.string(param1.method_4885(param3))",
-            "param1.method_4885(param3)",
+            "Std.string(param1.method_4989(param3))",
+            "param1.method_4989(param3)",
             1,
         ),
     ),
-    ("LinkUpdater", "method_643"): (
+    ("LinkUpdater", "method_652"): (
         (
-            ("var _loc7_:Class_189 = cast(((_loc6_) ? "
-             "owner.var_10088.method_4935(Class_189.method_5098(_loc3_,_loc4_,_loc2_)):"
-             "owner.var_11393.method_4935(\"e\" + (\"\" + _loc2_) + "
+            ("var _loc7_:RatingInfo = cast(((_loc6_) ? "
+             "owner.var_10272.method_5042(RatingInfo.method_5209(_loc3_,_loc4_,_loc2_)):"
+             "owner.mRatingInfo.method_5042(\"e\" + (\"\" + _loc2_) + "
              "(\"u\" + (\"\" + _loc3_)))));"),
-            ("var _loc7_:Class_189 = ((_loc6_) ? (cast "
-             "owner.var_10088.method_4935(Class_189.method_5098(_loc3_,_loc4_,_loc2_)) "
-             ": Class_189) : (cast owner.var_11393.method_4935(\"e\" + "
-             "(\"\" + _loc2_) + (\"u\" + (\"\" + _loc3_))) : Class_189));"),
+            ("var _loc7_:RatingInfo = ((_loc6_) ? (cast "
+             "owner.var_10272.method_5042(RatingInfo.method_5209(_loc3_,_loc4_,_loc2_)) "
+             ": RatingInfo) : (cast owner.mRatingInfo.method_5042(\"e\" + "
+             "(\"\" + _loc2_) + (\"u\" + (\"\" + _loc3_))) : RatingInfo));"),
             1,
         ),
         (
-            ("var _loc7_:Class_189 = cast(((_loc6_) ? "
-             "(cast owner.var_10088.method_4935(Class_189.method_5098(_loc3_,_loc4_,_loc2_)) : Class_189):"
-             "owner.var_11393.method_4935(\"e\" + (\"\" + _loc2_) + "
+            ("var _loc7_:RatingInfo = cast(((_loc6_) ? "
+             "(cast owner.var_10272.method_5042(RatingInfo.method_5209(_loc3_,_loc4_,_loc2_)) : RatingInfo):"
+             "owner.mRatingInfo.method_5042(\"e\" + (\"\" + _loc2_) + "
              "(\"u\" + (\"\" + _loc3_)))));"),
-            ("var _loc7_:Class_189 = ((_loc6_) ? (cast "
-             "owner.var_10088.method_4935(Class_189.method_5098(_loc3_,_loc4_,_loc2_)) "
-             ": Class_189) : (cast owner.var_11393.method_4935(\"e\" + "
-             "(\"\" + _loc2_) + (\"u\" + (\"\" + _loc3_))) : Class_189));"),
+            ("var _loc7_:RatingInfo = ((_loc6_) ? (cast "
+             "owner.var_10272.method_5042(RatingInfo.method_5209(_loc3_,_loc4_,_loc2_)) "
+             ": RatingInfo) : (cast owner.mRatingInfo.method_5042(\"e\" + "
+             "(\"\" + _loc2_) + (\"u\" + (\"\" + _loc3_))) : RatingInfo));"),
             1,
         ),
     ),
-    ("LinkUpdater", "method_1306"): (
+    ("LinkUpdater", "ReadReceiveRank"): (
         (
-            ("var _loc8_:Class_189 = cast(((_loc5_) ? "
-             "owner.var_10088.method_4935(Class_189.method_5098(_loc2_,_loc6_,_loc3_)):"
-             "owner.var_11393.method_4935(\"e\" + (\"\" + _loc3_) + "
+            ("var _loc8_:RatingInfo = cast(((_loc5_) ? "
+             "owner.var_10272.method_5042(RatingInfo.method_5209(_loc2_,_loc6_,_loc3_)):"
+             "owner.mRatingInfo.method_5042(\"e\" + (\"\" + _loc3_) + "
              "(\"u\" + (\"\" + _loc2_)))));"),
-            ("var _loc8_:Class_189 = ((_loc5_) ? (cast "
-             "owner.var_10088.method_4935(Class_189.method_5098(_loc2_,_loc6_,_loc3_)) "
-             ": Class_189) : (cast owner.var_11393.method_4935(\"e\" + "
-             "(\"\" + _loc3_) + (\"u\" + (\"\" + _loc2_))) : Class_189));"),
+            ("var _loc8_:RatingInfo = ((_loc5_) ? (cast "
+             "owner.var_10272.method_5042(RatingInfo.method_5209(_loc2_,_loc6_,_loc3_)) "
+             ": RatingInfo) : (cast owner.mRatingInfo.method_5042(\"e\" + "
+             "(\"\" + _loc3_) + (\"u\" + (\"\" + _loc2_))) : RatingInfo));"),
             1,
         ),
         (
-            ("var _loc8_:Class_189 = cast(((_loc5_) ? "
-             "(cast owner.var_10088.method_4935(Class_189.method_5098(_loc2_,_loc6_,_loc3_)) : Class_189):"
-             "owner.var_11393.method_4935(\"e\" + (\"\" + _loc3_) + "
+            ("var _loc8_:RatingInfo = cast(((_loc5_) ? "
+             "(cast owner.var_10272.method_5042(RatingInfo.method_5209(_loc2_,_loc6_,_loc3_)) : RatingInfo):"
+             "owner.mRatingInfo.method_5042(\"e\" + (\"\" + _loc3_) + "
              "(\"u\" + (\"\" + _loc2_)))));"),
-            ("var _loc8_:Class_189 = ((_loc5_) ? (cast "
-             "owner.var_10088.method_4935(Class_189.method_5098(_loc2_,_loc6_,_loc3_)) "
-             ": Class_189) : (cast owner.var_11393.method_4935(\"e\" + "
-             "(\"\" + _loc3_) + (\"u\" + (\"\" + _loc2_))) : Class_189));"),
+            ("var _loc8_:RatingInfo = ((_loc5_) ? (cast "
+             "owner.var_10272.method_5042(RatingInfo.method_5209(_loc2_,_loc6_,_loc3_)) "
+             ": RatingInfo) : (cast owner.mRatingInfo.method_5042(\"e\" + "
+             "(\"\" + _loc3_) + (\"u\" + (\"\" + _loc2_))) : RatingInfo));"),
             1,
         ),
     ),
-    ("GameStats", "method_2798"): (
+    ("GameStats", "method_2849"): (
         (
-            f"var_14337 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_14337, param1));",
-            "var_14337 += param1;",
+            f"mTotalTeamDamageTaken = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', mTotalTeamDamageTaken, param1));",
+            "mTotalTeamDamageTaken += param1;",
             1,
         ),
     ),
-    ("GameStats", "method_1021"): (
+    ("GameStats", "method_1034"): (
         (
-            f"var_7376 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_7376, param1));",
-            "var_7376 += param1;",
+            f"mTotalDamageTaken = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', mTotalDamageTaken, param1));",
+            "mTotalDamageTaken += param1;",
             1,
         ),
     ),
-    ("GameStats", "method_7271"): (
+    ("GameStats", "method_7426"): (
         (
-            f"var_10481 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_10481, param1));",
-            "var_10481 += param1;",
+            f"mTotalTeamDamageGiven = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', mTotalTeamDamageGiven, param1));",
+            "mTotalTeamDamageGiven += param1;",
             1,
         ),
     ),
-    ("GameStats", "method_974"): (
+    ("GameStats", "method_987"): (
         (
-            f"var_409 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', var_409, param1));",
-            "var_409 += param1;",
+            f"mTotalDamageGiven = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('+', mTotalDamageGiven, param1));",
+            "mTotalDamageGiven += param1;",
             1,
         ),
     ),
-    ("class_114", "method_2162"): (
+    ("DnaBuilder", "method_2201"): (
         (
-            "Std.string(Class_49.method_5298(var_8329.method_1392(_loc3_)))",
-            "Class_49.method_5298(var_8329.method_1392(_loc3_))",
+            "Std.string(Class_51.string(mUnlockManager.method_1411(_loc3_)))",
+            "Class_51.string(mUnlockManager.method_1411(_loc3_))",
             1,
         ),
     ),
-    ("class_135", "method_8373"): (
+    ("ErrorManager", "method_8554"): (
         (
-            'Std.string(Class_135.method_4976(_loc4_) + "\\n")',
-            'Class_135.method_4976(_loc4_) + "\\n"',
+            'Std.string(ErrorManager.method_5087(_loc4_) + "\\n")',
+            'ErrorManager.method_5087(_loc4_) + "\\n"',
             1,
         ),
     ),
-    ("class_29", "method_54"): (
+    ("class_27", "method_54"): (
         (
-            (f"Std.string(param1 + Class_592.method_190({AS3_HELPER}.toUInt("
-             f"{AS3_HELPER}.index(var_3813, _loc6_))))"),
-            (f"param1 + Class_592.method_190({AS3_HELPER}.toUInt("
-             f"{AS3_HELPER}.index(var_3813, _loc6_)))"),
+            (f"Std.string(param1 + Class_614.hex({AS3_HELPER}.toUInt("
+             f"{AS3_HELPER}.index(var_3879, _loc6_))))"),
+            (f"param1 + Class_614.hex({AS3_HELPER}.toUInt("
+             f"{AS3_HELPER}.index(var_3879, _loc6_)))"),
             1,
         ),
     ),
-    ("class_544", "OnInitDisplay"): (
+    ("ScreenTournament", "OnInitDisplay"): (
         (
-            "var_12580.method_4016(Std.string(Class_50.method_4979(_loc5_,false,10)))",
-            "var_12580.method_4016(Class_50.method_4979(_loc5_,false,10))",
+            "mScore.SetText(Std.string(MathUtil.FormatNumber(_loc5_,false,10)))",
+            "mScore.SetText(MathUtil.FormatNumber(_loc5_,false,10))",
             1,
         ),
     ),
-    ("class_682", "method_5712"): (
+    ("UIInformationTile", "ShowPageTools"): (
         (
-            "var_11533.method_1467(Std.string(var_6263.owner.var_5488.var_1140.var_4015))",
-            "var_11533.method_1467(var_6263.owner.var_5488.var_1140.var_4015)",
+            "var_11740.PlayAnimation(Std.string(mParentScreen.owner.var_5586.var_1161.var_4083))",
+            "var_11740.PlayAnimation(mParentScreen.owner.var_5586.var_1161.var_4083)",
             1,
         ),
     ),
-    ("class_700", "method_3260"): (
+    ("UIRank", "SetNotches"): (
         (
-            ('param2.method_1467(Std.string("Notch" + '
-             'Class_49.method_5298(Class_189.method_1542(param1))),8)'),
-            ('param2.method_1467("Notch" + '
-             'Class_49.method_5298(Class_189.method_1542(param1)),8)'),
+            ('param2.PlayAnimation(Std.string("Notch" + '
+             'Class_51.string(RatingInfo.GetNotchFromIndex(param1))),8)'),
+            ('param2.PlayAnimation("Notch" + '
+             'Class_51.string(RatingInfo.GetNotchFromIndex(param1)),8)'),
             1,
         ),
     ),
-    ("class_429", "method_8874"): (
+    ("ScreenGameListFilters", "IndexToLocation"): (
         (
-            f"param1 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('-', param1, Class_429.var_1687));",
-            "param1 -= Class_429.var_1687;",
+            f"param1 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('-', param1, ScreenGameListFilters.var_1719));",
+            "param1 -= ScreenGameListFilters.var_1719;",
             1,
         ),
     ),
-    ("class_51", "method_4694"): (
+    ("GameUtil", "method_4791"): (
         (
             f"param1 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('-', param1, 100));",
             "param1 -= 100;",
             1,
         ),
     ),
-    ("class_703", "method_6016"): (
+    ("class_734", "method_6145"): (
         (
-            f"var_1002 = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', var_1002, method_1838()));",
-            "var_1002 -= method_1838();",
+            f"mOffset = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('-', mOffset, method_1866()));",
+            "mOffset -= method_1866();",
             1,
         ),
     ),
-    ("class_626", "IsNodeMirrored2D"): (
+    ("SuperAnimData", "IsNodeMirrored2D"): (
         (
             (f"_loc2_ = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('*', _loc2_, "
              "param1.scaleX * param1.scaleY));"),
@@ -5156,7 +5159,7 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_626", "IsNodeMirrored3D"): (
+    ("SuperAnimData", "IsNodeMirrored3D"): (
         (
             (f"_loc2_ = {AS3_HELPER}.toFloat({AS3_HELPER}.numeric('*', _loc2_, "
              "param1.scaleX * param1.scaleY));"),
@@ -5164,15 +5167,15 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_15", "method_6616"): (
+    ("Announcer", "SaySpecific"): (
         (
-            (f"var_1374 = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('-', var_1374, "
+            (f"mLastAnnouncementTimeStamp = {AS3_HELPER}.toUInt({AS3_HELPER}.numeric('-', mLastAnnouncementTimeStamp, "
              f"{AS3_HELPER}.toInt(500)));"),
-            "var_1374 -= 500;",
+            "mLastAnnouncementTimeStamp -= 500;",
             1,
         ),
     ),
-    ("class_50", "method_1503"): (
+    ("MathUtil", "NumberOfBitsSet"): (
         (
             (f"param1 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('-', param1, "
              "param1 >> 1 & 0x55555555));"),
@@ -5180,27 +5183,27 @@ AUDITED_EXPRESSION_REWRITES: dict[
             1,
         ),
     ),
-    ("class_172", "method_5535"): (
+    ("class_178", "method_5654"): (
         (
-            (f"var_11420 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('-', var_11420, "
+            (f"var_11626 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('-', var_11626, "
              "_loc2_.GetSize()));"),
-            "var_11420 -= _loc2_.GetSize();",
+            "var_11626 -= _loc2_.GetSize();",
             1,
         ),
     ),
-    ("class_173", "method_5535"): (
+    ("class_179", "method_5654"): (
         (
-            (f"var_11420 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('-', var_11420, "
+            (f"var_11626 = {AS3_HELPER}.toInt({AS3_HELPER}.numeric('-', var_11626, "
              "_loc2_.GetSize()));"),
-            "var_11420 -= _loc2_.GetSize();",
+            "var_11626 -= _loc2_.GetSize();",
             1,
         ),
     ),
-    ("class_114", "method_644"): (
+    ("DnaBuilder", "method_653"): (
         (
-            (f"param1.SessionBoxesOpened = var_7372 = "
-             f"{AS3_HELPER}.toUInt(var_7372 + 1);"),
-            "param1.SessionBoxesOpened = ++var_7372;",
+            (f"param1.SessionBoxesOpened = var_7501 = "
+             f"{AS3_HELPER}.toUInt(var_7501 + 1);"),
+            "param1.SessionBoxesOpened = ++var_7501;",
             1,
         ),
     ),
@@ -5244,136 +5247,136 @@ def restore_audited_expression_semantics(span: str, *, late_only: bool = False) 
         method_key = (lookup_class, match.group(1))
         rewrites = AUDITED_EXPRESSION_REWRITES.get(method_key, ())
         late_methods = {
-            ("class_454", "method_4451"),
-            ("class_454", "method_4503"),
-            ("class_454", "method_5497"),
-            ("class_454", "method_6018"),
-            ("class_434", "method_6746"),
-            ("class_434", "method_3453"),
-            ("class_666", "method_1576"),
-            ("class_554", "OnInitDisplay"),
-            ("class_625", "OnRefreshScreen"),
-            ("GameCore", "method_8678"),
-            ("class_194", "method_4689"),
-            ("class_370", "method_6732"),
-            ("class_21", "method_4533"),
-            ("class_375", "method_4093"),
-            ("ScreenManager", "method_2726"),
-            ("class_377", "method_3476"),
-            ("class_278", "method_3682"),
-            ("class_139", "method_2160"),
-            ("class_139", "method_7294"),
-            ("class_171", "method_5535"),
-            ("class_171", "method_2704"),
-            ("class_457", "method_7324"),
-            ("ControllerMappingType", "method_4012"),
-            ("class_417", "method_4234"),
-            ("class_417", "method_7408"),
-            ("class_577", "method_8895"),
-            ("GameCore", "method_3044"),
-            ("GameCore", "method_1170"),
-            ("GameCore", "method_1454"),
-            ("class_609", "method_5303"),
-            ("class_614", "method_5303"),
-            ("class_555", "method_8665"),
-            ("MovingPlatform", "method_814"),
-            ("class_394", "Tick"),
-            ("class_406", "method_5061"),
-            ("class_406", "method_7032"),
-            ("class_406", "method_8544"),
-            ("class_451", "method_5877"),
-            ("class_507", "method_1319"),
-            ("class_507", "method_5984"),
-            ("class_329", "method_4765"),
-            ("class_706", "method_8028"),
-            ("class_329", "method_2746"),
-            ("class_329", "method_2238"),
-            ("class_527", "method_2827"),
-            ("class_690", "method_2565"),
-            ("class_690", "method_3882"),
-            ("class_664", "method_7868"),
-            ("class_199", "method_7694"),
-            ("class_460", "method_2827"),
-            ("class_329", "method_5372"),
-            ("class_533", "method_6366"),
-            ("class_60", "method_3580"),
-            ("class_700", "method_1703"),
-            ("class_390", "UpdateHighlighter"),
-            ("class_385", "method_6386"),
-            ("class_674", "method_5114"),
-            ("class_480", "method_7328"),
-            ("class_515", "method_5683"),
+            ("class_476", "method_4544"),
+            ("class_476", "method_4599"),
+            ("class_476", "method_5616"),
+            ("class_476", "method_6147"),
+            ("class_456", "method_6889"),
+            ("class_456", "method_3522"),
+            ("UICharacterSlot", "method_1600"),
+            ("ScreenUserAccount", "OnInitDisplay"),
+            ("SubScreenSummary", "OnRefreshScreen"),
+            ("GameCore", "method_8859"),
+            ("class_200", "method_4786"),
+            ("ScreenArcadeEndMatch", "FormatTime"),
+            ("class_19", "method_4629"),
+            ("class_387", "OnUpdateHotkeys"),
+            ("ScreenManager", "RefreshLobbyList"),
+            ("class_389", "method_3546"),
+            ("MomentManager", "method_3757"),
+            ("FlashUtil", "method_2199"),
+            ("FlashUtil", "method_7449"),
+            ("class_177", "method_5654"),
+            ("class_177", "method_2755"),
+            ("ScreenWatchGame", "method_7484"),
+            ("ControllerMappingType", "method_4093"),
+            ("ScreenEloChange", "TickStateChangeNotch"),
+            ("ScreenEloChange", "PlayNextNotchDownAnimation"),
+            ("SpectateListManager", "IncrementIndex"),
+            ("GameCore", "method_3100"),
+            ("GameCore", "GetScreenTopDuringGameplay"),
+            ("GameCore", "GetScreenLeftDuringGameplay"),
+            ("class_638", "method_5419"),
+            ("class_643", "method_5419"),
+            ("class_577", "method_8846"),
+            ("MovingPlatform", "method_824"),
+            ("class_406", "Tick"),
+            ("ScreenChatBox", "AddChatToHistory"),
+            ("ScreenChatBox", "GetTypingText"),
+            ("ScreenChatBox", "method_8724"),
+            ("class_473", "method_6005"),
+            ("ScreenPopUpTileLarge", "SkinHeroTextFields"),
+            ("ScreenPopUpTileLarge", "SkinWeaponIcons"),
+            ("class_335", "UpdateName"),
+            ("class_737", "method_8201"),
+            ("class_335", "method_2797"),
+            ("class_335", "method_2279"),
+            ("ScreenServerNotification", "OnInitDisplayWithParams"),
+            ("class_721", "method_2613"),
+            ("class_721", "method_3959"),
+            ("UICharacterPreview", "method_8041"),
+            ("HubScreenClan", "UpdateClanNameHeader"),
+            ("class_482", "OnInitDisplayWithParams"),
+            ("class_335", "SkinWeaponPreviews"),
+            ("ScreenSocialHub", "method_6503"),
+            ("class_62", "method_3654"),
+            ("UIRank", "method_1729"),
+            ("class_402", "UpdateHighlighter"),
+            ("class_397", "UpdateCursor"),
+            ("class_704", "method_5226"),
+            ("class_502", "method_7488"),
+            ("ScreenRefundPrompt", "UpdateRefundInformation"),
             ("SubScreenEventTimedEvent", "RefreshColorProgress"),
-            ("class_329", "method_4067"),
-            ("class_524", "method_8312"),
-            ("class_700", "method_5033"),
-            ("class_403", "method_2003"),
+            ("class_335", "method_4149"),
+            ("ScreenRewards", "method_8492"),
+            ("UIRank", "SetEloRatingForCharacterSelect"),
+            ("class_415", "method_2040"),
             ("SubScreenEventTimedEvent", "OnRefreshScreen"),
-            ("ScreenBase", "method_1053"),
-            ("PaperDoll", "method_1467"),
-            ("class_479", "method_968"),
-            ("class_663", "method_6445"),
-            ("class_618", "method_2311"),
-            ("class_434", "HandleInput"),
-            ("class_479", "method_5588"),
-            ("class_622", "PageRight"),
-            ("class_622", "PageLeft"),
-            ("class_511", "method_4279"),
-            ("class_533", "method_4819"),
-            ("class_393", "method_421"),
-            ("class_434", "method_1382"),
-            ("class_386", "method_6139"),
-            ("class_25", "method_8445"),
-            ("class_598", "method_6775"),
-            ("class_320", "method_4885"),
-            ("class_680", "method_1055"),
-            ("class_579", "method_4088"),
-            ("class_579", "method_4736"),
-            ("class_582", "method_8238"),
-            ("class_664", "method_7191"),
-            ("class_718", "method_7966"),
-            ("class_416", "method_2827"),
-            ("class_458", "method_8115"),
-            ("class_532", "method_8120"),
-            ("class_557", "method_1588"),
-            ("class_697", "method_4875"),
-            ("class_714", "method_7662"),
-            ("class_714", "method_8993"),
-            ("UiClip", "method_1467"),
-            ("UiClip", "method_3716"),
-            ("UiClip", "method_6266"),
-            ("UiClip", "method_6891"),
-            ("LinkUpdater", "method_643"),
-            ("LinkUpdater", "method_1306"),
-            ("GameStats", "method_2798"),
-            ("GameStats", "method_1021"),
-            ("GameStats", "method_7271"),
-            ("GameStats", "method_974"),
-            ("class_114", "method_2162"),
-            ("class_135", "method_8373"),
-            ("class_29", "method_54"),
-            ("class_544", "OnInitDisplay"),
-            ("class_682", "method_5712"),
-            ("class_700", "method_3260"),
-            ("class_429", "method_8874"),
-            ("class_51", "method_4694"),
-            ("class_703", "method_6016"),
-            ("class_626", "IsNodeMirrored2D"),
-            ("class_626", "IsNodeMirrored3D"),
-            ("class_15", "method_6616"),
-            ("class_50", "method_1503"),
-            ("class_172", "method_5535"),
-            ("class_173", "method_5535"),
-            ("class_114", "method_644"),
-            ("class_624", "method_9064"),
-            ("class_663", "method_6272"),
-            ("class_689", "method_2847"),
-            ("class_689", "method_7916"),
-            ("class_703", "method_1354"),
-            ("class_74", "method_5356"),
-            ("ItemSpawn", "method_3131"),
+            ("ScreenBase", "method_1067"),
+            ("PaperDoll", "PlayAnimation"),
+            ("class_501", "FormatThirdPartyLogo"),
+            ("UICharacterMenu", "ResizeMenuCategories"),
+            ("SubScreenInventory", "DisplayTauntPaperdollIcons"),
+            ("class_456", "HandleInput"),
+            ("class_501", "ShouldHandleInput"),
+            ("SubScreenReplays", "PageRight"),
+            ("SubScreenReplays", "PageLeft"),
+            ("ScreenPowerEditor", "method_4369"),
+            ("ScreenSocialHub", "method_4921"),
+            ("class_405", "method_427"),
+            ("class_456", "method_1400"),
+            ("class_398", "method_6272"),
+            ("class_23", "method_8626"),
+            ("class_627", "method_6918"),
+            ("ReplayData", "method_4989"),
+            ("class_710", "method_1069"),
+            ("class_601", "method_4170"),
+            ("class_601", "method_4834"),
+            ("Stage3DManager", "makeFakeUpdateRect"),
+            ("UICharacterPreview", "method_7343"),
+            ("class_749", "method_8139"),
+            ("ScreenDialog", "OnInitDisplayWithParams"),
+            ("ScreenKeybind", "DisplayMiniPrompt"),
+            ("class_554", "ResetData"),
+            ("ScreenWaitingQueue", "DisplayServerMessage"),
+            ("UIOptionList", "ChangeOptionsNameTo"),
+            ("UITextField", "SetTextAndColor"),
+            ("UITextField", "method_9179"),
+            ("UiClip", "PlayAnimation"),
+            ("UiClip", "UpdateSimpleCache"),
+            ("UiClip", "TickAnimMode"),
+            ("UiClip", "TickHealthMode"),
+            ("LinkUpdater", "method_652"),
+            ("LinkUpdater", "ReadReceiveRank"),
+            ("GameStats", "method_2849"),
+            ("GameStats", "method_1034"),
+            ("GameStats", "method_7426"),
+            ("GameStats", "method_987"),
+            ("DnaBuilder", "method_2201"),
+            ("ErrorManager", "method_8554"),
+            ("class_27", "method_54"),
+            ("ScreenTournament", "OnInitDisplay"),
+            ("UIInformationTile", "ShowPageTools"),
+            ("UIRank", "SetNotches"),
+            ("ScreenGameListFilters", "IndexToLocation"),
+            ("GameUtil", "method_4791"),
+            ("class_734", "method_6145"),
+            ("SuperAnimData", "IsNodeMirrored2D"),
+            ("SuperAnimData", "IsNodeMirrored3D"),
+            ("Announcer", "SaySpecific"),
+            ("MathUtil", "NumberOfBitsSet"),
+            ("class_178", "method_5654"),
+            ("class_179", "method_5654"),
+            ("DnaBuilder", "method_653"),
+            ("SubScreenStorePrompt", "method_9252"),
+            ("UICharacterMenu", "method_6407"),
+            ("UIMenuBar", "SkinIconByBitmapData"),
+            ("UIMenuBar", "method_8089"),
+            ("class_734", "method_1372"),
+            ("CollisionObject", "method_5473"),
+            ("ItemSpawn", "method_3189"),
             ("SubScreenEventTimedEvent", "GetEventDailyMissionAtIndex"),
-            ("StoreType", "method_2100"),
+            ("StoreType", "method_2138"),
         }
         if late_only and method_key not in late_methods:
             rewrites = ()
@@ -5423,37 +5426,37 @@ def restore_audited_static_string_literals(span: str) -> str:
 
 
 AUDITED_REMOVE_CHILDREN_RECEIVERS: dict[tuple[str, str], tuple[str, ...]] = {
-    ("class_680", "new"): ("mContainer",),
-    ("class_680", "method_5324"): ("mContainer",),
-    ("class_669", "method_2444"): ("mContainer",),
-    ("class_664", "Shutdown"): ('class_51.method_3081(var_2089.clip,"am_Holder")',),
-    ("class_597", "method_5342"): ("mIconHolder.clip",),
-    ("class_556", "method_4399"): ("var_8042",),
-    ("class_556", "Clear"): ("var_8042",),
-    ("class_526", "method_2555"): ("var_12893",),
-    ("class_329", "Clear"): ("var_4349.clip", "var_954.clip", "var_14255.clip"),
-    ("PaperDoll", "method_7511"): ("var_219",),
-    ("class_669", "new"): ("mContainer",),
-    ("class_680", "method_8905"): ("mContainer",),
-    ("class_660", "method_3789"): ("var_12966",),
-    ("class_597", "method_3789"): ("mIconHolder.clip",),
-    ("class_329", "method_366"): ("var_14255.clip",),
-    ("class_665", "method_817"): ("port.runtime.As3.index(var_2542, _loc25_).clip",
-                                  "port.runtime.As3.index(var_820, _loc25_).clip"),
+    ("class_710", "new"): ("mContainer",),
+    ("class_710", "method_5440"): ("mContainer",),
+    ("class_699", "method_2491"): ("mContainer",),
+    ("UICharacterPreview", "Shutdown"): ('GameUtil.GetMovieClip(mNameplate.clip,"am_Holder")',),
+    ("class_626", "method_5458"): ("mIconHolder.clip",),
+    ("class_578", "method_4491"): ("mImageHolder",),
+    ("class_578", "Clear"): ("mImageHolder",),
+    ("ScreenSelectCharacter", "method_2602"): ("var_13130",),
+    ("class_335", "Clear"): ("mAvatar.clip", "var_976.clip", "var_14516.clip"),
+    ("PaperDoll", "method_7675"): ("mHolder",),
+    ("class_699", "new"): ("mContainer",),
+    ("class_710", "method_9090"): ("mContainer",),
+    ("class_689", "Refresh"): ("var_13206",),
+    ("class_626", "Refresh"): ("mIconHolder.clip",),
+    ("class_335", "method_371"): ("var_14516.clip",),
+    ("UICharacterRoster", "UpdateRosterIcons"): ("port.runtime.As3.index(mPortraits, _loc25_).clip",
+                                  "port.runtime.As3.index(var_840, _loc25_).clip"),
 }
 
 AUDITED_DISPLAY_OBJECT_CALL_ARGUMENTS: dict[tuple[str, str], tuple[str, ...]] = {
-    ("class_511", "method_5767"): (
-        "var_2114.clip",
-        "var_657.clip",
-        "var_12383.clip",
-        "var_6805.clip",
+    ("ScreenPowerEditor", "method_5894"): (
+        "mEditCastTimePanel.clip",
+        "mHurtboxPanel.clip",
+        "mInspectPanel.clip",
+        "mAdditionalFieldsPanel.clip",
     ),
 }
 
 AUDITED_DISPLAY_OBJECT_ASSIGNMENTS = {
-    ("class_511", "method_1148"),
-    ("class_511", "method_5767"),
+    ("ScreenPowerEditor", "method_1162"),
+    ("ScreenPowerEditor", "method_5894"),
 }
 
 
@@ -5541,8 +5544,8 @@ def restore_audited_display_object_boundaries(span: str) -> str:
             )
         for receiver in AUDITED_DISPLAY_OBJECT_CALL_ARGUMENTS.get(method_key, ()):
             body = body.replace(
-                f"method_8418({receiver},_loc1_)",
-                f"method_8418((cast {receiver} : flash.display.DisplayObject),_loc1_)",
+                f"method_8599({receiver},_loc1_)",
+                f"method_8599((cast {receiver} : flash.display.DisplayObject),_loc1_)",
             )
         out.append(span[i:body_open + 1])
         out.append(body)
@@ -5599,338 +5602,338 @@ def restore_audited_math_floor_number_initializers(span: str) -> str:
 
 
 AUDITED_TYPED_ARRAY_READS: dict[tuple[str, str], dict[tuple[str, str], str]] = {
-    ("class_317", "method_4029"): {
-        ("_loc2_.mCache", "_loc3_"): "class_84",
+    ("RenderCache", "method_4111"): {
+        ("_loc2_.mCache", "_loc3_"): "ConcreteTex",
     },
-    ("LinkUpdater", "method_1881"): {
-        ("var_6983", "_loc2_"): "class_365",
+    ("LinkUpdater", "RollBackPacketQueue"): {
+        ("mPacketQueue", "_loc2_"): "SavedPacket",
     },
-    ("LinkUpdater", "method_2780"): {
-        ("var_6983", "0"): "class_365",
+    ("LinkUpdater", "TickPacketQueue"): {
+        ("mPacketQueue", "0"): "SavedPacket",
     },
-    ("LinkUpdater", "method_2869"): {
-        ("var_6983", "_loc4_"): "class_365",
+    ("LinkUpdater", "ClearPacketQueue"): {
+        ("mPacketQueue", "_loc4_"): "SavedPacket",
     },
-    ("LinkUpdater", "method_7072"): {
-        ("var_6983", "_loc4_"): "class_365",
+    ("LinkUpdater", "QueuePacket"): {
+        ("mPacketQueue", "_loc4_"): "SavedPacket",
     },
-    ("HeroType", "method_2069"): {
-        ("HeroType.var_1273", "param1"): "HeroType",
-        ("CostumeType.var_12721", "param2"): "CostumeType",
+    ("HeroType", "method_2106"): {
+        ("HeroType.gHeroTypesByID", "param1"): "HeroType",
+        ("CostumeType.gCostumeById", "param2"): "CostumeType",
     },
-    ("HeroType", "method_7706"): {
-        ("HeroType.var_1273", "param1"): "HeroType",
-        ("CostumeType.var_12721", "param2"): "CostumeType",
+    ("HeroType", "method_7876"): {
+        ("HeroType.gHeroTypesByID", "param1"): "HeroType",
+        ("CostumeType.gCostumeById", "param2"): "CostumeType",
     },
-    ("CostumeType", "method_8621"): {
-        ("CostumeType.var_12721", "param1"): "CostumeType",
-        ("CostumeType.var_12721", "param2"): "CostumeType",
+    ("CostumeType", "method_8802"): {
+        ("CostumeType.gCostumeById", "param1"): "CostumeType",
+        ("CostumeType.gCostumeById", "param2"): "CostumeType",
     },
-    ("ScreenMatchPreviewRanked1v1", "method_2827"): {
-        ("LevelType.var_3683", "param1.var_11528"): "LevelType",
+    ("ScreenMatchPreviewRanked1v1", "OnInitDisplayWithParams"): {
+        ("LevelType.gLevelById", "param1.levelTypeID"): "LevelType",
     },
-    ("ScreenMatchPreviewRanked2v2", "method_2827"): {
-        ("LevelType.var_3683", "param1.var_11528"): "LevelType",
+    ("ScreenMatchPreviewRanked2v2", "OnInitDisplayWithParams"): {
+        ("LevelType.gLevelById", "param1.levelTypeID"): "LevelType",
     },
-    ("class_682", "method_210"): {
-        ("var_8042.clip.currentLabels", "param1"): "FrameLabel",
+    ("UIInformationTile", "GetFrameLabelAt"): {
+        ("mImageHolder.clip.currentLabels", "param1"): "FrameLabel",
     },
-    ("class_356", "method_4434"): {
-        ("HeroType.var_1273", "param1"): "HeroType",
+    ("RuneType", "method_4527"): {
+        ("HeroType.gHeroTypesByID", "param1"): "HeroType",
     },
-    ("class_356", "method_3826"): {
-        ("HeroType.var_1273", "param2"): "HeroType",
+    ("RuneType", "method_3903"): {
+        ("HeroType.gHeroTypesByID", "param2"): "HeroType",
     },
-    ("class_451", "method_5877"): {
-        ("HeroType.var_1273", "var_484.var_12172"): "HeroType",
+    ("class_473", "method_6005"): {
+        ("HeroType.gHeroTypesByID", "var_494.var_12393"): "HeroType",
     },
-    ("class_507", "method_4848"): {
-        ("HeroType.var_1273", "var_13881.var_12172"): "HeroType",
+    ("ScreenPopUpTileLarge", "SkinHeroStats"): {
+        ("HeroType.gHeroTypesByID", "mHeroType.var_12393"): "HeroType",
     },
-    ("class_120", "method_389"): {
-        ("class_120.var_14403", "param1"): "class_120",
+    ("class_127", "method_395"): {
+        ("class_127.var_14667", "param1"): "class_127",
     },
-    ("class_16", "method_5269"): {
-        ("class_16.var_3275", "param2"): "class_16",
+    ("AvatarType", "BuildAvatarIcon"): {
+        ("AvatarType.gAvatarTypesByID", "param2"): "AvatarType",
     },
-    ("class_624", "method_3204"): {
-        ("class_16.var_3275", "_loc2_.var_9656"): "class_16",
+    ("SubScreenStorePrompt", "method_3265"): {
+        ("AvatarType.gAvatarTypesByID", "_loc2_.mAvatarID"): "AvatarType",
     },
-    ("class_123", "method_4398"): {
-        ("var_6578", "_loc2_"): "RollbackEvent",
+    ("Entity", "RollbackPostProcess"): {
+        ("mRollbackEvents", "_loc2_"): "RollbackEvent",
     },
-    ("class_622", "method_1724"): {
-        ("var_3676", "var_4505"): "class_138",
+    ("SubScreenReplays", "method_1751"): {
+        ("mFileList", "var_4582"): "FileShell",
     },
-    ("class_635", "method_2"): {
-        ("var_14954", "_loc3_"): "class_636",
+    ("class_664", "method_2"): {
+        ("var_15232", "_loc3_"): "class_665",
     },
-    ("class_719", "method_1125"): {
-        ("class_629.var_6772", "param1"): "class_629",
+    ("UnlockManager", "method_1139"): {
+        ("TauntType.gTauntTypesByID", "param1"): "TauntType",
     },
-    ("class_719", "method_1526"): {
-        ("class_650.var_7660", "param1"): "class_650",
+    ("UnlockManager", "method_1549"): {
+        ("TrailEffectType.gTrailEffectTypesByID", "param1"): "TrailEffectType",
     },
-    ("class_719", "method_3911"): {
-        ("class_297.var_11158", "param1"): "class_297",
+    ("UnlockManager", "method_3988"): {
+        ("PlayerThemeType.gPlayerThemesByID", "param1"): "PlayerThemeType",
     },
-    ("class_719", "method_7374"): {
-        ("class_574.var_14155", "param1"): "class_574",
+    ("UnlockManager", "method_7535"): {
+        ("SpawnBotType.gSpawnBotsByID", "param1"): "SpawnBotType",
     },
-    ("class_719", "method_7941"): {
-        ("class_574.var_14155", "param1.var_7685"): "class_574",
+    ("UnlockManager", "method_8114"): {
+        ("SpawnBotType.gSpawnBotsByID", "param1.mSpawnBotID"): "SpawnBotType",
     },
-    ("class_574", "method_858"): {
-        ("class_574.var_14155", "_loc4_"): "class_574",
+    ("SpawnBotType", "GetIconsFromList"): {
+        ("SpawnBotType.gSpawnBotsByID", "_loc4_"): "SpawnBotType",
     },
-    ("class_719", "method_9002"): {
-        ("class_629.var_6772", "param1"): "class_629",
+    ("UnlockManager", "method_9188"): {
+        ("TauntType.gTauntTypesByID", "param1"): "TauntType",
     },
-    ("class_554", "method_29"): {
-        ("var_4328", "param1"): "ScreenBase",
+    ("ScreenUserAccount", "ForceSubScreenToDisplay"): {
+        ("mSubScreenLookUp", "param1"): "ScreenBase",
     },
-    ("class_393", "HandleInput"): {
-        ("var_7705", "var_3094"): "ScreenBase",
+    ("class_405", "HandleInput"): {
+        ("mChildScreens", "mCurrChild"): "ScreenBase",
     },
-    ("ControllerMappingType", "method_6672"): {
+    ("ControllerMappingType", "DuplicateInputs"): {
         ("_loc8_", "_loc12_"): "String",
     },
-    ("ControllerMappingType", "method_8682"): {
+    ("ControllerMappingType", "CheckForChanges"): {
         ("_loc8_", "_loc15_"): "String",
         ("_loc9_", "_loc15_"): "String",
     },
-    ("class_112", "method_3249"): {
-        ("class_112.var_5048", "_loc5_"): "class_223",
+    ("DeviceManager", "GetInputIndexFromEvent"): {
+        ("DeviceManager.mInputDevices", "_loc5_"): "InputDevice",
     },
-    ("class_411", "method_5720"): {
-        ("var_13829", "var_7405"): "class_668",
+    ("ScreenControllerKeybinds", "OnCommandMenuOption"): {
+        ("var_14077", "mMenuPosition"): "class_697",
     },
-    ("StoreType", "method_5060"): {
-        ("var_15347", "0"): "class_588",
-        ("var_15347", "1"): "class_588",
+    ("StoreType", "method_5171"): {
+        ("var_15633", "0"): "class_610",
+        ("var_15633", "1"): "class_610",
     },
-    ("StoreType", "method_662"): {
-        ("var_15347", "0"): "class_588",
-        ("var_15347", "1"): "class_588",
+    ("StoreType", "method_671"): {
+        ("var_15633", "0"): "class_610",
+        ("var_15633", "1"): "class_610",
     },
-    ("class_112", "method_3435"): {
-        ("class_112.var_5048", "_loc6_"): "class_223",
+    ("DeviceManager", "CreateNewController"): {
+        ("DeviceManager.mInputDevices", "_loc6_"): "InputDevice",
     },
-    ("class_112", "method_6107"): {
-        ("class_112.var_5048", "_loc7_"): "class_223",
+    ("DeviceManager", "method_6239"): {
+        ("DeviceManager.mInputDevices", "_loc7_"): "InputDevice",
     },
-    ("class_112", "method_3287"): {
-        ("class_112.var_3036", "_loc6_"): "class_223",
+    ("DeviceManager", "ForceActivateUnassignedDevice"): {
+        ("DeviceManager.mUnassignedDevices", "_loc6_"): "InputDevice",
     },
-    ("class_112", "method_2430"): {
-        ("class_112.var_5048", "param1"): "class_223",
-        ("class_112.var_5048", "param2"): "class_223",
+    ("DeviceManager", "method_2477"): {
+        ("DeviceManager.mInputDevices", "param1"): "InputDevice",
+        ("DeviceManager.mInputDevices", "param2"): "InputDevice",
     },
-    ("class_112", "method_1883"): {
-        ("class_112.var_5048", "_loc4_"): "class_223",
+    ("DeviceManager", "UnassignDevice"): {
+        ("DeviceManager.mInputDevices", "_loc4_"): "InputDevice",
     },
-    ("class_112", "method_8647"): {
-        ("class_112.var_5048", "_loc2_"): "class_223",
+    ("DeviceManager", "method_8828"): {
+        ("DeviceManager.mInputDevices", "_loc2_"): "InputDevice",
     },
-    ("class_112", "method_3868"): {
-        ("class_112.var_5048", "_loc2_"): "class_223",
+    ("DeviceManager", "method_3945"): {
+        ("DeviceManager.mInputDevices", "_loc2_"): "InputDevice",
     },
-    ("class_112", "method_5780"): {
-        ("class_112.var_5048", "_loc4_"): "class_223",
+    ("DeviceManager", "GetInputDeviceByID"): {
+        ("DeviceManager.mInputDevices", "_loc4_"): "InputDevice",
     },
-    ("class_112", "method_5916"): {
-        ("class_112.var_5048", "_loc5_"): "class_223",
+    ("DeviceManager", "RemoveController"): {
+        ("DeviceManager.mInputDevices", "_loc5_"): "InputDevice",
     },
-    ("class_112", "method_2454"): {
-        ("class_112.var_5048", "_loc5_"): "class_223",
+    ("DeviceManager", "method_2500"): {
+        ("DeviceManager.mInputDevices", "_loc5_"): "InputDevice",
     },
-    ("class_112", "method_3935"): {
-        ("class_112.var_15307", "0"): "class_314",
+    ("DeviceManager", "method_4012"): {
+        ("DeviceManager.mRawKeyboardInputs", "0"): "RawKeyboardInput",
     },
-    ("class_112", "method_5667"): {
-        ("class_112.var_9206", "0"): "class_87",
+    ("DeviceManager", "method_5790"): {
+        ("DeviceManager.mControllerInputs", "0"): "ControllerInput",
     },
-    ("class_123", "method_2937"): {
-        ("class_116.var_14634", "var_3997"): "class_116",
+    ("Entity", "method_2991"): {
+        ("DodgeType.gDodgeTypesByID", "mDodgeTypeID"): "DodgeType",
     },
-    ("class_123", "method_3463"): {
-        ("class_116.var_14634", "var_3997"): "class_116",
+    ("Entity", "IsFullSpeedDodge"): {
+        ("DodgeType.gDodgeTypesByID", "mDodgeTypeID"): "DodgeType",
     },
-    ("class_123", "method_8497"): {
-        ("class_116.var_14634", "var_3997"): "class_116",
+    ("Entity", "method_8677"): {
+        ("DodgeType.gDodgeTypesByID", "mDodgeTypeID"): "DodgeType",
     },
-    ("class_423", "method_8113"): {
-        ("var_14542", "param2"): "class_427",
+    ("class_447", "method_8288"): {
+        ("var_14808", "param2"): "class_449",
     },
-    ("class_441", "method_8113"): {
-        ("var_14542", "param2"): "class_443",
+    ("class_463", "method_8288"): {
+        ("var_14808", "param2"): "class_465",
     },
-    ("class_230", "method_5452"): {
-        ("var_5449", "param2"): "class_229",
+    ("KeybindManager", "method_5569"): {
+        ("mContextArray", "param2"): "KeybindContext",
     },
-    ("class_230", "method_6698"): {
-        ("var_5449", "param1"): "class_229",
+    ("KeybindManager", "IsUsingDefaults"): {
+        ("mContextArray", "param1"): "KeybindContext",
     },
-    ("class_230", "method_6967"): {
-        ("var_5449", "param2"): "class_229",
+    ("KeybindManager", "method_7116"): {
+        ("mContextArray", "param2"): "KeybindContext",
     },
-    ("class_230", "method_9020"): {
-        ("var_5449", "_loc3_"): "class_229",
+    ("KeybindManager", "method_9208"): {
+        ("mContextArray", "_loc3_"): "KeybindContext",
     },
-    ("ScreenBase", "method_4900"): {
-        ("var_7705", "param1"): "ScreenBase",
+    ("ScreenBase", "IsIllegalChild"): {
+        ("mChildScreens", "param1"): "ScreenBase",
     },
-    ("ScreenBase", "method_2920"): {
-        ("var_7705", "param1"): "ScreenBase",
+    ("ScreenBase", "IsChildOpen"): {
+        ("mChildScreens", "param1"): "ScreenBase",
     },
-    ("ScreenBase", "method_6363"): {
-        ("var_7705", "param1"): "ScreenBase",
+    ("ScreenBase", "IsActiveChild"): {
+        ("mChildScreens", "param1"): "ScreenBase",
     },
-    ("class_301", "method_1549"): {
-        ("class_301.var_11302", "param1"): "class_301",
+    ("PlaylistType", "method_1572"): {
+        ("PlaylistType.gPlaylistTypesByID", "param1"): "PlaylistType",
     },
-    ("class_321", "method_237"): {
-        ("class_301.var_11302", "param2"): "class_301",
+    ("ReplayWrite", "WriteReplayStartGame"): {
+        ("PlaylistType.gPlaylistTypesByID", "param2"): "PlaylistType",
     },
-    ("class_525", "method_3948"): {
-        ("class_76.var_12696", "_loc2_"): "class_76",
+    ("ScreenScoreboard", "method_4026"): {
+        ("ColorSchemeType.gColorSchemeById", "_loc2_"): "ColorSchemeType",
     },
-    ("class_448", "method_1828"): {
-        ("var_13244", "param1.var_11355"): "UiClip",
+    ("ScreenHUD", "method_1856"): {
+        ("mPlateDict", "param1.mEntID"): "UiClip",
     },
-    ("class_58", "RemoveUser"): {
-        ("var_5950", "param1"): "class_570",
+    ("ChatChannel", "RemoveUser"): {
+        ("mCharList", "param1"): "SocialPerson",
     },
-    ("class_666", "method_8212"): {
-        ("HeroType.var_1273", "_loc2_.var_13881.var_12172"): "HeroType",
+    ("UICharacterSlot", "UpdateVerticalIconRune"): {
+        ("HeroType.gHeroTypesByID", "_loc2_.mHeroType.var_12393"): "HeroType",
     },
-    ("class_666", "method_7820"): {
-        ("HeroType.var_1273", "_loc3_.var_12172"): "HeroType",
+    ("UICharacterSlot", "UpdatePickerMenuWithRunes"): {
+        ("HeroType.gHeroTypesByID", "_loc3_.var_12393"): "HeroType",
     },
-    ("class_667", "method_1576"): {
-        ("class_120.var_14403", "param1"): "class_120",
+    ("UICharacterSlotScoreboard", "method_1600"): {
+        ("class_127.var_14667", "param1"): "class_127",
     },
-    ("class_664", "method_1258"): {
-        ("HeroType.var_1273", "param1.var_12172"): "HeroType",
+    ("UICharacterPreview", "method_1274"): {
+        ("HeroType.gHeroTypesByID", "param1.var_12393"): "HeroType",
     },
-    ("class_719", "method_7366"): {
-        ("class_302.var_2300", "_loc1_"): "class_302",
+    ("UnlockManager", "method_7527"): {
+        ("class_308.var_2342", "_loc1_"): "class_308",
     },
-    ("class_624", "method_9064"): {
-        ("param1.var_15347", "0"): "class_588",
-        ("param1.var_15347", "1"): "class_588",
+    ("SubScreenStorePrompt", "method_9252"): {
+        ("param1.var_15633", "0"): "class_610",
+        ("param1.var_15633", "1"): "class_610",
     },
-    ("class_199", "method_5175"): {
-        ("class_64.var_1636", "0"): "String",
-        ("class_64.var_1636", "1"): "String",
-        ("class_64.var_1636", "2"): "String",
-        ("class_64.var_1636", "3"): "String",
-        ("class_64.var_1636", "4"): "String",
+    ("HubScreenClan", "UpdateDropDownSocialOptions"): {
+        ("ClanData.OPTION_NAMES", "0"): "String",
+        ("ClanData.OPTION_NAMES", "1"): "String",
+        ("ClanData.OPTION_NAMES", "2"): "String",
+        ("ClanData.OPTION_NAMES", "3"): "String",
+        ("ClanData.OPTION_NAMES", "4"): "String",
     },
-    ("class_609", "method_5175"): {
-        ("class_64.var_1636", "0"): "String",
-        ("class_64.var_1636", "1"): "String",
-        ("class_64.var_1636", "2"): "String",
-        ("class_64.var_1636", "3"): "String",
-        ("class_64.var_1636", "4"): "String",
+    ("class_638", "UpdateDropDownSocialOptions"): {
+        ("ClanData.OPTION_NAMES", "0"): "String",
+        ("ClanData.OPTION_NAMES", "1"): "String",
+        ("ClanData.OPTION_NAMES", "2"): "String",
+        ("ClanData.OPTION_NAMES", "3"): "String",
+        ("ClanData.OPTION_NAMES", "4"): "String",
     },
-    ("class_118", "method_858"): {
-        ("class_118.var_13975", "_loc4_"): "class_118",
+    ("class_125", "GetIconsFromList"): {
+        ("class_125.var_14227", "_loc4_"): "class_125",
     },
-    ("class_123", "method_9070"): {
-        ("var_6578", "_loc5_"): "RollbackEvent",
+    ("Entity", "method_9258"): {
+        ("mRollbackEvents", "_loc5_"): "RollbackEvent",
     },
-    ("class_123", "method_7315"): {
-        ("var_12027", "_loc4_"): "GfxType",
+    ("Entity", "method_7474"): {
+        ("mHeadGfxList", "_loc4_"): "GfxType",
     },
-    ("class_123", "method_8551"): {
-        ("HeroType.var_1273", "param1"): "HeroType",
+    ("Entity", "method_8732"): {
+        ("HeroType.gHeroTypesByID", "param1"): "HeroType",
     },
-    ("class_123", "method_5880"): {
-        ("var_6578", "_loc4_"): "RollbackEvent",
+    ("Entity", "DestroyEntity"): {
+        ("mRollbackEvents", "_loc4_"): "RollbackEvent",
     },
-    ("class_123", "method_8710"): {
-        ("HeroType.var_1273", "_loc5_.var_11835 & 0xFFFF"): "HeroType",
+    ("Entity", "method_8892"): {
+        ("HeroType.gHeroTypesByID", "_loc5_.var_12052 & 0xFFFF"): "HeroType",
     },
-    ("class_123", "method_5879"): {
-        ("CostumeType.var_12721", "_loc5_.var_14823"): "CostumeType",
+    ("Entity", "LoadHeroDataAtIdx"): {
+        ("CostumeType.gCostumeById", "_loc5_.mCostumeID"): "CostumeType",
     },
-    ("class_123", "method_4649"): {
-        ("HeroType.var_1273", "_loc5_.var_11835 & 0xFFFF"): "HeroType",
-        ("class_725.var_4514", "class_725.method_6605(_loc5_.var_15258,true)"): "class_725",
-        ("class_725.var_4514", "class_725.method_6605(_loc5_.var_15258,false)"): "class_725",
-        ("CostumeType.var_12721", "_loc5_.var_14823"): "CostumeType",
+    ("Entity", "method_4745"): {
+        ("HeroType.gHeroTypesByID", "_loc5_.var_12052 & 0xFFFF"): "HeroType",
+        ("WeaponSkinType.gWeaponSkinsByID", "WeaponSkinType.GetWeaponSkinTypeFromValue(_loc5_.mWeaponSkinValues,true)"): "WeaponSkinType",
+        ("WeaponSkinType.gWeaponSkinsByID", "WeaponSkinType.GetWeaponSkinTypeFromValue(_loc5_.mWeaponSkinValues,false)"): "WeaponSkinType",
+        ("CostumeType.gCostumeById", "_loc5_.mCostumeID"): "CostumeType",
     },
-    ("class_295", "method_6960"): {
-        ("var_11813", "_loc2_"): "class_224",
-        ("var_11813", "_loc3_"): "class_224",
+    ("PlayerInput", "InsertInConfirmedInOrder"): {
+        ("mConfirmedInputs", "_loc2_"): "InputState",
+        ("mConfirmedInputs", "_loc3_"): "InputState",
     },
-    ("class_104", "method_6585"): {
-        ("HeroType.var_1273", "_loc11_"): "HeroType",
+    ("CustomGameData", "method_6726"): {
+        ("HeroType.gHeroTypesByID", "_loc11_"): "HeroType",
     },
-    ("class_410", "method_6914"): {
-        ("class_112.var_15307", "param1"): "class_314",
+    ("ScreenControllerDevices", "IsUsingDefaultKeyboardControls"): {
+        ("DeviceManager.mRawKeyboardInputs", "param1"): "RawKeyboardInput",
     },
-    ("class_58", "method_5246"): {
-        ("var_5950", "_loc3_"): "class_570",
+    ("ChatChannel", "method_5361"): {
+        ("mCharList", "_loc3_"): "SocialPerson",
     },
-    ("class_719", "method_6606"): {
-        ("HeroType.var_1273", "_loc2_"): "HeroType",
+    ("UnlockManager", "method_6748"): {
+        ("HeroType.gHeroTypesByID", "_loc2_"): "HeroType",
     },
-    ("class_719", "method_5901"): {
-        ("class_16.var_3275", "param1"): "class_16",
+    ("UnlockManager", "EquipAvatar"): {
+        ("AvatarType.gAvatarTypesByID", "param1"): "AvatarType",
     },
-    ("class_719", "method_7286"): {
-        ("class_302.var_2300", "param1"): "class_302",
+    ("UnlockManager", "method_7441"): {
+        ("class_308.var_2342", "param1"): "class_308",
     },
-    ("class_193", "method_7204"): {
-        (f"{AS3_HELPER}.index(var_13287, param1)", "param2"): "class_136",
-        ("_loc6_", "param2"): "class_136",
-        ("_loc7_", "param2"): "class_136",
+    ("HighScoreData", "AddOrUpdateEventHighScore"): {
+        (f"{AS3_HELPER}.index(mEventData, param1)", "param2"): "EventData",
+        ("_loc6_", "param2"): "EventData",
+        ("_loc7_", "param2"): "EventData",
     },
 }
 
 
 AUDITED_COERCED_STRING_ARRAY_READS: dict[tuple[str, str], set[tuple[str, str]]] = {
-    ("class_328", "method_2194"): {("_loc3_", "1")},
-    ("class_448", "method_7442"): {("class_725.var_7827", "_loc4_")},
-    ("class_406", "method_8285"): {("class_406.var_2143", "_loc5_")},
-    ("class_502", "OnCreateScreen"): {("var_12117", "_loc3_")},
+    ("class_334", "method_2234"): {("_loc3_", "1")},
+    ("ScreenHUD", "method_7605"): {("WeaponSkinType.var_7966", "_loc4_")},
+    ("ScreenChatBox", "method_8465"): {("ScreenChatBox.var_2183", "_loc5_")},
+    ("class_524", "OnCreateScreen"): {("var_12338", "_loc3_")},
 }
 
 
 AUDITED_ARRAY_BOUNDARY_READS: dict[
     tuple[str, str], tuple[tuple[str, str, int], ...]
 ] = {
-    ("GameCore", "method_8653"): (
-        (f"{AS3_HELPER}.index(var_106, param2)", "var_106[param2]", 2),
+    ("GameCore", "ResetUIDIrectionCooldown"): (
+        (f"{AS3_HELPER}.index(mUIDirectionCooldowns, param2)", "mUIDirectionCooldowns[param2]", 2),
     ),
-    ("GameCore", "method_2035"): (
-        (f"{AS3_HELPER}.index(var_12482, param2)", "var_12482[param2]", 2),
+    ("GameCore", "ResetUIButtonHold"): (
+        (f"{AS3_HELPER}.index(mUIHoldTimeStamps, param2)", "mUIHoldTimeStamps[param2]", 2),
     ),
-    ("GameCore", "method_4789"): (
-        (f"{AS3_HELPER}.index(var_12482, param2)", "var_12482[param2]", 4),
+    ("GameCore", "GetTimeHeld"): (
+        (f"{AS3_HELPER}.index(mUIHoldTimeStamps, param2)", "mUIHoldTimeStamps[param2]", 4),
     ),
-    ("class_193", "method_47"): (
-        (f"{AS3_HELPER}.index(var_13287, _loc2_)", "var_13287[_loc2_]", 2),
+    ("HighScoreData", "AddEvent"): (
+        (f"{AS3_HELPER}.index(mEventData, _loc2_)", "mEventData[_loc2_]", 2),
     ),
-    ("class_193", "method_2567"): (
-        (f"{AS3_HELPER}.index(var_11061, _loc2_)", "var_11061[_loc2_]", 2),
+    ("HighScoreData", "AddChallenge"): (
+        (f"{AS3_HELPER}.index(mChallengeData, _loc2_)", "mChallengeData[_loc2_]", 2),
     ),
-    ("class_61", "method_1643"): (
+    ("class_63", "method_1669"): (
         ("param1.files", "param1.files", 2),
     ),
-    ("GameCore", "method_4708"): (
-        (f"{AS3_HELPER}.index(var_9966, param1)", "var_9966[param1]", 6),
-        (f"{AS3_HELPER}.index(var_106, param1)", "var_106[param1]", 6),
+    ("GameCore", "InitUIDirectionCooldowns"): (
+        (f"{AS3_HELPER}.index(mLastUIDirectionTimeStamps, param1)", "mLastUIDirectionTimeStamps[param1]", 6),
+        (f"{AS3_HELPER}.index(mUIDirectionCooldowns, param1)", "mUIDirectionCooldowns[param1]", 6),
     ),
-    ("class_193", "method_7204"): (
-        (f"{AS3_HELPER}.index(var_13287, param1)", "var_13287[param1]", 6),
+    ("HighScoreData", "AddOrUpdateEventHighScore"): (
+        (f"{AS3_HELPER}.index(mEventData, param1)", "mEventData[param1]", 6),
     ),
-    ("class_583", "method_5948"): (
+    ("StatType", "GetCoreStatType"): (
         (
-            f"{AS3_HELPER}.index(class_583.var_9177, param1)",
-            (f"(cast {AS3_HELPER}.index(class_583.var_9177, param1) : "
+            f"{AS3_HELPER}.index(StatType.gStatTypesCore, param1)",
+            (f"(cast {AS3_HELPER}.index(StatType.gStatTypesCore, param1) : "
              "Array<Dynamic>)"),
             1,
         ),
@@ -5939,271 +5942,271 @@ AUDITED_ARRAY_BOUNDARY_READS: dict[
 
 
 AUDITED_TYPED_MAP_READS: dict[tuple[str, str], dict[str, str]] = {
-    ("CostumeType", "method_5801"): {
+    ("CostumeType", "AddCostumeToGfx"): {
         "_loc13_.getReserved(_loc11_)": "String",
         f"{AS3_HELPER}.index(_loc13_.h, _loc11_)": "String",
     },
-    ("class_600", "method_7276"): {
-        f"{AS3_HELPER}.index(var_9667, _loc2_).name": "String",
+    ("class_629", "method_7431"): {
+        f"{AS3_HELPER}.index(var_9841, _loc2_).name": "String",
     },
-    ("class_605", "method_7276"): {
-        f"{AS3_HELPER}.index(var_9667, _loc2_).name": "String",
+    ("class_634", "method_7431"): {
+        f"{AS3_HELPER}.index(var_9841, _loc2_).name": "String",
     },
-    ("class_226", "method_8370"): {
-        "class_228.var_4959.method_4935(_loc1_.var_10956)": "class_228",
+    ("ItemManager", "method_8551"): {
+        "class_234.var_5044.method_5042(_loc1_.var_11146)": "class_234",
     },
-    ("class_226", "method_5471"): {
-        "class_228.var_4959.method_4935(_loc2_.var_10956)": "class_228",
+    ("ItemManager", "method_5588"): {
+        "class_234.var_5044.method_5042(_loc2_.var_11146)": "class_234",
     },
-    ("class_353", "method_4921"): {
-        ("_loc2_.owner.var_10736.method_4935("
-         f"{AS3_HELPER}.toInt(_loc2_.owner.var_2208.var_1712.var_7634.var_3239))"): "class_123",
+    ("class_359", "method_5028"): {
+        ("_loc2_.owner.mEntitiesHash.method_5042("
+         f"{AS3_HELPER}.toInt(_loc2_.owner.mRulesManager.var_1745.var_7770.mImportantEntityID))"): "Entity",
     },
-    ("class_568", "method_3720"): {
-        "class_564.var_15330.method_4935(param1)": "class_564",
+    ("class_590", "method_3795"): {
+        "class_586.var_15616.method_5042(param1)": "class_586",
     },
-    ("class_624", "method_1056"): {
-        "class_574.var_95.method_4935(param1.var_13076)": "class_574",
+    ("SubScreenStorePrompt", "method_1070"): {
+        "SpawnBotType.sSpawnBotTypesDict.method_5042(param1.var_13318)": "SpawnBotType",
     },
-    ("class_624", "method_6540"): {
-        "CompanionType.var_7648.method_4935(param1.var_13076)": "CompanionType",
+    ("SubScreenStorePrompt", "method_6679"): {
+        "CompanionType.var_7784.method_5042(param1.var_13318)": "CompanionType",
     },
-    ("class_278", "method_4886"): {
-        "owner.var_10736.method_4935(param3)": "class_123",
+    ("MomentManager", "method_4990"): {
+        "owner.mEntitiesHash.method_5042(param3)": "Entity",
     },
-    ("class_242", "method_2224"): {
-        f"{AS3_HELPER}.index(class_242.var_4368.h, param1)": "class_241",
+    ("class_248", "method_2265"): {
+        f"{AS3_HELPER}.index(class_248.var_4443.h, param1)": "class_247",
     },
-    ("class_358", "method_8158"): {
-        f"{AS3_HELPER}.index(var_3103.h, _loc2_)": "class_19",
+    ("class_364", "method_8334"): {
+        f"{AS3_HELPER}.index(var_3160.h, _loc2_)": "SuperAnimInstance",
     },
-    ("CompanionType", "method_858"): {
-        f"{AS3_HELPER}.index(CompanionType.var_9851.h, _loc4_)": "CompanionType",
+    ("CompanionType", "GetIconsFromList"): {
+        f"{AS3_HELPER}.index(CompanionType.var_10031.h, _loc4_)": "CompanionType",
     },
-    ("class_202", "method_5926"): {
-        f"{AS3_HELPER}.index(class_202.var_1371.h, param1)": "String",
+    ("HubScreenNotifications", "LoadOption"): {
+        f"{AS3_HELPER}.index(HubScreenNotifications.var_1394.h, param1)": "String",
     },
-    ("class_310", "method_8008"): {
-        f"{AS3_HELPER}.index(var_14320.h, param1)": "class_309",
+    ("ProfileManager", "method_8181"): {
+        f"{AS3_HELPER}.index(mControllerIDToProfile.h, param1)": "ProfileData",
     },
-    ("class_551", "method_6563"): {
-        'StoreType.var_765.method_4935("Costume" + "|" + param1.mCostumeName)': "StoreType",
-        'StoreType.var_2774.method_4935("Costume" + "|" + param1.mCostumeName)': "StoreType",
+    ("ScreenTrainingMenu", "method_6704"): {
+        'StoreType.gStoreTypeByItem.method_5042("Costume" + "|" + param1.mCostumeName)': "StoreType",
+        'StoreType.var_2823.method_5042("Costume" + "|" + param1.mCostumeName)': "StoreType",
     },
-    ("class_104", "method_6585"): {
-        ("HeroType.var_2158.method_4935(HeroType.method_5610("
-         f"{AS3_HELPER}.index(HeroType.var_1273, _loc11_),_loc10_ == 0 ? null : "
-         f"{AS3_HELPER}.index(CostumeType.var_12721, _loc10_)))"): "class_333",
+    ("CustomGameData", "method_6726"): {
+        ("HeroType.var_2197.method_5042(HeroType.method_5732("
+         f"{AS3_HELPER}.index(HeroType.gHeroTypesByID, _loc11_),_loc10_ == 0 ? null : "
+         f"{AS3_HELPER}.index(CostumeType.gCostumeById, _loc10_)))"): "class_339",
     },
-    ("class_104", "method_6856"): {
-        f"{AS3_HELPER}.index(var_10855.h, param1)": "Array<Dynamic>",
+    ("CustomGameData", "method_7001"): {
+        f"{AS3_HELPER}.index(var_11045.h, param1)": "Array<Dynamic>",
     },
-    ("class_358", "method_3722"): {
-        f"{AS3_HELPER}.index(var_3103.h, _loc4_)": "class_19",
+    ("class_364", "method_3797"): {
+        f"{AS3_HELPER}.index(var_3160.h, _loc4_)": "SuperAnimInstance",
     },
-    ("class_467", "method_6837"): {
-        "CutsceneType.var_1735.method_4935(param1.var_3322)": "CutsceneType",
+    ("ScreenMatchPreview", "DisplayWithParams"): {
+        "CutsceneType.sCutsceneTypesDict.method_5042(param1.var_3384)": "CutsceneType",
     },
-    ("class_168", "method_7130"): {
-        "class_316.var_2189.method_4935(_loc4_)": "class_316",
+    ("GeoType", "method_7281"): {
+        "RegionType.sRegionTypesByName.method_5042(_loc4_)": "RegionType",
     },
-    ("class_168", "method_3751"): {
-        "class_316.var_2189.method_4935(_loc4_)": "class_316",
+    ("GeoType", "method_3826"): {
+        "RegionType.sRegionTypesByName.method_5042(_loc4_)": "RegionType",
     },
-    ("class_250", "method_1524"): {
-        f"{AS3_HELPER}.index(var_14194, _loc6_)": "Sprite3D",
+    ("class_256", "method_1546"): {
+        f"{AS3_HELPER}.index(var_14455, _loc6_)": "Sprite3D",
     },
-    ("class_479", "OnTickScreen"): {
-        f"{AS3_HELPER}.index(var_2212, _loc7_)": "class_480",
+    ("class_501", "OnTickScreen"): {
+        f"{AS3_HELPER}.index(var_2253, _loc7_)": "class_502",
     },
-    ("class_579", "method_4736"): {
-        f"{AS3_HELPER}.index(class_579.var_9685, _loc5_)": "class_32",
+    ("class_601", "method_4834"): {
+        f"{AS3_HELPER}.index(class_601.var_9860, _loc5_)": "Bitmap3D",
     },
-    ("class_579", "GetSwappedBone2D"): {
-        f"{AS3_HELPER}.index(class_579.sCreatedBmps2D, _loc5_)": "Bitmap",
+    ("class_601", "GetSwappedBone2D"): {
+        f"{AS3_HELPER}.index(class_601.sCreatedBmps2D, _loc5_)": "Bitmap",
     },
-    ("class_579", "Reset"): {
-        f"{AS3_HELPER}.index(class_579.var_9685, _loc5_)": "class_32",
+    ("class_601", "Reset"): {
+        f"{AS3_HELPER}.index(class_601.var_9860, _loc5_)": "Bitmap3D",
     },
 }
 
 
 AUDITED_TYPED_MAP_REWRITES: dict[tuple[str, str], dict[str, str]] = {
-    ("Controller", "method_8392"): {
+    ("Controller", "method_8573"): {
         "_loc2_.getReserved(param1)":
             "(cast _loc2_.getReserved(param1) : GameInputControl)",
         f"{AS3_HELPER}.index(_loc2_.h, param1)":
             f"(cast {AS3_HELPER}.index(_loc2_.h, param1) : GameInputControl)",
     },
-    ("class_120", "method_1140"): {
+    ("class_127", "method_1154"): {
         "_loc2_.getReserved(param1)":
-            "(cast _loc2_.getReserved(param1) : class_120)",
+            "(cast _loc2_.getReserved(param1) : class_127)",
         f"{AS3_HELPER}.index(_loc2_.h, param1)":
-            f"(cast {AS3_HELPER}.index(_loc2_.h, param1) : class_120)",
+            f"(cast {AS3_HELPER}.index(_loc2_.h, param1) : class_127)",
     },
-    ("StoreType", "method_2667"): {
+    ("StoreType", "method_2718"): {
         "_loc6_.getReserved(_loc4_)":
             "(cast _loc6_.getReserved(_loc4_) : StoreType)",
         f"{AS3_HELPER}.index(_loc6_.h, _loc4_)":
             f"(cast {AS3_HELPER}.index(_loc6_.h, _loc4_) : StoreType)",
     },
-    ("class_4", "method_2755"): {
+    ("class_4", "method_2806"): {
         "_loc2_.getReserved(param1)":
-            "(cast _loc2_.getReserved(param1) : class_276)",
+            "(cast _loc2_.getReserved(param1) : MissionType)",
     },
-    ("class_578", "method_309"): {
+    ("class_600", "method_313"): {
         "_loc2_.getReserved(param1)":
-            "(cast _loc2_.getReserved(param1) : class_578)",
+            "(cast _loc2_.getReserved(param1) : class_600)",
     },
-    ("class_8", "method_9003"): {
+    ("AnimDef", "method_9189"): {
         "_loc3_.getReserved(param1)":
-            "(cast _loc3_.getReserved(param1) : class_11)",
+            "(cast _loc3_.getReserved(param1) : AnimMove)",
     },
-    ("class_719", "method_2876"): {
-        f"{AS3_HELPER}.index(class_279.var_369.h, param1)":
-            (f"(cast {AS3_HELPER}.index((cast class_279.var_369 : "
-             "IntMap<Dynamic>).h, param1) : class_279)"),
+    ("UnlockManager", "method_2928"): {
+        f"{AS3_HELPER}.index(class_285.var_377.h, param1)":
+            (f"(cast {AS3_HELPER}.index((cast class_285.var_377 : "
+             "IntMap<Dynamic>).h, param1) : class_285)"),
     },
-    ("class_250", "method_8661"): {
+    ("class_256", "method_8842"): {
         "_loc3_.getReserved(_loc2_)":
             "(cast _loc3_.getReserved(_loc2_) : Xml)",
         f"{AS3_HELPER}.index(_loc3_.h, _loc2_)":
             f"(cast {AS3_HELPER}.index(_loc3_.h, _loc2_) : Xml)",
     },
-    ("LinkUpdater", "method_1881"): {
-        "var_6983.pop()": "(cast var_6983.pop() : class_365)",
+    ("LinkUpdater", "RollBackPacketQueue"): {
+        "mPacketQueue.pop()": "(cast mPacketQueue.pop() : SavedPacket)",
     },
-    ("class_11", "method_454"): {
+    ("AnimMove", "method_461"): {
         "_loc2_.getReserved(param1)":
-            "(cast _loc2_.getReserved(param1) : class_36)",
+            "(cast _loc2_.getReserved(param1) : class_34)",
     },
-    ("class_11", "method_4759"): {
+    ("AnimMove", "method_4858"): {
         "_loc2_.getReserved(param1)":
-            "(cast _loc2_.getReserved(param1) : class_36)",
+            "(cast _loc2_.getReserved(param1) : class_34)",
     },
-    ("class_27", "method_2715"): {
-        f"{AS3_HELPER}.index(var_8939.h, param1)":
-            f"{AS3_HELPER}.index((cast var_8939 : IntMap<Dynamic>).h, param1)",
+    ("class_25", "method_2766"): {
+        f"{AS3_HELPER}.index(var_9099.h, param1)":
+            f"{AS3_HELPER}.index((cast var_9099 : IntMap<Dynamic>).h, param1)",
     },
-    ("class_165", "method_1982"): {
-        f"{AS3_HELPER}.index(owner.var_14641.var_3698, _loc3_)":
-            (f"(cast {AS3_HELPER}.index((cast owner.var_14641.var_3698 : ObjectMap<Dynamic, Dynamic>), _loc3_)"
+    ("class_171", "method_2018"): {
+        f"{AS3_HELPER}.index(owner.var_14909.var_3763, _loc3_)":
+            (f"(cast {AS3_HELPER}.index((cast owner.var_14909.var_3763 : ObjectMap<Dynamic, Dynamic>), _loc3_)"
              " : Hazard)"),
     },
-    ("class_433", "method_4612"): {
-        "var_3041.method_4935(param1)":
-            "(cast (cast var_3041 : EnumValueMap<Dynamic, Dynamic>).method_4935(param1) : class_674)",
+    ("ScreenSettingsHub", "method_4708"): {
+        "var_3096.method_5042(param1)":
+            "(cast (cast var_3096 : EnumValueMap<Dynamic, Dynamic>).method_5042(param1) : class_704)",
     },
-    ("class_433", "method_5993"): {
-        "var_3041.method_4935(param1)":
-            "(cast (cast var_3041 : EnumValueMap<Dynamic, Dynamic>).method_4935(param1) : class_674)",
+    ("ScreenSettingsHub", "method_6122"): {
+        "var_3096.method_5042(param1)":
+            "(cast (cast var_3096 : EnumValueMap<Dynamic, Dynamic>).method_5042(param1) : class_704)",
     },
-    ("class_525", "method_162"): {
-        f"{AS3_HELPER}.index(var_2896.h, param1)":
-            f"{AS3_HELPER}.index((cast var_2896 : IntMap<Dynamic>).h, param1)",
+    ("ScreenScoreboard", "method_162"): {
+        f"{AS3_HELPER}.index(var_2949.h, param1)":
+            f"{AS3_HELPER}.index((cast var_2949 : IntMap<Dynamic>).h, param1)",
     },
-    ("class_434", "method_2988"): {
-        "var_3041.method_4935(class_431.Lobby_Description)":
-            ("(cast (cast var_3041 : EnumValueMap<Dynamic, Dynamic>).method_4935("
-             "class_431.Lobby_Description) : class_674)"),
+    ("class_456", "method_3044"): {
+        "var_3096.method_5042(class_453.Lobby_Description)":
+            ("(cast (cast var_3096 : EnumValueMap<Dynamic, Dynamic>).method_5042("
+             "class_453.Lobby_Description) : class_704)"),
     },
-    ("class_719", "method_1392"): {
-        f"{AS3_HELPER}.index(class_120.var_488.h, param1)":
-            (f"(cast {AS3_HELPER}.index((cast class_120.var_488 : IntMap<Dynamic>).h, param1)"
-             " : class_120)"),
+    ("UnlockManager", "method_1411"): {
+        f"{AS3_HELPER}.index(class_127.var_498.h, param1)":
+            (f"(cast {AS3_HELPER}.index((cast class_127.var_498 : IntMap<Dynamic>).h, param1)"
+             " : class_127)"),
     },
-    ("class_123", "method_1030"): {
-        "cast((param2 != 0 ? owner.var_10736.method_4935(param2):null))":
-            "(param2 != 0 ? (cast owner.var_10736.method_4935(param2) : class_123) : null)",
+    ("Entity", "LogKill"): {
+        "cast((param2 != 0 ? owner.mEntitiesHash.method_5042(param2):null))":
+            "(param2 != 0 ? (cast owner.mEntitiesHash.method_5042(param2) : Entity) : null)",
     },
-    ("class_148", "method_3827"): {
-        (f"cast((var_12199 != null ? owner.var_10736.method_4935({AS3_HELPER}.toInt("
-         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12199, param1)))):null))"):
-            (f"(var_12199 != null ? (cast owner.var_10736.method_4935({AS3_HELPER}.toInt("
-             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12199, param1)))) : class_123) : null)"),
+    ("class_154", "method_3904"): {
+        (f"cast((var_12420 != null ? owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12420, param1)))):null))"):
+            (f"(var_12420 != null ? (cast owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12420, param1)))) : Entity) : null)"),
     },
-    ("class_148", "method_7703"): {
-        (f"cast((var_12199 != null ? owner.var_10736.method_4935({AS3_HELPER}.toInt("
-         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12199, param1.var_11355)))):null))"):
-            (f"(var_12199 != null ? (cast owner.var_10736.method_4935({AS3_HELPER}.toInt("
-             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12199, param1.var_11355)))) : class_123) : null)"),
+    ("class_154", "method_7873"): {
+        (f"cast((var_12420 != null ? owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12420, param1.mEntID)))):null))"):
+            (f"(var_12420 != null ? (cast owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12420, param1.mEntID)))) : Entity) : null)"),
     },
-    ("class_148", "method_4525"): {
-        (f"cast((var_12199 != null ? owner.var_10736.method_4935({AS3_HELPER}.toInt("
-         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12199, param1.var_11355)))):null))"):
-            (f"(var_12199 != null ? (cast owner.var_10736.method_4935({AS3_HELPER}.toInt("
-             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12199, param1.var_11355)))) : class_123) : null)"),
+    ("class_154", "method_4621"): {
+        (f"cast((var_12420 != null ? owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12420, param1.mEntID)))):null))"):
+            (f"(var_12420 != null ? (cast owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12420, param1.mEntID)))) : Entity) : null)"),
     },
-    ("class_148", "method_2545"): {
-        (f"cast((var_12199 != null ? owner.var_10736.method_4935({AS3_HELPER}.toInt("
-         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12199, param2.var_11355)))):null))"):
-            (f"(var_12199 != null ? (cast owner.var_10736.method_4935({AS3_HELPER}.toInt("
-             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12199, param2.var_11355)))) : class_123) : null)"),
+    ("class_154", "method_2592"): {
+        (f"cast((var_12420 != null ? owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12420, param2.mEntID)))):null))"):
+            (f"(var_12420 != null ? (cast owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(var_12420, param2.mEntID)))) : Entity) : null)"),
     },
-    ("LinkUpdater", "method_5910"): {
-        (f"cast((_loc2_ != 0 ? {AS3_HELPER}.index(class_301.var_11302, _loc2_) : null))"):
-            (f"(_loc2_ != 0 ? (cast {AS3_HELPER}.index(class_301.var_11302, _loc2_) : "
-             "class_301) : null)"),
-        (f"cast((_loc3_ != 0 ? {AS3_HELPER}.index(class_108.var_9591, _loc3_) : null))"):
-            (f"(_loc3_ != 0 ? (cast {AS3_HELPER}.index(class_108.var_9591, _loc3_) : "
-             "class_108) : null)"),
+    ("LinkUpdater", "method_6038"): {
+        (f"cast((_loc2_ != 0 ? {AS3_HELPER}.index(PlaylistType.gPlaylistTypesByID, _loc2_) : null))"):
+            (f"(_loc2_ != 0 ? (cast {AS3_HELPER}.index(PlaylistType.gPlaylistTypesByID, _loc2_) : "
+             "PlaylistType) : null)"),
+        (f"cast((_loc3_ != 0 ? {AS3_HELPER}.index(class_115.var_9762, _loc3_) : null))"):
+            (f"(_loc3_ != 0 ? (cast {AS3_HELPER}.index(class_115.var_9762, _loc3_) : "
+             "class_115) : null)"),
     },
-    ("class_338", "method_4252"): {
-        (f"cast((_loc2_.var_12199 != null ? _loc2_.owner.var_10736.method_4935({AS3_HELPER}.toInt("
-         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc2_.var_12199, param1.var_11355)))):null))"):
-            (f"(_loc2_.var_12199 != null ? (cast _loc2_.owner.var_10736.method_4935({AS3_HELPER}.toInt("
-             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc2_.var_12199, param1.var_11355)))) : class_123) : null)"),
+    ("class_344", "method_4340"): {
+        (f"cast((_loc2_.var_12420 != null ? _loc2_.owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc2_.var_12420, param1.mEntID)))):null))"):
+            (f"(_loc2_.var_12420 != null ? (cast _loc2_.owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc2_.var_12420, param1.mEntID)))) : Entity) : null)"),
     },
-    ("class_325", "method_7088"): {
-        (f"cast((_loc5_.var_12199 != null ? _loc5_.owner.var_10736.method_4935({AS3_HELPER}.toInt("
-         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc5_.var_12199, param1.var_11355)))):null))"):
-            (f"(_loc5_.var_12199 != null ? (cast _loc5_.owner.var_10736.method_4935({AS3_HELPER}.toInt("
-             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc5_.var_12199, param1.var_11355)))) : class_123) : null)"),
-        (f"cast(_loc7_.var_12199 != null ? _loc7_.owner.var_10736.method_4935({AS3_HELPER}.toInt("
-         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc7_.var_12199, param2.var_11355)))):null)"):
-            (f"(_loc7_.var_12199 != null ? (cast _loc7_.owner.var_10736.method_4935({AS3_HELPER}.toInt("
-             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc7_.var_12199, param2.var_11355)))) : class_123) : null)"),
+    ("class_331", "method_7238"): {
+        (f"cast((_loc5_.var_12420 != null ? _loc5_.owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc5_.var_12420, param1.mEntID)))):null))"):
+            (f"(_loc5_.var_12420 != null ? (cast _loc5_.owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc5_.var_12420, param1.mEntID)))) : Entity) : null)"),
+        (f"cast(_loc7_.var_12420 != null ? _loc7_.owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+         f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc7_.var_12420, param2.mEntID)))):null)"):
+            (f"(_loc7_.var_12420 != null ? (cast _loc7_.owner.mEntitiesHash.method_5042({AS3_HELPER}.toInt("
+             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc7_.var_12420, param2.mEntID)))) : Entity) : null)"),
     },
-    ("class_433", "method_5279"): {
-        "cast((var_12939 & 2) != 0 ? var_15131.method_4935(param1):null)":
-            ("((var_12939 & 2) != 0 ? (cast (cast var_15131 : "
-             "EnumValueMap<Dynamic, Dynamic>).method_4935(param1) : class_674) : null)"),
-        "var_12155.method_4935(param1)":
-            ("(cast (cast var_12155 : EnumValueMap<Dynamic, Dynamic>).method_4935(param1) : "
-             "Vector<class_674>)"),
-        (f"{AS3_HELPER}.index((cast (cast var_12155 : EnumValueMap<Dynamic, Dynamic>).method_4935("
-         "param1) : Vector<class_674>), _loc4_)"):
-            ("(cast (cast var_12155 : EnumValueMap<Dynamic, Dynamic>).method_4935(param1) : "
-             "Vector<class_674>)[_loc4_]"),
+    ("ScreenSettingsHub", "method_5395"): {
+        "cast((mbChangedPlaylist & 2) != 0 ? var_15413.method_5042(param1):null)":
+            ("((mbChangedPlaylist & 2) != 0 ? (cast (cast var_15413 : "
+             "EnumValueMap<Dynamic, Dynamic>).method_5042(param1) : class_704) : null)"),
+        "var_12376.method_5042(param1)":
+            ("(cast (cast var_12376 : EnumValueMap<Dynamic, Dynamic>).method_5042(param1) : "
+             "Vector<class_704>)"),
+        (f"{AS3_HELPER}.index((cast (cast var_12376 : EnumValueMap<Dynamic, Dynamic>).method_5042("
+         "param1) : Vector<class_704>), _loc4_)"):
+            ("(cast (cast var_12376 : EnumValueMap<Dynamic, Dynamic>).method_5042(param1) : "
+             "Vector<class_704>)[_loc4_]"),
     },
-    ("ScreenBase", "method_1806"): {
-        f"{AS3_HELPER}.valueIndexOf(var_14539, {AS3_HELPER}.index(var_8754, param1))":
-            (f"{AS3_HELPER}.valueIndexOf(var_14539, "
-             f"(cast {AS3_HELPER}.index(var_8754, param1) : UiClip))"),
+    ("ScreenBase", "method_1834"): {
+        f"{AS3_HELPER}.valueIndexOf(var_14804, {AS3_HELPER}.index(var_8909, param1))":
+            (f"{AS3_HELPER}.valueIndexOf(var_14804, "
+             f"(cast {AS3_HELPER}.index(var_8909, param1) : UiClip))"),
     },
-    ("UiClip", "method_1467"): {
+    ("UiClip", "PlayAnimation"): {
         (f"cast(({AS3_HELPER}.hasKey(StringMap.reserved, param1) ? "
          f"_loc3_.getReserved(param1):{AS3_HELPER}.index(_loc3_.h, param1)))"):
             (f"({AS3_HELPER}.hasKey(StringMap.reserved, param1) ? "
-             f"(cast _loc3_.getReserved(param1) : class_696):"
-             f"(cast {AS3_HELPER}.index(_loc3_.h, param1) : class_696))"),
+             f"(cast _loc3_.getReserved(param1) : UIMovieTimeline):"
+             f"(cast {AS3_HELPER}.index(_loc3_.h, param1) : UIMovieTimeline))"),
     },
-    ("UiClip", "method_6101"): {
+    ("UiClip", "BeginHealthMode"): {
         (f"cast(({AS3_HELPER}.hasKey(StringMap.reserved, param1) ? "
          f"_loc4_.getReserved(param1):{AS3_HELPER}.index(_loc4_.h, param1)))"):
             (f"({AS3_HELPER}.hasKey(StringMap.reserved, param1) ? "
-             f"(cast _loc4_.getReserved(param1) : class_696):"
-             f"(cast {AS3_HELPER}.index(_loc4_.h, param1) : class_696))"),
+             f"(cast _loc4_.getReserved(param1) : UIMovieTimeline):"
+             f"(cast {AS3_HELPER}.index(_loc4_.h, param1) : UIMovieTimeline))"),
     },
-    ("class_579", "method_5587"): {
-        f"{AS3_HELPER}.index(class_579.var_5450, param1)":
-            (f"(cast {AS3_HELPER}.index((cast class_579.var_5450 : "
+    ("class_601", "method_5708"): {
+        f"{AS3_HELPER}.index(class_601.var_5548, param1)":
+            (f"(cast {AS3_HELPER}.index((cast class_601.var_5548 : "
              "ObjectMap<Dynamic, Dynamic>), param1) : Vector<Bitmap>)"),
         f"{AS3_HELPER}.setIndex(_loc3_, param1, _loc4_)":
             (f"{AS3_HELPER}.setIndex((cast _loc3_ : "
              "ObjectMap<Dynamic, Dynamic>), param1, _loc4_)"),
     },
-    ("class_579", "method_4716"): {
+    ("class_601", "method_4814"): {
         "_loc4_.getReserved(param1)":
             "(cast _loc4_.getReserved(param1) : StringMap<Dynamic>)",
         f"{AS3_HELPER}.index(_loc4_.h, param1)":
@@ -6217,7 +6220,7 @@ AUDITED_TYPED_MAP_REWRITES: dict[tuple[str, str], dict[str, str]] = {
         f'{AS3_HELPER}.index(_loc5_.h, "")':
              f'(cast {AS3_HELPER}.index(_loc5_.h, "") : SpriteData)',
     },
-    ("class_579", "method_2002"): {
+    ("class_601", "method_2039"): {
         "var _loc7_:IMap = null;":
             "var _loc7_:StringMap<Dynamic> = null;",
         "var _loc8_:IMap = null;":
@@ -6231,27 +6234,27 @@ AUDITED_TYPED_MAP_REWRITES: dict[tuple[str, str], dict[str, str]] = {
         f"{AS3_HELPER}.index(_loc9_.h, param2)":
             f"(cast {AS3_HELPER}.index(_loc9_.h, param2) : StringMap<Dynamic>)",
     },
-    ("class_579", "Reset"): {
+    ("class_601", "Reset"): {
         "_loc7_.getReserved(_loc3_)":
-            "(cast _loc7_.getReserved(_loc3_) : class_84)",
+            "(cast _loc7_.getReserved(_loc3_) : ConcreteTex)",
         f"{AS3_HELPER}.index(_loc7_.h, _loc3_)":
-            f"(cast {AS3_HELPER}.index(_loc7_.h, _loc3_) : class_84)",
+            f"(cast {AS3_HELPER}.index(_loc7_.h, _loc3_) : ConcreteTex)",
     },
-    ("class_200", "method_619"): {
+    ("HubScreenFriends", "UpdateDropdownOptions"): {
         **{
-            f"{AS3_HELPER}.index(class_200.var_1636.h, {key})":
-                (f"(cast {AS3_HELPER}.index((cast class_200.var_1636 : "
+            f"{AS3_HELPER}.index(HubScreenFriends.OPTION_NAMES.h, {key})":
+                (f"(cast {AS3_HELPER}.index((cast HubScreenFriends.OPTION_NAMES : "
                  f"IntMap<Dynamic>).h, {key}) : String)")
             for key in (0, 1, 2, 3, 4)
         },
     },
-    ("class_199", "method_5175"): {
-        f"{AS3_HELPER}.index(owner.var_13870.h, _loc4_)":
-            f"(cast {AS3_HELPER}.index(owner.var_13870.h, _loc4_) : class_142)",
+    ("HubScreenClan", "UpdateDropDownSocialOptions"): {
+        f"{AS3_HELPER}.index(owner.mFriendHash.h, _loc4_)":
+            f"(cast {AS3_HELPER}.index(owner.mFriendHash.h, _loc4_) : Friend)",
     },
-    ("class_609", "method_5175"): {
-        f"{AS3_HELPER}.index(owner.var_13870.h, _loc4_)":
-            f"(cast {AS3_HELPER}.index(owner.var_13870.h, _loc4_) : class_142)",
+    ("class_638", "UpdateDropDownSocialOptions"): {
+        f"{AS3_HELPER}.index(owner.mFriendHash.h, _loc4_)":
+            f"(cast {AS3_HELPER}.index(owner.mFriendHash.h, _loc4_) : Friend)",
     },
 }
 
@@ -6413,13 +6416,13 @@ TYPED_IMAP_READS = True
 TYPED_MAP_H_READS = True
 TYPED_IMAP_READ_SKIPS = {
     ("Controller", name) for name in
-    ("method_4587", "method_5041", "method_5649", "method_5923", "method_6423", "method_8127")
+    ("method_4683", "method_5152", "method_5772", "method_6051", "method_6562", "method_8303")
 } | {
-    ("class_25", "method_7496"), ("class_81", "method_2948"),
+    ("class_23", "method_7660"), ("CombatState", "method_3003"),
 }
 _IMAP_READ_RE = re.compile(
     rf"(?<![\w$.])(?:(?P<helper>{re.escape(AS3_HELPER)}\.index\()(?P<hrecv>(?:[A-Za-z_][\w$]*\.)*[A-Za-z_][\w$]*)\.h\s*,"
-    r"|(?P<recv>(?:[A-Za-z_][\w$]*\.)*[A-Za-z_][\w$]*)\.(?:getReserved|method_4935)\()")
+    r"|(?P<recv>(?:[A-Za-z_][\w$]*\.)*[A-Za-z_][\w$]*)\.(?:getReserved|method_5042)\()")
 
 
 def _copied_map_element(body: str, local: str, at: int, maps: dict[str, str]) -> str | None:
@@ -6529,8 +6532,8 @@ def restore_typed_imap_reads(span: str, class_name: str | None) -> str:
 IMAP_LOCAL_STORES = True
 _IMAP_LOCAL_DECL_RE = re.compile(r"\bvar\s+(_loc\d+_)\s*:\s*IMap(?=__AS3_NONCODE_|\W)")
 IMAP_LOCAL_STORE_SKIPS = {
-    ("class_104", "method_1516"), ("class_104", "method_5985"), ("class_104", "method_6856"),
-    ("class_81", "method_2948"), ("class_25", "method_7496"),
+    ("CustomGameData", "method_1538"), ("CustomGameData", "method_6114"), ("CustomGameData", "method_7001"),
+    ("CombatState", "method_3003"), ("class_23", "method_7660"),
 }
 _TYPED_CAST_RE = re.compile(r"\(cast\b[^;]*?:\s*[A-Za-z_][\w.]*(?:<[^;()]*>)?\s*\)")
 
@@ -6845,11 +6848,11 @@ def convert_native_array_splices(span: str) -> str:
 
 
 def _known_ring_vector_key(key: str) -> bool:
-    if "var_10867[param1]" not in key or re.search(r"%\s*128\s*$", key) is None:
+    if "var_11057[param1]" not in key or re.search(r"%\s*128\s*$", key) is None:
         return False
     remaining = key
     for token in (
-        f"{AS3_HELPER}.toUInt", "GameApp.var_13575", "var_10867", "param1", "mOffset1", "mOffset2",
+        f"{AS3_HELPER}.toUInt", "GameApp.var_13822", "var_11057", "param1", "mOffset1", "mOffset2",
     ):
         remaining = remaining.replace(token, "")
     return re.fullmatch(r"[\s\[\]()+%0-9]*", remaining) is not None
@@ -6868,25 +6871,25 @@ def _restore_known_ring_vector_call(span: str, helper: str) -> tuple[str, bool]:
             search_end = start
             continue
         args = split_top_level_commas(span[open_index + 1:close_index])
-        if helper == "index" and len(args) == 2 and args[0].strip() == "var_906":
+        if helper == "index" and len(args) == 2 and args[0].strip() == "var_928":
             key = args[1].strip()
             if _known_ring_vector_key(key):
-                return span[:start] + f"var_906[{key}]" + span[close_index + 1:], True
-        elif helper == "setIndex" and len(args) == 3 and args[0].strip() == "var_906":
+                return span[:start] + f"var_928[{key}]" + span[close_index + 1:], True
+        elif helper == "setIndex" and len(args) == 3 and args[0].strip() == "var_928":
             key, value = args[1].strip(), args[2].strip()
             if _known_ring_vector_key(key) and value == "param2":
-                return span[:start] + f"var_906[{key}] = param2" + span[close_index + 1:], True
+                return span[:start] + f"var_928[{key}] = param2" + span[close_index + 1:], True
         search_end = start
 
 
 def restore_known_ring_vector_accesses(span: str) -> str:
     declaration = re.search(
-        r"\bclass\s+(?:class|Class)_(129|130|131|132|133)\s+extends\s+(?:class|Class)_128\b",
+        r"\bclass\s+(?:class|Class)_(135|136|137|138|139)\s+extends\s+(?:class|Class)_134\b",
         span,
     )
     if declaration is None:
         return span
-    span = span.replace(f"{AS3_HELPER}.index(var_10867, param1)", "var_10867[param1]")
+    span = span.replace(f"{AS3_HELPER}.index(var_11057, param1)", "var_11057[param1]")
     for helper in ("setIndex", "index"):
         while True:
             span, changed = _restore_known_ring_vector_call(span, helper)
@@ -8686,115 +8689,115 @@ def restore_typed_index_of_calls(span: str) -> str:
 
 
 AUDITED_TYPED_VECTOR_READS: dict[tuple[str, str], set[str]] = {
-    ("class_64", "method_1010"): {"var_6931"},
-    ("class_135", "method_4976"): {"var_8674", "var_10741"},
-    ("class_598", "method_619"): {"var_1636"},
-    ("class_600", "method_619"): {"var_1636"},
-    ("class_605", "method_619"): {"var_1636"},
-    ("class_605", "method_5759"): {"var_1636"},
-    ("class_607", "method_619"): {"var_1636"},
-    ("class_614", "method_619"): {"var_1636"},
-    ("class_618", "method_5377"): {"var_13320"},
-    ("class_637", "method_6511"): {"_loc3_"},
-    ("class_691", "method_3149"): {"var_15010"},
-    ("class_555", "method_8269"): {"var_12013"},
+    ("ClanData", "method_1023"): {"var_7051"},
+    ("ErrorManager", "method_5087"): {"var_8828", "mQueuedErrors"},
+    ("class_627", "UpdateDropdownOptions"): {"OPTION_NAMES"},
+    ("class_629", "UpdateDropdownOptions"): {"OPTION_NAMES"},
+    ("class_634", "UpdateDropdownOptions"): {"OPTION_NAMES"},
+    ("class_634", "method_5885"): {"OPTION_NAMES"},
+    ("class_636", "UpdateDropdownOptions"): {"OPTION_NAMES"},
+    ("class_643", "UpdateDropdownOptions"): {"OPTION_NAMES"},
+    ("SubScreenInventory", "method_5494"): {"mEquipmentSlotsTextField"},
+    ("class_666", "method_6650"): {"_loc3_"},
+    ("class_722", "method_3207"): {"var_15288"},
+    ("class_577", "method_8447"): {"var_12232"},
 }
 
 AUDITED_EXACT_VECTOR_READS: dict[tuple[str, str], set[tuple[str, str]]] = {
-    ("class_6", "method_2183"): {
-        ("param1.var_982", "_loc4_"),
-        ("param1.var_14733", "_loc4_"),
+    ("class_374", "method_2223"): {
+        ("param1.var_1004", "_loc4_"),
+        ("param1.mValues", "_loc4_"),
     },
-    ("itemtype", "method_6546"): {("param1.var_13621", "1")},
-    ("class_266", "method_3047"): {("_loc5_", "_loc7_")},
-    ("class_486", "method_184"): {("buttons", "_loc3_")},
-    ("class_487", "method_184"): {("buttons", "_loc3_")},
-    ("class_490", "method_184"): {("buttons", "_loc3_")},
-    ("class_725", "method_8811"): {("_loc3_", "_loc4_")},
-    ("class_719", "method_8460"): {("_loc3_", "_loc2_")},
-    ("class_313", "method_5084"): {("var_2757.var_11782", "var_14014")},
-    ("class_313", "method_2407"): {("var_2757.var_11782", "var_14014")},
-    ("class_444", "method_2363"): {
-        ("var_13237", "var_9670"),
-        (f"{AS3_HELPER}.index(var_13237, var_9670).var_1147", "var_3843"),
+    ("itemtype", "GetWeaponType"): {("param1.mPowerList", "1")},
+    ("class_272", "method_3103"): {("_loc5_", "_loc7_")},
+    ("class_508", "method_184"): {("buttons", "_loc3_")},
+    ("class_509", "method_184"): {("buttons", "_loc3_")},
+    ("class_512", "method_184"): {("buttons", "_loc3_")},
+    ("WeaponSkinType", "method_8995"): {("_loc3_", "_loc4_")},
+    ("UnlockManager", "method_8641"): {("_loc3_", "_loc2_")},
+    ("class_319", "method_5195"): {("var_2805.mDirection", "var_14268")},
+    ("class_319", "method_2454"): {("var_2805.mDirection", "var_14268")},
+    ("class_466", "method_2407"): {
+        ("var_13479", "var_9844"),
+        (f"{AS3_HELPER}.index(var_13479, var_9844).mTags", "var_3908"),
     },
     ("subscreeneventtimedevent", "GetNextFocus"): {
         ("_loc2_", f"{AS3_HELPER}.toBool(param1) ? _loc3_ - 1 : _loc3_ + 1"),
     },
-    ("traileffect", "method_274"): {
+    ("traileffect", "SetTrailEffectType"): {
         ("_loc3_", "_loc7_"),
     },
-    ("class_493", "method_8951"): {
-        ("owner.var_6244.var_1751", "_loc2_"),
+    ("ScreenParty", "method_9136"): {
+        ("owner.mCustomGameData.mPlayers", "_loc2_"),
     },
-    ("class_637", "method_6511"): {
-        ("_loc2_.var_13621", "1"),
+    ("class_666", "method_6650"): {
+        ("_loc2_.mPowerList", "1"),
     },
-    ("class_385", "method_6377"): {
-        ("var_12427", "var_7257"),
+    ("class_397", "method_6514"): {
+        ("var_12654", "var_7383"),
     },
-    ("class_355", "method_5605"): {
+    ("class_361", "method_5726"): {
         ("_loc5_", "_loc4_"),
     },
-    ("class_319", "method_5305"): {
-        ("var_1931", f"var_3426 = {AS3_HELPER}.toInt(var_3426 - 1)"),
+    ("RenderSupport", "popMatrix"): {
+        ("mMatrixStack", f"mMatrixStackSize = {AS3_HELPER}.toInt(mMatrixStackSize - 1)"),
     },
-    ("class_513", "method_6749"): {
-        ("var_4818.var_15010", "param1"),
+    ("ScreenSystemSettings", "UpdateTooltips"): {
+        ("var_4901.var_15288", "param1"),
     },
-    ("class_513", "method_6916"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "OverButton"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_1359"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_1377"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_639"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_648"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_2615"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_2665"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_3123"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_3181"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_4721"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_4819"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_6204"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_6337"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_5292"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_5408"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_4436"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_4529"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_7335"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_7495"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_513", "method_7877"): {
-        ("var_4818.var_15010", "param2"),
+    ("ScreenSystemSettings", "method_8050"): {
+        ("var_4901.var_15288", "param2"),
     },
-    ("class_622", "method_1668"): {
-        ("var_4178", "param2"),
+    ("SubScreenReplays", "method_1694"): {
+        ("mPlayerNames", "param2"),
     },
-    ("class_622", "method_4634"): {
-        ("var_11692", "param2"),
-        ("var_4178", "param2"),
+    ("SubScreenReplays", "RenderPlayerAtIndex"): {
+        ("mPlayerIcons", "param2"),
+        ("mPlayerNames", "param2"),
     },
-    ("class_467", "method_6837"): {
-        ("param1.var_9485", "0"),
+    ("ScreenMatchPreview", "DisplayWithParams"): {
+        ("param1.playerList", "0"),
     },
-    ("class_672", "method_6271"): {
-        ("var_11444", "param1"),
+    ("UIDropdownMenu", "IsButtonEnabled"): {
+        ("mOptionsWrapper", "param1"),
     },
-    ("class_548", "method_4093"): {
-        ("var_40", "_loc3_"),
+    ("ScreenTrainingOverlay", "OnUpdateHotkeys"): {
+        ("mHotKeyAssets", "_loc3_"),
     },
-    ("class_579", "method_4716"): {
+    ("class_601", "method_4814"): {
         ("param2", f"{AS3_HELPER}.toInt(param2.length) - _loc8_ - 1"),
     },
-    ("class_579", "Reset"): {
+    ("class_601", "Reset"): {
         ("_loc2_", "_loc1_"),
     },
 }
@@ -9189,26 +9192,26 @@ def convert_as3_array_methods(span: str) -> str:
 
 
 AUDITED_NATIVE_VECTOR_SPLICES: dict[tuple[str, str], tuple[tuple[str, str, int], ...]] = {
-    ("class_259", "method_7513"): (
+    ("MagicCacher", "RemoveFromMagicObjectCache"): (
         (
-            f"{AS3_HELPER}.arraySplice(var_2531, _loc3_,1)",
-            "var_2531.splice(_loc3_,1)",
+            f"{AS3_HELPER}.arraySplice(mActiveMagicObjectCacheKeyList, _loc3_,1)",
+            "mActiveMagicObjectCacheKeyList.splice(_loc3_,1)",
             1,
         ),
     ),
-    ("class_238", "method_3565"): (
+    ("class_244", "method_3638"): (
         (
-            (f"{AS3_HELPER}.arraySplice(var_15057, "
-             f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf(var_15057, param1)),1)"),
-            f"var_15057.splice({AS3_HELPER}.toInt(var_15057.indexOf(param1)),1)",
+            (f"{AS3_HELPER}.arraySplice(var_15337, "
+             f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf(var_15337, param1)),1)"),
+            f"var_15337.splice({AS3_HELPER}.toInt(var_15337.indexOf(param1)),1)",
             1,
         ),
     ),
-    ("class_238", "method_3569"): (
+    ("class_244", "method_3642"): (
         (
-            (f"{AS3_HELPER}.arraySplice(var_10394, "
-             f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf(var_10394, param1)),1)"),
-            f"var_10394.splice({AS3_HELPER}.toInt(var_10394.indexOf(param1)),1)",
+            (f"{AS3_HELPER}.arraySplice(var_10581, "
+             f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf(var_10581, param1)),1)"),
+            f"var_10581.splice({AS3_HELPER}.toInt(var_10581.indexOf(param1)),1)",
             1,
         ),
     ),
@@ -9219,65 +9222,65 @@ AUDITED_NATIVE_VECTOR_SPLICES: dict[tuple[str, str], tuple[tuple[str, str, int],
             1,
         ),
     ),
-    ("class_512", "method_1483"): (
+    ("ScreenPowersViewer", "ClearHitboxes"): (
         (
-            f"{AS3_HELPER}.arraySplice(var_11295, 0,{AS3_HELPER}.toInt(var_11295.length))",
-            f"var_11295.splice(0,{AS3_HELPER}.toInt(var_11295.length))",
+            f"{AS3_HELPER}.arraySplice(mHitboxes, 0,{AS3_HELPER}.toInt(mHitboxes.length))",
+            f"mHitboxes.splice(0,{AS3_HELPER}.toInt(mHitboxes.length))",
             1,
         ),
     ),
-    ("class_680", "Destroy"): (
+    ("class_710", "Destroy"): (
         (
-            f"{AS3_HELPER}.arraySplice(class_680.var_3778, _loc1_,1)",
-            "class_680.var_3778.splice(_loc1_,1)",
+            f"{AS3_HELPER}.arraySplice(class_710.var_3844, _loc1_,1)",
+            "class_710.var_3844.splice(_loc1_,1)",
             1,
         ),
     ),
-    ("class_691", "method_2408"): (
+    ("class_722", "method_2455"): (
         (
-            f"{AS3_HELPER}.arraySplice(var_15010, param1,1)",
-            "var_15010.splice(param1,1)",
+            f"{AS3_HELPER}.arraySplice(var_15288, param1,1)",
+            "var_15288.splice(param1,1)",
             1,
         ),
         (
-            f"{AS3_HELPER}.arraySplice(var_13892, param1,1)",
-            "var_13892.splice(param1,1)",
-            1,
-        ),
-    ),
-    ("class_703", "method_5849"): (
-        (
-            f"{AS3_HELPER}.arraySplice(var_7957, _loc2_,1)",
-            "var_7957.splice(_loc2_,1)",
+            f"{AS3_HELPER}.arraySplice(var_14141, param1,1)",
+            "var_14141.splice(param1,1)",
             1,
         ),
     ),
-    ("class_250", "method_1524"): (
+    ("class_734", "RemoveItem"): (
         (
-            f"{AS3_HELPER}.arraySplice(var_7391, _loc5_,1)",
-            "var_7391.splice(_loc5_,1)",
+            f"{AS3_HELPER}.arraySplice(var_8096, _loc2_,1)",
+            "var_8096.splice(_loc2_,1)",
             1,
         ),
     ),
-    ("class_15", "method_3570"): (
+    ("class_256", "method_1546"): (
         (
-            f"{AS3_HELPER}.arraySplice(var_10704, 0,{AS3_HELPER}.toInt(var_10704.length))",
-            f"var_10704.splice(0,{AS3_HELPER}.toInt(var_10704.length))",
+            f"{AS3_HELPER}.arraySplice(var_7521, _loc5_,1)",
+            "var_7521.splice(_loc5_,1)",
+            1,
+        ),
+    ),
+    ("Announcer", "ClearQueue"): (
+        (
+            f"{AS3_HELPER}.arraySplice(mSayQueue, 0,{AS3_HELPER}.toInt(mSayQueue.length))",
+            f"mSayQueue.splice(0,{AS3_HELPER}.toInt(mSayQueue.length))",
             1,
         ),
         (
-            f"{AS3_HELPER}.arraySplice(var_12195, 0,{AS3_HELPER}.toInt(var_12195.length))",
-            f"var_12195.splice(0,{AS3_HELPER}.toInt(var_12195.length))",
+            f"{AS3_HELPER}.arraySplice(mSayQueue_Specific, 0,{AS3_HELPER}.toInt(mSayQueue_Specific.length))",
+            f"mSayQueue_Specific.splice(0,{AS3_HELPER}.toInt(mSayQueue_Specific.length))",
             1,
         ),
         (
-            f"{AS3_HELPER}.arraySplice(var_6549, 0,{AS3_HELPER}.toInt(var_6549.length))",
-            f"var_6549.splice(0,{AS3_HELPER}.toInt(var_6549.length))",
+            f"{AS3_HELPER}.arraySplice(mSayQueue_Delay, 0,{AS3_HELPER}.toInt(mSayQueue_Delay.length))",
+            f"mSayQueue_Delay.splice(0,{AS3_HELPER}.toInt(mSayQueue_Delay.length))",
             1,
         ),
         (
-            f"{AS3_HELPER}.arraySplice(var_3086, 0,{AS3_HELPER}.toInt(var_3086.length))",
-            f"var_3086.splice(0,{AS3_HELPER}.toInt(var_3086.length))",
+            f"{AS3_HELPER}.arraySplice(mSayQueue_TimeStamp, 0,{AS3_HELPER}.toInt(mSayQueue_TimeStamp.length))",
+            f"mSayQueue_TimeStamp.splice(0,{AS3_HELPER}.toInt(mSayQueue_TimeStamp.length))",
             1,
         ),
     ),
@@ -9285,54 +9288,54 @@ AUDITED_NATIVE_VECTOR_SPLICES: dict[tuple[str, str], tuple[tuple[str, str, int],
 
 
 AUDITED_NATIVE_ARRAY_SPLICES: dict[tuple[str, str], tuple[tuple[str, str, int], ...]] = {
-    ("class_112", "method_5096"): (
+    ("DeviceManager", "FindAndRemoveUnassignedDevice"): (
         (
-            f"{AS3_HELPER}.arraySplice(class_112.var_3036, _loc6_,1)",
-            "class_112.var_3036.splice(_loc6_,1)",
+            f"{AS3_HELPER}.arraySplice(DeviceManager.mUnassignedDevices, _loc6_,1)",
+            "DeviceManager.mUnassignedDevices.splice(_loc6_,1)",
             1,
         ),
     ),
-    ("class_29", "Clear"): (
+    ("class_27", "Clear"): (
         (
-            f"{AS3_HELPER}.arraySplice(var_3813, 0,_loc1_)",
-            "var_3813.splice(0,_loc1_)",
+            f"{AS3_HELPER}.arraySplice(var_3879, 0,_loc1_)",
+            "var_3879.splice(0,_loc1_)",
             1,
         ),
     ),
-    ("class_123", "method_4398"): (
+    ("Entity", "RollbackPostProcess"): (
         (
-            f"{AS3_HELPER}.arraySplice(var_6578, _loc2_,1)",
-            "var_6578.splice(_loc2_,1)",
+            f"{AS3_HELPER}.arraySplice(mRollbackEvents, _loc2_,1)",
+            "mRollbackEvents.splice(_loc2_,1)",
             1,
         ),
     ),
-    ("class_622", "method_1724"): (
+    ("SubScreenReplays", "method_1751"): (
         (
-            f"{AS3_HELPER}.arraySplice(var_3676, var_4505,1)",
-            "var_3676.splice(var_4505,1)",
+            f"{AS3_HELPER}.arraySplice(mFileList, var_4582,1)",
+            "mFileList.splice(var_4582,1)",
             1,
         ),
     ),
-    ("class_112", "method_5916"): (
+    ("DeviceManager", "RemoveController"): (
         (
-            (f"{AS3_HELPER}.arraySplice(class_112.var_9206, "
-             f"{AS3_HELPER}.valueIndexOf(class_112.var_9206, param1),1)"),
-            "class_112.var_9206.splice(class_112.var_9206.indexOf(param1),1)",
+            (f"{AS3_HELPER}.arraySplice(DeviceManager.mControllerInputs, "
+             f"{AS3_HELPER}.valueIndexOf(DeviceManager.mControllerInputs, param1),1)"),
+            "DeviceManager.mControllerInputs.splice(DeviceManager.mControllerInputs.indexOf(param1),1)",
             1,
         ),
     ),
-    ("class_112", "method_2454"): (
+    ("DeviceManager", "method_2500"): (
         (
-            (f"{AS3_HELPER}.arraySplice(class_112.var_15307, "
-             f"{AS3_HELPER}.valueIndexOf(class_112.var_15307, param1),1)"),
-            "class_112.var_15307.splice(class_112.var_15307.indexOf(param1),1)",
+            (f"{AS3_HELPER}.arraySplice(DeviceManager.mRawKeyboardInputs, "
+             f"{AS3_HELPER}.valueIndexOf(DeviceManager.mRawKeyboardInputs, param1),1)"),
+            "DeviceManager.mRawKeyboardInputs.splice(DeviceManager.mRawKeyboardInputs.indexOf(param1),1)",
             1,
         ),
     ),
-    ("class_422", "method_3045"): (
+    ("class_427", "method_3101"): (
         (
-            f"{AS3_HELPER}.arraySplice(var_7705, 0,{AS3_HELPER}.toInt(var_7705.length))",
-            f"var_7705.splice(0,{AS3_HELPER}.toInt(var_7705.length))",
+            f"{AS3_HELPER}.arraySplice(mChildScreens, 0,{AS3_HELPER}.toInt(mChildScreens.length))",
+            f"mChildScreens.splice(0,{AS3_HELPER}.toInt(mChildScreens.length))",
             1,
         ),
     ),
@@ -9340,99 +9343,99 @@ AUDITED_NATIVE_ARRAY_SPLICES: dict[tuple[str, str], tuple[tuple[str, str, int], 
 
 
 AUDITED_NATIVE_CONTAINER_CALLS: dict[tuple[str, str], tuple[tuple[str, str, int], ...]] = {
-    ("CostumeType", "method_5801"): (
+    ("CostumeType", "AddCostumeToGfx"): (
         (
-            f"{AS3_HELPER}.arrayConcat(_loc5_.var_11472, param2.var_11472)",
-            "_loc5_.var_11472.concat(param2.var_11472)",
+            f"{AS3_HELPER}.arrayConcat(_loc5_.colorSwaps, param2.colorSwaps)",
+            "_loc5_.colorSwaps.concat(param2.colorSwaps)",
             1,
         ),
         (
-            f"{AS3_HELPER}.arrayConcat(_loc5_.var_2277, param2.var_2277)",
-            "_loc5_.var_2277.concat(param2.var_2277)",
-            1,
-        ),
-    ),
-    ("StoreType", "method_4171"): (
-        (
-            f"{AS3_HELPER}.arraySort(StoreType.var_7848, function",
-            "StoreType.var_7848.sort(function",
+            f"{AS3_HELPER}.arrayConcat(_loc5_.customArts, param2.customArts)",
+            "_loc5_.customArts.concat(param2.customArts)",
             1,
         ),
     ),
-    ("class_112", "method_8030"): (
+    ("StoreType", "method_4258"): (
         (
-            f"{AS3_HELPER}.arraySort(class_112.var_3036, class_112.method_3791)",
-            "class_112.var_3036.sort(class_112.method_3791)",
+            f"{AS3_HELPER}.arraySort(StoreType.var_7987, function",
+            "StoreType.var_7987.sort(function",
             1,
         ),
     ),
-    ("class_347", "method_2569"): (
+    ("DeviceManager", "SortUnassignedDevices"): (
+        (
+            f"{AS3_HELPER}.arraySort(DeviceManager.mUnassignedDevices, DeviceManager.ResortDevices)",
+            "DeviceManager.mUnassignedDevices.sort(DeviceManager.ResortDevices)",
+            1,
+        ),
+    ),
+    ("class_353", "method_2617"): (
         (
             (f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf("
-             "var_12157.var_8288, param1.var_11891))"),
-            "var_12157.var_8288.indexOf(param1.var_11891)",
+             "var_12378.var_8432, param1.var_12110))"),
+            "var_12378.var_8432.indexOf(param1.var_12110)",
             1,
         ),
     ),
-    ("class_7", "method_6908"): (
+    ("class_378", "method_7054"): (
         (
-            f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf(var_982, _loc2_))",
-            "var_982.indexOf(_loc2_)",
+            f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf(var_1004, _loc2_))",
+            "var_1004.indexOf(_loc2_)",
             1,
         ),
     ),
-    ("class_347", "method_3"): (
-        (
-            (f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf("
-             "var_12157.var_8288, param2.var_4472.var_11891))"),
-            "var_12157.var_8288.indexOf(param2.var_4472.var_11891)",
-            1,
-        ),
-    ),
-    ("ScoringType", "method_2727"): (
+    ("class_353", "method_3"): (
         (
             (f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf("
-             "param1.var_10958, param2))"),
-            "param1.var_10958.indexOf(param2)",
+             "var_12378.var_8432, param2.mItemData.var_12110))"),
+            "var_12378.var_8432.indexOf(param2.mItemData.var_12110)",
             1,
         ),
     ),
-    ("class_114", "method_644"): (
+    ("ScoringType", "GetNextLevelSetID"): (
         (
             (f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf("
-             "param2.var_5802, param3.mCostumeName))"),
-            "param2.var_5802.indexOf(param3.mCostumeName)",
+             "param1.mLevelSetIDs, param2))"),
+            "param1.mLevelSetIDs.indexOf(param2)",
             1,
         ),
     ),
-    ("CostumeType", "method_4330"): (
+    ("DnaBuilder", "method_653"): (
         (
             (f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf("
-             "var_7289.var_10527.var_6349, param1))"),
-            "var_7289.var_10527.var_6349.indexOf(param1)",
+             "param2.mExclusiveItemsList, param3.mCostumeName))"),
+            "param2.mExclusiveItemsList.indexOf(param3.mCostumeName)",
             1,
         ),
     ),
-    ("class_444", "method_4864"): (
+    ("CostumeType", "method_4422"): (
+        (
+            (f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf("
+             "var_7417.var_10718.mColorSchemeForgivenessList, param1))"),
+            "var_7417.var_10718.mColorSchemeForgivenessList.indexOf(param1)",
+            1,
+        ),
+    ),
+    ("class_466", "method_4968"): (
         (
             f"{AS3_HELPER}.toUInt({AS3_HELPER}.index(_loc5_, _loc4_))",
             "_loc5_[_loc4_]",
             1,
         ),
     ),
-    ("class_719", "method_8460"): (
+    ("UnlockManager", "method_8641"): (
         (
             (f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf("
-             "_loc4_.var_5802, param1.var_14499))"),
-            "_loc4_.var_5802.indexOf(param1.var_14499)",
+             "_loc4_.mExclusiveItemsList, param1.mItem))"),
+            "_loc4_.mExclusiveItemsList.indexOf(param1.mItem)",
             1,
         ),
     ),
-    ("StoreType", "method_7201"): (
+    ("StoreType", "method_7353"): (
         (
             (f"{AS3_HELPER}.toInt({AS3_HELPER}.valueIndexOf("
-             "HeroType.var_1558, HeroType.method_6400(var_14499)))"),
-            "HeroType.var_1558.indexOf(HeroType.method_6400(var_14499))",
+             "HeroType.gHeroTypesList, HeroType.GetHeroByName(mItem)))"),
+            "HeroType.gHeroTypesList.indexOf(HeroType.GetHeroByName(mItem))",
             1,
         ),
     ),
@@ -9440,36 +9443,36 @@ AUDITED_NATIVE_CONTAINER_CALLS: dict[tuple[str, str], tuple[tuple[str, str, int]
 
 
 AUDITED_NATIVE_VECTOR_SLICES: dict[tuple[str, str], tuple[tuple[str, str, int], ...]] = {
-    ("class_281", "method_4374"): (
+    ("NavMesh", "GetNextNode"): (
         (
             f"{AS3_HELPER}.stringSlice(param3)",
             "param3.slice()",
             1,
         ),
     ),
-    ("class_448", "OnTickScreen"): (
+    ("ScreenHUD", "OnTickScreen"): (
         (
-            f"{AS3_HELPER}.stringSlice(owner.var_2208.var_11949)",
-            "owner.var_2208.var_11949.slice()",
+            f"{AS3_HELPER}.stringSlice(owner.mRulesManager.mPlacingList)",
+            "owner.mRulesManager.mPlacingList.slice()",
             1,
         ),
     ),
-    ("GfxType", "method_8144"): (
+    ("GfxType", "GetDuplicate"): (
         (
-            f"{AS3_HELPER}.stringSlice(var_2277)",
-            "var_2277.slice()",
+            f"{AS3_HELPER}.stringSlice(customArts)",
+            "customArts.slice()",
             1,
         ),
         (
-            f"{AS3_HELPER}.stringSlice(var_11472)",
-            "var_11472.slice()",
+            f"{AS3_HELPER}.stringSlice(colorSwaps)",
+            "colorSwaps.slice()",
             1,
         ),
     ),
-    ("PaperDoll", "method_7826"): (
+    ("PaperDoll", "ResetGfxType"): (
         (
-            f"{AS3_HELPER}.stringSlice(var_12837.var_2277)",
-            "var_12837.var_2277.slice()",
+            f"{AS3_HELPER}.stringSlice(mGfxType.customArts)",
+            "mGfxType.customArts.slice()",
             1,
         ),
     ),
@@ -10048,8 +10051,8 @@ def fix_malformed_logical_or_bool_call(span: str) -> str:
 
 def convert_known_screen_assignment_casts(span: str) -> str:
     replacements = {
-        "var_8863 = param1;": "var_8863 = cast param1;",
-        "var_6263 = param1;": "var_6263 = cast param1;",
+        "var_9022 = param1;": "var_9022 = cast param1;",
+        "mParentScreen = param1;": "mParentScreen = cast param1;",
     }
     for old, new in replacements.items():
         span = span.replace(old, new)
@@ -10120,12 +10123,12 @@ def fix_type_frontier_value_shapes(span: str) -> str:
         f"{AS3_HELPER}.toInt(pl.attacks.length) > 0 ?",
     )
     span = span.replace(
-        "var _loc23_:Bool = (_loc12_.var_9222 != null ? _loc12_.var_9222.var_13464 : param2.var_10228.method_113(param2.var_10836)) <= param3.var_10228.method_113(param3.var_10836);",
-        f"var _loc23_:Bool = _loc12_.var_9222 != null ? {AS3_HELPER}.toBool(_loc12_.var_9222.var_13464) : param2.var_10228.method_113(param2.var_10836) <= param3.var_10228.method_113(param3.var_10836);",
+        "var _loc23_:Bool = (_loc12_.mActivePower != null ? _loc12_.mActivePower.mbPowerFacingLeft : param2.var_6320.GetFloat(param2.mPhysPosX_index)) <= param3.var_6320.GetFloat(param3.mPhysPosX_index);",
+        f"var _loc23_:Bool = _loc12_.mActivePower != null ? {AS3_HELPER}.toBool(_loc12_.mActivePower.mbPowerFacingLeft) : param2.var_6320.GetFloat(param2.mPhysPosX_index) <= param3.var_6320.GetFloat(param3.mPhysPosX_index);",
     )
     span = span.replace(
-        "var_14893.var_11297 = _loc3_.var_10477 % 12;",
-        f"var_14893.var_11297 = {AS3_HELPER}.toInt(_loc3_.var_10477 % 12);",
+        "var_15169.var_11499 = _loc3_.var_10665 % 12;",
+        f"var_15169.var_11499 = {AS3_HELPER}.toInt(_loc3_.var_10665 % 12);",
     )
     span = span.replace(
         "_loc42_.length != _loc15_.numRegister",
@@ -10137,38 +10140,38 @@ def fix_type_frontier_value_shapes(span: str) -> str:
             f'{AS3_HELPER}.compare({name}, "!=", 0) &&',
         )
     span = span.replace(
-        "(_loc17_.var_11835 & 0xFFFF) == param1",
-        f'{AS3_HELPER}.compare((_loc17_.var_11835 & 0xFFFF), "==", param1)',
+        "(_loc17_.var_12052 & 0xFFFF) == param1",
+        f'{AS3_HELPER}.compare((_loc17_.var_12052 & 0xFFFF), "==", param1)',
     )
     span = span.replace(
-        "(port.runtime.As3.index(param3.var_12798, _loc8_).var_11835 & 0xFFFF) == param1.var_13881.var_12172",
-        f'{AS3_HELPER}.compare((port.runtime.As3.index(param3.var_12798, _loc8_).var_11835 & 0xFFFF), "==", param1.var_13881.var_12172)',
+        "(port.runtime.As3.index(param3.mHeroDataList, _loc8_).var_12052 & 0xFFFF) == param1.mHeroType.var_12393",
+        f'{AS3_HELPER}.compare((port.runtime.As3.index(param3.mHeroDataList, _loc8_).var_12052 & 0xFFFF), "==", param1.mHeroType.var_12393)',
     )
     span = span.replace(
-        "_loc17_.var_14823 == param2",
-        f'{AS3_HELPER}.compare(_loc17_.var_14823, "==", param2)',
+        "_loc17_.mCostumeID == param2",
+        f'{AS3_HELPER}.compare(_loc17_.mCostumeID, "==", param2)',
     )
     for obj in ("_loc18_", "_loc19_"):
         for name in ("param3", "param4"):
             span = span.replace(
-                f"{obj}.var_11095 == {name}",
-                f'{AS3_HELPER}.compare({obj}.var_11095, "==", {name})',
+                f"{obj}.mWeaponSkinID == {name}",
+                f'{AS3_HELPER}.compare({obj}.mWeaponSkinID, "==", {name})',
             )
     span = span.replace(
-        "var_5913 % 10 >= var_6558.var_8279.var_3377",
-        f'{AS3_HELPER}.compare(var_5913 % 10, ">=", var_6558.var_8279.var_3377)',
+        "var_6020 % 10 >= var_6676.var_8423.var_3438",
+        f'{AS3_HELPER}.compare(var_6020 % 10, ">=", var_6676.var_8423.var_3438)',
     )
     span = span.replace(
-        "var_5913 % 10 < var_6558.var_8279.var_3377",
-        f'{AS3_HELPER}.compare(var_5913 % 10, "<", var_6558.var_8279.var_3377)',
+        "var_6020 % 10 < var_6676.var_8423.var_3438",
+        f'{AS3_HELPER}.compare(var_6020 % 10, "<", var_6676.var_8423.var_3438)',
     )
     span = span.replace(
-        f"{AS3_HELPER}.toUInt({AS3_HELPER}.index({AS3_HELPER}.index(var_9966, param1), param2)) + {AS3_HELPER}.mathMax2(50,{AS3_HELPER}.toFloat({AS3_HELPER}.index({AS3_HELPER}.index(var_106, param1), param2))) > _loc3_",
-        f'{AS3_HELPER}.compare({AS3_HELPER}.toUInt({AS3_HELPER}.index({AS3_HELPER}.index(var_9966, param1), param2)) + {AS3_HELPER}.mathMax2(50,{AS3_HELPER}.toFloat({AS3_HELPER}.index({AS3_HELPER}.index(var_106, param1), param2))), ">", _loc3_)',
+        f"{AS3_HELPER}.toUInt({AS3_HELPER}.index({AS3_HELPER}.index(mLastUIDirectionTimeStamps, param1), param2)) + {AS3_HELPER}.mathMax2(50,{AS3_HELPER}.toFloat({AS3_HELPER}.index({AS3_HELPER}.index(mUIDirectionCooldowns, param1), param2))) > _loc3_",
+        f'{AS3_HELPER}.compare({AS3_HELPER}.toUInt({AS3_HELPER}.index({AS3_HELPER}.index(mLastUIDirectionTimeStamps, param1), param2)) + {AS3_HELPER}.mathMax2(50,{AS3_HELPER}.toFloat({AS3_HELPER}.index({AS3_HELPER}.index(mUIDirectionCooldowns, param1), param2))), ">", _loc3_)',
     )
     span = span.replace(
-        "back.var_960 != extra",
-        f'{AS3_HELPER}.compare(back.var_960, "!=", extra)',
+        "back.recipient != extra",
+        f'{AS3_HELPER}.compare(back.recipient, "!=", extra)',
     )
     span = span.replace(
         "v < NAMES.length",
@@ -10199,16 +10202,16 @@ def fix_type_frontier_value_shapes(span: str) -> str:
         f'{AS3_HELPER}.compare(m, ">", MAX_MODS)',
     )
     span = span.replace(
-        "(_loc11_ != null ? _loc11_.var_14656 : (_loc12_ != null ? _loc12_.var_12098 : 0)) == param1",
-        f'{AS3_HELPER}.compare((_loc11_ != null ? _loc11_.var_14656 : (_loc12_ != null ? _loc12_.var_12098 : 0)), "==", param1)',
+        "(_loc11_ != null ? _loc11_.var_14924 : (_loc12_ != null ? _loc12_.userID : 0)) == param1",
+        f'{AS3_HELPER}.compare((_loc11_ != null ? _loc11_.var_14924 : (_loc12_ != null ? _loc12_.userID : 0)), "==", param1)',
     )
     span = span.replace(
-        "_loc11_.var_14656 == param1",
-        f'{AS3_HELPER}.compare(_loc11_.var_14656, "==", param1)',
+        "_loc11_.var_14924 == param1",
+        f'{AS3_HELPER}.compare(_loc11_.var_14924, "==", param1)',
     )
     span = span.replace(
-        "_loc12_.var_12098 == param1",
-        f'{AS3_HELPER}.compare(_loc12_.var_12098, "==", param1)',
+        "_loc12_.userID == param1",
+        f'{AS3_HELPER}.compare(_loc12_.userID, "==", param1)',
     )
     return span
 
@@ -10822,7 +10825,7 @@ def should_cast_reference_type(type_name: str, cast_types: set[str]) -> bool:
         or type_name in {"IMap", "IntMap", "StringMap"}
         or type_name.startswith("Class_")
         or type_name.startswith("class_")
-        or type_name in ALIASED_CLASSES.split()
+        or type_name in DEOBFUSCATED_CLASSES.split()
         or type_name.endswith("Event")
         or type_name.endswith("Type")
         or type_name.endswith("Data")
@@ -10925,8 +10928,8 @@ def convert_call_argument_logical_or(span: str) -> str:
 
 def convert_known_argument_coercions(span: str) -> str:
     span = re.sub(
-        r"(?<!function )(?P<prefix>\.?)method_4897\s*\(([^,\n]+),\s*([^,\n]+),\s*([^)]+)\)",
-        lambda m: f"{m.group('prefix')}method_4897({m.group(2).strip()}, {AS3_HELPER}.toInt({m.group(3).strip()}), {m.group(4).strip()})",
+        r"(?<!function )(?P<prefix>\.?)AddHate\s*\(([^,\n]+),\s*([^,\n]+),\s*([^)]+)\)",
+        lambda m: f"{m.group('prefix')}AddHate({m.group(2).strip()}, {AS3_HELPER}.toInt({m.group(3).strip()}), {m.group(4).strip()})",
         span,
     )
     span = convert_method_4623_args(span)
@@ -10934,11 +10937,11 @@ def convert_known_argument_coercions(span: str) -> str:
     span = convert_class_714_string_args(span)
     span = convert_display_object_args(span)
     span = re.sub(
-        r"\.method_1467\s*\(([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?)\)",
-        lambda m: f".method_1467({string_arg(m.group(1))})",
+        r"\.PlayAnimation\s*\(([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?)\)",
+        lambda m: f".PlayAnimation({string_arg(m.group(1))})",
         span,
     )
-    game_class = r"(?:Class|class)_\d+" + "".join(f"|{re.escape(name)}" for name in ALIASED_CLASSES.split())
+    game_class = r"(?:Class|class)_\d+" + "".join(f"|{re.escape(name)}" for name in DEOBFUSCATED_CLASSES.split())
     span = re.sub(rf"\bType\.allEnums\s*\(\s*({game_class})\s*\)", r"Type.allEnums(untyped \1)", span)
     span = re.sub(rf"\bType\.createEnum\s*\(\s*({game_class})\s*,", r"Type.createEnum(untyped \1,", span)
     span = re.sub(rf"\bType\.createEnumIndex\s*\(\s*({game_class})\s*,", r"Type.createEnumIndex(untyped \1,", span)
@@ -11011,13 +11014,13 @@ def is_string_led_concatenation(value: str) -> bool:
 
 
 def convert_single_string_arg_methods(span: str) -> str:
-    for method in ("method_823", "method_1467", "method_4016", "method_6032"):
+    for method in ("method_834", "PlayAnimation", "SetText", "method_6162"):
         span = convert_named_call_args(span, "." + method, {0: string_arg})
     return span
 
 
 def convert_class_714_string_args(span: str) -> str:
-    for method in ("Class_714.method_9120", "Class_714.method_8170", "class_714.method_9120", "class_714.method_8170"):
+    for method in ("UITextField.SetTextForUI", "UITextField.method_8346", "UITextField.SetTextForUI", "UITextField.method_8346"):
         span = convert_named_call_args(span, method, {1: string_arg})
     return span
 
@@ -11055,9 +11058,9 @@ def convert_named_call_args(span: str, callee: str, converters: dict[int, object
 
 
 def convert_display_object_args(span: str) -> str:
-    for method in ("Class_16.method_3885", "class_16.method_3885"):
+    for method in ("AvatarType.method_3962", "AvatarType.method_3962"):
         span = convert_named_call_args(span, method, {2: cast_arg})
-    for method in (".method_3079", ".method_1104"):
+    for method in (".method_3137", ".AddAnimation"):
         span = convert_named_call_args(span, method, {0: cast_arg})
     span = convert_named_call_args(span, "UiKit.text", {1: string_arg})
     return span
@@ -11066,13 +11069,13 @@ def convert_display_object_args(span: str) -> str:
 def convert_method_4623_args(span: str) -> str:
     out: list[str] = []
     i = 0
-    needle = ".method_4623("
+    needle = ".method_4719("
     while True:
         start = span.find(needle, i)
         if start < 0:
             out.append(span[i:])
             return "".join(out)
-        open_index = start + len(".method_4623")
+        open_index = start + len(".method_4719")
         close_index = find_matching_right(span, open_index)
         if close_index < 0:
             out.append(span[i:start + len(needle)])
@@ -11081,7 +11084,7 @@ def convert_method_4623_args(span: str) -> str:
         args = split_top_level_commas(span[open_index + 1:close_index])
         out.append(span[i:start])
         if len(args) == 3:
-            out.append(f".method_4623({string_arg(args[0])}, {string_arg(args[1])}, {string_arg(args[2])})")
+            out.append(f".method_4719({string_arg(args[0])}, {string_arg(args[1])}, {string_arg(args[2])})")
         else:
             out.append(span[start:close_index + 1])
         i = close_index + 1
@@ -11564,7 +11567,7 @@ TYPE_TESTED_DOWNCASTS = True
 
 MINED_STRING_LOCALS = True
 MINED_STRING_LOCAL_SKIPS: set[tuple[str, str, str]] = {
-    ("CostumeType", "method_5047", "_loc14_"),
+    ("CostumeType", "method_5158", "_loc14_"),
 }
 
 
@@ -11915,7 +11918,7 @@ def convert_flash_abstract_compatibility(span: str) -> str:
         span,
     )
     span = re.sub(
-        r"\b(new\s+(?:Class_84|class_84)\s*\([^;\n]*?,\s*)(Context3DTextureFormat\.[A-Z_]+)(\s*\))",
+        r"\b(new\s+(?:ConcreteTex|ConcreteTex)\s*\([^;\n]*?,\s*)(Context3DTextureFormat\.[A-Z_]+)(\s*\))",
         lambda m: f"{m.group(1)}(cast {m.group(2)} : String){m.group(3)}",
         span,
     )
@@ -13002,7 +13005,7 @@ def recover_boot_document_init(text: str) -> str:
     return text[:head] + method + text[close + 1:]
 
 
-RECOVERED_METHODS_DIR = Path(__file__).resolve().parents[1] / "src" / "as3-recovered" / "10.11"
+RECOVERED_METHODS_DIR = Path(__file__).resolve().parents[1] / "src" / "as3-recovered" / port_base.BASE
 BH_SPLICE_RE = re.compile(r'throw new Error\("BH_SPLICE ([\w.]+)\.(\w+)"\);')
 
 
@@ -13363,7 +13366,7 @@ NATIVE_FROM_CHAR_CODE_RE = re.compile(r"(?<![\w.])String\.fromCharCode\(")
 UINT_STRING_CONCATS = True
 UINT_STRING_CONCAT_RE = re.compile(
     r'(?<![\w$."])\x03\s*\+\s*(?P<x>(?:_loc\d+_|param\d+)(?:\.(?P<field>[A-Za-z_]\w*))?)(?![\w$.(\[])')
-UINT_STRING_CONCAT_SKIPS = {('Class_451', 'method_5877'), ('class_451', 'method_5877')}
+UINT_STRING_CONCAT_SKIPS = {('Class_473', 'method_6005'), ('class_473', 'method_6005')}
 _UINT_MEMBERS: set[str] | None = None
 
 
@@ -14054,7 +14057,7 @@ def fix_extra_ternary_call_closer(text: str) -> str:
         ):
             stripped = stripped.rstrip()[:-2] + ";"
         elif (
-            ".method_4623(" in stripped
+            ".method_4719(" in stripped
             and "?" in stripped
             and ":" in stripped
             and stripped.rstrip().endswith("));")
@@ -14497,7 +14500,7 @@ def output_path_for(source: Path, root: Path, version: str, output: Path) -> Pat
     elif source.is_relative_to(platform_root):
         rel = source.relative_to(platform_root)
     else:
-        rel = source.name
+        rel = Path(source.name)
     stem = std_shadow_output_stem(Path(rel))
     if stem != Path(rel).stem:
         rel = Path(rel).with_name(stem + Path(rel).suffix)
@@ -14912,8 +14915,7 @@ def _convert_state() -> dict:
 
 def _convert_worker_init(state: dict) -> None:
     globals().update(state)
-    if VERSION != "10.11":
-        use_version(VERSION)
+    use_version(VERSION)
 
 
 def version_build_dir(version: str) -> Path:
@@ -14928,10 +14930,14 @@ def version_aliases(version: str) -> dict[str, str]:
     return {e["alias"]: e["renamed"].split(".")[-1] for e in json.loads(path.read_text(encoding="utf-8"))["aliases"]}
 
 
+@lru_cache(maxsize=None)
+def plain_names() -> dict[str, frozenset[str]]:
+    data = json.loads((ROOT / "client" / "symbols" / "plain-names.json").read_text(encoding="utf-8"))
+    return {key: frozenset(value) for key, value in data.items()}
+
+
 def aliased_classes(version: str) -> set[str]:
-    if version == "10.11":
-        return set()
-    known = version_aliases("10.11")
+    known = plain_names()["plain"]
     return {alias for alias, renamed in version_aliases(version).items()
             if OBFUSCATED_CLASS_RE.fullmatch(renamed) and alias not in known}
 
@@ -14947,14 +14953,14 @@ def use_version(version: str) -> None:
     VERSION = version
     FIELD_INIT_ORDER_PATH, HOISTED_LOCALS_PATH, TEMP_RECEIVERS_PATH, ELEMENT_TYPES_PATH = paths
     global DEOBFUSCATED_CLASSES, ALIASED_CLASSES
-    DEOBFUSCATED_CLASSES = ""
     ALIASED_CLASSES = " ".join(sorted(aliased_classes(version)))
-    names = ROOT / "build" / "version-names" / f"10.11_to_{version}.json"
-    if version != "10.11" and names.exists():
+    deobfuscated = set(plain_names()["deobfuscated"]) | set(ALIASED_CLASSES.split())
+    names = ROOT / "build" / "version-names" / f"{port_base.BASE}_to_{version}.json"
+    if version != port_base.BASE and names.exists():
         carried = json.loads(names.read_text(encoding="utf-8"))["carried"]
-        DEOBFUSCATED_CLASSES = " ".join(sorted(
-            {new for old, new in carried.items() if old.startswith("class_") and not re.fullmatch(r"class_\d+", new)}
-            | set(ALIASED_CLASSES.split())))
+        deobfuscated |= {new for old, new in carried.items()
+                         if old.startswith("class_") and not re.fullmatch(r"class_\d+", new)}
+    DEOBFUSCATED_CLASSES = " ".join(sorted(deobfuscated))
     RECOVERED_METHODS_DIR = ROOT / "src" / "as3-recovered" / version
 
 
@@ -15056,7 +15062,7 @@ def command_check(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("convert", "summary", "check"))
-    parser.add_argument("--version", default="10.11")
+    parser.add_argument("--version", default=port_base.BASE)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--file", type=Path, help="convert only one AS3 file")
@@ -15071,8 +15077,7 @@ def main(argv: list[str] | None = None) -> int:
                              "platform imports removed (the engine port's tree, owner 2026-10-15)")
     args = parser.parse_args(argv)
     global ELEMENT_TYPED_CONTAINERS, RAW, RAW_STATS
-    if args.version != VERSION:
-        use_version(args.version)
+    use_version(args.version)
     ELEMENT_TYPED_CONTAINERS = not args.native
     RAW = args.raw
     RAW_STATS = RawStats()
@@ -15081,6 +15086,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "summary":
         return command_summary(args)
     return command_check(args)
+
+
+use_version(VERSION)
 
 
 if __name__ == "__main__":

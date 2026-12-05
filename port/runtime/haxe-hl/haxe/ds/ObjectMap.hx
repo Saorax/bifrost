@@ -54,7 +54,7 @@ class ObjectMap<K:{}, T> implements haxe.Constraints.IMap<K, T> {
 		return @:privateAccess h.get(key);
 	}
 
-	public function method_4935(key:Dynamic):Null<T> {
+	public function method_5042(key:Dynamic):Null<T> {
 		return @:privateAccess h.get(key);
 	}
 

@@ -595,7 +595,7 @@ OPENFL_SOURCE_PATCHES: list[tuple[str, str, str, int, str]] = [
      "\t\t__length = bytes.length;\n"
      r"\2", 1,
      "``uncompress()`` did nothing without Lime, so the game's compressed tables (``ArchiveFile`` line 193, "
-     "``Class_8.method_5551``) read as garbage on the new engine (\"Invalid allocation size\" at boot frame 25)"),
+     "``AnimDef.method_5670``) read as garbage on the new engine (\"Invalid allocation size\" at boot frame 25)"),
     ("openfl.text.TextFormat",
      r"(\t\treturn __cacheKey = '\$font\$size\$bold\$italic';\r?\n)",
      "\t\t#if lime\n\\1\t\t#else\n\t\treturn null;\n\t\t#end\n", 1,

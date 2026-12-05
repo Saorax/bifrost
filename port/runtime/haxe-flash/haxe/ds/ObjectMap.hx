@@ -34,7 +34,7 @@ class ObjectMap<K:{}, V> extends flash.utils.Dictionary implements haxe.Constrai
 		untyped this[key] = value;
 	}
 
-	public function method_4935(key:Dynamic):Null<V> {
+	public function method_5042(key:Dynamic):Null<V> {
 		return untyped this[key];
 	}
 

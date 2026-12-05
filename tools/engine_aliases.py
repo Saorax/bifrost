@@ -148,6 +148,7 @@ def command_tree(version: str) -> int:
         if not export.is_dir() or not stamp.exists():
             raise AliasError(f"no FFDec export at {export} (the AIR project's tools/export_as3.py --version {version})")
         if not renamed.exists():
+            work.mkdir(parents=True, exist_ok=True)
             shutil.copy2(stamp.parent / "renamed.swf", renamed)
         if json.loads(stamp.read_text(encoding="utf-8")).get("renamed_sha256") != sha256(renamed):
             raise AliasError(f"{export} is not FFDec's export of {renamed}")

@@ -79,7 +79,7 @@ class EnumValueMap<K:EnumValue, V> extends haxe.ds.BalancedTree<K, V> implements
 		set(key, value);
 	}
 
-	public function method_4935(key:Dynamic):Null<V> {
+	public function method_5042(key:Dynamic):Null<V> {
 		return get(key);
 	}
 }

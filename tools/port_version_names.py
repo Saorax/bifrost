@@ -8,9 +8,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import port_platform, version_match
+from tools import port_base, port_platform, version_match
 
-NAME = re.compile(r"\b(?:[Cc]lass|method|var|const|package|namespace)_\d+\b")
+NAME = re.compile(r"(?:\b|(?<=\\[ntr]))(?:[Cc]lass|method|var|const|package|namespace)_\d+\b")
 OUT = ROOT / "build" / "version-names"
 VERSION_FILE = re.compile(r"\d+(?:\.\d+)+\.json")
 
@@ -70,8 +70,9 @@ def build_map(src: str, dst: str) -> tuple[dict[str, str], dict[str, str]]:
             carried[name] = new
     missing = dict(porter.missing)
     extra = ROOT / "client" / "symbols" / f"{dst}.carry.json"
-    if src == "10.11" and extra.exists():
-        for name, new in json.loads(extra.read_text(encoding="utf-8"))["names"].items():
+    extra_data = json.loads(extra.read_text(encoding="utf-8")) if extra.exists() else {}
+    if src == extra_data.get("from"):
+        for name, new in extra_data["names"].items():
             if name not in carried:
                 carried[name] = new
                 missing.pop(name, None)
@@ -172,7 +173,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("map", "scan", "recovered"))
     parser.add_argument("paths", nargs="*", type=Path)
-    parser.add_argument("--from", dest="src", default="10.11")
+    parser.add_argument("--from", dest="src", default=port_base.BASE)
     parser.add_argument("--to", required=True)
     args = parser.parse_args(argv)
     if args.command == "map":

@@ -1,6 +1,6 @@
 """add the extension layer to the AS3 tree: platform sources and hook call sites.
 
-    python tools/apply_platform.py [--version 10.11] [--mod hooktest]
+    python tools/apply_platform.py [--version 11.01.36] [--mod hooktest]
 
 two things go into ``src/as3/<ver>/scripts`` (the tree ``data/tools/compile_as3.py`` compiles):
 
@@ -27,7 +27,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import as3_edits
+from tools import as3_edits, port_base
 
 PLATFORM = ROOT / "src" / "platform"
 
@@ -174,7 +174,7 @@ def apply(tree: Path, mods: list[str]) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--version", default="10.11")
+    p.add_argument("--version", default=port_base.BASE)
     p.add_argument("--tree", type=Path)
     p.add_argument("--mod", action="append", default=[], help="platform mod to build in (bh/mods/<mod>)")
     p.add_argument("--platform", type=Path, help="the extension layer to apply (default src/platform; "

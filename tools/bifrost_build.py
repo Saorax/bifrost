@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools import bifrost_hookmap
+from tools import bifrost_hookmap, port_base
 
 BUILD_DIR = ROOT / "build" / "bifrost"
 TREE = BUILD_DIR / "root"
@@ -154,7 +154,7 @@ def write_game(tree_src: Path, out: Path, sites: list[dict]) -> tuple[int, int]:
 
 
 def write_layer(air: Path, commit: str, out: Path) -> int:
-    if VERSION != "10.11":
+    if VERSION != bifrost_hookmap.layer_version(air, commit):
         src = bifrost_hookmap.ported_source(air, commit, VERSION) / "src" / "platform" / "as3"
         if out.exists():
             shutil.rmtree(out)
@@ -187,10 +187,11 @@ def add_test_mods(layer: Path, mods: list[str]) -> int:
         source = next((s for s in found if s.is_dir()), None)
         if source is None:
             raise TreeError(f"test mod {mod}: not in the pinned tree, nor in {' or '.join(str(s) for s in found)}")
-        if VERSION == "10.11":
+        names = bifrost_hookmap.folder_layer_version(source.parents[2])
+        if VERSION == names:
             shutil.copytree(source, target)
         else:
-            carry = bifrost_hookmap.porter(VERSION)
+            carry = bifrost_hookmap.porter(names, VERSION)
             port_platform.port_tree(source, target, lambda t: port_platform.FFDEC.sub(lambda m: carry.ffdec(m.group(0)), t))
         count += sum(1 for p in target.rglob("*") if p.is_file())
     return count
@@ -313,8 +314,8 @@ def write_mod_list(layer: Path, test_mods: list[str] | None = None) -> list[str]
     return mods
 
 
-VERSION = "10.11"
-RAW_SRC = ROOT / "build" / "port-haxe" / "10.11-native" / "src"
+VERSION = port_base.BASE
+RAW_SRC = ROOT / "build" / "port-haxe" / f"{port_base.BASE}-native" / "src"
 RAW_BASELINE = ROOT / "build" / "bifrost" / "raw-baseline.json"
 
 
@@ -333,8 +334,7 @@ EXPORT = BUILD_DIR / "export"
 
 def command_export(args: argparse.Namespace) -> int:
     from tools import port_haxe_compile
-    if args.version != port_haxe_compile.VERSION:
-        port_haxe_compile.use_version(args.version)
+    port_haxe_compile.use_version(args.version)
     port_haxe_compile.use_bifrost()
     engine = BUILD_DIR / "export-engine"
     for folder in (EXPORT, engine):
@@ -727,15 +727,6 @@ def launch_air_smoke(args: argparse.Namespace, started: float, mods_dir: Path | 
     return 0 if ok else 1
 
 
-def unstaged_problem(version: str) -> str | None:
-    if version != "10.11" or os.environ.get("BH_BIFROST_ANY_VERSION") == "1":
-        return None
-    if not (ROOT / "build" / "bifrost-11.00" / "hooks.json").exists():
-        return None
-    return ("this builds 10.11's game, and the 11.00 one exists: run it staged, python tools/port_version_build.py "
-            "run --version 11.00 -- bifrost_build.py ... (BH_BIFROST_ANY_VERSION=1 to build 10.11 anyway)")
-
-
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=("tree", "round", "export", "heaps"))
@@ -782,11 +773,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="round: convert only the files the last Bifrost check failed in, then check Bifrost")
     p.add_argument("--air", type=Path, default=bifrost_hookmap.DEFAULT_AIR, help="the AIR project (read only)")
     p.add_argument("--commit", help="the AIR commit (default: bifrost/SOURCE.txt)")
-    p.add_argument("--version", default="10.11")
+    p.add_argument("--version", default=port_base.BASE)
     args = p.parse_args(argv)
-    if unstaged_problem(args.version):
-        print(f"bifrost_build: {unstaged_problem(args.version)}", file=sys.stderr)
-        return 2
     global VERSION, RAW_SRC
     VERSION = bifrost_hookmap.VERSION = args.version
     RAW_SRC = ROOT / "build" / "port-haxe" / f"{args.version}-native" / "src"

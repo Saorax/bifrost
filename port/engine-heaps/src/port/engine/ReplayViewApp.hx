@@ -33,13 +33,13 @@ class ReplayViewApp extends HeapsMain {
 	var readback:hxd.Pixels;
 
 	static var FLAGS:Map<String, Array<String>> = [
-		"names" => ["var_10677", "sReplayShowVerbose"],
-		"damage" => ["var_4338", "sReplayShowDamage"],
-		"hitboxes" => ["var_14708", "sReplayShowHitBox"],
-		"hurtboxes" => ["var_2223", "sReplayShowHurtBox"],
-		"impulse" => ["var_12529"],
-		"stun" => ["var_15005"],
-		"spawns" => ["var_2800"],
+		"names" => ["sReplayShowVerbose", "sReplayShowVerbose"],
+		"damage" => ["sReplayShowDamage", "sReplayShowDamage"],
+		"hitboxes" => ["sReplayShowHitBox", "sReplayShowHitBox"],
+		"hurtboxes" => ["sReplayShowHurtBox", "sReplayShowHurtBox"],
+		"impulse" => ["var_12569"],
+		"stun" => ["var_15058"],
+		"spawns" => ["var_2810"],
 	];
 
 	public static function start(args:Array<String>):Void {
@@ -156,11 +156,11 @@ class ReplayViewApp extends HeapsMain {
 
 	function watch():Void {
 		var core:Dynamic = ScreenManager.owner;
-		var news:Dynamic = ScreenManager.var_14958;
-		if (news != null && news.isActive == true) news.method_1172(null, 0);
+		var news:Dynamic = ScreenManager.screenNewsPage;
+		if (news != null && news.isActive == true) news.OnClose(null, 0);
 		if (phase == 0) {
-			var popup:Dynamic = ScreenManager.var_14057;
-			if (popup != null && popup.isActive == true) popup.method_917();
+			var popup:Dynamic = ScreenManager.screenError;
+			if (popup != null && popup.isActive == true) popup.HideThisFrame();
 			var now = focused();
 			if (now != lastFocused) {
 				lastFocused = now;
@@ -172,12 +172,12 @@ class ReplayViewApp extends HeapsMain {
 			return;
 		}
 		if (phase == 1) {
-			if (core != null && core.var_5381 != 0 && hud() != null) {
+			if (core != null && core.mGameStartTime != 0 && hud() != null) {
 				phase = 2;
 				ended = false;
 				inject(new hxd.Event(EFocus));
 				if (boxes) setBoxes(true);
-				note({state: "playing", start: Std.int(core.var_5381), length: length(), players: Std.int(core.var_7148.length)});
+				note({state: "playing", start: Std.int(core.mGameStartTime), length: length(), players: Std.int(core.mEntities.length)});
 				for (k in options.keys())
 					try setOption(k, options.get(k)) catch (e:Dynamic) HeapsMain.log("replay-view: option " + k + ": " + e);
 			}
@@ -195,27 +195,27 @@ class ReplayViewApp extends HeapsMain {
 		for (i in 0...bytes.length) data.writeByte(bytes.get(i));
 		try {
 			data.uncompress();
-			Class_329.method_4102(data);
+			ReplayWrite.EncryptDecryptReplay(data);
 			data.position = 0;
-			core.method_2824(name, new BitStream(data, 0));
+			core.ReplaySelected(name, new BitStream(data, 0));
 		} catch (e:Dynamic) {
 			fail("the game's reader refused the replay: " + e);
 		}
-		if (core.var_7148 == null || Std.int(core.var_7148.length) == 0)
+		if (core.mEntities == null || Std.int(core.mEntities.length) == 0)
 			fail("the replay didn't start (another game version, or a mode or map that isn't loaded)");
 		phase = 1;
 		menuFrames = 0;
 	}
 
 	static function hud():Dynamic {
-		var h:Dynamic = ScreenManager.var_960;
-		return h != null && h.var_5452 != null ? h : null;
+		var h:Dynamic = ScreenManager.screenReplayPlaybackControls;
+		return h != null && h.mReplayData != null ? h : null;
 	}
 
 	static function length():Int {
 		var h = hud();
 		var core:Dynamic = ScreenManager.owner;
-		return h != null && core != null ? Std.int(Math.max(0, Std.int(h.var_5452.var_13178) + END_PAD_MS - Std.int(core.var_5381))) : 0;
+		return h != null && core != null ? Std.int(Math.max(0, Std.int(h.mReplayData.endtimeMS) + END_PAD_MS - Std.int(core.mGameStartTime))) : 0;
 	}
 
 	function command(c:String):Void {
@@ -236,13 +236,13 @@ class ReplayViewApp extends HeapsMain {
 					}
 				case "seek":
 					var h = hud();
-					if (h != null) h.method_5373(Std.int(ScreenManager.owner.var_5381) + Std.int(Math.max(0, n(1))));
+					if (h != null) h.method_5422(Std.int(ScreenManager.owner.mGameStartTime) + Std.int(Math.max(0, n(1))));
 				case "speed":
 					var h = hud();
 					var i = Std.int(n(1));
 					if (h != null && i >= 0 && i < SPEED_STEPS) {
-						h.var_12287 = i;
-						h.method_3695(true);
+						h.var_12327 = i;
+						h.method_3725(true);
 					}
 				case "boxes":
 					boxes = parts[1] == "on";
@@ -255,7 +255,7 @@ class ReplayViewApp extends HeapsMain {
 					if (phase == 2 && ended && Std.isOfType(HeapsMain.gameFocusedScreen(), ScreenMainMenu)) load(ScreenManager.owner);
 					else {
 						var h = hud();
-						if (h != null) h.method_5373(Std.int(ScreenManager.owner.var_5381));
+						if (h != null) h.method_5422(Std.int(ScreenManager.owner.mGameStartTime));
 					}
 				case "mouse":
 					mouse(parts[1], Std.int(n(2)), n(3), n(4));
@@ -298,11 +298,11 @@ class ReplayViewApp extends HeapsMain {
 		var core:Dynamic = ScreenManager.owner;
 		if (core == null) return;
 		if (on) {
-			core.method_2374();
-			core.method_1651();
+			core.EnableHitboxes();
+			core.EnableHurtboxes();
 		} else {
-			core.method_9022();
-			core.method_603();
+			core.DisableHitboxes();
+			core.DisableHurtboxes();
 		}
 	}
 
@@ -342,13 +342,13 @@ class ReplayViewApp extends HeapsMain {
 		if (core == null) return;
 		switch (name) {
 			case "hitboxes":
-				call(core, on ? ["method_2374", "EnableHitboxes"] : ["method_9022", "DisableHitboxes"]);
+				call(core, on ? ["EnableHitboxes", "EnableHitboxes"] : ["DisableHitboxes", "DisableHitboxes"]);
 			case "hurtboxes":
-				call(core, on ? ["method_1651", "EnableHurtboxes"] : ["method_603", "DisableHurtboxes"]);
+				call(core, on ? ["EnableHurtboxes", "EnableHurtboxes"] : ["DisableHurtboxes", "DisableHurtboxes"]);
 			case "spawns":
-				var items:Dynamic = Reflect.field(core, "var_14491");
+				var items:Dynamic = Reflect.field(core, "mItemManager");
 				if (items == null) items = Reflect.field(core, "mItemManager");
-				if (items != null) call(items, ["method_2249"]);
+				if (items != null) call(items, ["method_2259"]);
 			default:
 		}
 	}
@@ -388,7 +388,7 @@ class ReplayViewApp extends HeapsMain {
 			head.writeInt32(pixels.width);
 			head.writeInt32(pixels.height);
 			head.writeInt32(format);
-			head.writeInt32(core != null ? Std.int(Math.max(0, Std.int(core.var_12852) - Std.int(core.var_5381))) : 0);
+			head.writeInt32(core != null ? Std.int(Math.max(0, Std.int(core.mServerTimeThisTick) - Std.int(core.mGameStartTime))) : 0);
 			head.writeInt32(length());
 			head.writeInt32(speedStep(h));
 			head.writeInt32((boxes ? 1 : 0) | (ended ? 2 : 0));
@@ -407,11 +407,11 @@ class ReplayViewApp extends HeapsMain {
 
 	static function speedStep(h:Dynamic):Int {
 		if (h == null) return -1;
-		var mode = Std.int(h.var_2341);
-		var modes:Array<Dynamic> = Class_536.var_10474;
+		var mode = Std.int(h.mMode);
+		var modes:Array<Dynamic> = ScreenReplayPlaybackControls2.var_10518;
 		for (i in 0...modes.length)
 			if (Std.int(modes[i]) == mode) return i;
-		return Std.int(h.var_12287);
+		return Std.int(h.var_12327);
 	}
 
 	var small:h3d.mat.Texture;

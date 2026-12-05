@@ -20,22 +20,24 @@ import tempfile
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import port_base
 HAXE = ROOT / ".tools" / "haxe" / "haxe.exe"
 RUNTIME = ROOT / "port" / "runtime" / "haxe"
 RUNTIME_FLASH = ROOT / "port" / "runtime" / "haxe-flash"
 RUNTIME_HL = ROOT / "port" / "runtime" / "haxe-hl"
 RUNTIME_PRIVATE = ROOT / "data" / "runtime"
-GENERATED = ROOT / "build" / "port-haxe" / "10.11" / "src"
-NATIVE_CONVERTED = ROOT / "build" / "port-haxe" / "10.11-native" / "converted"
-NATIVE_GENERATED = ROOT / "build" / "port-haxe" / "10.11-native" / "src"
+GENERATED = ROOT / "build" / "port-haxe" / port_base.BASE / "src"
+NATIVE_CONVERTED = ROOT / "build" / "port-haxe" / f"{port_base.BASE}-native" / "converted"
+NATIVE_GENERATED = ROOT / "build" / "port-haxe" / f"{port_base.BASE}-native" / "src"
 NATIVE_FIXES_KEY_FILE = ".native-fixes-key"
-PORT_BUILD = ROOT / "build" / "port-haxe" / "10.11"
+PORT_BUILD = ROOT / "build" / "port-haxe" / port_base.BASE
 FULL_FLASH_SWF = PORT_BUILD / "BrawlhallaAir.haxe.swf"
 RAW = True
 BIFROST = False
 BIFROST_TREE = ROOT / "build" / "bifrost" / "root"
 TREE_KIND_FILE = "PORT_TREE_KIND.txt"
-VERSION = "10.11"
+VERSION = port_base.BASE
 
 
 def symbols_path() -> Path:
@@ -47,10 +49,6 @@ def scripts_path() -> Path:
 
 
 def base_swf() -> Path:
-    from tools import compare_methods
-
-    if VERSION == "10.11":
-        return compare_methods.base_swf()
     work = ROOT / "build" / "as3" / VERSION / "ffdec"
     aliased = work / "aliased.swf"
     return aliased if aliased.exists() else work / "renamed.swf"
@@ -420,11 +418,11 @@ HAXE_ROOT_SURFACE = {
 }
 
 PACKAGE_LOCAL_QNAME_CASE_FIXES = {
-    "package_1.Class_253": "package_1.class_253",
-    "package_1.Class_254": "package_1.class_254",
-    "package_2.Class_263": "package_2.class_263",
-    "package_2.Class_264": "package_2.class_264",
-    "package_3.Class_636": "package_3.class_636",
+    "package_1.Class_259": "package_1.class_259",
+    "package_1.Class_260": "package_1.class_260",
+    "package_2.Class_269": "package_2.class_269",
+    "package_2.Class_270": "package_2.class_270",
+    "package_3.Class_665": "package_3.class_665",
 }
 
 STRING_DEFAULT_SIGNATURE_REPAIRS = {
@@ -1801,7 +1799,7 @@ def residual_category(status: str, key: str, cause: str = "") -> str:
         return "Haxe stdlib/runtime surface mismatch"
     if status == "extra" and "." in cls and not cls.startswith(("class_", "package_")):
         return "expected port/platform additions"
-    if status == "missing" and (cls.startswith("class_728") or cls.startswith("XML")):
+    if status == "missing" and (cls.startswith("Xml") or cls.startswith("XML")):
         return "XML runtime surface mismatch"
     if status == "signature":
         return "original game signature deltas"
@@ -1818,7 +1816,7 @@ def residual_focus(status: str, key: str, cause: str = "") -> str:
         return "expected port/platform surface"
     if cls.startswith(HAXE_SURFACE_PREFIXES) or cls in HAXE_ROOT_SURFACE:
         return "Haxe stdlib/runtime surface"
-    if status == "missing" and (cls.startswith("class_728") or cls.startswith("XML")):
+    if status == "missing" and (cls.startswith("Xml") or cls.startswith("XML")):
         return "XML runtime surface"
     if status == "signature":
         return "original game signatures"
@@ -2256,8 +2254,8 @@ def element_types_table(original_methods: dict[str, dict], declarations: dict[st
         for i, ins in enumerate(code):
             if ins == "getproperty {pkg:}::[]":
                 kind = "arr"
-            elif ins in ("callproperty pkg:::getReserved 1", "callproperty pkg:::method_4935 1",
-                         "callproperty ns:haxe:IMap::method_4935 1"):
+            elif ins in ("callproperty pkg:::getReserved 1", "callproperty pkg:::method_5042 1",
+                         "callproperty ns:haxe:IMap::method_5042 1"):
                 kind = "map"
             else:
                 continue
@@ -2783,7 +2781,7 @@ NET_GUARD_SITES: list[tuple[str, str, str, int, bool]] = [
     ("HttpCall.hx", r"\bnew URLLoader\(\)", "new port.runtime.net.GuardedURLLoader()", 1, False),
     ("TcpConnection.hx", r"\bnew Socket\(\)", "new port.runtime.net.GuardedSocket()", 1, False),
     ("UdpConnection.hx", r"\bnew DatagramSocket\(\)", "new port.runtime.net.GuardedDatagramSocket()", 1, False),
-    ("Class_722.hx", r"\bnew NetStream\(", "new port.runtime.net.GuardedNetStream(", 1, True),
+    ("Class_753.hx", r"\bnew NetStream\(", "new port.runtime.net.GuardedNetStream(", 1, True),
 ]
 NET_CLASSES_RE = re.compile(
     r"\bnew (?:flash\.net\.|openfl\.net\.)?(URLLoader|URLStream|Socket|SecureSocket|XMLSocket|DatagramSocket|"
@@ -3040,12 +3038,12 @@ HL_ADAPTATIONS: list[tuple[str, str, str, int | tuple[int, int], str]] = [
     ("AGALMiniAssembler.hx", r"(?m)^(.*new Register\(.*?)\b(\d+)\.0\b(.*)$", r"\1\2\3", 9,
      "integral Float literals (restored pushdouble shape) passed to Register's UInt parameter; native UInt takes no "
      "Float, the value is the same integer"),
-    ("Class_91.hx", r"_loc3_\.getData\(\)\.writeBytes\(param1,0,param1\.length\);",
+    ("Crypto.hx", r"_loc3_\.getData\(\)\.writeBytes\(param1,0,param1\.length\);",
      "_loc3_.blit(0,param1,0,param1.length);", 1,
      "haxe.io.Bytes.getData() is a ByteArray only on Flash; copying the ByteArray into the Bytes is a blit natively "
      "(OpenFL's ByteArray is Bytes there)"),
-    ("Class_49.hx", r'untyped __global__\["parseFloat"\]\(param1\)', "Std.parseFloat(param1)", 1,
-     "the game's ``Std.parseFloat`` (class_49) calls AVM2's global ``parseFloat`` (``findpropstrict parseFloat``); "
+    ("Class_51.hx", r'untyped __global__\["parseFloat"\]\(param1\)', "Std.parseFloat(param1)", 1,
+     "the game's ``Std.parseFloat`` (class_51) calls AVM2's global ``parseFloat`` (``findpropstrict parseFloat``); "
      "natively Haxe's own Std.parseFloat is the same leading-number parse (NaN when there is none)"),
     ("*", r"\+ \(untyped ([A-Za-z_$][\w$.]*)\)", r"+ Std.string(\1)", 33,
      "string concatenation operands the converter leaves untyped so Flash emits the original's plain ``add`` "
@@ -3053,34 +3051,34 @@ HL_ADAPTATIONS: list[tuple[str, str, str, int | tuple[int, int], str]] = [
     ("*", r"\(cast (Context3D(?:TextureFormat|Profile)\.[A-Z_0-9]+) : String\)", r"(\1 : String)", 19,
      "Stage3D enum constants stored as Strings (the original's ``getlex``/``coerce_s`` of Flash's String constants); "
      "OpenFL's native constants are Int-backed abstracts whose ``@:to String`` gives Flash's strings ('bgra', "
-     "'standardExtended'), an unsafe cast does not ('Can't cast i32 to String' in class_582's static init)"),
-    ("Class_582.hx", r'requestContext3D\("auto",cast (Class_582\.var_10802)\)',
+     "'standardExtended'), an unsafe cast does not ('Can't cast i32 to String' in Stage3DManager's static init)"),
+    ("Stage3DManager.hx", r'requestContext3D\("auto",cast (Stage3DManager\.var_10993)\)',
      r'requestContext3D("auto",(\1 : flash.display3D.Context3DProfile))', 1,
      "the profile string passed back to ``Stage3D.requestContext3D`` (Flash takes a String); OpenFL's native "
      "profile is an Int-backed abstract with ``@:from String``, an unsafe cast is not ('Can't cast String to i32')"),
-    ("Class_84.hx", r"createRectangleTexture\(var_7160,var_2831,cast param4,false\)",
-     "createRectangleTexture(var_7160,var_2831,(param4 : flash.display3D.Context3DTextureFormat),false)", 2,
+    ("ConcreteTex.hx", r"createRectangleTexture\(var_7286,var_2881,cast param4,false\)",
+     "createRectangleTexture(var_7286,var_2881,(param4 : flash.display3D.Context3DTextureFormat),false)", 2,
      "the texture format string (Flash's ``Context3DTextureFormat`` values are Strings) passed to "
      "``createRectangleTexture``; OpenFL's native format is an Int-backed abstract with ``@:from String``"),
     ("bh/platform/Hook.hx", r"\bhandler\.apply\(null,", "Reflect.callMethod(null,handler,", (3, 0),
      "AS3 ``Function.apply(thisArg, args)`` on a hook handler; a native Haxe closure has no ``apply`` field "
      "('Invalid field access' in Hook.filter from GameApp.onInvoke), ``Reflect.callMethod`` is the same call"),
     ("*", r"\b([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\.hasOwnProperty\(", r"port.runtime.As3.hasOwnPropertyValue(\1,", (6, 3),
-     "AS3 ``Object.hasOwnProperty`` called on an untyped value (the game's Reflect.hasField, class_103; three mods); "
-     "native objects have no such method ('Null access' in class_103.method_5626 from SavedData.getUint)"),
+     "AS3 ``Object.hasOwnProperty`` called on an untyped value (the game's Reflect.hasField, class_110; three mods); "
+     "native objects have no such method ('Null access' in class_110.hasField from SavedData.getUint)"),
     ("*", r"(?m)^([ \t]*(?:public |private |protected )(?:static )?var [A-Za-z_]\w*:Float);", r"\1 = Math.NaN;",
      (560, 560),
      "AS3 ``Number`` fields without an initializer start as NaN (AVM2's slot default); HashLink's Float fields start "
-     "at 0, so the original's NaN-guarded code runs (class_694.method_7176: ``var_1144 < 1`` is false for NaN, "
+     "at 0, so the original's NaN-guarded code runs (UIMotion.TickMotion: ``mLerpTime < 1`` is false for NaN, "
      "true for 0, and calls the never-set easing function: 'Null access' entering Training). Flash keeps NaN"),
     ("*", r"\bcast 4294967295\b(?!\.)", "cast -1", (21, 21),
      "``uint(-1)`` defaults written as ``cast 4294967295`` (a Float literal in Haxe): Flash stores the uint, HashLink "
-     "converts the double to its 32-bit Int with saturation, giving -2147483648 (class_714's ``param2``: 'index "
-     "-2147483648 is out of range' in class_256.method_1791 at match start). -1 has the same 32 bits"),
+     "converts the double to its 32-bit Int with saturation, giving -2147483648 (UITextField's ``param2``: 'index "
+     "-2147483648 is out of range' in class_262.method_1819 at match start). -1 has the same 32 bits"),
     ("*", r"(?<![\w.])([A-Za-z_]\w*\.graphics\.readGraphicsData\((?:true|false)?\))",
      r"(\1 : Vector<flash.display.IGraphicsData>)", (4, 4),
      "``Graphics.readGraphicsData`` returns OpenFL's own ``openfl.Vector`` natively, which the game's ``Vector`` "
-     "converts only where the target is typed. ``class_176.method_6868`` keeps it in an untyped local (FFDec's "
+     "converts only where the target is typed. ``GraphicsRender.CreateSrcBitmap`` keeps it in an untyped local (FFDec's "
      "``:* = null as Vector.<IGraphicsData>``), and HashLink reads OpenFL's ``length`` getter as 0 through "
      "``Dynamic``. Its colour-swap loop then never ran, and fighters kept their default colours under any scheme. "
      "Every call converts explicitly; for typed targets this is the same conversion"),
@@ -3095,14 +3093,14 @@ HL_ADAPTATIONS: list[tuple[str, str, str, int | tuple[int, int], str]] = [
      "AS3 ``new cls()`` on a class value (``construct``): natively a loaded SWF's symbol class is the runtime's "
      "``SymbolClass`` (``port.runtime.swf``), whose instance is built from the SWF's timeline, which std "
      "``Type.createInstance`` cannot do (it only allocates the HashLink type); other classes go to it unchanged"),
-    ("Class_73.hx", r"public static var var_12273:Array<Dynamic>;",
-     "public static var var_12273:port.runtime.SparseArray;", 1,
-     "class_73's collision table, keyed by the collision colour (``method_2445(16777215, 4, ...)`` in GameApp): an "
+    ("CollisionManager.hx", r"public static var COLLISION_TYPES:Array<Dynamic>;",
+     "public static var COLLISION_TYPES:port.runtime.SparseArray;", 1,
+     "CollisionManager's collision table, keyed by the collision colour (``method_2492(16777215, 4, ...)`` in GameApp): an "
      "AS3 Array that AVM2 keeps sparse. A Haxe Array is dense: 16.7M slots, a 191 MB block. "
      "``port.runtime.SparseArray`` is an IntMap with the Array's index reads and writes"),
-    ("BootDocument.hx", r"Class_73\.var_12273 = \[\];", "Class_73.var_12273 = new port.runtime.SparseArray();", 1,
+    ("BootDocument.hx", r"CollisionManager\.COLLISION_TYPES = \[\];", "CollisionManager.COLLISION_TYPES = new port.runtime.SparseArray();", 1,
      "(same) the table's ``[]`` initializer"),
-    ("Class_74.hx", r"port\.runtime\.As3\.index\(Class_73\.var_12273, param4\)", "Class_73.var_12273[param4]", 1,
+    ("CollisionObject.hx", r"port\.runtime\.As3\.index\(CollisionManager\.COLLISION_TYPES, param4\)", "CollisionManager.COLLISION_TYPES[param4]", 1,
      "(same) the table's one read; a key never written reads null as before (``uint(undefined)`` is 0)"),
 ]
 
@@ -3134,7 +3132,7 @@ HL_LIBRARY_PATCHES: list[tuple[str, str, str, int, str]] = [
     ("openfl/utils/ByteArray.hx", r"var int64:Int64 = FPHelper\.doubleToI64\(value\);",
      "var int64:Int64 = value != value ? Int64.make(0x7FFFFFFF, 0xE0000000) : FPHelper.doubleToI64(value);", 1,
      "``writeDouble(NaN)``: AIR writes NaN as 7FFFFFFF E0000000 (a float32 NaN widened), HashLink's NaN is x86's "
-     "FFF8000000000000. The game's rollback checkpoints (``class_362``, a NaN field at byte 332) differed from AIR's "
+     "FFF8000000000000. The game's rollback checkpoints (``SavedEntityState``, a NaN field at byte 332) differed from AIR's "
      "in every checkpoint of a replay (P8 parity, driver ``replay``); the value is the same NaN either way"),
     ("openfl/system/ApplicationDomain.hx", r"Type\.resolveClass\(name\)",
      "port.runtime.swf.SwfSymbols.resolve(this, name)", 2,
@@ -3168,13 +3166,13 @@ HL_LIBRARY_PATCHES: list[tuple[str, str, str, int, str]] = [
      "\t\t}\n"
      "\t\tuploadFromTypedArray(image.data);", 1,
      "the game makes each animation/stage-art texture at its ``scrollRect`` size and uploads the shared atlas canvas "
-     "it was drawn on (128x128/256x256, ``class_626.method_3009``); AIR takes the source's top-left texture-sized "
+     "it was drawn on (128x128/256x256, ``SuperAnimData.method_3065``); AIR takes the source's top-left texture-sized "
      "region, OpenFL handed the whole buffer to ``texImage2D`` with the texture's width, so rows sheared into "
      "stripes"),
     ("openfl/display/Graphics.hx",
      r"(private function __readGraphicsData\(graphicsData:Vector<IGraphicsData>)\):Void(\r?\n\t\{\r?\n)",
      r"\1, ?transform:Matrix):Void\2\t\tvar portStart = graphicsData.length;\n", 1,
-     "``readGraphicsData(true)`` (class_176's colour swap): AIR returns every child's paths in the queried "
+     "``readGraphicsData(true)`` (GraphicsRender's colour swap): AIR returns every child's paths in the queried "
      "object's space, with the children's transforms applied; OpenFL read each child's commands untransformed. "
      "The graphics' own reader takes the child's concatenated matrix"),
     ("openfl/display/Graphics.hx",
@@ -3243,7 +3241,7 @@ HL_LIBRARY_PATCHES: list[tuple[str, str, str, int, str]] = [
      "\t\t\t\treturn;\n"
      "\t\t\t}\n", 1,
      "the game's ``Vector.<Number>`` (``port.runtime.AS3Vector``) is read in place; its conversion to "
-     "an OpenFL vector copied it at every call (``class_318.method_6254``: six calls per drawn quad, a third of "
+     "an OpenFL vector copied it at every call (``RenderQuad.method_6387``: six calls per drawn quad, a third of "
      "a match's allocations by bytes, ``data/tools/port_track_summary.py``), and the collections those allocations cause "
      "are the match's frame spikes (the soak's ``--gc-off-in-matches``)"),
     ("openfl/display3D/Context3D.hx", r"(\t\t\tvar dest = isVertex \? __vertexConstants : __fragmentConstants;\r?\n"
@@ -3265,7 +3263,7 @@ HL_LIBRARY_PATCHES: list[tuple[str, str, str, int, str]] = [
     ("openfl/display/BitmapData.hx",
      r"(#if \(\(js && html5\) \|\| lime_cairo\)\r?\n\t\t\tif \(colorTransform != null)\)",
      r"\1 && !colorTransform.__isDefault(false))", 1,
-     "fidelity: with any colour transform, even the identity the game passes (``class_176.method_2658``'s "
+     "fidelity: with any colour transform, even the identity the game passes (``GraphicsRender.method_2709``'s "
      "``transform.colorTransform``, the Image Render Tool's composite), OpenFL's Cairo ``draw`` first drew the source "
      "unscaled and unsmoothed into a copy and then scaled that copy by the matrix: the bones were rasterised at "
      "1/1.4 of their size with nearest sampling and enlarged (dotted thin lines). An identity transform changes no "
@@ -3466,7 +3464,7 @@ HL_LIBRARY_PATCHES: list[tuple[str, str, str, int, str]] = [
      r"(\t\tvar graphicsData = new Vector<IGraphicsData>\(\);\r?\n)(\t\t__owner\.__readGraphicsData\(graphicsData, recurse\);)",
      r"\1\t\tport.runtime.swf.GraphicsDataTransform.beginRead();\n\2"
      r"\n\t\tport.runtime.swf.GraphicsDataTransform.endRead(graphicsData);", 1,
-     "(same) the game's colour swap (``class_176.method_6868``) reads a shape's fills, recolours them and draws them "
+     "(same) the game's colour swap (``GraphicsRender.CreateSrcBitmap``) reads a shape's fills, recolours them and draws them "
      "into a cleared drawing: a read of SWF shapes' fills only is remembered (``GraphicsDataTransform``)"),
     ("openfl/display/Graphics.hx",
      r"(private function __readGraphicsData\(graphicsData:Vector<IGraphicsData>, \?transform:Matrix\):Void\r?\n\t\{\r?\n"
@@ -3788,7 +3786,7 @@ def apply_vector_element_downcasts(target: Path, generated: Path | None = None) 
 
 
 def site_mismatch(message: str) -> None:
-    if VERSION == "10.11":
+    if VERSION == port_base.BASE:
         raise ValueError(message)
     SITE_MISMATCHES.append(message)
     print(f"site mismatch ({VERSION}): {message}")
@@ -3886,8 +3884,8 @@ IMAP_FIELD_RE = re.compile(r"\bvar ([A-Za-z_]\w*):([\w.<>, ]+?)\s*[;=]")
 
 
 def obfuscated_fields(text: str) -> list[re.Match]:
-    renamed = as3_to_haxe.version_aliases(VERSION) if VERSION != "10.11" else {}
-    known = as3_to_haxe.version_aliases("10.11")
+    renamed = as3_to_haxe.version_aliases(VERSION)
+    known = as3_to_haxe.plain_names()["plain"]
     return [m for m in IMAP_FIELD_RE.finditer(text)
             if re.fullmatch(r"var_\d+", m.group(1))
             or (m.group(1) not in known and re.fullmatch(r"var_\d+", renamed.get(m.group(1), "")))]
@@ -3918,7 +3916,7 @@ def apply_hl_imap_calls(target: Path, generated: Path | None = None) -> int:
     if not fields:
         return count
     call = re.compile(r"(?<![\w.])((?:(?:this|[A-Za-z_]\w*)\.)*(?:" + "|".join(fields)
-                      + r"))\.(exists|method_4935)\(")
+                      + r"))\.(exists|method_5042)\(")
     for path, text in texts.items():
         new, n = call.subn(lambda m: "port.runtime.As3." + ("imapExists" if m.group(2) == "exists" else "imapGet")
                            + f"({m.group(1)}, ", text)
@@ -4022,13 +4020,11 @@ def apply_native_fixes(converted: Path | None = None, final: Path | None = None,
             (final / rel).write_text((src / rel).read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     counts["files"] = kept
     (final / "native-fixes.json").write_text(json.dumps(counts, indent=2) + "\n", encoding="utf-8")
-    if VERSION != "10.11":
-        report = PORT_BUILD / "site-mismatches.txt"
-        report.parent.mkdir(parents=True, exist_ok=True)
-        report.write_text("".join(line + "\n" for line in SITE_MISMATCHES), encoding="utf-8")
-        print(f"{len(SITE_MISMATCHES)} native adaptation counts differ from 10.11's -> {report}")
-    if not SITE_MISMATCHES or VERSION != "10.11":
-        stamp.write_text(key + "\n", encoding="utf-8")
+    report = PORT_BUILD / "site-mismatches.txt"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text("".join(line + "\n" for line in SITE_MISMATCHES), encoding="utf-8")
+    print(f"{len(SITE_MISMATCHES)} native adaptation counts differ from the expected -> {report}")
+    stamp.write_text(key + "\n", encoding="utf-8")
     print(f"native fixes in {time.monotonic() - started:.1f} s: {kept} game files, {counts['adaptations']} native "
           f"adaptations, {counts['negations']} negations, {counts['roundings']} Math roundings, "
           f"{counts['math_functions']} Math functions as AIR's, {counts['type_sites']} references to the game's own "
@@ -4192,8 +4188,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--low-priority", action="store_true",
                         help="run at below-normal priority (Windows; haxe and java inherit it): a compile beside a"
                              " soak or replay run leaves the game's frames alone")
-    parser.add_argument("--version", default="10.11",
-                        help="the game version (11.00), built in build/port-haxe/<ver> and <ver>-native")
+    parser.add_argument("--version", default=port_base.BASE,
+                        help="the game version, built in build/port-haxe/<ver> and <ver>-native")
     parser.add_argument("--engine", choices=("openfl", "heaps"), default="openfl",
                         help="check-hl: heaps type-checks the exported raw game against the new engine's flash.* "
                              "stand-ins over Heaps (tools/port_heaps_stubs.py; E1), with no OpenFL or Lime")
@@ -4205,8 +4201,7 @@ def main(argv: list[str] | None = None) -> int:
         kernel32.SetPriorityClass(ctypes.c_void_p(kernel32.GetCurrentProcess()), 0x4000)
     global RAW
     RAW = not args.with_platform
-    if args.version != VERSION:
-        use_version(args.version)
+    use_version(args.version)
     if args.bifrost:
         if args.with_platform or args.mod:
             parser.error("--bifrost is Bifrost's own tree: not with --with-platform or --mod")

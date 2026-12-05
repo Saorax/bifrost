@@ -46,6 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from tools.workspace_paths import checked_output
 from tools.asasm_check import check as check_asasm
+from tools import port_base
 
 MODS = ROOT / "src/mods"
 BUILD = ROOT / "build"
@@ -232,7 +233,7 @@ def main():
     vdir = ROOT / "versions"
     vers = sorted((d.name for d in vdir.iterdir() if d.is_dir()),
                   key=lambda v: [int(x) if x.isdigit() else x for x in v.split(".")]) if vdir.exists() else []
-    ver = vers[-1] if vers else "10.11"
+    ver = vers[-1] if vers else port_base.BASE
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--mod", action="append", help="mod to apply (repeatable; default: all in src/mods)")
     p.add_argument("--swf", default=str(ROOT / f"versions/{ver}/BrawlhallaAir.swf"),

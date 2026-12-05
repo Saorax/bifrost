@@ -98,7 +98,7 @@ class StringMap<T> implements haxe.Constraints.IMap<String, T> {
       return rh == null ? null : Reflect.field(rh, "$" + key);
    }
 
-   public function method_4935(key:Dynamic):Null<T> {
+   public function method_5042(key:Dynamic):Null<T> {
       var text = keyText(key);
       #if hl
       return isReserved(text) ? getReserved(text) : t.get(text);
@@ -112,7 +112,7 @@ class StringMap<T> implements haxe.Constraints.IMap<String, T> {
       var text = key == null ? "null" : key;
       return isReserved(text) ? getReserved(text) : t.get(text);
       #else
-      return method_4935(key);
+      return method_5042(key);
       #end
    }
 
@@ -136,7 +136,7 @@ class StringMap<T> implements haxe.Constraints.IMap<String, T> {
    public function copy():StringMap<T> {
       var copied = new StringMap<T>();
       for (key in keys()) {
-         copied.method_65(key, method_4935(key));
+         copied.method_65(key, method_5042(key));
       }
       return copied;
    }
@@ -144,7 +144,7 @@ class StringMap<T> implements haxe.Constraints.IMap<String, T> {
    public function toString():String {
       var parts = [];
       for (key in keys()) {
-         parts.push(key + " => " + Std.string(method_4935(key)));
+         parts.push(key + " => " + Std.string(method_5042(key)));
       }
       return "{" + parts.join(", ") + "}";
    }

@@ -30,7 +30,7 @@ class IntMap<T> implements haxe.Constraints.IMap<Int, T> {
       #end
    }
 
-   public function method_4935(key:Dynamic):Null<T> {
+   public function method_5042(key:Dynamic):Null<T> {
       #if hl
       return t.getValue(key);
       #else
@@ -42,7 +42,7 @@ class IntMap<T> implements haxe.Constraints.IMap<Int, T> {
       #if hl
       return t.get(key);
       #else
-      return method_4935(key);
+      return method_5042(key);
       #end
    }
 
@@ -88,7 +88,7 @@ class IntMap<T> implements haxe.Constraints.IMap<Int, T> {
    public function copy():IntMap<T> {
       var copied = new IntMap<T>();
       for (key in keys()) {
-         copied.method_65(key, method_4935(key));
+         copied.method_65(key, method_5042(key));
       }
       return copied;
    }
@@ -96,7 +96,7 @@ class IntMap<T> implements haxe.Constraints.IMap<Int, T> {
    public function toString():String {
       var parts = [];
       for (key in keys()) {
-         parts.push(key + " => " + Std.string(method_4935(key)));
+         parts.push(key + " => " + Std.string(method_5042(key)));
       }
       return "{" + parts.join(", ") + "}";
    }

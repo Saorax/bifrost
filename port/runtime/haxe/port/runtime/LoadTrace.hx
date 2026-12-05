@@ -10,17 +10,17 @@ class LoadTrace {
         if (count > lastSets) {
             lastSets = count;
             var files:Array<String> = [];
-            var list = ArchiveLoader.var_5359;
+            var list = ArchiveLoader.mResourceList;
             if (list != null)
                 for (i in 0...Std.int(list.length)) {
                     var f:Dynamic = list[i];
-                    files.push(f.fileName + "@" + f.loadSet + ":" + f.var_6640);
+                    files.push(f.fileName + "@" + f.loadSet + ":" + f.currStatus);
                 }
             var sets = ArchiveLoader.loadSets;
             log("load: set " + count + " done (of " + (sets != null ? Std.string(sets.length) : "?") + "); files "
                 + files.join(" "));
         }
-        var failed:Dynamic = ArchiveLoader.var_10918;
+        var failed:Dynamic = ArchiveLoader.mFailedOnLoad;
         if (failed != null && failed != lastFailed) {
             lastFailed = failed;
             log("load: failed file " + failed.fileName);

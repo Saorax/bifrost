@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import port_version_names
+from tools import port_base, port_version_names
 
 OUT = ROOT / "build" / "version-tools"
 STAMP = "STAGE.json"
@@ -40,8 +40,8 @@ def stage_key(version: str, files: list[Path]) -> str:
     digest.update(str(ROOT).encode())
     digest.update(Path(__file__).read_bytes())
     digest.update(Path(port_version_names.__file__).read_bytes())
-    table = port_version_names.OUT / f"10.11_to_{version}.json"
-    digest.update(table.read_bytes() if table.exists() else b"<none>")
+    table = port_version_names.OUT / f"{port_base.BASE}_to_{version}.json"
+    digest.update(table.read_bytes() if table.exists() and version != port_base.BASE else b"<none>")
     aliases = ROOT / "client" / "symbols" / f"{version}.aliases.json"
     digest.update(aliases.read_bytes() if aliases.exists() else b"<none>")
     for path in files:
@@ -75,7 +75,7 @@ def rewrite_tool(text: str, target: Path, version: str) -> str:
     text = text.replace('"C:/Coding/bh-bifrost-engine"', '"C:/Coding/BRAWLHALLA PROJECTS/bifrost/bifrost-main"'
                         if version.startswith("11.") else f'"C:/Coding/bh-bifrost-engine-{version}"')
     for parser in ("parser", "p"):
-        text = text.replace(f'{parser}.add_argument("--version", default="10.11"',
+        text = text.replace(f'{parser}.add_argument("--version", default=port_base.BASE',
                             f'{parser}.add_argument("--version", default="{version}"')
     return text
 
@@ -94,7 +94,8 @@ def stage(version: str, *, force: bool = False) -> Path:
     final = stage_dir(version) / key[:16]
     if not force and (final / STAMP).exists():
         return final
-    carried = port_version_names.aliased_map(port_version_names.load_map("10.11", version), version)
+    carried = (None if version == port_base.BASE else
+               port_version_names.aliased_map(port_version_names.load_map(port_base.BASE, version), version))
     target = final.with_name(final.name + f".tmp{os.getpid()}")
     shutil.rmtree(target, ignore_errors=True)
     missing: dict[str, int] = {}
@@ -107,7 +108,8 @@ def stage(version: str, *, force: bool = False) -> Path:
             continue
         text = path.read_text(encoding="utf-8")
         names: set[str] = set()
-        text = port_version_names.translate_text(text, carried, names)
+        if carried is not None:
+            text = port_version_names.translate_text(text, carried, names)
         text = own_storage(text, version)
         if rel.parts[0] == "tools" or rel.parts[:2] == ("data", "tools"):
             text = rewrite_tool(text, final, version)
@@ -120,7 +122,8 @@ def stage(version: str, *, force: bool = False) -> Path:
     if final.exists():
         shutil.rmtree(final, ignore_errors=True)
     target.rename(final)
-    print(f"staged {len(files)} files for {version} -> {final} ({len(missing)} 10.11 names without a match)", flush=True)
+    print(f"staged {len(files)} files for {version} -> {final} ({len(missing)} {port_base.BASE} names without a match)",
+          flush=True)
     old = sorted((p for p in stage_dir(version).iterdir() if p.is_dir() and p != final and (p / STAMP).exists()),
                  key=lambda p: p.stat().st_mtime, reverse=True)
     for path in old[KEEP_STAGES - 1:]:
@@ -164,8 +167,6 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     rest = argv[argv.index("--") + 1:] if "--" in argv else []
     args = parser.parse_args(argv[:argv.index("--")] if "--" in argv else argv)
-    if args.version == "10.11":
-        parser.error("10.11 is the port's own version: run the tools directly")
     if args.command == "stage":
         stage(args.version, force=args.force)
         return 0

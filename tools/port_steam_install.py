@@ -1,7 +1,7 @@
 """installs Bifrost on the new engine into a Brawlhalla install folder, started by Steam's Play.
 
     python tools/port_steam_install.py stub                      # build the launcher (MSVC) -> build/steam-launcher
-    python tools/port_steam_install.py sim --version 11.00       # a test folder: build/game-test/steam-sim-<ver>
+    python tools/port_steam_install.py sim [--version <ver>]    # a test folder: build/game-test/steam-sim-<ver>
     python tools/port_steam_install.py install --game DIR [--from C:/Coding/BRAWLHALLA PROJECTS/bifrost/bifrost-main] [--engine-dir DIR]
     python tools/port_steam_install.py move --game DIR --engine-dir DIR   # move the engine folder (and its saves)
     python tools/port_steam_install.py adopt-saves --game DIR    # saves to %LOCALAPPDATA%/Bifrost/Saves, real Documents
@@ -43,7 +43,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools import bifrost_export
+from tools import bifrost_export, port_base
 
 LAUNCHER_SRC = ROOT / "port" / "tools" / "steam-launcher" / "launcher.c"
 STUB = ROOT / "build" / "steam-launcher" / "Brawlhalla.exe"
@@ -883,7 +883,7 @@ def starts(game: Path, last: int = 5) -> str:
 
 
 def sim(version: str) -> Path:
-    source = ROOT / "build" / "game-test" / ("port" if version == "10.11" else f"port-{version}")
+    source = ROOT / "build" / "game-test" / f"port-{version}"
     target = ROOT / "build" / "game-test" / f"steam-sim-{version}"
     if target.exists() and installed(target):
         raise InstallError(f"{target} has an install: uninstall it first")
@@ -898,7 +898,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--game", type=Path, help="the Brawlhalla install folder")
     p.add_argument("--from", dest="source", type=Path, default=Path("C:/Coding/BRAWLHALLA PROJECTS/bifrost/bifrost-main"),
                    help="the exported Bifrost-on-Heaps folder (tools/bifrost_export.py)")
-    p.add_argument("--version", default="11.00", help="sim: the test install's version")
+    p.add_argument("--version", default=port_base.BASE, help="sim: the test install's version (default: "
+                   "tools/port_base.py BASE)")
     p.add_argument("--seconds", type=int, default=90)
     p.add_argument("--purge", action="store_true", help="uninstall: remove the saves too")
     p.add_argument("--engine-dir", type=Path, help="install, move: where the engine folder goes (default <game>/bifrost-engine)")

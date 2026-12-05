@@ -248,9 +248,9 @@ class As3 {
     }
 
     public static function imapGet(m:Dynamic, key:Dynamic):Dynamic {
-        if (Std.isOfType(m, haxe.ds.StringMap)) return (cast m : haxe.ds.StringMap<Dynamic>).method_4935(key);
-        if (Std.isOfType(m, haxe.ds.IntMap)) return (cast m : haxe.ds.IntMap<Dynamic>).method_4935(key);
-        return m.method_4935(key);
+        if (Std.isOfType(m, haxe.ds.StringMap)) return (cast m : haxe.ds.StringMap<Dynamic>).method_5042(key);
+        if (Std.isOfType(m, haxe.ds.IntMap)) return (cast m : haxe.ds.IntMap<Dynamic>).method_5042(key);
+        return m.method_5042(key);
     }
 
     public static function imapHasNext(m:Dynamic):Bool {
@@ -753,8 +753,8 @@ class As3 {
             return i >= 0 && i < items.length && i == Math.ffloor(i) ? items[Std.int(i)] : null;
         }
         #end
-        if (hasMember(target, "method_4935")) {
-            return Reflect.callMethod(target, Reflect.field(target, "method_4935"), [key]);
+        if (hasMember(target, "method_5042")) {
+            return Reflect.callMethod(target, Reflect.field(target, "method_5042"), [key]);
         }
         if (hasMember(target, "get")) {
             return Reflect.callMethod(target, Reflect.field(target, "get"), [key]);

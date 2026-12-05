@@ -328,31 +328,31 @@ class HeapsMain extends hxd.App {
 
 	public static function archiveFiles():String {
 		var loader = Type.resolveClass("ArchiveLoader");
-		var files:Dynamic = loader != null ? Reflect.field(loader, "var_5359") : null;
+		var files:Dynamic = loader != null ? Reflect.field(loader, "mResourceList") : null;
 		if (files == null) return "archive files: none";
 		var vector:port.runtime.AS3Vector = files;
 		var out = [];
 		for (i in 0...vector.length) {
 			var f:Dynamic = vector.get(i);
-			out.push(Reflect.field(f, "fileName") + "/" + Reflect.field(f, "loadSet") + "/" + Reflect.field(f, "var_6640"));
+			out.push(Reflect.field(f, "fileName") + "/" + Reflect.field(f, "loadSet") + "/" + Reflect.field(f, "currStatus"));
 		}
-		return "archive files (" + out.length + "): " + out.join(", ") + "; load error " + Reflect.field(loader, "var_3819");
+		return "archive files (" + out.length + "): " + out.join(", ") + "; load error " + Reflect.field(loader, "mLoadFailedMessage");
 	}
 
 	static function menuPath(main:Dynamic):String {
 		var loader = Type.resolveClass("ArchiveLoader");
 		var game:Dynamic = main != null ? Reflect.field(main, "game") : null;
-		var loading:Dynamic = Reflect.field(Type.resolveClass("ScreenManager"), "var_13477");
+		var loading:Dynamic = Reflect.field(Type.resolveClass("ScreenManager"), "screenLoading");
 		var steam = Type.resolveClass("SteamAir");
 		var steamInstance:Dynamic = steam != null ? Reflect.field(steam, "sInstance") : null;
 		return "sets loaded " + Std.string(loader != null ? Reflect.field(loader, "loadedSetCount") : null)
-			+ ", game steam ready " + Std.string(game != null ? Reflect.field(game, "var_14055") : null)
-			+ ", state " + Std.string(game != null ? Reflect.field(game, "var_3595") : null)
-			+ ", loading screen menu-asked " + Std.string(loading != null ? Reflect.field(loading, "var_9957") : null)
-			+ " timer " + Std.string(loading != null ? Reflect.field(loading, "var_13842") : null)
+			+ ", game steam ready " + Std.string(game != null ? Reflect.field(game, "var_14309") : null)
+			+ ", state " + Std.string(game != null ? Reflect.field(game, "mGameState") : null)
+			+ ", loading screen menu-asked " + Std.string(loading != null ? Reflect.field(loading, "mbClearedForBeginLobby") : null)
+			+ " timer " + Std.string(loading != null ? Reflect.field(loading, "mDisplayTimeStamp") : null)
 			+ ", steam " + (steamInstance != null ? "instance" : "none")
-			+ ", main menu " + screenState(Reflect.field(Type.resolveClass("ScreenManager"), "var_10617"))
-			+ ", loading screen " + screenState(Reflect.field(Type.resolveClass("ScreenManager"), "var_13477"));
+			+ ", main menu " + screenState(Reflect.field(Type.resolveClass("ScreenManager"), "screenMainMenu"))
+			+ ", loading screen " + screenState(Reflect.field(Type.resolveClass("ScreenManager"), "screenLoading"));
 	}
 
 	var menuReached = false;
@@ -396,7 +396,7 @@ class HeapsMain extends hxd.App {
 
 	function menuCheck(now:Float):Void {
 		var manager = Type.resolveClass("ScreenManager");
-		var menu:Dynamic = manager != null ? Reflect.field(manager, "var_10617") : null;
+		var menu:Dynamic = manager != null ? Reflect.field(manager, "screenMainMenu") : null;
 		if (menu == null || Reflect.getProperty(menu, "isActive") != true) return;
 		menuReached = true;
 		log("boot: main menu reached at frame " + frames + ", " + Std.int((now - firstFrameAt) * 1000)
@@ -405,7 +405,7 @@ class HeapsMain extends hxd.App {
 
 	static function screenState(screen:Dynamic):String {
 		if (screen == null) return "null";
-		return "active " + Std.string(Reflect.getProperty(screen, "isActive")) + " focus mode " + Std.string(Reflect.field(screen, "var_10316"));
+		return "active " + Std.string(Reflect.getProperty(screen, "isActive")) + " focus mode " + Std.string(Reflect.field(screen, "mFocusType"));
 	}
 
 	static function focusedScreen():String {

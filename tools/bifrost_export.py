@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import bifrost_build, engine_stamp, port_raw_export
+from tools import bifrost_build, engine_stamp, port_base, port_raw_export
 
 MARKER = "bh-bifrost-engine.txt"
 DEFAULT_OUT = Path("C:/Coding/bh-bifrost-engine")
@@ -240,7 +240,7 @@ def boot_verdict(log: str, errors: str = "") -> tuple[bool, str]:
 
 def game_version() -> str:
     hooks = bifrost_build.BUILD_DIR / "hooks.json"
-    return json.loads(hooks.read_text(encoding="utf-8")).get("version", "10.11") if hooks.exists() else "10.11"
+    return json.loads(hooks.read_text(encoding="utf-8")).get("version", port_base.BASE) if hooks.exists() else port_base.BASE
 
 
 def export(out: Path, *, endpoint: str | None, air: Path, install: Path = INSTALL_SOURCE) -> int:

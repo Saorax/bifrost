@@ -8,8 +8,8 @@ name-only metadata, Bifrost's layer, the open-source toolchain and the prebuilt 
 the workspace's layout (the tools find ``ROOT`` from their own place), plus:
 
 - ``air/``: a second root for the AIR project's export tools (``tools/export_as3.py`` and every tool it imports, at
-  the pin) with the 11.00 symbol maps and Bifrost's layer (``src/platform``, ``src/mods``), so the kit needs no git;
-  the player's SWF goes to ``air/versions/11.00``.
+  the pin) with the ``VERSION`` symbol maps and Bifrost's layer (``src/platform``, ``src/mods``), so the kit needs no git;
+  the player's SWF goes to ``air/versions/<VERSION>``.
 - ``engine/``: the standalone export (``tools/bifrost_export.py``'s folder) without ``bifrost-src``, ``install``,
   ``storage`` or any ``.hl``.
 - ``launcher/``: ``Brawlhalla.exe`` and ``bifrost-vm.dll`` built here with MSVC (players have no compiler).
@@ -36,20 +36,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools import engine_stamp, game_files
+from tools import engine_stamp, game_files, port_base
 
 DEFAULT_OUT = ROOT / "build" / "player-kit"
 DEFAULT_ENGINE = Path("C:/Coding/BRAWLHALLA PROJECTS/bifrost/bifrost-main")
 VERSION = "11.01.36"
 
 METADATA = [
-    "client/symbols/10.11.json",
-    "client/symbols/10.11.aliases.json",
+    "client/symbols/plain-names.json",
     f"client/symbols/{VERSION}.json",
     f"client/symbols/{VERSION}.aliases.json",
     f"client/symbols/{VERSION}.packets.json",
-    f"build/version-match/10.11_to_{VERSION}.json",
-    f"build/version-names/10.11_to_{VERSION}.json",
     f"build/port-haxe/{VERSION}/field-init-order.json",
     f"build/port-haxe/{VERSION}/hoisted-locals.json",
     f"build/port-haxe/{VERSION}/temp-receivers.json",
@@ -84,6 +81,16 @@ def pin() -> tuple[Path, str]:
     from tools import pins
     p = pins.pins()
     return Path(p["repo"]), p["commit"]
+
+
+def metadata(repo: Path, commit: str) -> list[str]:
+    from tools import bifrost_hookmap
+    out = list(METADATA)
+    for names in dict.fromkeys((port_base.BASE, bifrost_hookmap.layer_version(repo, commit))):
+        if names != VERSION:
+            out += [f"client/symbols/{names}.json", f"build/version-match/{names}_to_{VERSION}.json",
+                    f"build/version-names/{names}_to_{VERSION}.json"]
+    return out
 
 
 def git(repo: Path, *args: str) -> bytes:
@@ -124,8 +131,8 @@ def launcher() -> list[Path]:
     from tools import port_steam_install
     try:
         stub = port_steam_install.build_stub()
-    except port_steam_install.InstallError as e:
-        raise KitError(f"the launcher did not build: {e}")
+    except (port_steam_install.InstallError, OSError) as e:
+        raise KitError(f"the launcher did not build ({e}); build it as yourself: python tools/port_steam_install.py stub")
     return [stub, port_steam_install.VM_DLL]
 
 
@@ -179,11 +186,11 @@ def build(out: Path, engine: Path, server: str | None = None, release: str | Non
         if rel.endswith(".py") and rel.startswith("tools/tests"):
             continue
         copy(ROOT / rel, out / rel)
-    for rel in METADATA + TOOLCHAIN:
-        if not (ROOT / rel).exists():
-            raise KitError(f"missing {rel} (made by the 11.00 chain on this PC)")
-        copy(ROOT / rel, out / rel)
     repo, commit = pin()
+    for rel in metadata(repo, commit) + TOOLCHAIN:
+        if not (ROOT / rel).exists():
+            raise KitError(f"missing {rel} (made by the {VERSION} build on this PC)")
+        copy(ROOT / rel, out / rel)
     air = out / "air"
     for rel, data in air_tool_closure(repo, commit).items():
         (air / rel).parent.mkdir(parents=True, exist_ok=True)

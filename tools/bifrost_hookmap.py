@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools import pins
+from tools import pins, port_base
 DEFAULT_AIR = pins.LAYER_DIR
 DEFAULT_OUT = ROOT / "build" / "bifrost" / "hooks.json"
 OVERRIDES = ROOT / "bifrost" / "hooks-as3.json"
@@ -79,12 +79,28 @@ AIR_PORT = ROOT / "build" / "bifrost" / "air-port"
 _PORTERS: dict[str, object] = {}
 
 
-def porter(version: str):
-    if version not in _PORTERS:
+def porter(src: str, dst: str):
+    if (src, dst) not in _PORTERS:
         from tools import port_platform, port_version_names
-        _PORTERS[version] = port_platform.Porter(port_platform.SymbolMap("10.11"), port_platform.SymbolMap(version),
-                                                 port_version_names.matched_names("10.11", version))
-    return _PORTERS[version]
+        _PORTERS[(src, dst)] = port_platform.Porter(port_platform.SymbolMap(src), port_platform.SymbolMap(dst),
+                                                    port_version_names.matched_names(src, dst))
+    return _PORTERS[(src, dst)]
+
+
+def names_version(text: str | None) -> str:
+    return text.strip() if text and text.strip() else port_base.LAYER_WITHOUT_NAMES_FILE
+
+
+def layer_version(air: Path, commit: str) -> str:
+    try:
+        return names_version(air_show(air, commit, port_base.LAYER_NAMES_FILE))
+    except (subprocess.CalledProcessError, OSError):
+        return port_base.LAYER_WITHOUT_NAMES_FILE
+
+
+def folder_layer_version(folder: Path) -> str:
+    path = folder / port_base.LAYER_NAMES_FILE
+    return names_version(path.read_text(encoding="utf-8") if path.exists() else None)
 
 
 def ported_source(air: Path, commit: str, version: str, out: Path | None = None) -> Path:
@@ -92,7 +108,8 @@ def ported_source(air: Path, commit: str, version: str, out: Path | None = None)
     out = out or AIR_PORT
     tool = hashlib.sha1(Path(port_platform.__file__).read_bytes()).hexdigest()
     aliases = port_platform.target_aliases(version)
-    want = {"commit": commit, "version": version, "port_platform": tool,
+    names = layer_version(air, commit)
+    want = {"commit": commit, "version": version, "names": names, "port_platform": tool,
             "aliases": hashlib.sha1(json.dumps(aliases, sort_keys=True).encode()).hexdigest()}
     stamp = out / "STAMP.json"
     if stamp.exists() and json.loads(stamp.read_text(encoding="utf-8")) == want:
@@ -107,7 +124,7 @@ def ported_source(air: Path, commit: str, version: str, out: Path | None = None)
                 target = pinned / member.name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(tar.extractfile(member).read())
-    carry = porter(version)
+    carry = porter(names, version)
     carry.missing.clear()
     port_platform.port_tree(pinned / "src" / "platform", out / "src" / "platform", lambda t: port_platform.FFDEC.sub(
         lambda m: port_platform.aliased(carry.ffdec(m.group(0)), aliases), t))
@@ -117,7 +134,7 @@ def ported_source(air: Path, commit: str, version: str, out: Path | None = None)
     port_platform.port_tree(pinned / "src" / "mods", out / "src" / "mods", lambda t: port_platform.MOD_NAME.sub(
         lambda m: carry.class_file(m) if m.group(1) else carry.obfuscated(m.group(0)), t))
     shutil.rmtree(pinned)
-    lines = [f"AIR {commit} src/platform and src/mods, 10.11 -> {version} (tools/bifrost_hookmap.py ported_source).",
+    lines = [f"AIR {commit} src/platform and src/mods, {names} -> {version} (tools/bifrost_hookmap.py ported_source).",
              f"Names translated: {len(carry.done)}; not translated: {len(carry.missing)}.", ""]
     lines += [f"not translated {k}: {v}" for k, v in sorted(carry.missing.items())]
     (out / "PORT.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -128,16 +145,20 @@ def ported_source(air: Path, commit: str, version: str, out: Path | None = None)
 
 
 def air_text(air: Path, commit: str, path: str) -> str:
-    if VERSION == "10.11":
+    if VERSION == layer_version(air, commit):
         return air_show(air, commit, path)
     return (ported_source(air, commit, VERSION) / path).read_text(encoding="utf-8")
 
 
 def air_mod_folders(air: Path, commit: str) -> list[str]:
-    if VERSION == "10.11":
-        return subprocess.run(["git", "-C", str(air), "ls-tree", "--name-only", commit, "src/mods/"],
-                              capture_output=True, check=True, text=True).stdout.split()
-    mods = ported_source(air, commit, VERSION) / "src" / "mods"
+    if VERSION == layer_version(air, commit):
+        tree = air_tree(commit)
+        if tree is None:
+            return subprocess.run(["git", "-C", str(air), "ls-tree", "--name-only", commit, "src/mods/"],
+                                  capture_output=True, check=True, text=True).stdout.split()
+        mods = tree / "src" / "mods"
+    else:
+        mods = ported_source(air, commit, VERSION) / "src" / "mods"
     return sorted(f"src/mods/{p.name}" for p in mods.iterdir() if p.is_dir())
 
 
@@ -212,7 +233,7 @@ class Method:
         return f"param{n}" if n <= self.params else f"_loc{n}_"
 
 
-VERSION = "10.11"
+VERSION = port_base.BASE
 _FFDEC: dict[str, dict[str, str]] = {}
 
 
@@ -415,9 +436,9 @@ def load_overrides(path: Path | None = None, section: str = "sites") -> dict[str
     if not data:
         return {}
     found = {o["id"]: o for o in data.get(section, [])}
-    if VERSION != "10.11":
+    if VERSION != port_base.BASE:
         found = {k: translate_override(o, VERSION) for k, o in found.items()}
-        found.update({o["id"]: o for o in data.get(f"{section}@{VERSION}", [])})
+    found.update({o["id"]: o for o in data.get(f"{section}@{VERSION}", [])})
     return found
 
 
@@ -425,15 +446,13 @@ OVERRIDE_CODE = ("anchor", "insert", "cond", "file", "function", "imports")
 
 
 def translate_override(over: dict, version: str) -> dict:
-    from tools import port_platform, version_match
-    carry = porter(version)
+    from tools import port_platform
+    carry = porter(port_base.BASE, version)
     carry.missing.clear()
     aliases = port_platform.target_aliases(version)
 
     def text(s: str) -> str:
-        s = port_platform.FFDEC.sub(lambda m: port_platform.aliased(carry.ffdec(m.group(0)), aliases), s)
-        return re.sub(r"\{\{([^}]+)\}\}", lambda m: "{{" + version_match.OBF.sub(
-            lambda n: carry.obfuscated(n.group(0)), m.group(1)) + "}}", s)
+        return port_platform.carry_text(s, carry, aliases)
 
     out = dict(over)
     for key in OVERRIDE_CODE:
@@ -605,7 +624,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--air", type=Path, default=DEFAULT_AIR, help="the AIR project (read only)")
     p.add_argument("--commit", help="the AIR commit (default: bifrost/SOURCE.txt)")
-    p.add_argument("--version", default="10.11")
+    p.add_argument("--version", default=port_base.BASE)
     p.add_argument("--out", type=Path, default=DEFAULT_OUT)
     p.add_argument("--check", action="store_true", help="exit 1 if any site does not resolve")
     args = p.parse_args(argv)

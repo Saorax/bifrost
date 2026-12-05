@@ -1,6 +1,6 @@
 """compare every method body of the compiled AS3 with the original bytecode.
 
-    python tools/compare_methods.py [--version 10.11] [--compiled build/as3/<ver>/game.swc]
+    python tools/compare_methods.py [--version 11.01.36] [--compiled build/as3/<ver>/game.swc]
                                     [--original build/as3/renamed.swf] [--markdown PATH]
 
 both sides are parsed straight from their ABC blocks: the compiled side is the SWC's ``library.swf`` (or any SWF),
@@ -41,6 +41,9 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools import port_base
 sys.path.append(str(Path(__file__).resolve().parent))
 
 from abc_reader import AbcError, _Stream, swf_abc_blocks
@@ -907,7 +910,7 @@ def rule_coerce_string(lines, exceptions):
 
 
 def rule_audited_primitive_string_concat(lines, exceptions, param_types=None, slot_context=None):
-    if slot_context != ("class_113", "i"):
+    if slot_context != ("DiagnosticLog", "i"):
         return (lines, exceptions), False
     primitive_regs = {
         str(register)
@@ -958,118 +961,118 @@ def rule_double_before_integer_convert(lines, exceptions):
 
 
 AUDITED_TYPED_NUMERIC_LITERAL_BOUNDARIES = {
-    "class_17/i/method method_9014": (
-        ("findpropstrict pkg:::var_6725",), ("setproperty pkg:::var_6725",),
+    "class_15/i/method method_9202": (
+        ("findpropstrict pkg:::var_6843",), ("setproperty pkg:::var_6843",),
     ),
-    "class_269/i/method method_228": (
-        ("findpropstrict pkg:::var_2789",), ("setproperty pkg:::var_2789",),
+    "class_275/i/method method_229": (
+        ("findpropstrict pkg:::var_2838",), ("setproperty pkg:::var_2838",),
     ),
-    "class_40/i/method method_2365": ((), ("convert_u", "setlocal 17")),
-    "class_448/i/method method_3853": (
-        ("getproperty pkg:::var_2587",), ("setproperty pkg:::x",),
+    "Brain/i/method CheckValidNextNode": ((), ("convert_u", "setlocal 17")),
+    "ScreenHUD/i/method method_3930": (
+        ("getproperty pkg:::clip",), ("setproperty pkg:::x",),
     ),
-    "class_511/i/method method_6250": (
-        ("getproperty pkg:::var_2587",), ("setproperty pkg:::alpha",),
+    "ScreenPowerEditor/i/method CreateNewCastTime": (
+        ("getproperty pkg:::clip",), ("setproperty pkg:::alpha",),
     ),
-    "class_522/i/method OnCreateScreen": (("getlocal 1",), ("setproperty pkg:::x",)),
-    "class_624/i/method method_174": (
-        ("getproperty pkg:::var_2587",), ("setproperty pkg:::x",),
+    "class_544/i/method OnCreateScreen": (("getlocal 1",), ("setproperty pkg:::x",)),
+    "SubScreenStorePrompt/i/method method_174": (
+        ("getproperty pkg:::clip",), ("setproperty pkg:::x",),
     ),
-    "class_680/i/method method_1725": (
-        (), ("convert_d", "pushnull", "callproperty pkg:::method_8905 4"),
+    "class_710/i/method method_1752": (
+        (), ("convert_d", "pushnull", "callproperty pkg:::method_9090 4"),
     ),
-    "class_717/s/method method_2005": (("getlocal 5",), ("setproperty pkg:::y",)),
-    "class_717/s/method method_3146": (("getlocal 5",), ("setproperty pkg:::x",)),
-    "class_17/i/method method_6798": (
-        ("findpropstrict pkg:::var_6725",), ("setproperty pkg:::var_6725",),
+    "class_748/s/method method_2042": (("getlocal 5",), ("setproperty pkg:::y",)),
+    "class_748/s/method method_3204": (("getlocal 5",), ("setproperty pkg:::x",)),
+    "class_15/i/method method_6941": (
+        ("findpropstrict pkg:::var_6843",), ("setproperty pkg:::var_6843",),
     ),
-    "class_289/i/method method_3834": (
+    "Particle/i/method method_3911": (
         ("getlex pkg:::Math",),
         (
             "getlocal 1", "getlex pkg:::mTimeStamp", "subtract_i", "convert_u",
-            "getlex pkg:::var_13885", "getlex pkg:::mTimeStamp", "subtract_i",
+            "getlex pkg:::mDriftEndTimeStamp", "getlex pkg:::mTimeStamp", "subtract_i",
             "convert_u", "divide", "callproperty pkg:::min 2",
         ),
     ),
-    "class_398/s/method method_5192": (
-        ("getproperty {pkg:}::[]",), ("setproperty pkg:::var_6725",),
+    "class_410/s/method method_5304": (
+        ("getproperty {pkg:}::[]",), ("setproperty pkg:::var_6843",),
     ),
-    "class_411/i/method method_1595": (
+    "ScreenControllerKeybinds/i/method CloseCommandOptionMenu": (
         ("getproperty pkg:::mContainer",), ("setproperty pkg:::alpha",),
     ),
-    "class_462/i/method method_4579": (
-        ("getproperty pkg:::var_2544",), ("setproperty pkg:::alpha",),
+    "ScreenLoading/i/method FailLoadingPhase": (
+        ("getproperty pkg:::var_2586",), ("setproperty pkg:::alpha",),
     ),
-    "class_462/i/method method_5351": (
-        ("getproperty pkg:::var_2544",), ("setproperty pkg:::alpha",),
+    "ScreenLoading/i/method CompleteLoadingPhase": (
+        ("getproperty pkg:::var_2586",), ("setproperty pkg:::alpha",),
     ),
-    "class_511/i/method method_4690": (
-        ("getproperty pkg:::var_2587",), ("setproperty pkg:::alpha",),
+    "ScreenPowerEditor/i/method method_4787": (
+        ("getproperty pkg:::clip",), ("setproperty pkg:::alpha",),
     ),
-    "class_662/i/method method_2509": (
+    "class_691/i/method method_2555": (
         ("iffalse L",), ("jump L", "pushdouble 0.1", "setproperty pkg:::alpha"),
     ),
-    "PowerType/i/method method_8240": (
+    "PowerType/i/method method_8418": (
         ("returnvalue",),
-        ("getlex pkg:::var_2194", "getlocal 1", "getproperty {pkg:}::[]", "bitand", "returnvalue"),
+        ("getlex pkg:::mKeyframes", "getlocal 1", "getproperty {pkg:}::[]", "bitand", "returnvalue"),
     ),
-    "class_40/i/method method_4821": (("jump L",), ("convert_u", "setlocal 5")),
-    "class_117/i/method method_7516": (
-        ("getproperty pkg:::var_2460",), ("setproperty pkg:::y",),
+    "Brain/i/method method_4923": (("jump L",), ("convert_u", "setlocal 5")),
+    "class_124/i/method method_7681": (
+        ("getproperty pkg:::zzMoveVec",), ("setproperty pkg:::y",),
     ),
-    "class_612/iinit": (
-        ("getproperty pkg:::var_2587",), ("setproperty pkg:::x",),
+    "class_641/iinit": (
+        ("getproperty pkg:::clip",), ("setproperty pkg:::x",),
     ),
-    "class_398/s/method method_6763": (
+    "class_410/s/method method_6906": (
         ("convert_d",), ("callproperty pkg:::pow 2", "convert_d"),
     ),
-    "class_393/i/method method_4723": (
+    "class_405/i/method method_4821": (
         ("subtract",),
         ("getlocal 2", "add", "convert_d", "callpropvoid pkg:::SetPosition 2"),
     ),
-    "class_598/i/method method_5744": (
-        ("getlex pkg:::var_12457",),
+    "class_627/i/method method_5869": (
+        ("getlex pkg:::mDropdownMenu",),
         ("getlocal 3", "getproperty pkg:::x", "add", "convert_d"),
     ),
-    "class_600/i/method method_2941": (
-        ("getlex pkg:::var_12457",),
+    "class_629/i/method method_2995": (
+        ("getlex pkg:::mDropdownMenu",),
         ("getlocal 3", "getproperty pkg:::x", "add", "convert_d"),
     ),
-    "class_607/i/method method_3933": (
-        ("getlex pkg:::var_12457",),
+    "class_636/i/method method_4010": (
+        ("getlex pkg:::mDropdownMenu",),
         ("getlocal 3", "getproperty pkg:::x", "add", "convert_d"),
     ),
-    "class_614/i/method method_4822": (
-        ("getlex pkg:::var_12457",),
+    "class_643/i/method method_4924": (
+        ("getlex pkg:::mDropdownMenu",),
         ("getlocal 4", "getproperty pkg:::x", "add", "convert_d"),
     ),
-    "class_61/s/method method_7049": (
-        ("getstatic pkg:::var_10320",),
+    "class_63/s/method method_7199": (
+        ("getstatic pkg:::var_10504",),
         ("callpropvoid ns:http://adobe.com/AS3/2006/builtin::push 1",),
     ),
-    "class_61/s/method method_2074": (
-        ("getstatic pkg:::var_10320",),
+    "class_63/s/method method_2111": (
+        ("getstatic pkg:::var_10504",),
         ("callpropvoid ns:http://adobe.com/AS3/2006/builtin::push 1",),
     ),
-    "class_61/s/method method_3492": (
-        ("getstatic pkg:::var_10320",),
+    "class_63/s/method method_3562": (
+        ("getstatic pkg:::var_10504",),
         ("callpropvoid ns:http://adobe.com/AS3/2006/builtin::push 1",),
     ),
 }
 
 
 AUDITED_MULTI_TYPED_NUMERIC_LITERALS = {
-    "MessageTrigger/i/method method_1128": (
-        (4, "pushdouble 240.0", "pushint 240", 4, "setproperty pkg:::var_7160"),
-        (11, "pushdouble 240.0", "pushint 240", 4, "setproperty pkg:::var_2831"),
+    "MessageTrigger/i/method Resize": (
+        (4, "pushdouble 240.0", "pushint 240", 4, "setproperty pkg:::var_7286"),
+        (11, "pushdouble 240.0", "pushint 240", 4, "setproperty pkg:::var_2881"),
     ),
-    "SpawnBot/i/method method_4910": (
+    "SpawnBot/i/method InitLevelReferences": (
         (31, "pushdouble 1000.0", "pushint 1000", 2,
          "constructprop pkg:flash.geom::Rectangle 4"),
         (32, "pushdouble 1000.0", "pushint 1000", 1,
          "constructprop pkg:flash.geom::Rectangle 4"),
     ),
-    "WaveData/s/method method_6986": (
+    "WaveData/s/method method_7135": (
         (0, "pushuint 1023", "pushint 1023", 2, "ifeq L"),
         (11, "pushuint 1023", "pushint 1023", 1, "convert_u"),
         (14, "pushuint 1023", "pushint 1023", 2, "ifeq L"),
@@ -1077,11 +1080,11 @@ AUDITED_MULTI_TYPED_NUMERIC_LITERALS = {
         (28, "pushuint 1023", "pushint 1023", 2, "ifeq L"),
         (39, "pushuint 1023", "pushint 1023", 1, "convert_u"),
     ),
-    "class_117/i/method method_7898": (
+    "class_124/i/method method_8071": (
         (20, "pushdouble 2.0", "pushbyte 2", 1, "callproperty pkg:::max 2"),
         (30, "pushdouble 2.0", "pushbyte 2", 1, "callproperty pkg:::max 2"),
     ),
-    "class_124/i/method method_1584": (
+    "class_130/i/method method_1608": (
         (50, "pushdouble 45.0", "pushbyte 45", 1, "setproperty pkg:::x"),
         (54, "pushdouble 90.0", "pushbyte 90", 4, "setproperty pkg:::y"),
     ),
@@ -1089,48 +1092,48 @@ AUDITED_MULTI_TYPED_NUMERIC_LITERALS = {
 
 
 AUDITED_MULTI_TYPED_NUMERIC_LITERALS_FOLLOWUP = {
-    "class_159/i/method method_1216": (
+    "class_165/i/method method_1231": (
         (39, "pushuint 1000", "pushint 1000", 3, "convert_u"),
         (41, "pushuint 250", "pushint 250", 1, "convert_u"),
     ),
-    "class_250/i/method method_9030": (
+    "class_256/i/method method_9218": (
         (115, "pushbyte 0", "pushdouble 0.0", 1, "convert_d"),
         (133, "pushbyte 0", "pushdouble 0.0", 1, "convert_d"),
     ),
-    "class_261/i/method method_4324": (
+    "class_267/i/method method_4416": (
         (19, "pushdouble 576.0", "pushint 576", 1, "setproperty pkg:::x"),
         (23, "pushdouble 384.0", "pushint 384", 1, "setproperty pkg:::y"),
     ),
-    "class_280/s/method method_5357": (
-        (16, "pushbyte 0", "pushdouble 0.0", 185, "constructprop pkg:::class_280 11"),
-        (32, "pushbyte 0", "pushdouble 0.0", 169, "constructprop pkg:::class_280 11"),
-        (67, "pushbyte 0", "pushdouble 0.0", 134, "constructprop pkg:::class_280 11"),
+    "class_286/s/method method_5474": (
+        (16, "pushbyte 0", "pushdouble 0.0", 185, "constructprop pkg:::class_286 11"),
+        (32, "pushbyte 0", "pushdouble 0.0", 169, "constructprop pkg:::class_286 11"),
+        (67, "pushbyte 0", "pushdouble 0.0", 134, "constructprop pkg:::class_286 11"),
     ),
-    "class_349/i/method method_5034": (
+    "class_355/i/method method_5145": (
         (25, "pushuint 300", "pushint 300", 3, "convert_u"),
         (27, "pushuint 140", "pushint 140", 1, "convert_u"),
     ),
-    "class_381/i/method method_6992": (
+    "class_393/i/method method_7141": (
         (79, "pushdouble 10.0", "pushbyte 10", 1, "setproperty pkg:::x"),
         (82, "pushdouble -15.0", "pushbyte -15", 1, "setproperty pkg:::y"),
     ),
-    "class_390/i/method HandleHeldInput": (
+    "class_402/i/method HandleHeldInput": (
         (37, "pushdouble 3.0", "pushbyte 3", 1, "callproperty pkg:::pow 2"),
         (42, "pushdouble 4.0", "pushbyte 4", 1, "callproperty pkg:::pow 2"),
     ),
-    "class_395/iinit": (
+    "class_407/iinit": (
         (29, "pushdouble 1.0", "pushbyte 1", 1, "callpropvoid pkg:::beginFill 2"),
         (32, "pushdouble 0.0", "pushbyte 0", 3, "callpropvoid pkg:::drawCircle 3"),
         (33, "pushdouble 0.0", "pushbyte 0", 2, "callpropvoid pkg:::drawCircle 3"),
     ),
-    "class_402/i/method method_1758": (
+    "class_414/i/method method_1786": (
         (51, "pushdouble -139.0", "pushint -139", 4, "add"),
     ),
-    "class_429/i/method method_8933": (
+    "ScreenGameListFilters/i/method UpdateToolText": (
         (11, "pushdouble 120.0", "pushbyte 120", 1, "setproperty pkg:::y"),
         (24, "pushdouble 20.0", "pushbyte 20", 1, "setproperty pkg:::y"),
     ),
-    "class_448/s/method method_3550": (
+    "ScreenHUD/s/method UpdateHPMeterColor": (
         (20, "pushdouble 0.0", "pushbyte 0", 1, "setproperty pkg:::redOffset"),
         (23, "pushdouble 0.0", "pushbyte 0", 1, "setproperty pkg:::greenOffset"),
         (26, "pushdouble 0.0", "pushbyte 0", 1, "setproperty pkg:::blueOffset"),
@@ -1140,44 +1143,44 @@ AUDITED_MULTI_TYPED_NUMERIC_LITERALS_FOLLOWUP = {
         (65, "pushdouble 0.0", "pushbyte 0", 1, "setproperty pkg:::alphaOffset"),
         (77, "pushdouble 1.0", "pushbyte 1", 1, "setproperty pkg:::alphaMultiplier"),
     ),
-    "class_448/i/method method_7898": (
+    "ScreenHUD/i/method method_8071": (
         (20, "pushdouble 2.0", "pushbyte 2", 1, "callproperty pkg:::max 2"),
         (30, "pushdouble 2.0", "pushbyte 2", 1, "callproperty pkg:::max 2"),
     ),
-    "class_464/i/method OnTickScreen": (
+    "ScreenMainMenu/i/method OnTickScreen": (
         (34, "pushuint 280", "pushint 280", 3, "ifne L"),
     ),
-    "class_484/i/method OnRefreshScreen": (
-        (69, "pushuint 863044", "pushint 863044", 3, "callpropvoid pkg:::method_939 1"),
-        (71, "pushuint 16777215", "pushint 16777215", 1, "callpropvoid pkg:::method_939 1"),
+    "class_506/i/method OnRefreshScreen": (
+        (69, "pushuint 863044", "pushint 863044", 3, "callpropvoid pkg:::SetColor 1"),
+        (71, "pushuint 16777215", "pushint 16777215", 1, "callpropvoid pkg:::SetColor 1"),
     ),
-    "class_520/i/method method_6594": (
-        (26, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7486 4"),
-        (42, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7486 4"),
-        (58, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7486 4"),
-        (88, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7486 4"),
-        (104, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7486 4"),
+    "class_542/i/method method_6736": (
+        (26, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7649 4"),
+        (42, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7649 4"),
+        (58, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7649 4"),
+        (88, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7649 4"),
+        (104, "pushbyte 0", "pushdouble 0.0", 1, "callpropvoid pkg:::method_7649 4"),
     ),
-    "class_555/i/method method_2738": (
+    "class_577/i/method method_2789": (
         (18, "pushuint 3000", "pushint 3000", 2, "add"),
     ),
-    "class_663/i/method method_7073": (
-        (18, "pushuint 16729156", "pushint 16729156", 3, "callpropvoid pkg:::method_939 1"),
-        (20, "pushuint 7391699", "pushint 7391699", 1, "callpropvoid pkg:::method_939 1"),
+    "UICharacterMenu/i/method SetModeText": (
+        (18, "pushuint 16729156", "pushint 16729156", 3, "callpropvoid pkg:::SetColor 1"),
+        (20, "pushuint 7391699", "pushint 7391699", 1, "callpropvoid pkg:::SetColor 1"),
     ),
-    "class_674/i/method method_7975": (
+    "class_704/i/method method_8148": (
         (4, "pushuint 3207645", "pushint 3207645", 3, "convert_u"),
         (6, "pushuint 16777215", "pushint 16777215", 1, "convert_u"),
     ),
-    "class_687/s/method method_5917": (
+    "UIManager/s/method method_6045": (
         (17, "pushdouble 1.0", "pushbyte 1", 1, "setproperty pkg:::alphaMultiplier"),
         (41, "pushdouble 0.0", "pushbyte 0", 1, "setproperty pkg:::alphaOffset"),
     ),
-    "class_694/i/method method_1999": (
+    "UIMotion/i/method ForceMotionToDestination": (
         (26, "pushdouble 1.0", "pushbyte 1", 1, "setproperty pkg:::alpha"),
         (31, "pushdouble 0.0", "pushbyte 0", 1, "setproperty pkg:::alpha"),
     ),
-    "class_722/s/method method_1180": (
+    "class_753/s/method method_1195": (
         (46, "pushdouble 0.0", "pushbyte 0", 1, "setproperty pkg:::x"),
         (49, "pushdouble 0.0", "pushbyte 0", 1, "setproperty pkg:::y"),
         (70, "pushdouble 0.0", "pushbyte 0", 1, "setproperty pkg:::x"),
@@ -1190,7 +1193,7 @@ AUDITED_MULTI_TYPED_NUMERIC_LITERALS_FOLLOWUP = {
         (187, "pushdouble 50.0", "pushbyte 50", 1, "setproperty pkg:::x"),
         (190, "pushdouble 15.0", "pushbyte 15", 1, "setproperty pkg:::y"),
     ),
-    "class_722/s/method method_7776": (
+    "class_753/s/method method_7948": (
         (27, "pushdouble 50.0", "pushbyte 50", 1, "setproperty pkg:::x"),
         (30, "pushdouble 15.0", "pushbyte 15", 1, "setproperty pkg:::y"),
     ),
@@ -1304,28 +1307,28 @@ def rule_audited_typed_numeric_literal_boundary(
     )
 
 
-AUDITED_UINT_OBJECT_LITERAL = "class_25/i/method method_8445"
+AUDITED_UINT_OBJECT_LITERAL = "class_23/i/method method_8626"
 
 
 AUDITED_TERMINAL_BOOLEAN_LAYOUTS = {
     "SubScreenEventTimedEvent/i/method HandleHotkey",
     "SubScreenEventTimedEvent/i/method HandleInputForChaseReward",
-    "class_528/i/method HandleHotkey",
-    "class_529/i/method HandleHotkey",
+    "class_550/i/method HandleHotkey",
+    "class_551/i/method HandleHotkey",
 }
 
 
 AUDITED_SDK_CONSTANT_FOLDS = {
-    "class_50/s/method method_8141": (
+    "MathUtil/s/method method_8317": (
         ("pkg:flash.filesystem::FileMode", "pkg:::WRITE", "pushstring 'write'"),
     ),
-    "class_50/s/method method_8027": (
+    "MathUtil/s/method method_8200": (
         ("pkg:flash.filesystem::FileMode", "pkg:::APPEND", "pushstring 'append'"),
     ),
-    "class_622/i/method method_7735": (
+    "SubScreenReplays/i/method OpenFileFlash": (
         ("pkg:flash.events::Event", "pkg:::SELECT", "pushstring 'select'"),
     ),
-    "class_622/i/method method_7089": (
+    "SubScreenReplays/i/method FileSelected": (
         ("pkg:flash.events::Event", "pkg:::SELECT", "pushstring 'select'"),
         ("pkg:flash.events::Event", "pkg:::COMPLETE", "pushstring 'complete'"),
     ),
@@ -1395,7 +1398,7 @@ def rule_audited_terminal_boolean_layout(
             and normalized_original == normalized_compiled)
 
 
-AUDITED_STORETYPE_METHOD_2100_CFG = "StoreType/i/method method_2100"
+AUDITED_STORETYPE_METHOD_2100_CFG = "StoreType/i/method method_2138"
 
 
 def rule_audited_storetype_method_2100_cfg(
@@ -1459,8 +1462,8 @@ def rule_audited_storetype_method_2100_cfg(
             or compiled[341:344] != [
                 "getlex pkg:::mType", "pushstring 'Bundle'", "ifne L351",
             ]
-            or original[482] != "findpropstrict pkg:::var_575"
-            or compiled[482] != "findpropstrict pkg:::var_575"
+            or original[482] != "findpropstrict pkg:::var_586"
+            or compiled[482] != "findpropstrict pkg:::var_586"
             or original.count("pushstring 'Bundle'") != 2
             or compiled.count("pushstring 'Bundle'") != 2
             or original.count("pushstring 'Costume'") != 1
@@ -1535,7 +1538,7 @@ def rule_audited_storetype_method_2100_cfg(
     return normalized_compiled == original
 
 
-AUDITED_COSTUMETYPE_METHOD_7242_CFG = "CostumeType/s/method method_7242"
+AUDITED_COSTUMETYPE_METHOD_7242_CFG = "CostumeType/s/method method_7395"
 
 
 def rule_audited_costumetype_method_7242_cfg(
@@ -1546,27 +1549,27 @@ def rule_audited_costumetype_method_7242_cfg(
             or "L?" in "\n".join(original) or "L?" in "\n".join(compiled)):
         return False
     original_condition = (
-        "pushfalse", "getlocal 7", "getproperty pkg:::var_14874", "pushnull",
-        "ifeq L373", "pop", "getlocal 7", "getproperty pkg:::var_14874",
+        "pushfalse", "getlocal 7", "getproperty pkg:::var_15150", "pushnull",
+        "ifeq L373", "pop", "getlocal 7", "getproperty pkg:::var_15150",
         "getlocal 6", "equals", "not", "iffalse L396",
     )
     compiled_condition = (*original_condition[:-1], "iftrue L401")
     reset = (
-        "getlocal 4", "pushnull", "setproperty pkg:::var_11133",
-        "getlocal 4", "pushnull", "setproperty pkg:::var_14874",
+        "getlocal 4", "pushnull", "setproperty pkg:::var_11331",
+        "getlocal 4", "pushnull", "setproperty pkg:::var_15150",
     )
     if (tuple(original[362:374]) != original_condition
             or tuple(compiled[362:374]) != compiled_condition
-            or original[374] != "getlex pkg:::class_135"
-            or original[394] != "callpropvoid pkg:::method_3866 1"
+            or original[374] != "getlex pkg:::ErrorManager"
+            or original[394] != "callpropvoid pkg:::FatalError 1"
             or original[395] != "jump L423"
             or original[396] != "getlocal 3"
             or original[422] != "jump L430"
             or tuple(original[423:429]) != reset
             or compiled[374] != "getlocal 3"
             or compiled[400] != "jump L429"
-            or compiled[401] != "getlex pkg:::class_135"
-            or compiled[421] != "callpropvoid pkg:::method_3866 1"
+            or compiled[401] != "getlex pkg:::ErrorManager"
+            or compiled[421] != "callpropvoid pkg:::FatalError 1"
             or tuple(compiled[422:428]) != reset):
         return False
 
@@ -1679,10 +1682,10 @@ def rule_audited_uint_object_literal(
     return rebuilt == original and rebuilt_exceptions == original_exceptions
 
 
-AUDITED_INTEGER_LOCAL_LITERAL = "class_605/i/method method_301"
+AUDITED_INTEGER_LOCAL_LITERAL = "class_634/i/method method_304"
 AUDITED_INTEGER_LOCAL_LITERALS = {
     AUDITED_INTEGER_LOCAL_LITERAL: ("pushdouble 20.0", "convert_i", "pushbyte 20"),
-    "BombsketballState/i/method method_7010": (
+    "BombsketballState/i/method TickState": (
         "pushuint 150", "convert_u", "pushint 150",
     ),
 }
@@ -1708,8 +1711,8 @@ def rule_audited_integer_local_literal(
 
 
 AUDITED_ZERO_NUMBER_CALL_BOUNDARIES = {
-    "class_727/s/method method_1968": ("'Volume_Sound'", "pkg:::var_7091"),
-    "class_727/s/method method_6088": ("'Volume_Music'", "pkg:::var_13292"),
+    "SoundManager/s/method MuteSystem": ("'Volume_Sound'", "pkg:::mSoundVolume"),
+    "SoundManager/s/method method_6219": ("'Volume_Music'", "pkg:::var_13534"),
 }
 
 
@@ -1746,122 +1749,122 @@ def rule_audited_zero_number_call_boundary(
 
 
 AUDITED_ENUM_CLASS_ARGUMENTS = {
-    "LinkUpdater/i/method method_5910": (("pkg:::class_102", "createEnumIndex"),),
+    "LinkUpdater/i/method method_6038": (("pkg:::class_109", "createEnumIndex"),),
     "SubScreenEventTimedEvent/i/method GetAvailableFocuses": (
-        ("pkg:::class_596", "createEnumIndex"),
+        ("pkg:::class_625", "createEnumIndex"),
     ),
-    "class_479/i/method method_4097": (("pkg:::class_477", "createEnumIndex"),),
-    "class_479/i/method method_4553": (("pkg:::class_475", "createEnumIndex"),),
-    "class_479/i/method method_4370": (("pkg:::class_475", "createEnumIndex"),),
-    "class_479/i/method method_8078": (("pkg:::class_475", "allEnums"),),
-    "class_479/i/method method_8190": (("pkg:::class_475", "createEnumIndex"),),
-    "class_479/i/method method_3117": (("pkg:::class_475", "createEnumIndex"),),
-    "class_479/i/method method_3926": (("pkg:::class_475", "createEnumIndex"),),
-    "class_479/i/method method_8045": (
-        ("pkg:::class_476", "allEnums"),
-        ("pkg:::class_476", "createEnumIndex"),
+    "class_501/i/method method_4179": (("pkg:::class_499", "createEnumIndex"),),
+    "class_501/i/method method_4649": (("pkg:::class_497", "createEnumIndex"),),
+    "class_501/i/method method_4462": (("pkg:::class_497", "createEnumIndex"),),
+    "class_501/i/method method_8251": (("pkg:::class_497", "allEnums"),),
+    "class_501/i/method method_8367": (("pkg:::class_497", "createEnumIndex"),),
+    "class_501/i/method method_3175": (("pkg:::class_497", "createEnumIndex"),),
+    "class_501/i/method method_4003": (("pkg:::class_497", "createEnumIndex"),),
+    "class_501/i/method method_8217": (
+        ("pkg:::class_498", "allEnums"),
+        ("pkg:::class_498", "createEnumIndex"),
     ),
 }
 
 
 AUDITED_CONTROLLER_MAP_BOUNDARIES = {
-    "Controller/i/method method_4587": 2,
-    "Controller/i/method method_5041": 1,
-    "Controller/i/method method_5649": 2,
-    "Controller/i/method method_5923": 1,
-    "Controller/i/method method_6423": 1,
-    "Controller/i/method method_8127": 1,
+    "Controller/i/method method_4683": 2,
+    "Controller/i/method method_5152": 1,
+    "Controller/i/method method_5772": 2,
+    "Controller/i/method method_6051": 1,
+    "Controller/i/method method_6562": 1,
+    "Controller/i/method method_8303": 1,
 }
 
 
 AUDITED_CLOSED_MAP_LOCAL_STORES = {
-    "class_104/i/method method_1516": ("pkg:::var_14524", 1, 0, 0),
-    "class_104/i/method method_5985": ("pkg:::var_14524", 1, 1, 1),
-    "class_81/i/method method_2948": ("pkg:::var_4713", 1, 1, 0),
+    "CustomGameData/i/method method_1538": ("pkg:::mCachedSettingsPerScoringType", 1, 0, 0),
+    "CustomGameData/i/method method_6114": ("pkg:::mCachedSettingsPerScoringType", 1, 1, 1),
+    "CombatState/i/method method_3003": ("pkg:::mPlayedGfx", 1, 1, 0),
 }
 
 
 AUDITED_CLOSED_STRING_MAP_INTERFACE_BOUNDARIES = {
-    "class_25/s/method method_3356": "pkg:::var_8698",
+    "class_23/s/method method_3421": "pkg:::var_8853",
 }
 
 
 AUDITED_MAP_BACKING_HAS_KEY = {
-    "GameStats/i/method method_636",
-    "HotkeyType/i/method method_2273",
-    "HotkeyType/i/method method_9071",
-    "ItemType/s/method method_6094",
-    "LinkUpdater/i/method method_3452",
-    "StoreType/s/method method_1971",
-    "StoreType/s/method method_7721",
-    "StoreType/s/method method_4295",
-    "WorldHotkey/i/method method_2495",
-    "class_104/i/method method_5095",
-    "class_11/s/method method_1479",
-    "class_11/s/method method_2993",
-    "class_11/s/method method_3188",
-    "class_11/s/method method_4103",
-    "class_11/s/method method_5238",
-    "class_11/s/method method_7395",
-    "class_11/s/method method_8179",
-    "class_11/s/method method_8203",
-    "class_11/s/method method_1418",
-    "class_123/i/method method_6611",
-    "class_143/i/method method_3669",
-    "class_166/s/method method_6643",
-    "class_233/i/method method_1482",
-    "class_233/s/method method_8741",
-    "class_25/s/method method_1504",
-    "class_25/s/method method_3875",
-    "class_21/i/method method_3341",
-    "class_21/i/method method_707",
-    "class_21/i/method method_892",
-    "class_275/iinit",
-    "class_296/i/method method_4261",
-    "class_296/i/method method_7306",
-    "class_322/i/method method_7953",
-    "class_328/i/method method_3614",
-    "class_328/i/method method_4542",
-    "class_35/i/method method_2649",
-    "class_40/s/method method_6059",
-    "class_444/i/method method_3258",
-    "class_458/i/method method_2898",
-    "class_479/s/method method_1006",
-    "class_479/i/method method_3464",
-    "class_479/i/method method_4454",
-    "class_604/i/method method_3968",
-    "class_618/s/method method_1693",
-    "class_618/s/method method_6638",
-    "class_665/i/method method_8679",
-    "class_669/i/method Update",
-    "class_669/i/method method_7147",
-    "class_670/s/method method_2959",
-    "class_68/i/method method_4353",
-    "class_680/s/method method_7221",
-    "class_719/i/method method_3625",
-    "class_76/s/method method_1421",
+    "GameStats/i/method method_645",
+    "HotkeyType/i/method method_2315",
+    "HotkeyType/i/method method_9259",
+    "ItemType/s/method method_6226",
+    "LinkUpdater/i/method ReadCustomGameJoinedFailed",
+    "StoreType/s/method method_2005",
+    "StoreType/s/method method_7892",
+    "StoreType/s/method method_4385",
+    "WorldHotkey/i/method method_2541",
+    "CustomGameData/i/method InputIndexNoLongerWaiting",
+    "AnimMove/s/method method_1498",
+    "AnimMove/s/method method_3049",
+    "AnimMove/s/method method_3249",
+    "AnimMove/s/method method_4186",
+    "AnimMove/s/method method_5352",
+    "AnimMove/s/method method_7556",
+    "AnimMove/s/method method_8355",
+    "AnimMove/s/method method_8380",
+    "AnimMove/s/method method_1437",
+    "Entity/i/method method_6753",
+    "GameCore/i/method method_3744",
+    "GameSettings/s/method method_6786",
+    "Localization/i/method method_1501",
+    "Localization/s/method method_8924",
+    "class_23/s/method method_1525",
+    "class_23/s/method method_3952",
+    "class_19/i/method method_3406",
+    "class_19/i/method method_716",
+    "class_19/i/method method_905",
+    "MissionProgress/iinit",
+    "class_302/i/method method_4350",
+    "class_302/i/method method_7463",
+    "ReportManager/i/method method_8126",
+    "class_334/i/method method_3688",
+    "class_334/i/method method_4638",
+    "BoneDef/i/method method_2700",
+    "Brain/s/method method_6190",
+    "class_466/i/method method_3322",
+    "ScreenKeybind/i/method method_2951",
+    "class_501/s/method method_1019",
+    "class_501/i/method method_3533",
+    "class_501/i/method method_4547",
+    "class_633/i/method UpdateErrorText",
+    "SubScreenInventory/s/method method_1719",
+    "SubScreenInventory/s/method method_6781",
+    "UICharacterRoster/i/method method_8860",
+    "class_699/i/method Update",
+    "class_699/i/method method_7298",
+    "class_700/s/method method_3014",
+    "ClientManager/i/method method_4445",
+    "class_710/s/method method_7373",
+    "UnlockManager/i/method method_3699",
+    "ColorSchemeType/s/method method_1440",
 }
 
 
 AUDITED_MAP_BACKING_HAS_KEY_COUNTS = {
-    "HotkeyType/i/method method_2273": 2,
-    "class_123/i/method method_6611": 2,
-    "class_35/i/method method_2649": 2,
-    "class_719/i/method method_3625": 2,
+    "HotkeyType/i/method method_2315": 2,
+    "Entity/i/method method_6753": 2,
+    "BoneDef/i/method method_2700": 2,
+    "UnlockManager/i/method method_3699": 2,
 }
 
 
 AUDITED_CLOSED_IMAP_LOCAL_STORES = {
-    "class_104/i/method method_6856": "pkg:::var_10882",
+    "CustomGameData/i/method method_7001": "pkg:::mTeammateColors",
 }
 
 
-AUDITED_CLASS25_NESTED_MAP_BOUNDARY = "class_25/s/method method_7496"
+AUDITED_CLASS25_NESTED_MAP_BOUNDARY = "class_23/s/method method_7660"
 
 
 AUDITED_CONTROLLER_MAPPING_IMAP_JOINS = {
-    "class_88/i/method method_4012",
-    "class_88/i/method method_5498",
+    "ControllerMappingType/i/method method_4093",
+    "ControllerMappingType/i/method method_5617",
 }
 
 
@@ -1882,31 +1885,31 @@ AUDITED_CAST_CONVERSION_BOUNDARIES = {
         "compiled",
         1,
     ),
-    "class_30/i/method method_1469": (
+    "BitStream/i/method WriteChar": (
         (
             "callproperty pkg:::charCodeAt 1",
-            "callpropvoid pkg:::method_4026 2",
+            "callpropvoid pkg:::writeBits 2",
         ),
         (
             "callproperty pkg:::charCodeAt 1", "coerce pkg:::Object",
-            "callpropvoid pkg:::method_4026 2",
+            "callpropvoid pkg:::writeBits 2",
         ),
         "compiled",
         1,
     ),
-    "class_51/s/method method_298": (
+    "GameUtil/s/method method_300": (
         (
             "callproperty pkg:::getData 1",
-            "callproperty pkg:::method_5298 1",
+            "callproperty pkg:::string 1",
         ),
         (
             "callproperty pkg:::getData 1", "coerce pkg:::Object",
-            "callproperty pkg:::method_5298 1",
+            "callproperty pkg:::string 1",
         ),
         "compiled",
         1,
     ),
-    "class_592/s/method method_5069": (
+    "class_614/s/method isSpace": (
         (
             "callproperty pkg:::charCodeAt 1", "setlocal 3",
         ),
@@ -1917,66 +1920,66 @@ AUDITED_CAST_CONVERSION_BOUNDARIES = {
         "compiled",
         1,
     ),
-    "class_143/i/method method_992": (
+    "GameCore/i/method UpdateUIInputMode": (
         ("getlocal 2", "pushint 1", "bitand", "pushdouble 0.0"),
         ("getlocal 2", "pushint 1", "bitand", "convert_u", "pushdouble 0.0"),
         "compiled",
         3,
     ),
-    "class_672/i/method method_5423": (
-        ("add_i", "convert_u", "setproperty pkg:::var_10792"),
-        ("add_i", "convert_u", "convert_i", "setproperty pkg:::var_10792"),
+    "UIDropdownMenu/i/method MoveCursorDown": (
+        ("add_i", "convert_u", "setproperty pkg:::var_10983"),
+        ("add_i", "convert_u", "convert_i", "setproperty pkg:::var_10983"),
         "compiled",
         2,
     ),
-    "class_697/i/method method_5423": (
-        ("add_i", "convert_u", "setproperty pkg:::var_10792"),
-        ("add_i", "convert_u", "convert_i", "setproperty pkg:::var_10792"),
+    "UIOptionList/i/method MoveCursorDown": (
+        ("add_i", "convert_u", "setproperty pkg:::var_10983"),
+        ("add_i", "convert_u", "convert_i", "setproperty pkg:::var_10983"),
         "compiled",
         2,
     ),
-    "class_698/i/method method_5423": (
-        ("add_i", "convert_u", "setproperty pkg:::var_10792"),
-        ("add_i", "convert_u", "convert_i", "setproperty pkg:::var_10792"),
+    "UIPodiumMenu/i/method MoveCursorDown": (
+        ("add_i", "convert_u", "setproperty pkg:::var_10983"),
+        ("add_i", "convert_u", "convert_i", "setproperty pkg:::var_10983"),
         "compiled",
         2,
     ),
-    "class_199/i/method UpdateHighlighter": (
+    "HubScreenClan/i/method UpdateHighlighter": (
         (
-            "getproperty pkg:::var_2587", "coerce pkg:flash.display::MovieClip",
+            "getproperty pkg:::clip", "coerce pkg:flash.display::MovieClip",
             "setlocal 1",
         ),
         (
-            "getproperty pkg:::var_2587", "coerce pkg:flash.display::MovieClip",
+            "getproperty pkg:::clip", "coerce pkg:flash.display::MovieClip",
             "coerce pkg:flash.display::MovieClip", "setlocal 1",
         ),
         "compiled",
         1,
     ),
-    "class_479/i/method method_7540": (
-        ("getlex pkg:::Type", "getlex pkg:::class_475", "getlex pkg:::var_1253"),
+    "class_501/i/method UpdateFooterTooltip": (
+        ("getlex pkg:::Type", "getlex pkg:::class_497", "getlex pkg:::var_1275"),
         (
-            "getlex pkg:::Type", "getlex pkg:::class_475", "coerce pkg:::Class",
-            "getlex pkg:::var_1253",
+            "getlex pkg:::Type", "getlex pkg:::class_497", "coerce pkg:::Class",
+            "getlex pkg:::var_1275",
         ),
         "compiled",
         2,
     ),
-    "class_343/i/method method_6050": (
+    "class_349/i/method method_6181": (
         (
-            "pushint -1", "getlocal 2", "getproperty pkg:::var_8693",
-            "callproperty pkg:::method_207 0", "pushdouble 60.0", "modulo",
+            "pushint -1", "getlocal 2", "getproperty pkg:::mRandom",
+            "callproperty pkg:::Rand 0", "pushdouble 60.0", "modulo",
             "convert_d", "multiply_i", "convert_i", "setlocal 7",
         ),
         (
-            "pushint -1", "getlocal 2", "getproperty pkg:::var_8693",
-            "callproperty pkg:::method_207 0", "pushdouble 60.0", "modulo",
+            "pushint -1", "getlocal 2", "getproperty pkg:::mRandom",
+            "callproperty pkg:::Rand 0", "pushdouble 60.0", "modulo",
             "multiply_i", "convert_i", "setlocal 7",
         ),
         "original",
         6,
     ),
-    "class_335/i/method method_3286": (
+    "class_341/i/method method_3350": (
         (
             "getproperty pkg:::x", "pushdouble 100.0", "add",
             "convert_d", "ifnle L14", "pushuint 1", "returnvalue",
@@ -2004,21 +2007,21 @@ AUDITED_CAST_CONVERSION_BOUNDARIES = {
         "compiled",
         3,
     ),
-    "class_274/i/method method_8705": (
+    "MissionManager/i/method method_8887": (
         (
-            "getlex pkg:::var_11045", "getlocal 1", "iffalse L33",
-            "getlex pkg:::method_918", "coerce pkg:::Function", "jump L35",
-            "getlex pkg:::method_5494", "coerce pkg:::Function",
+            "getlex pkg:::var_11238", "getlocal 1", "iffalse L33",
+            "getlex pkg:::method_931", "coerce pkg:::Function", "jump L35",
+            "getlex pkg:::method_5613", "coerce pkg:::Function",
             "callpropvoid ns:http://adobe.com/AS3/2006/builtin::sort 1",
-            "findpropstrict pkg:::var_15178",
+            "findpropstrict pkg:::var_15461",
         ),
         (
-            "getlex pkg:::var_11045", "getlocal 1", "iffalse L33",
-            "getlex pkg:::method_918", "coerce pkg:::Function", "jump L35",
-            "getlex pkg:::method_5494", "coerce pkg:::Function",
+            "getlex pkg:::var_11238", "getlocal 1", "iffalse L33",
+            "getlex pkg:::method_931", "coerce pkg:::Function", "jump L35",
+            "getlex pkg:::method_5613", "coerce pkg:::Function",
             "coerce pkg:::Function",
             "callpropvoid ns:http://adobe.com/AS3/2006/builtin::sort 1",
-            "findpropstrict pkg:::var_15178",
+            "findpropstrict pkg:::var_15461",
         ),
         "compiled",
         8,
@@ -2058,11 +2061,11 @@ def rule_audited_cast_conversion_boundary(
 
 
 AUDITED_OBJECT_LOCAL_STORE_COERCIONS = {
-    "class_137/s/method method_5842": 2,
-    "class_171/i/method method_2704": 2,
-    "class_171/i/method method_5535": 1,
-    "class_171/i/method method_7100": 1,
-    "class_433/i/method method_5549": 1,
+    "class_143/s/method method_5969": 2,
+    "class_177/i/method method_2755": 2,
+    "class_177/i/method method_5654": 1,
+    "class_177/i/method method_7250": 1,
+    "ScreenSettingsHub/i/method method_5668": 1,
 }
 
 
@@ -2085,13 +2088,13 @@ def rule_audited_object_local_store_coercions(
 
 
 AUDITED_UINT_INCREMENT_METHODS: dict[str, tuple[str, ...]] = {
-    "class_104/i/method NumBots": ("4",),
-    "class_104/i/method method_1872": ("4",),
-    "class_104/i/method method_2491": ("5", "4"),
-    "class_104/i/method method_4668": ("3", "4"),
-    "class_104/i/method method_7023": ("5",),
-    "class_104/i/method method_7629": ("5",),
-    "class_104/i/method method_7910": ("5",),
+    "CustomGameData/i/method NumBots": ("4",),
+    "CustomGameData/i/method method_1902": ("4",),
+    "CustomGameData/i/method IsAllBots": ("5", "4"),
+    "CustomGameData/i/method GetDefaultTeam": ("3", "4"),
+    "CustomGameData/i/method NumLocalHumanPlayers": ("5",),
+    "CustomGameData/i/method NumHumanPlayers": ("5",),
+    "CustomGameData/i/method method_8083": ("5",),
 }
 
 
@@ -2141,24 +2144,24 @@ AUDITED_BOOLEAN_DOUBLE_NOT_RETURN = (
 
 
 AUDITED_CLOSED_REFERENCE_SCALAR_BOUNDARIES = {
-    "class_143/i/method method_5839": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
-    "class_166/i/method method_7917": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
-    "class_376/i/method method_4494": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
-    "class_400/i/method method_3042": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
-    "class_467/i/method method_3737": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
-    "class_494/i/method method_2951": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
-    "class_319/i/method method_5305": (
+    "GameCore/i/method method_5966": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
+    "GameSettings/i/method method_8090": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
+    "class_388/i/method method_4589": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
+    "ScreenBoxCarousel/i/method CanClickOpenButton": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
+    "ScreenMatchPreview/i/method method_3812": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
+    "ScreenPause/i/method method_3006": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
+    "RenderSupport/i/method popMatrix": (
         (
             "compiled",
             (
-                "getlex pkg:::var_3426", "pushint 1", "subtract_i",
+                "getlex pkg:::mMatrixStackSize", "pushint 1", "subtract_i",
                 "convert_i", "setlocal 1", "getlocal 1",
-                "setproperty pkg:::var_3426",
+                "setproperty pkg:::mMatrixStackSize",
             ),
             ((1, "decrement_i"), (2, None)),
         ),
     ),
-    "class_375/i/method HandleInput": (
+    "class_387/i/method HandleInput": (
         (
             "compiled",
             (
@@ -2168,7 +2171,7 @@ AUDITED_CLOSED_REFERENCE_SCALAR_BOUNDARIES = {
             ((1, "decrement"), (2, None)),
         ),
     ),
-    "class_370/i/method method_6732": (
+    "ScreenArcadeEndMatch/i/method FormatTime": (
         (
             "original",
             (
@@ -2180,12 +2183,12 @@ AUDITED_CLOSED_REFERENCE_SCALAR_BOUNDARIES = {
             ((6, "callproperty pkg:::substr 2"),),
         ),
     ),
-    "class_112/s/method method_6506": (
+    "DeviceManager/s/method method_6645": (
         (
             "original",
             (
-                "getstatic pkg:::var_5048", "getlocal 2",
-                "getproperty {pkg:}::[]", "coerce pkg:::class_223",
+                "getstatic pkg:::mInputDevices", "getlocal 2",
+                "getproperty {pkg:}::[]", "coerce pkg:::InputDevice",
                 "setlocal 3",
             ),
             ((3, None),),
@@ -2199,12 +2202,12 @@ AUDITED_CLOSED_REFERENCE_SCALAR_BOUNDARIES = {
             ((1, "increment"), (2, None)),
         ),
     ),
-    "class_529/i/method OnInitDisplay": (
+    "class_551/i/method OnInitDisplay": (
         (
             "original",
             (
-                "getlex pkg:::var_3519", "pushbyte 2",
-                "getproperty {pkg:}::[]", "coerce pkg:::class_695",
+                "getlex pkg:::buttons", "pushbyte 2",
+                "getproperty {pkg:}::[]", "coerce pkg:::UiClip",
                 "setlocal 2",
             ),
             ((3, None),),
@@ -2218,39 +2221,39 @@ AUDITED_CLOSED_REFERENCE_SCALAR_BOUNDARIES = {
             ((1, "increment"), (2, None)),
         ),
     ),
-    "class_618/i/method method_7593": (
+    "SubScreenInventory/i/method method_7760": (
         (
             "original",
             (
-                "getlex pkg:::class_279", "getproperty pkg:::var_369",
-                "getlocal 2", "callproperty pkg:::method_4935 1",
-                "coerce pkg:::class_279", "setlocal 3",
+                "getlex pkg:::class_285", "getproperty pkg:::var_377",
+                "getlocal 2", "callproperty pkg:::method_5042 1",
+                "coerce pkg:::class_285", "setlocal 3",
             ),
             ((4, None),),
         ),
         (
             "compiled",
             (
-                "getlocal 3", "getproperty pkg:::var_8381", "coerce_s",
+                "getlocal 3", "getproperty pkg:::var_8525", "coerce_s",
                 "jump L67",
             ),
             ((2, None),),
         ),
     ),
-    "class_525/i/method method_4838": (
+    "ScreenScoreboard/i/method method_4940": (
         (
             "original",
             (
                 "getlocal 6", "getlocal 5", "getproperty {pkg:}::[]",
-                "coerce pkg:::class_695", "setlocal 1",
+                "coerce pkg:::UiClip", "setlocal 1",
             ),
             ((3, None),),
         ),
         (
             "original",
             (
-                "getlex pkg:::var_5829", "getlocal 2",
-                "getproperty {pkg:}::[]", "coerce pkg:::class_695",
+                "getlex pkg:::var_5934", "getlocal 2",
+                "getproperty {pkg:}::[]", "coerce pkg:::UiClip",
                 "setlocal 1",
             ),
             ((3, None),),
@@ -2272,13 +2275,13 @@ AUDITED_CLOSED_REFERENCE_SCALAR_BOUNDARIES = {
             ((1, "increment"), (2, None)),
         ),
     ),
-    "class_278/i/method method_4083": (
+    "MomentManager/i/method method_4165": (
         (
             "original",
             (
-                "getlex pkg:::var_1906", "getproperty pkg:::var_10736",
-                "getlocal 4", "getproperty pkg:::var_13666", "convert_i",
-                "callproperty pkg:::method_4935 1", "coerce pkg:::class_123",
+                "getlex pkg:::owner", "getproperty pkg:::mEntitiesHash",
+                "getlocal 4", "getproperty pkg:::mVictimID", "convert_i",
+                "callproperty pkg:::method_5042 1", "coerce pkg:::Entity",
                 "setlocal 5",
             ),
             ((6, None),),
@@ -2293,17 +2296,17 @@ AUDITED_CLOSED_REFERENCE_SCALAR_BOUNDARIES = {
             ((2, "pushint 8000"), (3, "add_i")),
         ),
     ),
-    "class_579/s/method method_5587": (
+    "class_601/s/method method_5708": (
         (
             "original",
             (
-                "getlex pkg:::class_579", "getproperty pkg:::var_5450",
+                "getlex pkg:::class_601", "getproperty pkg:::var_5548",
                 "coerce pkg:haxe::IMap", "setlocal 3",
             ),
             ((2, None),),
         ),
     ),
-    "class_579/s/method method_4716": (
+    "class_601/s/method method_4814": (
         (
             "original",
             (
@@ -2329,7 +2332,7 @@ AUDITED_CLOSED_REFERENCE_SCALAR_BOUNDARIES = {
             ((8, None), (14, None)),
         ),
     ),
-    "class_579/s/method method_2002": (
+    "class_601/s/method method_2039": (
         (
             "original",
             (
@@ -2379,7 +2382,7 @@ AUDITED_CLOSED_REFERENCE_SCALAR_BOUNDARIES = {
             ((3, None), (9, None)),
         ),
     ),
-    "class_672/i/method method_6271": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
+    "UIDropdownMenu/i/method IsButtonEnabled": AUDITED_BOOLEAN_DOUBLE_NOT_RETURN,
 }
 
 
@@ -2395,48 +2398,48 @@ def _duplicate_empty_string_concat(register: int):
 
 
 AUDITED_DUPLICATE_EMPTY_STRING_CONCATS = {
-    "class_406/i/method method_7032": (
+    "ScreenChatBox/i/method GetTypingText": (
         _duplicate_empty_string_concat(2),
     ),
-    "StoreType/s/method method_4085": (
-        _duplicate_empty_string_concat(1),
-        _duplicate_empty_string_concat(2),
-    ),
-    "class_189/s/method method_3021": (
+    "StoreType/s/method GetStoreHeroHashKey": (
         _duplicate_empty_string_concat(1),
         _duplicate_empty_string_concat(2),
     ),
-    "class_189/s/method method_5488": (
+    "RatingInfo/s/method method_3077": (
+        _duplicate_empty_string_concat(1),
         _duplicate_empty_string_concat(2),
     ),
-    "class_21/i/method method_4684": (
-        _duplicate_empty_string_concat(1),
-    ),
-    "class_21/i/method method_8419": (
-        _duplicate_empty_string_concat(1),
-    ),
-    "class_143/i/method method_8760": (
+    "RatingInfo/s/method PlaylistRegionToHashKey": (
         _duplicate_empty_string_concat(2),
     ),
-    "class_143/i/method method_2751": (
+    "class_19/i/method method_4781": (
         _duplicate_empty_string_concat(1),
     ),
-    "class_50/s/method method_6265": (
+    "class_19/i/method method_8600": (
         _duplicate_empty_string_concat(1),
     ),
-    "class_279/s/method method_1344": (
-        _duplicate_empty_string_concat(1),
-    ),
-    "class_279/s/method method_3991": (
-        _duplicate_empty_string_concat(1),
-    ),
-    "class_386/s/method method_6139": (
+    "GameCore/i/method AddStunWindowFloater": (
         _duplicate_empty_string_concat(2),
     ),
-    "class_523/i/method method_889": (
+    "GameCore/i/method method_2802": (
+        _duplicate_empty_string_concat(1),
+    ),
+    "MathUtil/s/method GetPlacementString": (
+        _duplicate_empty_string_concat(1),
+    ),
+    "class_285/s/method method_1362": (
+        _duplicate_empty_string_concat(1),
+    ),
+    "class_285/s/method method_4072": (
+        _duplicate_empty_string_concat(1),
+    ),
+    "class_398/s/method method_6272": (
+        _duplicate_empty_string_concat(2),
+    ),
+    "class_545/i/method method_902": (
         _duplicate_empty_string_concat(3),
     ),
-    "class_524/i/method method_8312": (
+    "ScreenRewards/i/method method_8492": (
         (
             "compiled",
             (
@@ -2446,59 +2449,59 @@ AUDITED_DUPLICATE_EMPTY_STRING_CONCATS = {
             ((0, None), (4, None), (5, None)),
         ),
     ),
-    "class_700/s/method method_5033": (
+    "UIRank/s/method SetEloRatingForCharacterSelect": (
         _duplicate_empty_string_concat(1),
     ),
 }
 
 
 AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
-    "class_143/i/method method_7143": (
+    "GameCore/i/method GrabSocialPrivacy": (
         (
             "compiled",
             ("getlocal 3", "getlocal 5", "pushint 1", "bitor", "bitand"),
             ((1, "pushint 1"), (2, "getlocal 5")),
         ),
     ),
-    "class_493/i/method method_3812": (
+    "ScreenParty/i/method method_3889": (
         (
             "compiled",
             ("pushint 300", "getlocal 3", "pushint 10", "multiply_i", "convert_u"),
             ((1, "pushint 10"), (2, "getlocal 3")),
         ),
     ),
-    "class_493/i/method method_8103": (
+    "ScreenParty/i/method method_8276": (
         (
             "compiled",
             ("pushint 300", "getlocal 3", "pushint 10", "multiply_i", "convert_u"),
             ((1, "pushint 10"), (2, "getlocal 3")),
         ),
     ),
-    "SpawnBot/i/method method_6307": (
+    "SpawnBot/i/method method_6443": (
         (
             "compiled",
             (
-                "getlex pkg:::class_123", "getproperty pkg:::var_11606",
-                "getlocal 6", "getproperty pkg:::var_1249", "bitand",
+                "getlex pkg:::Entity", "getproperty pkg:::LOCAL",
+                "getlocal 6", "getproperty pkg:::mEntFlags", "bitand",
             ),
             (
-                (0, "getlocal 6"), (1, "getproperty pkg:::var_1249"),
-                (2, "getlex pkg:::class_123"), (3, "getproperty pkg:::var_11606"),
+                (0, "getlocal 6"), (1, "getproperty pkg:::mEntFlags"),
+                (2, "getlex pkg:::Entity"), (3, "getproperty pkg:::LOCAL"),
             ),
         ),
         (
             "compiled",
             (
-                "getlex pkg:::class_123", "getproperty pkg:::var_3544",
-                "getlocal 6", "getproperty pkg:::var_1249", "bitand",
+                "getlex pkg:::Entity", "getproperty pkg:::BOT",
+                "getlocal 6", "getproperty pkg:::mEntFlags", "bitand",
             ),
             (
-                (0, "getlocal 6"), (1, "getproperty pkg:::var_1249"),
-                (2, "getlex pkg:::class_123"), (3, "getproperty pkg:::var_3544"),
+                (0, "getlocal 6"), (1, "getproperty pkg:::mEntFlags"),
+                (2, "getlex pkg:::Entity"), (3, "getproperty pkg:::BOT"),
             ),
         ),
     ),
-    "class_608/iinit": (
+    "class_637/iinit": (
         (
             "compiled",
             (
@@ -2512,7 +2515,7 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             ),
         ),
     ),
-    "class_600/i/method OpenBattleLogOptions2": (
+    "class_629/i/method OpenBattleLogOptions2": (
         (
             "original",
             ("pushint 700", "pushint 20", "subtract_i", "convert_u"),
@@ -2521,17 +2524,17 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
         (
             "original",
             (
-                "pushint 20", "getlex pkg:::var_12457",
-                "callproperty pkg:::method_1833 0", "multiply_i",
+                "pushint 20", "getlex pkg:::mDropdownMenu",
+                "callproperty pkg:::GetSelectionIndex 0", "multiply_i",
             ),
             (
-                (0, "getlex pkg:::var_12457"),
-                (1, "callproperty pkg:::method_1833 0"),
+                (0, "getlex pkg:::mDropdownMenu"),
+                (1, "callproperty pkg:::GetSelectionIndex 0"),
                 (2, "pushint 20"), (3, "multiply_i"),
             ),
         ),
     ),
-    "class_611/s/method method_6775": (
+    "class_640/s/method method_6918": (
         (
             "compiled",
             (
@@ -2561,7 +2564,7 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             ),
         ),
     ),
-    "class_697/i/method method_6097": (
+    "UIOptionList/i/method ResizeList": (
         (
             "compiled",
             ("getlocal 1", "pushint 5", "multiply_i", "convert_u"),
@@ -2589,37 +2592,37 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             ),
         ),
     ),
-    "PowerType/i/method method_1416": (
+    "PowerType/i/method GetAoeIndex": (
         (
             "compiled",
             (
-                "getlex pkg:::var_12468", "getlocal 1",
+                "getlex pkg:::mCastToAoeList", "getlocal 1",
                 "getproperty {pkg:}::[]", "convert_u", "pushint 65535",
                 "bitand", "returnvalue",
             ),
             (
-                (0, "pushuint 65535"), (1, "getlex pkg:::var_12468"),
+                (0, "pushuint 65535"), (1, "getlex pkg:::mCastToAoeList"),
                 (2, "getlocal 1"), (3, "getproperty {pkg:}::[]"),
                 (4, None),
             ),
         ),
     ),
-    "PowerType/i/method method_6801": (
+    "PowerType/i/method GetAoeLength": (
         (
             "compiled",
             (
-                "getlex pkg:::var_12468", "getlocal 1",
+                "getlex pkg:::mCastToAoeList", "getlocal 1",
                 "getproperty {pkg:}::[]", "convert_u", "pushint -65536",
                 "bitand", "pushint 16", "urshift", "returnvalue",
             ),
             (
                 (0, "pushuint 4294901760"),
-                (1, "getlex pkg:::var_12468"), (2, "getlocal 1"),
+                (1, "getlex pkg:::mCastToAoeList"), (2, "getlocal 1"),
                 (3, "getproperty {pkg:}::[]"), (4, None),
             ),
         ),
     ),
-    "class_410/i/method method_3730": (
+    "ScreenControllerDevices/i/method method_3805": (
         (
             "compiled",
             (
@@ -2636,40 +2639,40 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             ),
         ),
     ),
-    "class_451/i/method method_4403": (
+    "class_473/i/method method_4495": (
         (
             "compiled",
             (
-                "findpropstrict pkg:::method_1544",
-                "getlex pkg:::var_871", "pushint 36", "multiply_i",
+                "findpropstrict pkg:::method_1567",
+                "getlex pkg:::var_892", "pushint 36", "multiply_i",
                 "convert_u", "getlocal 2", "add_i", "convert_u",
-                "callpropvoid pkg:::method_1544 1",
+                "callpropvoid pkg:::method_1567 1",
             ),
-            ((1, "pushint 36"), (2, "getlex pkg:::var_871")),
+            ((1, "pushint 36"), (2, "getlex pkg:::var_892")),
         ),
     ),
-    "class_451/i/method method_4828": (
+    "class_473/i/method method_4930": (
         (
             "compiled",
             ("getlocal 3", "pushint 36", "multiply_i"),
             ((0, "pushint 36"), (1, "getlocal 3")),
         ),
     ),
-    "StoreType/s/method method_4675": (
+    "StoreType/s/method method_4772": (
         (
             "original",
             (
                 "pushint 100000", "getlocal 1", "add_i",
-                "setstatic pkg:::var_6176",
+                "setstatic pkg:::var_6287",
             ),
             ((0, "getlocal 1"), (1, "pushint 100000")),
         ),
     ),
-    "class_451/i/method method_5877": (
+    "class_473/i/method method_6005": (
         (
             "compiled",
             (
-                "pushstring ''", "getlocal 1", "getproperty pkg:::var_692",
+                "pushstring ''", "getlocal 1", "getproperty pkg:::mStrength",
                 "add", "coerce_s",
             ),
             ((0, None), (3, None)),
@@ -2677,7 +2680,7 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
         (
             "compiled",
             (
-                "pushstring ''", "getlocal 1", "getproperty pkg:::var_202",
+                "pushstring ''", "getlocal 1", "getproperty pkg:::mDexterity",
                 "add", "coerce_s",
             ),
             ((0, None), (3, None)),
@@ -2685,7 +2688,7 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
         (
             "compiled",
             (
-                "pushstring ''", "getlocal 1", "getproperty pkg:::var_3217",
+                "pushstring ''", "getlocal 1", "getproperty pkg:::var_3276",
                 "add", "coerce_s",
             ),
             ((0, None), (3, None)),
@@ -2693,7 +2696,7 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
         (
             "compiled",
             (
-                "pushstring ''", "getlocal 1", "getproperty pkg:::var_6905",
+                "pushstring ''", "getlocal 1", "getproperty pkg:::var_7024",
                 "add", "coerce_s",
             ),
             ((0, None), (3, None)),
@@ -2701,25 +2704,25 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
         (
             "compiled",
             (
-                "getlex pkg:::var_8737", "pushstring ''", "pushstring ''",
-                "getlocal 4", "getproperty pkg:::var_1076", "add",
+                "getlex pkg:::var_8892", "pushstring ''", "pushstring ''",
+                "getlocal 4", "getproperty pkg:::mLevel", "add",
                 "coerce_s", "add", "coerce_s",
-                "callpropvoid pkg:::method_4016 1",
+                "callpropvoid pkg:::SetText 1",
             ),
             ((1, None), (7, None), (8, None)),
         ),
         (
             "compiled",
             (
-                "getlex pkg:::var_4407", "pushstring ''", "pushstring ''",
-                "getlocal 4", "getproperty pkg:::var_1076", "add",
+                "getlex pkg:::var_4483", "pushstring ''", "pushstring ''",
+                "getlocal 4", "getproperty pkg:::mLevel", "add",
                 "coerce_s", "add", "coerce_s",
-                "callpropvoid pkg:::method_4016 1",
+                "callpropvoid pkg:::SetText 1",
             ),
             ((1, None), (7, None), (8, None)),
         ),
     ),
-    "class_479/i/method method_6946": (
+    "class_501/i/method method_7094": (
         (
             "original",
             (
@@ -2729,11 +2732,11 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             ((2, None), (3, None)),
         ),
     ),
-    "class_313/i/method method_2119": (
+    "class_319/i/method method_2157": (
         (
             "original",
             (
-                "getproperty pkg:::var_11782", "getlex pkg:::var_14014",
+                "getproperty pkg:::mDirection", "getlex pkg:::var_14268",
                 "getproperty {pkg:}::[]", "convert_u", "pushint 16777215",
                 "bitand",
             ),
@@ -2748,11 +2751,11 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             ((4, None),),
         ),
     ),
-    "class_313/i/method method_7267": (
+    "class_319/i/method method_7422": (
         (
             "original",
             (
-                "getproperty pkg:::var_11782", "getlex pkg:::var_14014",
+                "getproperty pkg:::mDirection", "getlex pkg:::var_14268",
                 "getproperty {pkg:}::[]", "convert_u", "pushint 251658240",
                 "bitand", "pushint 24", "urshift", "convert_u", "setlocal 2",
             ),
@@ -2761,18 +2764,18 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
         (
             "compiled",
             (
-                "getproperty pkg:::var_11782", "getlex pkg:::var_14014",
+                "getproperty pkg:::mDirection", "getlex pkg:::var_14268",
                 "getproperty {pkg:}::[]", "pushint 251658240", "bitand",
                 "pushint 24", "urshift", "convert_i", "convert_u", "setlocal 2",
             ),
             ((7, None),),
         ),
     ),
-    "class_40/i/method method_3327": (
+    "Brain/i/method method_3391": (
         (
             "original",
             (
-                "getproperty pkg:::var_12058", "add", "convert_d",
+                "getproperty pkg:::var_12278", "add", "convert_d",
                 "getlocal 3",
             ),
             ((2, None),),
@@ -2780,18 +2783,18 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
         (
             "original",
             (
-                "getproperty pkg:::var_13187", "add", "convert_d",
-                "callpropvoid pkg:::method_6277 2",
+                "getproperty pkg:::var_13429", "add", "convert_d",
+                "callpropvoid pkg:::UpdatePos 2",
             ),
             ((2, None),),
         ),
     ),
-    "class_394/i/method Tick": (
+    "class_406/i/method Tick": (
         (
             "original",
             (
                 "getlocal 2", "getproperty pkg:::x", "getlocal 2",
-                "getproperty pkg:::var_10641", "getlocal 3", "multiply",
+                "getproperty pkg:::var_10832", "getlocal 3", "multiply",
                 "add", "convert_d", "setproperty pkg:::x",
             ),
             ((7, None),),
@@ -2800,23 +2803,23 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             "original",
             (
                 "getlocal 2", "getproperty pkg:::y", "getlocal 2",
-                "getproperty pkg:::var_9512", "getlocal 3", "multiply",
+                "getproperty pkg:::var_9678", "getlocal 3", "multiply",
                 "add", "convert_d", "setproperty pkg:::y",
             ),
             ((7, None),),
         ),
     ),
-    "class_104/i/method method_2156": (
+    "CustomGameData/i/method method_2195": (
         (
             "compiled",
             (
-                "getlocal 3", "getproperty pkg:::var_6607",
+                "getlocal 3", "getproperty pkg:::var_6725",
                 "pushdouble 1.0", "add", "convert_u", "setlocal 4",
             ),
             ((2, "pushint 1"), (3, "add_i")),
         ),
     ),
-    "class_278/i/method method_1917": (
+    "MomentManager/i/method method_1948": (
         (
             "compiled",
             (
@@ -2826,7 +2829,7 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             ((2, "pushint 60000"), (3, "add_i")),
         ),
     ),
-    "class_278/i/method method_2854": (
+    "MomentManager/i/method GetMultiKillMoments": (
         (
             "compiled",
             (
@@ -2836,7 +2839,7 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             ((2, "pushint 4000"), (3, "subtract_i")),
         ),
     ),
-    "class_278/i/method method_6429": (
+    "MomentManager/i/method method_6568": (
         (
             "compiled",
             (
@@ -2846,33 +2849,33 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
             ((2, "pushint 14000"), (3, "add_i")),
         ),
     ),
-    "class_600/i/method method_7794": (
+    "class_629/i/method method_7966": (
         (
             "compiled",
             (
                 "getproperty {pkg:}::[]", "getproperty pkg:::timestamp",
                 "pushdouble 1814400.0", "add", "convert_u",
-                "getlex pkg:::var_1906",
+                "getlex pkg:::owner",
             ),
             ((2, "pushint 1814400"), (3, "add_i")),
         ),
     ),
-    "class_274/i/method method_1741": (
+    "MissionManager/i/method method_1768": (
         (
             "original",
             (
-                "getlex pkg:::class_276", "getproperty pkg:::var_230",
+                "getlex pkg:::MissionType", "getproperty pkg:::gMissionTypesByID",
                 "getproperty pkg:::h", "pushuint 2147483644",
                 "getlocal 1", "setproperty {pkg:}::[]",
             ),
             ((3, "pushint 2147483644"),),
         ),
     ),
-    "class_274/i/method method_3566": (
+    "MissionManager/i/method method_3639": (
         (
             "original",
             (
-                "getlex pkg:::class_276", "getproperty pkg:::var_230",
+                "getlex pkg:::MissionType", "getproperty pkg:::gMissionTypesByID",
                 "getproperty pkg:::h", "pushuint 2147483644",
                 "pushnull", "setproperty {pkg:}::[]",
             ),
@@ -2883,9 +2886,9 @@ AUDITED_SCALAR_EXPRESSION_BOUNDARIES = {
         (
             "original",
             (
-                "getlex pkg:::var_13546", "getlocal 2",
+                "getlex pkg:::mEmitters", "getlocal 2",
                 "getproperty {pkg:}::[]", "pushuint 4294967295",
-                "convert_u", "callpropvoid pkg:::method_8361 1",
+                "convert_u", "callpropvoid pkg:::SetFrequency 1",
             ),
             ((3, "pushbyte -1"),),
         ),
@@ -2897,27 +2900,27 @@ def _hide_function_coerce(register: int):
     return (
         "original",
         (
-            f"getlocal {register}", "getproperty pkg:::var_2793",
+            f"getlocal {register}", "getproperty pkg:::var_2842",
             "getproperty pkg:::Hide", "coerce pkg:::Function",
-            "callpropvoid pkg:::method_4056 5",
+            "callpropvoid pkg:::GoToLocation 5",
         ),
         ((3, None),),
     )
 
 
 AUDITED_FUNCTION_COERCE_BOUNDARIES = {
-    "class_666/i/method method_5378": (_hide_function_coerce(1),),
-    "class_666/i/method method_8134": (_hide_function_coerce(2),),
-    "class_667/i/method method_5378": (_hide_function_coerce(1),),
-    "class_667/i/method method_7273": (_hide_function_coerce(1),),
-    "class_667/i/method method_8134": (_hide_function_coerce(2),),
-    "class_423/i/method method_859": (
+    "UICharacterSlot/i/method method_5495": (_hide_function_coerce(1),),
+    "UICharacterSlot/i/method method_8310": (_hide_function_coerce(2),),
+    "UICharacterSlotScoreboard/i/method method_5495": (_hide_function_coerce(1),),
+    "UICharacterSlotScoreboard/i/method ClearScoreboardPodium": (_hide_function_coerce(1),),
+    "UICharacterSlotScoreboard/i/method method_8310": (_hide_function_coerce(2),),
+    "class_447/i/method method_871": (
         (
             "original",
             (
                 "getlocal 3", "getlocal 3",
                 "getproperty pkg:::GetAccentColor", "coerce pkg:::Function",
-                "getlocal 1", "pushnull", "constructprop pkg:::class_427 4",
+                "getlocal 1", "pushnull", "constructprop pkg:::class_449 4",
             ),
             ((3, None),),
         ),
@@ -2926,10 +2929,10 @@ AUDITED_FUNCTION_COERCE_BOUNDARIES = {
             (
                 "getlocal 7", "getlocal 4",
                 "getproperty pkg:::GetAccentColor", "coerce pkg:::Function",
-                "getlocal 4", "getproperty pkg:::method_3614",
+                "getlocal 4", "getproperty pkg:::method_3688",
                 "coerce pkg:::Function", "getlocal 4",
                 "getproperty pkg:::GetTabKey", "coerce pkg:::Function",
-                "getlocal 4", "constructprop pkg:::class_427 5",
+                "getlocal 4", "constructprop pkg:::class_449 5",
             ),
             ((3, None), (6, None), (9, None)),
         ),
@@ -3003,11 +3006,11 @@ def rule_audited_function_coerce_boundaries(
 
 
 AUDITED_DUPLICATE_STATIC_RECEIVERS = {
-    "class_323/s/method method_1111": (
-        "pkg:::var_14809", "getlocal 3", "pkg:::var_11598", "add_i",
+    "ArchiveLoader/s/method method_1125": (
+        "pkg:::mTotalLoadSize", "getlocal 3", "pkg:::maxBytes", "add_i",
     ),
-    "class_670/s/method method_760": (
-        "pkg:::var_14877", "getlocal 0", "pkg:::var_14877", "multiply",
+    "class_700/s/method method_770": (
+        "pkg:::var_15153", "getlocal 0", "pkg:::var_15153", "multiply",
     ),
 }
 
@@ -3051,70 +3054,70 @@ def rule_audited_duplicate_static_receivers(
 
 
 AUDITED_DUPLICATE_RMW_RECEIVERS = {
-    "class_377/i/method method_8592": ((
-        ("getlex pkg:::class_377",), "pkg:::var_11721",
+    "class_389/i/method method_8773": ((
+        ("getlex pkg:::class_389",), "pkg:::var_11935",
         ("pushint 1", "getlocal 1", "lshift"), "bitor",
     ),),
-    "class_574/i/method method_1013": ((
-        ("getlex pkg:::var_12837",), "pkg:::var_1250",
-        ("getlex pkg:::class_574", "getproperty pkg:::var_12627"), "bitor",
+    "SpawnBotType/i/method GetGfxType": ((
+        ("getlex pkg:::mGfxType",), "pkg:::var_1272",
+        ("getlex pkg:::SpawnBotType", "getproperty pkg:::var_12859"), "bitor",
     ),),
-    "class_81/i/method method_686": ((
-        ("getlex pkg:::var_9222",), "pkg:::var_9826", ("getlocal 3",), "add_i",
+    "CombatState/i/method method_695": ((
+        ("getlex pkg:::mActivePower",), "pkg:::mTotalHitCount", ("getlocal 3",), "add_i",
     ),),
-    "class_143/i/method method_8917": ((
-        ("getlex pkg:::var_8999",), "pkg:::var_2458", ("pushint 64",), "bitxor",
+    "GameCore/i/method BeginStatePractice": ((
+        ("getlex pkg:::mGameSettings",), "pkg:::mFlags", ("pushint 64",), "bitxor",
     ),),
-    "class_340/i/method method_556": ((
-        ("getlex pkg:::var_1906", "getproperty pkg:::var_8999"),
-        "pkg:::var_2458", ("pushint 4",), "bitor",
+    "class_346/i/method method_564": ((
+        ("getlex pkg:::owner", "getproperty pkg:::mGameSettings"),
+        "pkg:::mFlags", ("pushint 4",), "bitor",
     ),),
-    "class_512/i/method OnInitDisplay": ((
-        ("getlex pkg:::var_1906", "getproperty pkg:::var_8999"),
-        "pkg:::var_2458", ("pushint 4",), "bitor",
+    "ScreenPowersViewer/i/method OnInitDisplay": ((
+        ("getlex pkg:::owner", "getproperty pkg:::mGameSettings"),
+        "pkg:::mFlags", ("pushint 4",), "bitor",
     ),),
-    "class_283/i/method method_4241": ((
-        ("getlex pkg:::var_1906", "getproperty pkg:::var_6237"),
-        "pkg:::var_15194", ("getlocal 1",), "add_i",
+    "class_289/i/method method_4328": ((
+        ("getlex pkg:::owner", "getproperty pkg:::var_6349"),
+        "pkg:::var_15477", ("getlocal 1",), "add_i",
     ),),
-    "LinkUpdater/i/method method_3194": ((
-        ("getlex pkg:::var_1906", "getproperty pkg:::var_6237"),
-        "pkg:::var_5215", ("getlocal 2",), "add_i",
+    "LinkUpdater/i/method ReadReceivePS4Idols": ((
+        ("getlex pkg:::owner", "getproperty pkg:::var_6349"),
+        "pkg:::var_5305", ("getlocal 2",), "add_i",
     ),),
-    "class_295/i/method method_8123": ((
-        ("getlex pkg:::var_594",), "pkg:::var_1249",
+    "PlayerInput/i/method method_8299": ((
+        ("getlex pkg:::mPlayerEnt",), "pkg:::mEntFlags",
         (
-            "getlex pkg:::class_123", "getproperty pkg:::var_11250",
-            "getlex pkg:::class_123", "getproperty pkg:::var_3544",
+            "getlex pkg:::Entity", "getproperty pkg:::TEMP_BOT_4_RECONNECT",
+            "getlex pkg:::Entity", "getproperty pkg:::BOT",
             "bitor", "bitnot",
         ),
         "bitand",
     ),),
-    "class_298/i/method method_6524": (
+    "class_304/i/method method_6663": (
         (
-            ("getlex pkg:::var_1827",), "pkg:::var_1278",
+            ("getlex pkg:::var_1861",), "pkg:::var_1300",
             ("getlocal 3",), "add_i",
         ),
         (
-            ("getlex pkg:::var_1827",), "pkg:::var_2198",
+            ("getlex pkg:::var_1861",), "pkg:::var_2237",
             ("getlocal 3",), "add_i",
         ),
     ),
-    'LinkUpdater/i/method method_1506': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_6237'), 'pkg:::var_5215', ('getlocal 2',), 'add_i'),),
-    'LinkUpdater/i/method method_331': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_6237'), 'pkg:::var_2506', ('getlex pkg:::var_1906', 'getproperty pkg:::var_2703', 'getlocal 5', 'subtract_i'), 'add_i'),),
-    'LinkUpdater/i/method method_537': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_6237'), 'pkg:::var_2506', ('getlex pkg:::var_1906', 'getproperty pkg:::var_2703', 'getlocal 5', 'subtract_i'), 'add_i'), (('getlex pkg:::var_1906', 'getproperty pkg:::var_6237'), 'pkg:::var_3624', ('getlex pkg:::var_1906', 'getproperty pkg:::var_138', 'getlocal 5', 'subtract_i'), 'add_i'), (('getlex pkg:::var_1906', 'getproperty pkg:::var_6237'), 'pkg:::var_4778', ('getlex pkg:::var_1906', 'getproperty pkg:::var_13314', 'getlocal 5', 'subtract_i'), 'add_i')),
-    'LinkUpdater/i/method method_7460': ((('getlex pkg:::var_1906',), 'pkg:::var_13969', ('getlex pkg:::class_51', 'getproperty pkg:::var_36'), 'subtract_i'),),
-    'LinkUpdater/i/method method_8842': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_12494'), 'pkg:::var_12839', ('pushint 16',), 'bitor'), (('getlex pkg:::var_1906', 'getproperty pkg:::var_12494'), 'pkg:::var_12839', ('pushint -17',), 'bitand')),
-    'LinkUpdater/i/method method_913': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_6237'), 'pkg:::var_12317', ('getlocal 3', 'getproperty pkg:::var_10618'), 'add_i'),),
-    'class_255/i/method method_3606': ((('getlex pkg:::class_323',), 'pkg:::var_10470', ('getlex pkg:::var_3636',), 'subtract_i'), (('getlex pkg:::class_323',), 'pkg:::var_14809', ('getlex pkg:::var_11598',), 'subtract_i'), (('getlex pkg:::class_323',), 'pkg:::var_10470', ('getlex pkg:::var_3636',), 'add_i'), (('getlex pkg:::class_323',), 'pkg:::var_14809', ('getlex pkg:::var_11598',), 'add_i')),
-    'class_274/i/method method_7616': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_6237'), 'pkg:::var_15102', ('getlocal 55',), 'add_i'),),
-    'class_298/i/method method_960': ((('getlex pkg:::var_1827',), 'pkg:::var_1278', ('getlocal 1', 'getproperty pkg:::var_6840'), 'add_i'), (('getlex pkg:::var_1827',), 'pkg:::var_2198', ('getlocal 1', 'getproperty pkg:::var_6840'), 'add_i')),
-    'class_344/i/method method_5774': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_2208'), 'pkg:::var_10783', ('pushint 1000',), 'add_i'),),
-    'class_344/i/method method_594': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_2208'), 'pkg:::var_10783', ('getlocal 14', 'pushint 100', 'multiply_i'), 'add_i'),),
-    'class_511/i/method method_7193': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_8999'), 'pkg:::var_2458', ('pushint 4',), 'bitxor'),),
-    'class_512/i/method OnClearScreen': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_8999'), 'pkg:::var_2458', ('pushint -5',), 'bitand'), (('getlex pkg:::var_1906', 'getproperty pkg:::var_8999'), 'pkg:::var_2458', ('pushint 4',), 'bitor')),
-    'class_52/i/method method_5992': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_8999'), 'pkg:::var_2458', ('pushint 4',), 'bitor'),),
-    'class_52/i/method method_6324': ((('getlex pkg:::var_1906', 'getproperty pkg:::var_8999'), 'pkg:::var_2458', ('pushint 4',), 'bitxor'),),
+    'LinkUpdater/i/method ReadReceiveIdols': ((('getlex pkg:::owner', 'getproperty pkg:::var_6349'), 'pkg:::var_5305', ('getlocal 2',), 'add_i'),),
+    'LinkUpdater/i/method ReadReceiveChanceBoxReward': ((('getlex pkg:::owner', 'getproperty pkg:::var_6349'), 'pkg:::var_2548', ('getlex pkg:::owner', 'getproperty pkg:::mCharIdols', 'getlocal 5', 'subtract_i'), 'add_i'),),
+    'LinkUpdater/i/method ReadPurchaseStoreItem': ((('getlex pkg:::owner', 'getproperty pkg:::var_6349'), 'pkg:::var_2548', ('getlex pkg:::owner', 'getproperty pkg:::mCharIdols', 'getlocal 5', 'subtract_i'), 'add_i'), (('getlex pkg:::owner', 'getproperty pkg:::var_6349'), 'pkg:::var_3688', ('getlex pkg:::owner', 'getproperty pkg:::mCharGold', 'getlocal 5', 'subtract_i'), 'add_i'), (('getlex pkg:::owner', 'getproperty pkg:::var_6349'), 'pkg:::var_4860', ('getlex pkg:::owner', 'getproperty pkg:::var_13556', 'getlocal 5', 'subtract_i'), 'add_i')),
+    'LinkUpdater/i/method ReadSpectateHeaders': ((('getlex pkg:::owner',), 'pkg:::mResyncThisTime', ('getlex pkg:::GameUtil', 'getproperty pkg:::SPECTATE_CONNECT_DELAY'), 'subtract_i'),),
+    'LinkUpdater/i/method ReadBeginLobby': ((('getlex pkg:::owner', 'getproperty pkg:::var_12720'), 'pkg:::var_13075', ('pushint 16',), 'bitor'), (('getlex pkg:::owner', 'getproperty pkg:::var_12720'), 'pkg:::var_13075', ('pushint -17',), 'bitand')),
+    'LinkUpdater/i/method ReadReceivePS4DLC': ((('getlex pkg:::owner', 'getproperty pkg:::var_6349'), 'pkg:::var_12541', ('getlocal 3', 'getproperty pkg:::var_10810'), 'add_i'),),
+    'ArchiveFile/i/method ProgressHandler': ((('getlex pkg:::ArchiveLoader',), 'pkg:::mCurrLoadSize', ('getlex pkg:::currBytes',), 'subtract_i'), (('getlex pkg:::ArchiveLoader',), 'pkg:::mTotalLoadSize', ('getlex pkg:::maxBytes',), 'subtract_i'), (('getlex pkg:::ArchiveLoader',), 'pkg:::mCurrLoadSize', ('getlex pkg:::currBytes',), 'add_i'), (('getlex pkg:::ArchiveLoader',), 'pkg:::mTotalLoadSize', ('getlex pkg:::maxBytes',), 'add_i')),
+    'MissionManager/i/method ReadRewardsUpdatePacket': ((('getlex pkg:::owner', 'getproperty pkg:::var_6349'), 'pkg:::var_15383', ('getlocal 55',), 'add_i'),),
+    'class_304/i/method method_973': ((('getlex pkg:::var_1861',), 'pkg:::var_1300', ('getlocal 1', 'getproperty pkg:::var_6959'), 'add_i'), (('getlex pkg:::var_1861',), 'pkg:::var_2237', ('getlocal 1', 'getproperty pkg:::var_6959'), 'add_i')),
+    'class_350/i/method method_5901': ((('getlex pkg:::owner', 'getproperty pkg:::mRulesManager'), 'pkg:::var_10974', ('pushint 1000',), 'add_i'),),
+    'class_350/i/method method_602': ((('getlex pkg:::owner', 'getproperty pkg:::mRulesManager'), 'pkg:::var_10974', ('getlocal 14', 'pushint 100', 'multiply_i'), 'add_i'),),
+    'ScreenPowerEditor/i/method method_7345': ((('getlex pkg:::owner', 'getproperty pkg:::mGameSettings'), 'pkg:::mFlags', ('pushint 4',), 'bitxor'),),
+    'ScreenPowersViewer/i/method OnClearScreen': ((('getlex pkg:::owner', 'getproperty pkg:::mGameSettings'), 'pkg:::mFlags', ('pushint -5',), 'bitand'), (('getlex pkg:::owner', 'getproperty pkg:::mGameSettings'), 'pkg:::mFlags', ('pushint 4',), 'bitor')),
+    'Camera/i/method method_6121': ((('getlex pkg:::owner', 'getproperty pkg:::mGameSettings'), 'pkg:::mFlags', ('pushint 4',), 'bitor'),),
+    'Camera/i/method method_6460': ((('getlex pkg:::owner', 'getproperty pkg:::mGameSettings'), 'pkg:::mFlags', ('pushint 4',), 'bitxor'),),
 }
 
 
@@ -3202,7 +3205,7 @@ def rule_audited_duplicate_empty_string_concats(
             and normalized_original == normalized_compiled)
 
 
-AUDITED_CLASS136_INCREMENT_TEMPS = "class_193/i/method method_7204"
+AUDITED_CLASS136_INCREMENT_TEMPS = "HighScoreData/i/method AddOrUpdateEventHighScore"
 
 
 def rule_audited_class136_increment_temps(
@@ -3223,7 +3226,7 @@ def rule_audited_class136_increment_temps(
             changed[i + 1] = None
             i += 2
         if (len(changed) != expected * 2 or i >= len(lines)
-                or lines[i] != "getlex pkg:::var_13287"):
+                or lines[i] != "getlex pkg:::mEventData"):
             return None
         if branch_targets(lines, []) & set(changed):
             return None
@@ -3236,10 +3239,10 @@ def rule_audited_class136_increment_temps(
 
     changed: dict[int, str | None] = {}
     targets = branch_targets(normalized_compiled, [])
-    for field in ("pkg:::var_10446", "pkg:::var_10898"):
+    for field in ("pkg:::mAttempts", "pkg:::mCompletions"):
         starts: list[int] = []
         for i in range(len(normalized_compiled) - 6):
-            if (normalized_compiled[i] != "coerce pkg:::class_136"
+            if (normalized_compiled[i] != "coerce pkg:::EventData"
                     or not normalized_compiled[i + 1].startswith("setlocal ")):
                 continue
             reg = normalized_compiled[i + 1].split(" ", 1)[1]
@@ -3265,60 +3268,60 @@ def rule_audited_class136_increment_temps(
 
 
 AUDITED_MODULAR_UINT_ARITHMETIC = {
-    "class_14/i/method PostRollback": (
+    "AnimationEmitter/i/method PostRollback": (
         (("getlocal 2", "getproperty pkg:::mTimeStamp"),
          "subtract_i", "subtract",
          ("convert_u", "pushdouble 41.666666666666664")),
     ),
-    "class_235/i/method method_7060": (
+    "class_241/i/method method_7210": (
         (("subtract_i", "getproperty {pkg:}::[]"),
          "add_i", "add", ("returnvalue",)),
     ),
-    "class_271/i/method method_2831": (
+    "MeleeState/i/method method_2883": (
         (("pushbyte 0", "getproperty {pkg:}::[]"),
          "add_i", "add",
-         ("setproperty pkg:::var_678", "findpropstrict pkg:::var_1269")),
+         ("setproperty pkg:::mMaxRange", "findpropstrict pkg:::mMinRange")),
     ),
-    "class_281/i/method method_6522": (
-        (("getlocal 6", "getproperty pkg:::var_11488"),
+    "NavMesh/i/method method_6661": (
+        (("getlocal 6", "getproperty pkg:::mCostToGoal"),
          "add_i", "add", ("convert_u", "getlocal 7")),
-        (("getlocal 6", "getproperty pkg:::var_11488"),
+        (("getlocal 6", "getproperty pkg:::mCostToGoal"),
          "add_i", "add", ("convert_u", "setlocal 7")),
     ),
-    "class_370/i/method method_3889": (
+    "ScreenArcadeEndMatch/i/method BuildLerpScoreValues": (
         (("pushbyte 1", "getproperty {pkg:}::[]"),
-         "add_i", "add", ("convert_u", "getlex pkg:::var_4790")),
+         "add_i", "add", ("convert_u", "getlex pkg:::mLerpDestValues")),
         (("pushbyte 2", "getproperty {pkg:}::[]"),
          "add_i", "add", ("convert_u", "convert_i")),
     ),
-    "class_385/i/method method_5676": (
-        (("getlex pkg:::var_7257", "getproperty {pkg:}::[]"),
+    "class_397/i/method method_5800": (
+        (("getlex pkg:::var_7383", "getproperty {pkg:}::[]"),
          "subtract_i", "subtract",
-         ("setproperty pkg:::var_11462", "getlex pkg:::var_11462")),
+         ("setproperty pkg:::var_11669", "getlex pkg:::var_11669")),
     ),
-    "class_713/i/method method_9118": (
-        (("getlocal 4", "getproperty pkg:::var_692"),
+    "UIStatMeter/i/method ShowStats": (
+        (("getlocal 4", "getproperty pkg:::mStrength"),
          "subtract_i", "subtract", ("convert_u", "convert_i")),
-        (("getlocal 4", "getproperty pkg:::var_202"),
+        (("getlocal 4", "getproperty pkg:::mDexterity"),
          "subtract_i", "subtract", ("convert_u", "convert_i")),
-        (("getlocal 4", "getproperty pkg:::var_3217"),
+        (("getlocal 4", "getproperty pkg:::var_3276"),
          "subtract_i", "subtract", ("convert_u", "convert_i")),
-        (("getlocal 4", "getproperty pkg:::var_6905"),
+        (("getlocal 4", "getproperty pkg:::var_7024"),
          "subtract_i", "subtract", ("convert_u", "convert_i")),
     ),
-    "class_81/i/method PostRollback": (
-        (("getproperty pkg:::var_14247", "getproperty pkg:::var_2572"),
+    "CombatState/i/method PostRollback": (
+        (("getproperty pkg:::mPowerType", "getproperty pkg:::var_2615"),
          "add_i", "add", ("convert_u", "getlocal 2")),
-        (("getlocal 2", "getproperty pkg:::var_13001"),
+        (("getlocal 2", "getproperty pkg:::var_13242"),
          "subtract_i", "subtract", ("convert_u", "convert_i")),
-        (("getproperty pkg:::var_14247", "getproperty pkg:::var_2572"),
+        (("getproperty pkg:::mPowerType", "getproperty pkg:::var_2615"),
          "add_i", "add", ("convert_u", "getlocal 2")),
-        (("getlocal 2", "getproperty pkg:::var_13001"),
+        (("getlocal 2", "getproperty pkg:::var_13242"),
          "subtract_i", "subtract", ("convert_u", "convert_i")),
     ),
-    "class_82/i/method method_4637": (
+    "class_84/i/method method_4733": (
         (("getlocal 3", "getproperty {pkg:}::[]"),
-         "add_i", "add", ("convert_u", "getlex pkg:::var_1590")),
+         "add_i", "add", ("convert_u", "getlex pkg:::var_1619")),
     ),
 }
 
@@ -3454,10 +3457,10 @@ def rule_audited_class25_nested_map_boundary(
         i for i in range(len(original) - 6)
         if original[i] == "getlocal 3"
         and re.fullmatch(r"iffalse L\d+", original[i + 1])
-        and original[i + 2] == "getstatic pkg:::var_12608"
+        and original[i + 2] == "getstatic pkg:::var_12840"
         and re.fullmatch(r"jump L\d+", original[i + 3])
         and original[i + 4:i + 7] == [
-            "getstatic pkg:::var_8936", "coerce pkg:haxe::IMap",
+            "getstatic pkg:::var_9096", "coerce pkg:haxe::IMap",
             "setlocal 5",
         ]
     ]
@@ -3514,9 +3517,9 @@ def rule_audited_controller_mapping_imap_join(
     for i in range(len(original) - 6):
         if (original[i] == "getlocal 1"
                 and re.fullmatch(r"iffalse L\d+", original[i + 1])
-                and original[i + 2] == "getlex pkg:::var_2970"
+                and original[i + 2] == "getlex pkg:::mUIInputs"
                 and re.fullmatch(r"jump L\d+", original[i + 3])
-                and original[i + 4] == "getlex pkg:::var_8548"
+                and original[i + 4] == "getlex pkg:::mInputs"
                 and original[i + 5] == "coerce pkg:haxe::IMap"
                 and original[i + 6].startswith("setlocal ")):
             starts.append(i)
@@ -3630,9 +3633,9 @@ def rule_audited_closed_map_local_stores(
                 and original[i - 3] == "constructprop pkg:haxe.ds::IntMap 0"
                 and original[i - 4] == "findpropstrict pkg:haxe.ds::IntMap"):
             constructed_coerces[i] = None
-        elif (line == "coerce pkg:::class_166"
-                and original[i - 3] == "constructprop pkg:::class_166 0"
-                and original[i - 4] == "findpropstrict pkg:::class_166"):
+        elif (line == "coerce pkg:::GameSettings"
+                and original[i - 3] == "constructprop pkg:::GameSettings 0"
+                and original[i - 4] == "findpropstrict pkg:::GameSettings"):
             constructed_value_coerces[i] = None
 
     if [len(read_coerces), len(constructed_coerces), len(constructed_value_coerces)] != expected:
@@ -3658,9 +3661,9 @@ def rule_audited_controller_map_boundaries(
     for i, line in enumerate(original):
         if line != "coerce pkg:flash.ui::GameInputControl" or i < 3 or i + 1 >= len(original):
             continue
-        if (original[i - 3] == "getlex pkg:::var_3088"
-                and original[i - 2].startswith("getlex pkg:::var_")
-                and original[i - 1] == "callproperty pkg:::method_4935 1"
+        if (original[i - 3] == "getlex pkg:::mControls"
+                and re.fullmatch(r"getlex pkg:::[\w$]+", original[i - 2])
+                and original[i - 1] == "callproperty pkg:::method_5042 1"
                 and original[i + 1] == "pushnull"):
             original_deletes[i] = None
     if len(original_deletes) != 1:
@@ -3702,19 +3705,19 @@ def rule_audited_enum_class_argument(lines: list[str], exceptions: list[str], ke
               and lines[i + 2] == "pushnull"
               and lines[i + 3] == "callproperty pkg:::createEnumIndex 3"):
             helper = "createEnumIndex"
-        elif (key == "class_479/i/method method_4553" and i + 4 < len(lines)
-              and lines[i + 1] == "getlex pkg:::var_1253"
+        elif (key == "class_501/i/method method_4649" and i + 4 < len(lines)
+              and lines[i + 1] == "getlex pkg:::var_1275"
               and lines[i + 2] == "convert_i"
               and lines[i + 3] == "pushnull"
               and lines[i + 4] == "callproperty pkg:::createEnumIndex 3"):
             helper = "createEnumIndex"
-        elif (key == "class_479/i/method method_4553" and i + 3 < len(lines)
-              and lines[i + 1:i + 4] == ["getlex pkg:::var_1253", "pushnull",
+        elif (key == "class_501/i/method method_4649" and i + 3 < len(lines)
+              and lines[i + 1:i + 4] == ["getlex pkg:::var_1275", "pushnull",
                                          "callproperty pkg:::createEnumIndex 3"]):
             helper = "createEnumIndex"
-        elif (key == "class_479/i/method method_4097" and i + 6 < len(lines)
+        elif (key == "class_501/i/method method_4179" and i + 6 < len(lines)
               and lines[i + 1:i + 7] == [
-                  "getlex pkg:::var_5056", "getlex pkg:::var_1253",
+                  "getlex pkg:::var_5140", "getlex pkg:::var_1275",
                   "getproperty {pkg:}::[]", "convert_i", "pushnull",
                   "callproperty pkg:::createEnumIndex 3",
               ]):
@@ -5401,7 +5404,7 @@ def _constructed_map_type(lines: list[str], index: int) -> str | None:
 
 
 AUDITED_MAP_BACKING_COPIES = {
-    ("pkg:::var_6944", "pkg:::var_9960"),
+    ("pkg:::mCurrentMissionsById", "pkg:::var_10143"),
 }
 
 
@@ -5617,7 +5620,7 @@ def rule_as3_has_key_stringmap(lines, exceptions):
     return (_rebuild(lines, exceptions, changed) if changed else (lines, exceptions)), bool(changed)
 
 
-IMAP_METHODS = {"method_65", "remove", "keys", "method_4935", "exists"}
+IMAP_METHODS = {"method_65", "remove", "keys", "method_5042", "exists"}
 
 
 def rule_haxe_imap_namespace(lines, exceptions):
@@ -7792,7 +7795,7 @@ def markdown(report: dict, top: int = 40) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--version", default="10.11")
+    parser.add_argument("--version", default=port_base.BASE)
     parser.add_argument("--compiled", type=Path, help="SWC or SWF (default build/as3/<ver>/game.swc)")
     parser.add_argument("--original", type=Path, help="SWF (default build/as3/aliased.swf, else build/as3/renamed.swf)")
     parser.add_argument("--fixups", type=Path, help="as3_fixups.py report (default build/as3/<ver>/as3-fixups.json)")

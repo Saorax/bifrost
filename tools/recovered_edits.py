@@ -1,6 +1,6 @@
 """recovered methods stored as edits of FFDec's own text, so the player's kit carries no game code.
 
-    python tools/recovered_edits.py make --version 11.00 --ffdec DIR --out FILE    # the kit builder runs it
+    python tools/recovered_edits.py make [--version <ver>] --ffdec DIR --out FILE    # the kit builder runs it
     python tools/recovered_edits.py apply --edits FILE --ffdec DIR --out DIR        # the kit's driver runs it
 
 per line of each ``src/as3-recovered/<ver>/<Class>.<method>.as`` the edits hold either ``[indent, k]`` (line k of
@@ -15,6 +15,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools import port_base
 
 
 class EditError(Exception):
@@ -104,7 +107,7 @@ def apply(edits: dict, ffdec: Path, out: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("action", choices=("make", "apply"))
-    p.add_argument("--version", default="11.00")
+    p.add_argument("--version", default=port_base.BASE, help="game version (default: tools/port_base.py BASE)")
     p.add_argument("--ffdec", type=Path, required=True, help="FFDec's export with the aliases (its scripts folder)")
     p.add_argument("--edits", type=Path)
     p.add_argument("--out", type=Path, required=True)

@@ -29,6 +29,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools import port_base
 EXE = ".exe" if os.name == "nt" else ""
 LOCAL_RABCDASM = ROOT / ".tools/rabcdasm/bin"
 
@@ -160,7 +163,7 @@ def main():
     vdir = ROOT / "versions"
     vers = sorted((d.name for d in vdir.iterdir() if d.is_dir()),
                   key=lambda v: [int(x) if x.isdigit() else x for x in v.split(".")]) if vdir.exists() else []
-    ver = vers[-1] if vers else "10.11"
+    ver = vers[-1] if vers else port_base.BASE
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=["disasm", "build", "verify"])
     p.add_argument("--rabcdasm", help="directory containing the RABCDAsm executables")

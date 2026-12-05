@@ -1,10 +1,10 @@
 """port the extension layer and the bytecode mods to another game version.
 
-    python tools/port_platform.py --to 10.10 [--from 10.11]
+    python tools/port_platform.py --to 11.02 [--from 11.01.36]
 
 ``src/platform`` (hook sites, platform code, platform mods) is
-written against the FFDec names of 10.11's export (``class_295.method_8123``),
-and ``src/mods`` against 10.11's original obfuscated names (``_-F2e``). Neither
+written against the FFDec names of one version's export (``PlayerInput.method_8299``),
+and ``src/mods`` against its original obfuscated names (``_-F2e``). Neither
 means anything in another build: the obfuscator reshuffles the names and FFDec
 numbers its renames per SWF. each name is carried by structure:
 
@@ -36,7 +36,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import version_match
+from tools import port_base, version_match
 
 FFDEC = re.compile(r"\b(?:class|method|var|const|package|namespace)_\d+\b")
 MOD_NAME = re.compile(r"block-(\d+)/([^\"/]+)\.class\.asasm|(?<![\w$])_-[A-Za-z0-9$]+")
@@ -135,6 +135,12 @@ def aliased(name: str, aliases: dict[str, str]) -> str:
     return aliases.get(name, name)
 
 
+def carry_text(text: str, carry: Porter, aliases: dict[str, str]) -> str:
+    text = FFDEC.sub(lambda m: aliased(carry.ffdec(m.group(0)), aliases), text)
+    return re.sub(r"\{\{([^}]+)\}\}", lambda m: "{{" + version_match.OBF.sub(
+        lambda n: carry.obfuscated(n.group(0)), m.group(1)) + "}}", text)
+
+
 def port_tree(src: Path, out: Path, rewrite) -> int:
     if out.exists():
         shutil.rmtree(out)
@@ -179,7 +185,7 @@ def port(src_ver: str, dst_ver: str, out: Path | None = None) -> tuple[Path, Por
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--from", dest="src", default="10.11")
+    p.add_argument("--from", dest="src", default=port_base.BASE)
     p.add_argument("--to", dest="dst", required=True)
     p.add_argument("--out", type=Path, help="output folder (default build/port-<to>)")
     args = p.parse_args(argv)

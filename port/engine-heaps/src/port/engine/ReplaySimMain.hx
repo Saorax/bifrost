@@ -104,8 +104,8 @@ class ReplaySimMain {
 			HeapsMain.gameFrame(frame++);
 			var core:Dynamic = ScreenManager.owner;
 			if (phase == 0) {
-				var popup:Dynamic = ScreenManager.var_14057;
-				if (popup != null && popup.isActive == true) popup.method_917();
+				var popup:Dynamic = ScreenManager.screenError;
+				if (popup != null && popup.isActive == true) popup.HideThisFrame();
 				menuFrames = core != null && Std.isOfType(HeapsMain.gameFocusedScreen(), ScreenMainMenu) ? menuFrames + 1 : 0;
 				if (menuFrames >= MENU_FRAMES) {
 					bootMs = (haxe.Timer.stamp() - began) * 1000;
@@ -113,13 +113,13 @@ class ReplaySimMain {
 					for (i in 0...bytes.length) data.writeByte(bytes.get(i));
 					try {
 						data.uncompress();
-						Class_329.method_4102(data);
+						ReplayWrite.EncryptDecryptReplay(data);
 						data.position = 0;
-						core.method_2824(name, new BitStream(data, 0));
+						core.ReplaySelected(name, new BitStream(data, 0));
 					} catch (e:Dynamic) {
 						fail(outPath, name, "the game's reader refused the replay: " + e);
 					}
-					if (core.var_7148 == null || Std.int(core.var_7148.length) == 0)
+					if (core.mEntities == null || Std.int(core.mEntities.length) == 0)
 						fail(outPath, name, "the replay didn't start (another game version, or a mode or map that isn't loaded)");
 					showBoxes(core);
 					phase = 1;
@@ -141,10 +141,10 @@ class ReplaySimMain {
 				phase = 2;
 				continue;
 			}
-			var time:Float = core.var_14052;
-			if (players == null && core.var_5381 != 0) {
-				startTime = core.var_5381;
-				players = describe(core.var_7148);
+			var time:Float = core.mServerTimeLastTick;
+			if (players == null && core.mGameStartTime != 0) {
+				startTime = core.mGameStartTime;
+				players = describe(core.mEntities);
 				level = describeLevel(core);
 				showBoxes(core);
 			}
@@ -161,9 +161,9 @@ class ReplaySimMain {
 			} else if (++idle > IDLE_LIMIT) {
 				break;
 			}
-			if ((Std.int(core.var_3645) & 2048) != 0) break;
+			if ((Std.int(core.mGameState) & 2048) != 0) break;
 		}
-		if (players == null) players = describe(ScreenManager.owner.var_7148);
+		if (players == null) players = describe(ScreenManager.owner.mEntities);
 		if (level == null) level = describeLevel(ScreenManager.owner);
 		var lines = [haxe.Json.stringify({format: "bifrost-replay-frames", version: 1, replay: name, step: STEP, start: startTime,
 			end: lastTime, fields: FIELDS, itemFields: ITEM_FIELDS, hitFields: HIT_FIELDS, hurtFields: HURT_FIELDS, lookFields: LOOK_FIELDS,
@@ -192,12 +192,12 @@ class ReplaySimMain {
 	}
 
 	static function record(core:Dynamic, time:Float):Void {
-		var list:Dynamic = core.var_7148;
+		var list:Dynamic = core.mEntities;
 		var n = Std.int(list.length);
 		var ids = new Map<Int, Int>();
 		for (i in 0...n) {
 			var p:Dynamic = port.runtime.As3.index(list, i);
-			if (p != null) ids.set(Std.int(p.var_11517), i);
+			if (p != null) ids.set(Std.int(p.mEntID), i);
 		}
 		var row:Array<Dynamic> = [];
 		for (i in 0...n) row.push(read(port.runtime.As3.index(list, i), ids));
@@ -221,14 +221,14 @@ class ReplaySimMain {
 	static var dodgeTimes = new Map<Int, Array<Array<Float>>>();
 
 	static function noteDodge(p:Dynamic, i:Int, time:Float):Void {
-		var s:Dynamic = p != null ? p.var_3185 : null;
+		var s:Dynamic = p != null ? p.mGameStats : null;
 		if (s == null) return;
-		var count = Std.int(s.var_39) + Std.int(s.var_3329);
+		var count = Std.int(s.var_39) + Std.int(s.var_3341);
 		var before = dodgeSeen.get(i);
 		dodgeSeen.set(i, count);
 		if (before == null || count <= before) return;
-		var input:Dynamic = p.var_10154;
-		var bits = input != null ? Std.int(port.runtime.As3.toUInt(input.var_13264)) : 0;
+		var input:Dynamic = p.mPlayerInput;
+		var bits = input != null ? Std.int(port.runtime.As3.toUInt(input.mCurrState)) : 0;
 		var row = (bits & 1) != 0 ? 0 : ((bits & 2) != 0 ? 2 : 1);
 		var col = (bits & 4) != 0 ? 0 : ((bits & 8) != 0 ? 2 : 1);
 		if (!dodgeTimes.exists(i)) dodgeTimes.set(i, []);
@@ -251,17 +251,17 @@ class ReplaySimMain {
 	static function readItems(core:Dynamic, ids:Map<Int, Int>):Array<Dynamic> {
 		var out:Array<Dynamic> = [];
 		try {
-			var manager:Dynamic = core.var_14491;
-			var list:Dynamic = manager != null ? manager.var_6940 : null;
+			var manager:Dynamic = core.mItemManager;
+			var list:Dynamic = manager != null ? manager.mWorldItems : null;
 			if (list == null) return out;
 			for (i in 0...Std.int(list.length)) {
 				var w:Dynamic = port.runtime.As3.index(list, i);
 				if (w == null) continue;
-				var state = Std.int(w.var_2074);
+				var state = Std.int(w.mItemState);
 				if (state == 7) continue;
-				var type:Dynamic = w.var_3100;
-				var by = ids.get(Std.int(w.var_1243));
-				out.push([round(w.method_344()), round(w.method_4398()), state, type != null ? Std.string(type.var_13080) : null, by != null ? by : -1]);
+				var type:Dynamic = w.mItemType;
+				var by = ids.get(Std.int(w.mThrownByEntID));
+				out.push([round(w.get_mPhysPosX()), round(w.get_mPhysPosY()), state, type != null ? Std.string(type.mItemName) : null, by != null ? by : -1]);
 			}
 		} catch (e:Dynamic) {
 			if (++failedReads <= 3) Sys.println("replay-sim: reading the items failed: " + e);
@@ -271,8 +271,8 @@ class ReplaySimMain {
 
 	static function showBoxes(core:Dynamic):Void {
 		try {
-			core.method_2374();
-			core.method_1651();
+			core.EnableHitboxes();
+			core.EnableHurtboxes();
 		} catch (e:Dynamic) {
 			if (++failedReads <= 3) Sys.println("replay-sim: switching the boxes on failed: " + e);
 		}
@@ -285,13 +285,13 @@ class ReplaySimMain {
 			var anyHurt = false;
 			for (i in 0...n) {
 				var p:Dynamic = port.runtime.As3.index(list, i);
-				var phys:Dynamic = p != null ? p.var_3693 : null;
-				centres.push(phys != null ? [(phys.method_112(p.var_5184) : Float), (phys.method_112(p.var_9604) : Float)] : null);
-				var b = p != null ? capsule(p.var_6919) : null;
+				var phys:Dynamic = p != null ? p.var_6320 : null;
+				centres.push(phys != null ? [(phys.GetFloat(p.mPhysCenterX_index) : Float), (phys.GetFloat(p.mPhysCenterY_index) : Float)] : null);
+				var b = p != null ? capsule(p.mDebugCollisionGfx) : null;
 				if (b != null) {
 					anyHurt = true;
-					b[0] = round(b[0] - p.method_344());
-					b[1] = round(b[1] - p.method_4398());
+					b[0] = round(b[0] - p.get_mPhysPosX());
+					b[1] = round(b[1] - p.get_mPhysPosY());
 				}
 				hurt.push(b);
 			}
@@ -302,9 +302,9 @@ class ReplaySimMain {
 					step.u = hurt;
 				}
 			}
-			var clips:Dynamic = core.var_336;
+			var clips:Dynamic = core.var_339;
 			if (clips == null) return;
-			var used = Std.int(Math.min(Std.int(core.var_11695), Std.int(clips.length)));
+			var used = Std.int(Math.min(Std.int(core.var_11733), Std.int(clips.length)));
 			var hits:Array<Dynamic> = [];
 			for (i in 0...used) {
 				var clip:flash.display.MovieClip = port.runtime.As3.index(clips, i);
@@ -341,18 +341,18 @@ class ReplaySimMain {
 	static function describeLevel(core:Dynamic):Dynamic {
 		var out:Dynamic = {};
 		try {
-			var lvl:Dynamic = core.var_14856;
-			var type:Dynamic = lvl != null ? lvl.var_259 : null;
+			var lvl:Dynamic = core.var_14909;
+			var type:Dynamic = lvl != null ? lvl.mLevelType : null;
 			if (type != null) {
-				out.name = Std.string(type.var_5251);
-				out.kill = [Std.int(type.var_15329), Std.int(type.var_10761), Std.int(type.var_9302), Std.int(type.var_10452)];
+				out.name = Std.string(type.mLevelName);
+				out.kill = [Std.int(type.mLeftKill), Std.int(type.mRightKill), Std.int(type.mTopKill), Std.int(type.mBottomKill)];
 			}
-			var cam:Dynamic = lvl != null ? lvl.var_5920 : null;
+			var cam:Dynamic = lvl != null ? lvl.mCameraBounds : null;
 			if (cam != null) out.camera = [round(cam.x), round(cam.y), round(cam.width), round(cam.height)];
-			var coll:Dynamic = core.var_13834;
+			var coll:Dynamic = core.collMan;
 			if (coll != null) {
-				out.lines = lineList(coll.var_7821, false);
-				out.moving = lineList(coll.var_8586, true);
+				out.lines = lineList(coll.mStaticCollisionList, false);
+				out.moving = lineList(coll.mDynamicCollisionList, true);
 			}
 		} catch (e:Dynamic) {
 			out.error = Std.string(e);
@@ -369,7 +369,7 @@ class ReplaySimMain {
 			var c = lineCoords(l);
 			var kind:Dynamic = null;
 			try {
-				kind = port.runtime.As3.intMap(Class_77.var_270).get(Std.int(l.type));
+				kind = port.runtime.As3.intMap(CollisionManager.var_273).get(Std.int(l.type));
 			} catch (e:Dynamic) {}
 			c.push(kind != null ? Std.string(kind) : Std.string(Std.int(l.type)));
 			out.push(c);
@@ -379,27 +379,27 @@ class ReplaySimMain {
 	}
 
 	static function lineCoords(l:Dynamic):Array<Dynamic> {
-		return [round(l.startX), round(l.startY), round(l.var_166), round(l.var_1862), l.var_8394 == true ? 1 : 0];
+		return [round(l.startX), round(l.startY), round(l.endX), round(l.endY), l.bDisabled == true ? 1 : 0];
 	}
 
 	static function read(p:Dynamic, ids:Map<Int, Int>):Array<Dynamic> {
 		if (p == null) return null;
 		try {
-			var combat:Dynamic = p.var_2030;
-			var power:Dynamic = combat != null ? combat.var_9352 : null;
-			var item:Dynamic = combat != null ? combat.var_4401 : null;
-			var gfx:Dynamic = p.var_11982;
-			var seq:Dynamic = gfx != null ? gfx.var_143 : null;
-			var move:Dynamic = seq != null ? seq.var_7915 : null;
-			var type:Dynamic = power != null ? power.var_14457 : null;
-			var itemType:Dynamic = item != null ? item.var_3100 : null;
-			var hit = ids.get(Std.int(p.var_11390));
+			var combat:Dynamic = p.mCombatState;
+			var power:Dynamic = combat != null ? combat.mActivePower : null;
+			var item:Dynamic = combat != null ? combat.mEquippedItem : null;
+			var gfx:Dynamic = p.mGfx;
+			var seq:Dynamic = gfx != null ? gfx.mSeq : null;
+			var move:Dynamic = seq != null ? seq.mCurrentMove : null;
+			var type:Dynamic = power != null ? power.mPowerType : null;
+			var itemType:Dynamic = item != null ? item.mItemType : null;
+			var hit = ids.get(Std.int(p.mWhoHitMeID));
 			return [
-				round(p.method_344()), round(p.method_4398()), round(p.method_7969()), round(p.method_8771()), p.method_7203() ? 1 : 0,
-				Std.int(p.var_669), round(p.var_2930), Std.int(p.var_14369), p.method_510() ? 1 : 0, p.method_465() ? 1 : 0,
-				move != null ? Std.string(move.var_13447) : null, seq != null ? Std.int(seq.var_6869) : 0,
-				type != null ? Std.string(type.var_511) : null, power != null ? round(power.var_2686) : 0,
-				itemType != null ? Std.string(itemType.var_13080) : null, hit != null ? hit : -1, power != null ? Std.int(power.var_3206) : -1,
+				round(p.get_mPhysPosX()), round(p.get_mPhysPosY()), round(p.get_mVelocityX()), round(p.get_mVelocityY()), p.bFacingLeft() ? 1 : 0,
+				Std.int(p.mEntState), round(p.mCurrHP), Std.int(p.mCurrLives), p.mbStunned() ? 1 : 0, p.mbAirborne() ? 1 : 0,
+				move != null ? Std.string(move.mMoveName) : null, seq != null ? Std.int(seq.mCurrentFrameIndex) : 0,
+				type != null ? Std.string(type.powerName) : null, power != null ? round(power.mCurrAnimFrame) : 0,
+				itemType != null ? Std.string(itemType.mItemName) : null, hit != null ? hit : -1, power != null ? Std.int(power.mCurrCastIndex) : -1,
 				look(p, move, item)
 			];
 		} catch (e:Dynamic) {
@@ -410,13 +410,13 @@ class ReplaySimMain {
 
 	static function look(p:Dynamic, move:Dynamic, item:Dynamic):Int {
 		try {
-			var def:Dynamic = move != null ? move.var_5408 : null;
+			var def:Dynamic = move != null ? move.var_5419 : null;
 			if (def == null) return -1;
-			var gfx:Dynamic = p.var_13031;
-			var skin:Dynamic = item != null ? item.var_855 : null;
+			var gfx:Dynamic = p.mGfxType;
+			var skin:Dynamic = item != null ? item.mWeaponSkin : null;
 			var row:Array<Dynamic> = [
-				Std.string(def.var_7323), Std.string(def.var_4536), gfx != null ? round(gfx.var_12146) : 1,
-				skin != null ? Std.string(skin.mWeaponSkinName) : null, p.var_11361 == true ? 1 : 0
+				Std.string(def.mAnimFile), Std.string(def.mAnimName), gfx != null ? round(gfx.animScale) : 1,
+				skin != null ? Std.string(skin.mWeaponSkinName) : null, p.mbHideHeldItem == true ? 1 : 0
 			];
 			var key = haxe.Json.stringify(row);
 			var id = lookIds.get(key);
@@ -444,16 +444,16 @@ class ReplaySimMain {
 			var p:Dynamic = port.runtime.As3.index(list, i);
 			var o:Dynamic = {index: i};
 			try {
-				o.name = p.var_6401 != null ? Std.string(p.var_6401.var_15008) : Std.string(p.var_4811);
-				o.team = Std.int(p.var_3592);
-				var heroes:Dynamic = p.var_12992;
+				o.name = p.var_6422 != null ? Std.string(p.var_6422.mCharName) : Std.string(p.mAbbreviatedPlayerName);
+				o.team = Std.int(p.mTeam);
+				var heroes:Dynamic = p.mHeroDataList;
 				var hero:Dynamic = null;
 				if (heroes != null && Std.int(heroes.length) > 0)
-					hero = HeroType.var_1291[Std.int(port.runtime.As3.index(heroes, 0).var_12011) & 0xFFFF];
+					hero = HeroType.gHeroTypesByID[Std.int(port.runtime.As3.index(heroes, 0).var_12052) & 0xFFFF];
 				o.legend = hero != null ? Std.string(hero.mDisplayName) : "";
 				o.hero = hero != null ? Std.string(hero.mHeroName) : "";
-				var costume:Dynamic = p.var_109;
-				var scheme:Dynamic = p.var_14633;
+				var costume:Dynamic = p.mCostumeType;
+				var scheme:Dynamic = p.mColorScheme;
 				var skin1:Dynamic = p.mWeaponSkin1;
 				var skin2:Dynamic = p.mWeaponSkin2;
 				o.costume = costume != null ? Std.string(costume.mCostumeName) : null;
@@ -496,23 +496,23 @@ class ReplaySimMain {
 
 	static function matchStats(core:Dynamic):Dynamic {
 		if (core == null) return null;
-		var list:Dynamic = core.var_7148;
-		var win:Float = core.var_14568;
-		var end:Float = win != 0 ? win : core.var_14052;
-		var begin:Float = core.var_5381;
+		var list:Dynamic = core.mEntities;
+		var win:Float = core.mWinStateTimestamp;
+		var end:Float = win != 0 ? win : core.mServerTimeLastTick;
+		var begin:Float = core.mGameStartTime;
 		var players:Array<Dynamic> = [];
 		var longest = 0;
 		for (i in 0...Std.int(list.length)) {
 			var p:Dynamic = port.runtime.As3.index(list, i);
-			var s:Dynamic = p != null ? p.var_3185 : null;
-			if (s == null || s.var_5895 == null) continue;
-			var o:Dynamic = {index: i, dealt: num(s.var_415), taken: num(s.var_7478) + num(s.var_14548), kos: Std.int(s.var_6782),
-				falls: Std.int(s.var_8773), sds: Std.int(s.var_4258), dodges: Std.int(s.var_39), airDodges: Std.int(s.var_3329),
-				dashes: Std.int(s.var_13527), jumps: Std.int(s.var_11719), air: Std.int(s.var_2497) * STEP, ground: Std.int(s.var_15001) * STEP,
-				wall: Std.int(s.var_1025) * STEP, clashes: Std.int(s.var_8326), score: Std.int(p.var_15251), team: Std.int(p.var_3592),
+			var s:Dynamic = p != null ? p.mGameStats : null;
+			if (s == null || s.var_5911 == null) continue;
+			var o:Dynamic = {index: i, dealt: num(s.mTotalDamageGiven), taken: num(s.mTotalDamageTaken) + num(s.mTotalTeamDamageTaken), kos: Std.int(s.mKills),
+				falls: Std.int(s.mDeaths), sds: Std.int(s.mSuicides), dodges: Std.int(s.var_39), airDodges: Std.int(s.var_3341),
+				dashes: Std.int(s.var_13569), jumps: Std.int(s.var_11758), air: Std.int(s.var_2505) * STEP, ground: Std.int(s.var_15054) * STEP,
+				wall: Std.int(s.var_1031) * STEP, clashes: Std.int(s.var_8357), score: Std.int(p.mCurrScore), team: Std.int(p.mTeam),
 				dodgeGrid: dodgeGrid(i)};
 			var damage:Array<Float> = [];
-			var seq:Dynamic = s.var_5895;
+			var seq:Dynamic = s.var_5911;
 			var value = 0.0;
 			var n = Std.int(seq.length);
 			for (k in 0...n) {
@@ -526,13 +526,13 @@ class ReplaySimMain {
 			o.damage = damage;
 			if (damage.length > longest) longest = damage.length;
 			var attacks = new Map<Int, Dynamic>();
-			var damageBy:Dynamic = port.runtime.As3.intMap(s.var_15564).h;
+			var damageBy:Dynamic = port.runtime.As3.intMap(s.var_15620).h;
 			var it:Dynamic = new haxe.ds.IntMapKeysIterator(damageBy);
 			while (port.runtime.As3.toBool(it.hasNext())) {
 				var key:Int = Std.int(port.runtime.As3.toUInt(port.runtime.As3.callMember(it, "next", [])));
 				attack(attacks, key).damage += num(port.runtime.As3.index(damageBy, key));
 			}
-			var usesBy:Dynamic = port.runtime.As3.intMap(s.var_1987).h;
+			var usesBy:Dynamic = port.runtime.As3.intMap(s.var_1992).h;
 			it = new haxe.ds.IntMapKeysIterator(usesBy);
 			while (port.runtime.As3.toBool(it.hasNext())) {
 				var key:Int = Std.int(port.runtime.As3.toUInt(port.runtime.As3.callMember(it, "next", [])));
@@ -556,9 +556,9 @@ class ReplaySimMain {
 		var k = key & ~(2 | 0x80000000);
 		var a = byKey.get(k);
 		if (a != null) return a;
-		var item:Dynamic = port.runtime.As3.index(ItemType.var_7450, (k >>> 16) & 0x0FFF);
-		var name:Dynamic = port.runtime.As3.index(port.runtime.As3.intMap(Class_83.var_5985).h, k & Std.int(Class_83.var_437));
-		a = {weapon: item != null ? Std.string(item.var_13080) : "", name: name != null ? Std.string(name) : "?", damage: 0.0, uses: 0, hits: 0, kos: 0};
+		var item:Dynamic = port.runtime.As3.index(ItemType.gItemTypesByID, (k >>> 16) & 0x0FFF);
+		var name:Dynamic = port.runtime.As3.index(port.runtime.As3.intMap(CombatManager.var_6002).h, k & Std.int(CombatManager.var_439));
+		a = {weapon: item != null ? Std.string(item.mItemName) : "", name: name != null ? Std.string(name) : "?", damage: 0.0, uses: 0, hits: 0, kos: 0};
 		byKey.set(k, a);
 		return a;
 	}
