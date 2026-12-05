@@ -4,8 +4,8 @@
   "block": "@document",
   "patches": [
     {
-      "class": "block-11/_-o31.class.asasm",
-      "method": "trait:_-Qz",
+      "class": "block-11/_-o5N.class.asasm",
+      "method": "trait:_-S6f",
       "after": "^pushuint\\s+160$",
       "insert": [
         "pop",
@@ -13,8 +13,8 @@
       ]
     },
     {
-      "class": "block-11/_-mu.class.asasm",
-      "method": "trait:_-3l",
+      "class": "block-11/_-2A.class.asasm",
+      "method": "trait:_-Ya",
       "after": "^pushuint\\s+447$",
       "insert": [
         "pop",
@@ -22,8 +22,8 @@
       ]
     },
     {
-      "class": "block-11/_-84o.class.asasm",
-      "method": "trait:_-dh",
+      "class": "block-11/_-t25.class.asasm",
+      "method": "trait:_-M67",
       "after": "^pushbyte\\s+127$",
       "insert": [
         "pop",
@@ -31,8 +31,8 @@
       ]
     },
     {
-      "class": "block-11/_-L2N.class.asasm",
-      "method": "trait:_-hT",
+      "class": "block-11/_-B6j.class.asasm",
+      "method": "trait:_-X17",
       "after": "^pushuint\\s+255$",
       "insert": [
         "pop",
@@ -40,8 +40,8 @@
       ]
     },
     {
-      "class": "block-11/_-U68.class.asasm",
-      "method": "trait:_-H4U",
+      "class": "block-11/_-K39.class.asasm",
+      "method": "trait:_-g4D",
       "after": "^pushbyte\\s+63$",
       "insert": [
         "pop",

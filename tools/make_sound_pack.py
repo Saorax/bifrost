@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from make_music_pack import DEFAULT_GAME, ID, looks_like_mp3
 import sound_events
+from tools import game_version
 
 PREFIXES = ("", "VO_Announcer_InGame_", "VO_Announcer_Name_")
 
@@ -98,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--name", required=True)
     parser.add_argument("--game", type=Path, default=DEFAULT_GAME)
     parser.add_argument("--out", type=Path, help="mods folder (default: <game>/mods)")
-    parser.add_argument("--version", default="10.11")
+    parser.add_argument("--version", default=game_version.current(), help="game version (default: the newest in versions/)")
     parser.add_argument("--allow-unknown", action="store_true",
                         help="keep file names that aren't known event names (written out in full, ending in _Play/_Stop)")
     args = parser.parse_args(argv)

@@ -120,7 +120,7 @@ package bh.platform
 
       private static function nothingPending() : Boolean
       {
-         var map:Object = ArchiveLoader.var_13644;
+         var map:Object = ArchiveLoader.var_13892;
          if(map == null)
          {
             return false;

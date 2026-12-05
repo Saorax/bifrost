@@ -67,10 +67,10 @@ package bh.platform
             {
                trimRows(screen);
                showTabPrompt(screen);
-               if(screen.var_3676 != null && screen.var_3676 !== warmedRows && job == null && screen.var_233 is File)
+               if(screen.mFileList != null && screen.mFileList !== warmedRows && job == null && screen.mCurrentFilePath is File)
                {
-                  warmedRows = screen.var_3676;
-                  scanThen(screen.var_233 as File,null,true,rowFiles(screen));
+                  warmedRows = screen.mFileList;
+                  scanThen(screen.mCurrentFilePath as File,null,true,rowFiles(screen));
                }
             }
             catch(e:Error)
@@ -83,7 +83,7 @@ package bh.platform
       public static function scanThen(folder:File, then:Function, quiet:Boolean = false, files:Array = null) : void
       {
          load();
-         var dir:File = folder != null ? folder : class_51.method_3608();
+         var dir:File = folder != null ? folder : GameUtil.method_3682();
          if(files == null)
          {
             files = dir.exists && dir.isDirectory ? dir.getDirectoryListing() : [];
@@ -189,11 +189,11 @@ package bh.platform
       public static function rowFiles(screen:Object) : Array
       {
          var out:Array = [];
-         for each(var row:Object in screen.var_3676 as Array)
+         for each(var row:Object in screen.mFileList as Array)
          {
-            if(row != null && !row.var_13804 && row.var_8078 != null)
+            if(row != null && !row.mbIsDirectory && row.mFile != null)
             {
-               out.push(row.var_8078);
+               out.push(row.mFile);
             }
          }
          return out;
@@ -309,7 +309,7 @@ package bh.platform
 
       private static function subfolder(dir:File) : String
       {
-         var main:File = class_51.method_3608();
+         var main:File = GameUtil.method_3682();
          if(dir.nativePath == main.nativePath)
          {
             return "";
@@ -323,36 +323,36 @@ package bh.platform
 
       private static function trimRows(screen:Object) : void
       {
-         var rows:Array = screen.var_3676 as Array;
+         var rows:Array = screen.mFileList as Array;
          if(rows == null)
          {
             return;
          }
-         var want:int = (int(screen.var_7257) + 1 + PAGES_AHEAD) * int(class_622.var_14993);
+         var want:int = (int(screen.var_7383) + 1 + PAGES_AHEAD) * int(SubScreenReplays.TOTAL_PER_PAGE);
          if(rows !== trimmedRows)
          {
             var files:Array = [];
             for each(var row:Object in rows)
             {
-               if(row != null && !row.var_13804)
+               if(row != null && !row.mbIsDirectory)
                {
-                  files.push(row.var_8078);
+                  files.push(row.mFile);
                }
             }
-            if(screen.var_233 is File)
+            if(screen.mCurrentFilePath is File)
             {
-               prune(screen.var_233 as File,files);
+               prune(screen.mCurrentFilePath as File,files);
             }
             restRows = rows.slice(want);
             trimmedRows = restRows.length > 0 ? rows.slice(0,want) : rows;
-            screen.var_3676 = trimmedRows;
+            screen.mFileList = trimmedRows;
             return;
          }
          if(restRows.length > 0 && rows.length < want)
          {
             trimmedRows = rows.concat(restRows.splice(0,want - rows.length));
-            screen.var_3676 = trimmedRows;
-            screen.var_6917 = false;
+            screen.mFileList = trimmedRows;
+            screen.var_7037 = false;
          }
       }
 
@@ -414,10 +414,10 @@ package bh.platform
 
       private static function rowFile(screen:Object) : File
       {
-         var rows:Array = screen.var_3676 as Array;
-         var at:int = int(screen.method_2779());
+         var rows:Array = screen.mFileList as Array;
+         var at:int = int(screen.method_2831());
          var row:Object = rows != null && at >= 0 && at < rows.length ? rows[at] : null;
-         return row == null || row.var_13804 || row.var_8078 == null ? null : File(row.var_8078);
+         return row == null || row.mbIsDirectory || row.mFile == null ? null : File(row.mFile);
       }
 
       public static function rowMenu(screen:Object) : String
@@ -451,16 +451,16 @@ package bh.platform
 
       public static function exportRow(screen:Object) : String
       {
-         var rows:Array = screen.var_3676 as Array;
-         var at:int = int(screen.method_2779());
+         var rows:Array = screen.mFileList as Array;
+         var at:int = int(screen.method_2831());
          var row:Object = rows != null && at >= 0 && at < rows.length ? rows[at] : null;
-         if(row == null || row.var_13804 || row.var_8078 == null || ReplayExport.active)
+         if(row == null || row.mbIsDirectory || row.mFile == null || ReplayExport.active)
          {
             return "no replay row";
          }
-         var name:String = File(row.var_8078).name.replace(/\.replay$/,"");
+         var name:String = File(row.mFile).name.replace(/\.replay$/,"");
          ReplayExport.startWithNext(name);
-         screen.method_6247(at);
+         screen.LoadReplay(at);
          return "exporting " + name;
       }
 
@@ -475,10 +475,10 @@ package bh.platform
             stream.open(f,FileMode.READ);
             stream.readBytes(bytes);
             stream.close();
-            ScreenManager.var_9407.method_834(bytes,f.name);
+            ScreenManager.subScreenReplays.method_845(bytes,f.name);
             var bits:BitStream = new BitStream(bytes);
-            Object(GameApp.mainInstance).var_13259.method_2789(f.name,bits);
-            bits.method_6958();
+            Object(GameApp.mainInstance).game.ReplaySelected(f.name,bits);
+            bits.DestroyBitStream();
             Platform.log("replays: playing " + keyOf(f));
             return true;
          }
@@ -524,7 +524,7 @@ package bh.platform
          var what:String = null;
          try
          {
-            if(!read || header == null || header.var_8999 == null)
+            if(!read || header == null || header.mGameSettings == null)
             {
                return false;
             }
@@ -548,20 +548,20 @@ package bh.platform
 
       private static function missingPart(header:Object) : String
       {
-         if(header.var_8999.var_615 == null)
+         if(header.mGameSettings.mScoringType == null)
          {
             return "game mode";
          }
-         if(header.var_12531 == null)
+         if(header.mLeveltype == null)
          {
             return "map";
          }
-         for each(var ent:uint in header.var_4813)
+         for each(var ent:uint in header.mEntIDList)
          {
-            var loadout:Object = header.var_7185 != null ? header.var_7185[ent] : null;
-            for each(var l:Object in (loadout != null ? loadout.var_12798 : null))
+            var loadout:Object = header.mPlayerDataList != null ? header.mPlayerDataList[ent] : null;
+            for each(var l:Object in (loadout != null ? loadout.mHeroDataList : null))
             {
-               if(l != null && uint(l.var_11835) != 0 && HeroType.var_1273[uint(l.var_11835) & 0xFFFF] == null)
+               if(l != null && uint(l.var_12052) != 0 && HeroType.gHeroTypesByID[uint(l.var_12052) & 0xFFFF] == null)
                {
                   return "legend";
                }
@@ -573,7 +573,7 @@ package bh.platform
       public static function scan(folder:File = null) : Array
       {
          load();
-         var dir:File = folder != null ? folder : class_51.method_3608();
+         var dir:File = folder != null ? folder : GameUtil.method_3682();
          var out:Array = [];
          var seen:Object = {};
          var changed:Boolean = false;
@@ -711,67 +711,67 @@ package bh.platform
             s.open(f,FileMode.READ);
             s.readBytes(bytes);
             s.close();
-            ScreenManager.var_9407.method_834(bytes,f.name);
-            var h:Object = new (getDefinitionByName("class_320"))();
-            e.ok = h.method_2646(f.name,new BitStream(bytes),false);
-            e.map = h.var_12531 != null ? String(h.var_12531.var_5173) : "";
-            e.mapName = h.var_12531 != null && h.var_12531.mDisplayName ? String(h.var_12531.mDisplayName) : "";
-            e.playlist = h.var_5746 != null ? localised(String(h.var_5746)) : "";
-            e.playlistId = uint(h.var_8356);
-            var list:Object = e.playlistId != 0 && class_301.var_11302 != null ? class_301.var_11302[e.playlistId] : null;
-            e.ranked = list != null && !!list.var_9135;
+            ScreenManager.subScreenReplays.method_845(bytes,f.name);
+            var h:Object = new (getDefinitionByName("ReplayData"))();
+            e.ok = h.ReadFromBitStream(f.name,new BitStream(bytes),false);
+            e.map = h.mLeveltype != null ? String(h.mLeveltype.mLevelName) : "";
+            e.mapName = h.mLeveltype != null && h.mLeveltype.mDisplayName ? String(h.mLeveltype.mDisplayName) : "";
+            e.playlist = h.var_5850 != null ? localised(String(h.var_5850)) : "";
+            e.playlistId = uint(h.mPlaylistID);
+            var list:Object = e.playlistId != 0 && PlaylistType.gPlaylistTypesByID != null ? PlaylistType.gPlaylistTypesByID[e.playlistId] : null;
+            e.ranked = list != null && !!list.mbRanked;
             if(e.playlist == "" && list != null && list.mDisplayNameKey)
             {
                e.playlist = localised(String(list.mDisplayNameKey));
             }
-            e.online = !!h.var_223;
-            e.length = uint(h.var_12978);
-            var rules:Object = h.var_8999;
-            e.teams = rules != null && (uint(rules.var_2458) & 1) != 0;
-            if(rules != null && rules.var_615 != null)
+            e.online = !!h.var_229;
+            e.length = uint(h.endtimeMS);
+            var rules:Object = h.mGameSettings;
+            e.teams = rules != null && (uint(rules.mFlags) & 1) != 0;
+            if(rules != null && rules.mScoringType != null)
             {
-               e.mode = modeName(rules.var_615);
-               e.scoring = String(rules.var_615.var_12666 || "");
+               e.mode = modeName(rules.mScoringType);
+               e.scoring = String(rules.mScoringType.mScoringName || "");
             }
             if(rules != null)
             {
-               e.lives = uint(rules.var_14533);
+               e.lives = uint(rules.mStartingLives);
                e.duration = uint(rules.mDuration);
-               e.score = uint(rules.var_6108);
-               e.levelSet = uint(rules.var_5336);
+               e.score = uint(rules.mScoreToWin);
+               e.levelSet = uint(rules.mLevelSetID);
             }
             var order:Array = [];
-            for each(var ent:uint in h.var_4813)
+            for each(var ent:uint in h.mEntIDList)
             {
                order.push(ent);
-               var loadout:Object = h.var_7185 != null ? h.var_7185[ent] : null;
+               var loadout:Object = h.mPlayerDataList != null ? h.mPlayerDataList[ent] : null;
                var legends:Array = [];
                var skins:Array = [];
-               for each(var l:Object in (loadout != null ? loadout.var_12798 : null))
+               for each(var l:Object in (loadout != null ? loadout.mHeroDataList : null))
                {
-                  if(l != null && l.var_11835)
+                  if(l != null && l.var_12052)
                   {
-                     legends.push(int(l.var_11835));
-                     skins.push(int(l.var_14823));
+                     legends.push(int(l.var_12052));
+                     skins.push(int(l.mCostumeID));
                   }
                }
-               e.players.push({"name":String(h.var_13290[ent] || ""),"ids":legends,"skins":skins,
-                  "pid":uint(h.var_14656[ent] || 0),"team":loadout != null ? int(loadout.var_3540) : 0,
-                  "place":h.var_5952 != null ? uint(h.var_5952.h[ent]) : 0,
-                  "avatar":loadout != null ? uint(loadout.var_4349) : 0,
-                  "colour":loadout != null ? uint(loadout.var_7774) : 0,"inputs":inputsOf(h,ent)});
+               e.players.push({"name":String(h.mCharacterName[ent] || ""),"ids":legends,"skins":skins,
+                  "pid":uint(h.var_14924[ent] || 0),"team":loadout != null ? int(loadout.mTeam) : 0,
+                  "place":h.var_6062 != null ? uint(h.var_6062.h[ent]) : 0,
+                  "avatar":loadout != null ? uint(loadout.mAvatar) : 0,
+                  "colour":loadout != null ? uint(loadout.mColorID) : 0,"inputs":inputsOf(h,ent)});
             }
-            var who:Object = h.var_11035;
-            var when:Object = h.var_7876;
+            var who:Object = h.var_11228;
+            var when:Object = h.var_8016;
             for(var k:int = 0; who != null && when != null && k < int(who.length) && k < int(when.length); k++)
             {
                e.kos.push([order.indexOf(uint(who[k])),uint(when[k])]);
             }
             if(!e.ok)
             {
-               e.why = h.var_14924 ? "version" : "unreadable";
+               e.why = h.mbWrongVersion ? "version" : "unreadable";
             }
-            else if(rules == null || rules.var_615 == null)
+            else if(rules == null || rules.mScoringType == null)
             {
                e.why = "mode";
             }
@@ -788,7 +788,7 @@ package bh.platform
       {
          try
          {
-            var name:String = class_256.method_1351(key);
+            var name:String = class_262.method_1369(key);
             if(name && name != key)
             {
                return name;
@@ -805,7 +805,7 @@ package bh.platform
          var out:Object = {"jump":0,"light":0,"heavy":0,"dodge":0,"throw":0,"moves":0};
          try
          {
-            var all:Object = h.var_6776 != null ? Object(h.var_6776).h : null;
+            var all:Object = h.var_6896 != null ? Object(h.var_6896).h : null;
             var bits:Object = all != null ? all[ent] : null;
             var prev:uint = 0;
             for(var k:int = 0; bits != null && k < int(bits.length); k++)
@@ -831,7 +831,7 @@ package bh.platform
       {
          try
          {
-            var name:String = class_256.method_1351(String(scoring.mDisplayNameKey));
+            var name:String = class_262.method_1369(String(scoring.mDisplayNameKey));
             if(name)
             {
                return name;
@@ -848,7 +848,7 @@ package bh.platform
          try
          {
             var core:Object = ScreenManager.owner;
-            return core != null ? uint(core.var_14656) : 0;
+            return core != null ? uint(core.var_14924) : 0;
          }
          catch(err:Error)
          {

@@ -50,12 +50,12 @@ package bh.platform
          {
             return;
          }
-         for each(var c:CostumeType in CostumeType.var_12012)
+         for each(var c:CostumeType in CostumeType.gCostumeList)
          {
-            if(c != null && c.var_7606 != null && !swapped("c",c.mCostumeName))
+            if(c != null && c.var_7742 != null && !swapped("c",c.mCostumeName))
             {
-               artKept.push([c,c.var_7606]);
-               c.var_7606 = null;
+               artKept.push([c,c.var_7742]);
+               c.var_7742 = null;
             }
          }
       }
@@ -64,7 +64,7 @@ package bh.platform
       {
          for each(var k:Array in artKept)
          {
-            k[0].var_7606 = k[1];
+            k[0].var_7742 = k[1];
          }
          artKept = [];
       }
@@ -139,7 +139,7 @@ package bh.platform
       {
          try
          {
-            var s:String = class_256.method_1351(key);
+            var s:String = class_262.method_1369(key);
             if(s != null && s != "" && s != key)
             {
                return s;
@@ -153,8 +153,8 @@ package bh.platform
 
       private static function count() : int
       {
-         return (CostumeType.var_12012 != null ? CostumeType.var_12012.length : 0) +
-            (class_725.var_6030 != null ? class_725.var_6030.length : 0);
+         return (CostumeType.gCostumeList != null ? CostumeType.gCostumeList.length : 0) +
+            (WeaponSkinType.var_6139 != null ? WeaponSkinType.var_6139.length : 0);
       }
 
       private static function costumeNames() : Object
@@ -162,11 +162,11 @@ package bh.platform
          if(names == null)
          {
             names = {};
-            for each(var c:CostumeType in CostumeType.var_12012)
+            for each(var c:CostumeType in CostumeType.gCostumeList)
             {
                if(c != null)
                {
-                  names[c.var_14823] = c.mCostumeName;
+                  names[c.mCostumeID] = c.mCostumeName;
                }
             }
          }
@@ -182,38 +182,38 @@ package bh.platform
          var wasOn:Boolean = kept.length > 0 || swaps != null;
          restore();
          var ids:Object = {};
-         ownedIds(class_306.var_5947,3,false,ids);
-         ownedIds(class_306.var_4930,1,true,ids);
+         ownedIds(class_312.var_6056,3,false,ids);
+         ownedIds(class_312.var_5015,1,true,ids);
          skinGroups = [];
-         for each(var h:HeroType in HeroType.var_12147)
+         for each(var h:HeroType in HeroType.gActiveHeroTypes)
          {
-            if(h == null || h.var_10772 == null)
+            if(h == null || h.mCostumes == null)
             {
                continue;
             }
             var skins:Array = [];
-            for each(var c:CostumeType in h.var_10772)
+            for each(var c:CostumeType in h.mCostumes)
             {
-               if(c != null && ids[c.var_14823] == true)
+               if(c != null && ids[c.mCostumeID] == true)
                {
                   skins.push(["c",c.mCostumeName,text(c.mDisplayNameKey,c.mCostumeName),c]);
                }
             }
             if(skins.length > 0)
             {
-               skinGroups.push([h.var_4421 ? String(h.var_4421) : text(h.mDisplayName,h.mHeroName),skins,h]);
+               skinGroups.push([h.mBioName ? String(h.mBioName) : text(h.mDisplayName,h.mHeroName),skins,h]);
             }
          }
          skinGroups.sort(byLabel);
          var byWeapon:Object = {};
          weaponGroups = [];
-         for each(var w:class_725 in class_725.var_6030)
+         for each(var w:WeaponSkinType in WeaponSkinType.var_6139)
          {
-            if(w == null || w.var_2682 == null && w.var_11437 == null)
+            if(w == null || w.var_2728 == null && w.var_11643 == null)
             {
                continue;
             }
-            var base:String = w.var_12803 != null ? w.var_12803 : "Other";
+            var base:String = w.mBaseWeapon != null ? w.mBaseWeapon : "Other";
             if(byWeapon[base] == null)
             {
                byWeapon[base] = [base.toUpperCase(),[],null];
@@ -230,7 +230,7 @@ package bh.platform
 
       private static function emote(swap:Object) : Boolean
       {
-         var power:String = String(swap.var_5744);
+         var power:String = String(swap.var_5848);
          return power.indexOf("Taunt") >= 0 || power.indexOf("Emote") >= 0;
       }
 
@@ -252,7 +252,7 @@ package bh.platform
             {
                ownedIds(v,depth - 1,asym,out);
             }
-            else if(v != null && v.var_2748 == null && v.var_10786 == null && !emote(v))
+            else if(v != null && v.var_2795 == null && v.var_10977 == null && !emote(v))
             {
                out[asym ? uint(k) >>> 16 : uint(k)] = true;
             }
@@ -273,14 +273,14 @@ package bh.platform
          }
          restore();
          seen = n;
-         for each(var c:CostumeType in CostumeType.var_12012)
+         for each(var c:CostumeType in CostumeType.gCostumeList)
          {
             if(c != null && !swapped("c",c.mCostumeName))
             {
                strip(c);
             }
          }
-         for each(var w:class_725 in class_725.var_6030)
+         for each(var w:WeaponSkinType in WeaponSkinType.var_6139)
          {
             if(w != null && !swapped("w",w.mWeaponSkinName))
             {
@@ -288,12 +288,12 @@ package bh.platform
             }
          }
          stripped = kept.length;
-         if(class_306.var_5947 != null)
+         if(class_312.var_6056 != null)
          {
-            swaps = [class_306.var_5947,class_306.var_4930];
+            swaps = [class_312.var_6056,class_312.var_5015];
             swapsKept = swapsDropped = 0;
-            class_306.var_5947 = legendSwaps(swaps[0],3,false);
-            class_306.var_4930 = legendSwaps(swaps[1],1,true);
+            class_312.var_6056 = legendSwaps(swaps[0],3,false);
+            class_312.var_5015 = legendSwaps(swaps[1],1,true);
          }
          Platform.log("skin effects: " + stripped + " skins and weapon skins lose their effect and sound overrides (and their swap art in matches); " + swapsDropped +
             " costume power swaps off, " + swapsKept + " legend, bot and chosen swaps kept");
@@ -301,14 +301,14 @@ package bh.platform
 
       private static function strip(o:Object) : void
       {
-         if(o.var_2682 == null && o.var_11437 == null)
+         if(o.var_2728 == null && o.var_11643 == null)
          {
             return;
          }
-         kept.push([o,o.var_2682,o.var_11437,o.var_10517]);
-         o.var_2682 = null;
-         o.var_11437 = null;
-         o.var_10517 = null;
+         kept.push([o,o.var_2728,o.var_11643,o.var_10707]);
+         o.var_2728 = null;
+         o.var_11643 = null;
+         o.var_10707 = null;
       }
 
       private static function legendSwaps(map:*, depth:int, asym:Boolean) : *
@@ -334,7 +334,7 @@ package bh.platform
                   out.h[k] = inner;
                }
             }
-            else if(v != null && (v.var_2748 != null || v.var_10786 != null || emote(v) ||
+            else if(v != null && (v.var_2795 != null || v.var_10977 != null || emote(v) ||
                swapped("c",costumeNames()[asym ? uint(k) >>> 16 : uint(k)])))
             {
                out.h[k] = v;
@@ -352,16 +352,16 @@ package bh.platform
       {
          for each(var k:Array in kept)
          {
-            k[0].var_2682 = k[1];
-            k[0].var_11437 = k[2];
-            k[0].var_10517 = k[3];
+            k[0].var_2728 = k[1];
+            k[0].var_11643 = k[2];
+            k[0].var_10707 = k[3];
          }
          kept = [];
          restoreArt();
          if(swaps != null)
          {
-            class_306.var_5947 = swaps[0];
-            class_306.var_4930 = swaps[1];
+            class_312.var_6056 = swaps[0];
+            class_312.var_5015 = swaps[1];
             swaps = null;
          }
          seen = -1;

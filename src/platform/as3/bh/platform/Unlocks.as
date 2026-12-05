@@ -2,10 +2,10 @@ package bh.platform
 {
    public class Unlocks
    {
-      private static const NAME_FIELDS:Object = {"WeaponSkin": "mWeaponSkinName", "Avatar": "var_12772",
-         "Taunt": "mTauntName", "Emoji": "var_1856", "KOEffect": "var_7437", "SpawnBot": "mSpawnBotName",
-         "Border": "var_13754", "Podium": "mPodiumName", "PlayerTheme": "var_11826", "Companion": "var_3857",
-         "Moniker": "var_5322", "EmitterGroup": "var_2065"};
+      private static const NAME_FIELDS:Object = {"WeaponSkin": "mWeaponSkinName", "Avatar": "var_13007",
+         "Taunt": "mTauntName", "Emoji": "var_1890", "KOEffect": "mDataName", "SpawnBot": "mSpawnBotName",
+         "Border": "var_14001", "Podium": "mPodiumName", "PlayerTheme": "mPlayerThemeName", "Companion": "var_3922",
+         "Moniker": "mPlayerNameWithClan", "EmitterGroup": "var_2101"};
 
       private static const DEVELOPER:String = "Developer";
       public static const PERKS:int = 11090;
@@ -33,7 +33,7 @@ package bh.platform
             }
             try
             {
-               developer = packet.method_5885();
+               developer = packet.ReceiveBool();
                Platform.log("unlocks: developer title " + (developer ? "allowed" : "not allowed") + " by the server");
             }
             catch(e:Error)
@@ -45,7 +45,7 @@ package bh.platform
 
       public static function colourCount(scheme:Object) : int
       {
-         return on && ownsItem("UniversalColor",scheme) ? int(HeroType.var_12147.length) : 0;
+         return on && ownsItem("UniversalColor",scheme) ? int(HeroType.gActiveHeroTypes.length) : 0;
       }
 
       private static function ownsItem(kind:String, item:Object) : Boolean
@@ -56,7 +56,7 @@ package bh.platform
          }
          if(kind == "UniversalColor" || kind == "RandomColor")
          {
-            return item != null && class_76.var_1809.indexOf(item) >= 0 && allowed(kind,item.mColorSchemeName);
+            return item != null && ColorSchemeType.gDefaultColorsList.indexOf(item) >= 0 && allowed(kind,item.mColorSchemeName);
          }
          if(item == null || NAME_FIELDS[kind] == null || neverOwned(kind,item))
          {
@@ -71,7 +71,7 @@ package bh.platform
 
       private static function ownsCostume(costume:Object, hero:Object) : Boolean
       {
-         if(costume == null || costume.var_7289 == null || hero != null && hero != costume.var_7289)
+         if(costume == null || costume.var_7417 == null || hero != null && hero != costume.var_7417)
          {
             return false;
          }
@@ -80,7 +80,7 @@ package bh.platform
 
       private static function ownsColor(costume:Object, scheme:Object) : Boolean
       {
-         if(costume == null || scheme == null || class_76.var_1809.indexOf(scheme) < 0)
+         if(costume == null || scheme == null || ColorSchemeType.gDefaultColorsList.indexOf(scheme) < 0)
          {
             return false;
          }
@@ -92,11 +92,11 @@ package bh.platform
          switch(kind)
          {
             case "SpawnBot":
-               return item == class_574.var_659;
+               return item == SpawnBotType.var_672;
             case "Avatar":
-               return item == class_16.var_5274;
+               return item == AvatarType.var_5365;
             case "PlayerTheme":
-               return item == class_297.var_2923;
+               return item == PlayerThemeType.var_2976;
          }
          return false;
       }

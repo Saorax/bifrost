@@ -70,7 +70,7 @@ package bh.platform.net
 
       public static function pauseKey(core:Object, key:String, held:uint) : void
       {
-         if(uint(core.var_5300) == 0)
+         if(uint(core.mGameStartTime) == 0)
          {
             return;
          }
@@ -101,7 +101,7 @@ package bh.platform.net
             {
                return;
             }
-            hold = paused ? int(Math.max(pauseHold,int(uint(core.var_13849) - start))) + 16 : pauseTime(core,start);
+            hold = paused ? int(Math.max(pauseHold,int(uint(core.mServerTimeLastTick) - start))) + 16 : pauseTime(core,start);
          }
          pauseClock++;
          pauseId = P2PSession.myId;
@@ -109,12 +109,12 @@ package bh.platform.net
          pauseCommands++;
          noteState();
          PrivateServer.log("P2P training " + (hold < 0 ? "runs on" : "holds at " + hold + " ms") + " (" + key + ", now " +
-            (uint(core.var_12659) - start) + " ms, clock " + pauseClock + ")");
+            (uint(core.mServerTimeThisTick) - start) + " ms, clock " + pauseClock + ")");
       }
 
       private static function pauseTime(core:Object, start:Number) : int
       {
-         var t:uint = uint(Math.max(uint(core.var_12659),uint(core.var_13849))) + P2PSession.inputDelay + 96;
+         var t:uint = uint(Math.max(uint(core.mServerTimeThisTick),uint(core.mServerTimeLastTick))) + P2PSession.inputDelay + 96;
          return int(Math.ceil((t - start) / 16) * 16);
       }
 
@@ -161,10 +161,10 @@ package bh.platform.net
             noteState();
          }
          var at:uint = uint(start + pauseHold);
-         var simulated:uint = uint(core.var_13849);
+         var simulated:uint = uint(core.mServerTimeLastTick);
          if(simulated > at && at + 16 >= appliedAt && Number(at) >= start + 16 && simulated - at < 50000)
          {
-            core.method_4383(at + 16);
+            core.CheckShouldRollback(at + 16);
             Smoothing.rollingBack();
             stepBacks++;
             simulated = at;
@@ -179,9 +179,9 @@ package bh.platform.net
             }
             at = simulated;
          }
-         if(uint(core.var_12659) > at)
+         if(uint(core.mServerTimeThisTick) > at)
          {
-            core.var_12659 = at;
+            core.mServerTimeThisTick = at;
             if(simulated == at)
             {
                pausedFrames++;
@@ -204,12 +204,12 @@ package bh.platform.net
 
       public static function queueLocal(core:Object, row:int, dir:int, look:Array = null) : void
       {
-         if(uint(core.var_5300) == 0)
+         if(uint(core.mGameStartTime) == 0)
          {
             return;
          }
          var start:Number = P2PSession.base(core);
-         var t:uint = uint(core.var_12659) + P2PSession.inputDelay + P2PSession.MAX_PREDICT + 32;
+         var t:uint = uint(core.mServerTimeThisTick) + P2PSession.inputDelay + P2PSession.MAX_PREDICT + 32;
          t = uint(Math.ceil(t / 16) * 16);
          while((t / 16) % 5 != 1)
          {
@@ -222,7 +222,7 @@ package bh.platform.net
          var c:Object = {"t":int(t - start),"id":P2PSession.myId,"seq":++seq,"row":row,"dir":dir,"look":look};
          outgoing.push(c);
          add(c);
-         PrivateServer.log("P2P training change: " + describe(c) + " at " + c.t + " ms (now " + (uint(core.var_12659) - start) +
+         PrivateServer.log("P2P training change: " + describe(c) + " at " + c.t + " ms (now " + (uint(core.mServerTimeThisTick) - start) +
             ")");
       }
 
@@ -392,7 +392,7 @@ package bh.platform.net
          {
             var c:Object = pending[0];
             var at:uint = uint(start + int(c.t));
-            var simulated:uint = uint(core.var_13849);
+            var simulated:uint = uint(core.mServerTimeLastTick);
             if(simulated > at - 16)
             {
                lateCount++;
@@ -401,9 +401,9 @@ package bh.platform.net
             }
             else if(simulated < at - 16 || fed < Number(c.t) - 16 || (late != uint.MAX_VALUE && late < at))
             {
-               if(uint(core.var_12659) > at - 16)
+               if(uint(core.mServerTimeThisTick) > at - 16)
                {
-                  core.var_12659 = at - 16;
+                  core.mServerTimeThisTick = at - 16;
                   if(simulated == at - 16)
                   {
                      heldFrames++;
@@ -412,8 +412,8 @@ package bh.platform.net
                return false;
             }
             pending.shift();
-            var target:uint = uint(core.var_12659);
-            core.var_12659 = at - 16;
+            var target:uint = uint(core.mServerTimeThisTick);
+            core.mServerTimeThisTick = at - 16;
             var loadedTo:Number = -1;
             try
             {
@@ -440,11 +440,11 @@ package bh.platform.net
             {
                ErrorLog.write("P2P training change: " + e + " " + (e is Error ? Error(e).getStackTrace() : ""));
             }
-            core.var_12659 = target;
+            core.mServerTimeThisTick = target;
             PrivateServer.log("P2P training change applied: " + describe(c) + " from ID " + c.id + " at " + c.t + " ms");
             if(loadedTo >= 0)
             {
-               core.var_12659 = uint(loadedTo);
+               core.mServerTimeThisTick = uint(loadedTo);
                appliedAt = TrainingState.loadedAt;
                return true;
             }

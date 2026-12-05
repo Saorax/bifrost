@@ -108,7 +108,7 @@ package bh.mods.lobbyscreen
             return;
          }
          startTab = ONLINE;
-         ScreenManager.var_14532.Display();
+         ScreenManager.screenTrainingMenu.Display();
       }
 
       override protected function optionTabs() : Array
@@ -182,7 +182,7 @@ package bh.mods.lobbyscreen
          var byName:Object = {};
          for each(var w:Object in widgets(i))
          {
-            if(kindOf(w) != "Instruction" && w.var_3713)
+            if(kindOf(w) != "Instruction" && w.var_3779)
             {
                shown.push(w);
                byName[optionName(w)] = w;

@@ -65,17 +65,17 @@ package bh.mods.smoothmatch
       {
          collectAtKo(core);
          var now:int = getTimer();
-         var local:Boolean = (uint(core.var_3595) & ONLINE_MODES) == 0;
+         var local:Boolean = (uint(core.mGameState) & ONLINE_MODES) == 0;
          var first:Boolean = lastFrame == 0 && !P2PSession.active;
-         if(local && (first || (lastFrame > 0 && now - lastFrame > MAX_GAP && uint(core.var_5300) != 0)))
+         if(local && (first || (lastFrame > 0 && now - lastFrame > MAX_GAP && uint(core.mGameStartTime) != 0)))
          {
-            var target:uint = uint(core.var_11938);
-            var from:uint = uint(core.var_1171);
+            var target:uint = uint(core.mTimeThisTick);
+            var from:uint = uint(core.var_1192);
             if(target > from + 16)
             {
                var excess:uint = target - (from + 16);
-               core.var_11938 = target - excess;
-               core.var_171 = uint(core.var_171) + excess;
+               core.mTimeThisTick = target - excess;
+               core.mTimeSpentPaused = uint(core.mTimeSpentPaused) + excess;
                skipped++;
                skippedMs += int(excess);
                if(skipped <= 20)
@@ -93,11 +93,11 @@ package bh.mods.smoothmatch
          var ko:Boolean = false;
          try
          {
-            var players:Object = core.var_7050;
+            var players:Object = core.mEntities;
             for(var i:int = 0; players != null && i < int(players.length); i++)
             {
                var player:Object = players[i];
-               var state:int = int(player.var_661);
+               var state:int = int(player.mEntState);
                if(state == 7 && states[player] !== undefined && states[player] != 7)
                {
                   ko = true;

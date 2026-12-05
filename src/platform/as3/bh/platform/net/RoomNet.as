@@ -34,14 +34,14 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(PACKET);
-            packet.method_5184(rollback);
+            packet.SendBool(rollback);
             packet.writeUint(delay);
-            packet.method_5184(smoothing);
+            packet.SendBool(smoothing);
             packet.writeUint(smoothingMs);
             core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
          }
          catch(e:Error)
          {
@@ -53,7 +53,7 @@ package bh.platform.net
       {
          try
          {
-            var room:uint = uint(core.var_6244.var_13482);
+            var room:uint = uint(core.mCustomGameData.mGameName);
             if(room == 0 || of(room) != null)
             {
                return;
@@ -99,11 +99,11 @@ package bh.platform.net
          }
          try
          {
-            var s:Object = {"room":packet.readUint(),"host":packet.readUint(),"rollback":packet.method_5885(),
-               "delay":packet.readUint(),"smoothing":packet.method_5885(),"smoothingMs":packet.readUint()};
+            var s:Object = {"room":packet.readUint(),"host":packet.readUint(),"rollback":packet.ReceiveBool(),
+               "delay":packet.readUint(),"smoothing":packet.ReceiveBool(),"smoothingMs":packet.readUint()};
             var old:Object = of(uint(s.room));
             settings = s;
-            var me:uint = uint(Object(GameApp.mainInstance).var_13259.var_14656);
+            var me:uint = uint(Object(GameApp.mainInstance).game.var_14924);
             PrivateServer.log("room " + s.room + " network settings from the host " + s.host + ": " + describe(s));
             if(uint(s.host) == me || uint(s.host) == 0)
             {

@@ -64,24 +64,24 @@ package bh.platform.net
       {
          try
          {
-            var scheme:Object = class_76.method_4680(key);
-            var slot:int = class_76.method_1421("Body1");
-            if(scheme == null || slot < 0 || scheme.var_10427 == null)
+            var scheme:Object = ColorSchemeType.GetColorSchemeByName(key);
+            var slot:int = ColorSchemeType.method_1440("Body1");
+            if(scheme == null || slot < 0 || scheme.mColorSwaps == null)
             {
                return 0;
             }
-            var want:uint = uint(scheme.var_10427[slot]);
+            var want:uint = uint(scheme.mColorSwaps[slot]);
             var best:int = 0;
             var bestDist:Number = Number.MAX_VALUE;
             var addedColours:Object = ContentMods.added["ColorSchemeTypes"] || {};
-            for each(var s:Object in class_76.var_3762)
+            for each(var s:Object in ColorSchemeType.gColorSchemeList)
             {
-               if(s == null || s === class_76.NO_COLOR_SCHEME || s.var_3938 != 0 || addedColours[s.mColorSchemeName] != null ||
-                  s.var_10427 == null || s.var_10427.length <= slot)
+               if(s == null || s === ColorSchemeType.NO_COLOR_SCHEME || s.mTeamColor != 0 || addedColours[s.mColorSchemeName] != null ||
+                  s.mColorSwaps == null || s.mColorSwaps.length <= slot)
                {
                   continue;
                }
-               var c:uint = uint(s.var_10427[slot]);
+               var c:uint = uint(s.mColorSwaps[slot]);
                var dr:int = int((c >> 16 & 255) - (want >> 16 & 255));
                var dg:int = int((c >> 8 & 255) - (want >> 8 & 255));
                var db:int = int((c & 255) - (want & 255));
@@ -89,7 +89,7 @@ package bh.platform.net
                if(d < bestDist)
                {
                   bestDist = d;
-                  best = int(s.var_9518);
+                  best = int(s.mColorSchemeID);
                }
             }
             return best;
@@ -104,11 +104,11 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(PACKET);
             packet.writeString(JSON.stringify(items()));
             core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
          }
          catch(e:Error)
          {
@@ -120,7 +120,7 @@ package bh.platform.net
       {
          try
          {
-            return uint(Object(GameApp.mainInstance).var_13259.var_6244.var_2468);
+            return uint(Object(GameApp.mainInstance).game.mCustomGameData.mLeaderUserID);
          }
          catch(e:Error)
          {

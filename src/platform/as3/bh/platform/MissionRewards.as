@@ -16,18 +16,18 @@ package bh.platform
       {
          try
          {
-            var hub:Object = ScreenManager.var_8315;
-            if(hub == null || !hub.isActive || hub.var_11448 == null)
+            var hub:Object = ScreenManager.hubScreenNotifications;
+            if(hub == null || !hub.isActive || hub.mRows == null)
             {
                return;
             }
-            for each(var row:Object in hub.var_11448)
+            for each(var row:Object in hub.mRows)
             {
                var d:Object = row.mData;
-               if(d != null && d.var_12439 != 0 && d.var_11078 == 0 && row.var_5687 != null)
+               if(d != null && d.var_12666 != 0 && d.var_11272 == 0 && row.var_5790 != null)
                {
-                  row.var_5687.method_397(false);
-                  row.var_11078.method_397(false);
+                  row.var_5790.method_403(false);
+                  row.var_11272.method_403(false);
                }
             }
          }
@@ -38,7 +38,7 @@ package bh.platform
 
       private static function clearGold() : void
       {
-         var table:Object = class_276.var_230;
+         var table:Object = MissionType.gMissionTypesByID;
          if(table == null || table.h == null)
          {
             return;
@@ -49,7 +49,7 @@ package bh.platform
             n++;
             if(m != null)
             {
-               m.var_2723 = 0;
+               m.mRewardGold = 0;
             }
          }
          if(n == 0)

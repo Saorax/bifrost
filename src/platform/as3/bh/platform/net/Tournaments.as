@@ -59,13 +59,13 @@ package bh.platform.net
          });
          Hooks.stringsLoaded.add(function(language:Object):void
          {
-            language.var_15061.method_65("UI_MainMenu_ESports","Tournaments");
+            language.var_15341.method_65("UI_MainMenu_ESports","Tournaments");
          });
          Hooks.screenCreated.add(function(screen:Object):void
          {
-            if(screen is class_546)
+            if(screen is class_568)
             {
-               hideCurrencyIcons(screen as class_546);
+               hideCurrencyIcons(screen as class_568);
                fetch();
             }
          });
@@ -146,12 +146,12 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(ACT);
             packet.writeString(action);
             packet.writeString(JSON.stringify(args));
             var sent:Boolean = core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
             return sent;
          }
          catch(e:Error)
@@ -161,16 +161,16 @@ package bh.platform.net
          return false;
       }
 
-      private static function hideCurrencyIcons(screen:class_546) : void
+      private static function hideCurrencyIcons(screen:class_568) : void
       {
          try
          {
-            var rows:Array = [screen.var_6170];
-            for each(var a:UITournamentEvent in screen.var_7678)
+            var rows:Array = [screen.var_6281];
+            for each(var a:UITournamentEvent in screen.var_7814)
             {
                rows.push(a);
             }
-            for each(var b:UITournamentEvent in screen.var_9292)
+            for each(var b:UITournamentEvent in screen.var_9453)
             {
                rows.push(b);
             }
@@ -196,7 +196,7 @@ package bh.platform.net
          }
          try
          {
-            var rows:* = root.method_5430();
+            var rows:* = root.elements();
             while(rows.hasNext())
             {
                var row:Xml = rows.next();
@@ -204,12 +204,12 @@ package bh.platform.net
                {
                   continue;
                }
-               var fields:* = row.method_5430();
+               var fields:* = row.elements();
                var old:Array = [];
                while(fields.hasNext())
                {
                   var f:Xml = fields.next();
-                  if(f.var_4402 == "Screen" || f.var_4402 == "LinkURLs")
+                  if(f.nodeName == "Screen" || f.nodeName == "LinkURLs")
                   {
                      old.push(f);
                   }
@@ -218,7 +218,7 @@ package bh.platform.net
                {
                   row.removeChild(gone);
                }
-               row.addChild(Xml.parse("<Screen>" + SCREEN + "</Screen>").method_7292());
+               row.addChild(Xml.parse("<Screen>" + SCREEN + "</Screen>").firstElement());
                PrivateServer.log("tournaments: the ESPORTS button opens the Tournament Events screen");
             }
          }
@@ -230,14 +230,14 @@ package bh.platform.net
 
       private static function textOf(row:Xml, name:String) : String
       {
-         var fields:* = row.method_5430();
+         var fields:* = row.elements();
          while(fields.hasNext())
          {
             var f:Xml = fields.next();
-            if(f.var_4402 == name)
+            if(f.nodeName == name)
             {
-               var inner:Array = f.var_5236;
-               return inner.length > 0 && inner[0].var_3342 != null ? String(inner[0].var_3342) : "";
+               var inner:Array = f.children;
+               return inner.length > 0 && inner[0].nodeValue != null ? String(inner[0].nodeValue) : "";
             }
          }
          return null;
@@ -297,8 +297,8 @@ package bh.platform.net
          var rows:Array = [];
          try
          {
-            var root:Xml = Xml.parse(text).method_7292();
-            var it:* = root.method_5430();
+            var root:Xml = Xml.parse(text).firstElement();
+            var it:* = root.elements();
             while(it.hasNext())
             {
                rows.push(it.next());
@@ -322,19 +322,19 @@ package bh.platform.net
          }
          try
          {
-            class_647.method_8827(table);
+            class_676.method_9011(table);
          }
          catch(err:*)
          {
             PrivateServer.log("tournaments: the game's parser refused the list (" + err + ")");
             return -1;
          }
-         var screen:Object = ScreenManager.var_1290;
+         var screen:Object = ScreenManager.var_1312;
          try
          {
             if(screen != null && screen.isActive)
             {
-               screen.var_8580 = true;
+               screen.var_8729 = true;
                screen.OnRefreshScreen();
             }
          }

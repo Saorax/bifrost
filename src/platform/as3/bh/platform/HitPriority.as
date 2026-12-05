@@ -25,20 +25,20 @@ package bh.platform
          {
             return true;
          }
-         if(!seen && (a.var_4251.var_8950 || b.var_4251.var_8950))
+         if(!seen && (a.powerType.var_9110 || b.powerType.var_9110))
          {
             seen = true;
             Platform.log("carry hit priority: a carry signature's hit met another hit in the same step");
          }
-         var at:uint = uint(a.var_3699);
-         var aa:uint = uint(a.var_1164);
-         var bt:uint = uint(b.var_3699);
-         var ba:uint = uint(b.var_1164);
+         var at:uint = uint(a.targetEntID);
+         var aa:uint = uint(a.sourceEntID);
+         var bt:uint = uint(b.targetEntID);
+         var ba:uint = uint(b.sourceEntID);
          if(at == bt || at == ba || aa == bt || aa == ba)
          {
             return true;
          }
-         if(Boolean(a.var_4251.var_8950) != Boolean(b.var_4251.var_8950))
+         if(Boolean(a.powerType.var_9110) != Boolean(b.powerType.var_9110))
          {
             kept++;
             if(kept <= 5 || kept % 100 == 0)

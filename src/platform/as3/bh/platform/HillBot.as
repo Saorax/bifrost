@@ -4,7 +4,7 @@ package bh.platform
 
    public class HillBot extends CTFState
    {
-      public function HillBot(param1:class_123, param2:String = undefined)
+      public function HillBot(param1:Entity, param2:String = undefined)
       {
          if(param2 == null)
          {
@@ -13,25 +13,25 @@ package bh.platform
          super(param1,param2);
       }
 
-      public static function pick(brain:class_40, picked:Class) : Class
+      public static function pick(brain:Brain, picked:Class) : Class
       {
-         if(brain.owner == null || !(brain.owner.var_2208.var_1712 is class_341) || !ModSettings.flag("hillBots",true))
+         if(brain.owner == null || !(brain.owner.mRulesManager.var_1745 is class_347) || !ModSettings.flag("hillBots",true))
          {
             return picked;
          }
-         if(brain.var_13063 is HillBot)
+         if(brain.mCurrState is HillBot)
          {
-            return picked == class_271 || picked == class_185 ? picked : null;
+            return picked == MeleeState || picked == class_191 ? picked : null;
          }
-         if(brain.var_13063 is class_185 && picked == null)
+         if(brain.mCurrState is class_191 && picked == null)
          {
             return null;
          }
-         var target:class_123 = brain.var_11718;
-         if(target != null && target.var_661 != 3 && target.var_661 != 4 && target.var_661 != 5 && hillCentre(brain.owner,spot))
+         var target:Entity = brain.mTarget;
+         if(target != null && target.mEntState != 3 && target.mEntState != 4 && target.mEntState != 5 && hillCentre(brain.owner,spot))
          {
-            var dx:Number = target.var_10228.method_113(target.var_10836) - spot.x;
-            var dy:Number = target.var_10228.method_113(target.var_13590) - spot.y;
+            var dx:Number = target.var_6320.GetFloat(target.mPhysPosX_index) - spot.x;
+            var dy:Number = target.var_6320.GetFloat(target.mPhysPosY_index) - spot.y;
             if(dx * dx + dy * dy < FIGHT_RANGE * FIGHT_RANGE)
             {
                return picked;
@@ -48,29 +48,29 @@ package bh.platform
 
       public static function hillCentre(game:GameCore, p:Point) : Boolean
       {
-         var rules:class_341 = game.var_2208.var_1712 as class_341;
-         if(rules == null || rules.var_11536 == null)
+         var rules:class_347 = game.mRulesManager.var_1745 as class_347;
+         if(rules == null || rules.var_11743 == null)
          {
             return false;
          }
-         for each(var volume:Volume in rules.var_11536)
+         for each(var volume:Volume in rules.var_11743)
          {
-            if(volume.var_4708 == rules.var_7460)
+            if(volume.mIgnoreOnTeam == rules.var_7595)
             {
-               p.x = (volume.var_4759 + volume.var_2285) / 2;
-               p.y = Math.max(volume.var_3440,volume.var_7467) - STAND;
+               p.x = (volume.tlX + volume.brX) / 2;
+               p.y = Math.max(volume.brY,volume.tlY) - STAND;
                return true;
             }
          }
          return false;
       }
 
-      override public function method_8808() : void
+      override public function method_8992() : void
       {
-         var_10149 = 1;
+         var_10336 = 1;
       }
 
-      override public function method_3593(param1:Point) : void
+      override public function method_3667(param1:Point) : void
       {
          hillCentre(owner,param1);
       }

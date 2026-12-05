@@ -28,7 +28,7 @@ package bh.platform
       {
          try
          {
-            level = info != null ? LevelType.var_3683[info.var_11528] : null;
+            level = info != null ? LevelType.gLevelById[info.levelTypeID] : null;
          }
          catch(e:Error)
          {
@@ -51,7 +51,7 @@ package bh.platform
       private static function preview() : Object
       {
          return shownOf(ScreenManager.sScreenMatchPreviewRanked1v1) || shownOf(ScreenManager.sScreenMatchPreviewRanked2v2) ||
-            shownOf(ScreenManager.var_12737);
+            shownOf(ScreenManager.screenMatchPreview);
       }
 
       private static function shownOf(sc:Object) : Object
@@ -104,17 +104,17 @@ package bh.platform
          {
             return;
          }
-         var type:Object = level.var_7718;
+         var type:Object = level.var_7856;
          if(type == null)
          {
             musicUntil = 0;
             return;
          }
-         level.method_3576();
-         if(class_727.var_2141 == type.var_4366)
+         level.StartLevelMusic();
+         if(SoundManager.var_2181 == type.var_4441)
          {
             musicUntil = 0;
-            Platform.log("loading background: the map's music (" + level.var_1145 + ")");
+            Platform.log("loading background: the map's music (" + level.mBGMusic + ")");
          }
       }
 
@@ -127,14 +127,14 @@ package bh.platform
          layer = null;
          attachedTo = clip;
          attachedLevel = level;
-         var desc:Object = class_250.method_3445(LevelType(level));
+         var desc:Object = class_256.method_3514(LevelType(level));
          if(desc == null)
          {
             return;
          }
          try
          {
-            level.method_410();
+            level.method_416();
             musicUntil = getTimer() + 15000;
          }
          catch(eMusic:Error)
@@ -149,10 +149,10 @@ package bh.platform
          layer.mouseEnabled = layer.mouseChildren = false;
          layer.x = tl.x;
          layer.y = tl.y;
-         var levelName:String = String(desc.method_4935("LevelName"));
-         var dir:String = desc.exists("AssetDir") ? String(desc.method_4935("AssetDir")) : "";
+         var levelName:String = String(desc.method_5042("LevelName"));
+         var dir:String = desc.exists("AssetDir") ? String(desc.method_5042("AssetDir")) : "";
          var drawn:int = 0;
-         var it:* = desc.method_5430();
+         var it:* = desc.elements();
          var back:Sprite = new Sprite();
          layer.addChild(back);
          var hasBack:Boolean = false;
@@ -160,16 +160,16 @@ package bh.platform
          while(it.hasNext())
          {
             var el:Object = it.next();
-            if(el.var_4402 == "Background" && !hasBack && el.exists("AssetName"))
+            if(el.nodeName == "Background" && !hasBack && el.exists("AssetName"))
             {
-               var bg:File = file(levelName,"mapArt/Backgrounds/" + el.method_4935("AssetName"));
+               var bg:File = file(levelName,"mapArt/Backgrounds/" + el.method_5042("AssetName"));
                if(bg != null)
                {
                   UiKit.picture(back,bg,w,h,true);
                   hasBack = true;
                }
             }
-            else if(el.var_4402 == "Platform" || el.var_4402 == "MovingPlatform")
+            else if(el.nodeName == "Platform" || el.nodeName == "MovingPlatform")
             {
                drawn += piece(world,el,levelName,dir);
             }
@@ -209,7 +209,7 @@ package bh.platform
          {
             return def;
          }
-         var v:Number = Number(el.method_4935(name));
+         var v:Number = Number(el.method_5042(name));
          return isNaN(v) ? def : v;
       }
 
@@ -235,7 +235,7 @@ package bh.platform
          var n:int = 0;
          if(el.exists("AssetName") && el.exists("W") && el.exists("H"))
          {
-            var name:String = String(el.method_4935("AssetName"));
+            var name:String = String(el.method_5042("AssetName"));
             var f:File = name.indexOf(".png") != 0 ? file(levelName,assetPath(dir,name)) : null;
             if(f != null)
             {
@@ -250,11 +250,11 @@ package bh.platform
                n++;
             }
          }
-         var kids:* = el.method_5430();
+         var kids:* = el.elements();
          while(kids.hasNext())
          {
             var kid:Object = kids.next();
-            if(kid.var_4402 == "Platform" || kid.var_4402 == "Asset" || kid.var_4402 == "MovingPlatform")
+            if(kid.nodeName == "Platform" || kid.nodeName == "Asset" || kid.nodeName == "MovingPlatform")
             {
                n += piece(node,kid,levelName,dir);
             }

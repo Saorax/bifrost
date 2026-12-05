@@ -95,9 +95,9 @@ package bh.platform
       public function BigWindow(core:GameCore)
       {
          super(core,"a_ScreenNews","am_PanelInternal","UI_NewsPage");
-         var_3798 = "FadeIn";
-         var_14711 = "FadeOut";
-         var_5327 = true;
+         mFadeInAnim = "FadeIn";
+         mFadeOutAnim = "FadeOut";
+         mbOverlay = true;
       }
 
       protected function get title() : String
@@ -301,7 +301,7 @@ package bh.platform
             {
                return;
             }
-            if(to != null && to !== window && to.isActive && to.method_336())
+            if(to != null && to !== window && to.isActive && to.IsFocusEnabled())
             {
                ScreenBase.setFocus(to);
             }
@@ -706,15 +706,15 @@ package bh.platform
          var pad:String = null;
          try
          {
-            if(class_687.var_11971 == 2)
+            if(UIManager.sInputMode == 2)
             {
-               var last:Object = class_687.var_15058 != null ? class_112.var_6873.method_4935(class_687.var_15058.mControllerID) : null;
-               for each(var c:Object in last != null ? [last] : class_112.var_9206)
+               var last:Object = UIManager.var_15338 != null ? DeviceManager.mControllerInputsByID.method_5042(UIManager.var_15338.mControllerID) : null;
+               for each(var c:Object in last != null ? [last] : DeviceManager.mControllerInputs)
                {
                   if(c != null && c.mID != 0)
                   {
-                     var type:Object = c.method_7757();
-                     pad = type != null && String(type.var_15259).indexOf("PS") == 0 ? "ps" : "xbox";
+                     var type:Object = c.method_7928();
+                     pad = type != null && String(type.var_15544).indexOf("PS") == 0 ? "ps" : "xbox";
                      break;
                   }
                }
@@ -979,7 +979,7 @@ package bh.platform
       {
          try
          {
-            return class_687.var_11971 == 2;
+            return UIManager.sInputMode == 2;
          }
          catch(e:Error)
          {
@@ -2039,7 +2039,7 @@ package bh.platform
 
       override public function HandleInput(input:int) : Boolean
       {
-         if(!method_5588() || covered())
+         if(!ShouldHandleInput() || covered())
          {
             return false;
          }

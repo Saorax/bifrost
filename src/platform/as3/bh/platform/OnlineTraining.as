@@ -31,7 +31,7 @@ package bh.platform
          var out:Array = [];
          for each(var name:String in names)
          {
-            var i:int = int(class_549.__constructs__.indexOf(name));
+            var i:int = int(class_571.__constructs__.indexOf(name));
             if(i >= 0)
             {
                out.push(i);
@@ -65,7 +65,7 @@ package bh.platform
       {
          if(controlRow == -2)
          {
-            controlRow = int(class_549.__constructs__.indexOf("Bot_ControlBot"));
+            controlRow = int(class_571.__constructs__.indexOf("Bot_ControlBot"));
          }
          return controlRow;
       }
@@ -74,23 +74,23 @@ package bh.platform
 
       private static var applyingLook:Boolean = false;
 
-      private static const LOOK_FIELDS:Array = [["var_4103","var_1096"],["var_6764","var_2964"],["var_8985","var_14908"],
-         ["var_7724","var_14680"],["var_15109","var_3652"]];
+      private static const LOOK_FIELDS:Array = [["var_4174","var_1117"],["var_6884","var_3018"],["var_9145","var_15184"],
+         ["var_7862","var_14948"],["var_15390","var_3717"]];
 
       private static const HERO_FIELDS:Array = [0,3];
 
       private static function heroId(index:int) : int
       {
-         var heroes:Object = HeroType.var_10653;
-         return index >= 0 && index < int(heroes.length) ? int(heroes[index].var_12172) : -1;
+         var heroes:Object = HeroType.var_10844;
+         return index >= 0 && index < int(heroes.length) ? int(heroes[index].var_12393) : -1;
       }
 
       private static function heroIndex(id:int) : int
       {
-         var heroes:Object = HeroType.var_10653;
+         var heroes:Object = HeroType.var_10844;
          for(var i:int = 0; i < int(heroes.length); i++)
          {
-            if(int(heroes[i].var_12172) == id)
+            if(int(heroes[i].var_12393) == id)
             {
                return i;
             }
@@ -107,10 +107,10 @@ package bh.platform
 
       private static var applying:Boolean = false;
 
-      private static const SCREEN_DEFAULTS:Object = {"var_14862":false,"var_8504":false,"var_12692":false,
-         "var_11699":false,"var_7987":false,"var_2783":false,"var_2786":true,"var_6486":false,"var_5340":false,
-         "var_3659":0,"var_8460":0,"var_6017":0,"var_2999":0,"var_10621":0,"var_12528":0,"var_1053":0,"var_1645":0,
-         "var_12759":0,"var_10408":0,"var_2919":0,"var_1566":0};
+      private static const SCREEN_DEFAULTS:Object = {"var_15138":false,"var_8650":false,"var_12926":false,
+         "var_11913":false,"var_8125":false,"var_2832":false,"var_2835":true,"var_6602":false,"var_5434":false,
+         "mPlayerWeaponSetting":0,"mEquipItemPlayerIdx":0,"mEquipItemBotIdx":0,"var_3054":0,"var_10813":0,"var_12755":0,"var_1075":0,"var_1677":0,
+         "var_12994":0,"var_10595":0,"var_2972":0,"var_1595":0};
 
       public static var active:Boolean = false;
 
@@ -147,7 +147,7 @@ package bh.platform
          }
          try
          {
-            TrainingSync.pauseKey(Object(GameApp.mainInstance).var_13259,code == 118 ? "F7" : (code == 117 ? "F6" : "F5"),0);
+            TrainingSync.pauseKey(Object(GameApp.mainInstance).game,code == 118 ? "F7" : (code == 117 ? "F6" : "F5"),0);
          }
          catch(e:Error)
          {
@@ -175,8 +175,8 @@ package bh.platform
       {
          try
          {
-            var bytes:Object = packet.var_5085.var_15327;
-            var bitsLeft:int = int(bytes.length) * 8 - int(packet.var_5085.var_11198);
+            var bytes:Object = packet.payload.mByteList;
+            var bitsLeft:int = int(bytes.length) * 8 - int(packet.payload.mReadBitIndex);
             if(bitsLeft < 8)
             {
                return 0;
@@ -193,13 +193,13 @@ package bh.platform
       public static function launch(core:Object) : void
       {
          finish();
-         var screen:Object = ScreenManager.var_14532;
-         var settings:Object = core.var_8999;
-         savedSettings = new class_166();
-         savedSettings.method_3381(settings);
+         var screen:Object = ScreenManager.screenTrainingMenu;
+         var settings:Object = core.mGameSettings;
+         savedSettings = new GameSettings();
+         savedSettings.CopyGameSettings(settings);
          var row:Object = trainingRow(settings);
-         var roomMode:String = settings.var_615 != null ? String(settings.var_615.var_9187) : "?";
-         settings.method_4452(row);
+         var roomMode:String = settings.mScoringType != null ? String(settings.mScoringType.mDefaultGameModeType) : "?";
+         settings.LoadGameModeType(row);
          savedScreen = {};
          for(var field:String in SCREEN_DEFAULTS)
          {
@@ -209,28 +209,28 @@ package bh.platform
          active = true;
          refusedShown = false;
          controlledBy = 0;
-         Platform.log("online training: " + row.var_11207 + " for a room in " + roomMode);
-         core.method_3264();
-         core.var_3595 = TRAINING_MODE;
-         core.method_4157(true,true,"training");
-         screen.method_4772();
+         Platform.log("online training: " + row.var_11408 + " for a room in " + roomMode);
+         core.KillReplayWrite();
+         core.mGameState = TRAINING_MODE;
+         core.BeginStateCouch(true,true,"training");
+         screen.BeginTrainingMode();
       }
 
       private static function trainingRow(settings:Object) : Object
       {
-         var rows:Object = class_163.var_8065;
-         var mode:Object = settings.var_615;
-         if(mode != null && mode !== ScoringType.method_1536(class_163.var_2518.var_615))
+         var rows:Object = GameModeType.var_8203;
+         var mode:Object = settings.mScoringType;
+         if(mode != null && mode !== ScoringType.GetScoringTypeByName(GameModeType.GAMEMODE_TRAINING.mScoringType))
          {
             for(var i:int = 0; i < int(rows.length); i++)
             {
-               if(String(rows[i].var_11207).indexOf(TrainingModes.PREFIX) == 0 && ScoringType.method_1536(rows[i].var_615) === mode)
+               if(String(rows[i].var_11408).indexOf(TrainingModes.PREFIX) == 0 && ScoringType.GetScoringTypeByName(rows[i].mScoringType) === mode)
                {
                   return rows[i];
                }
             }
          }
-         return class_163.var_2518;
+         return GameModeType.GAMEMODE_TRAINING;
       }
 
       private static function finish() : void
@@ -242,12 +242,12 @@ package bh.platform
          active = false;
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             if(savedSettings != null)
             {
-               core.var_8999.method_3381(savedSettings);
+               core.mGameSettings.CopyGameSettings(savedSettings);
             }
-            var screen:Object = ScreenManager.var_14532;
+            var screen:Object = ScreenManager.screenTrainingMenu;
             for(var field:String in savedScreen)
             {
                screen[field] = savedScreen[field];
@@ -285,7 +285,7 @@ package bh.platform
          }
          try
          {
-            var index:int = int(row.var_5108.index);
+            var index:int = int(row.var_5193.index);
             if(applying || DISPLAY_ROWS.indexOf(index) >= 0)
             {
                return false;
@@ -299,7 +299,7 @@ package bh.platform
                TrainingSync.queueLocal(screen.owner,index,direction);
                return true;
             }
-            return refuses("Training setting " + row.var_5108.index);
+            return refuses("Training setting " + row.var_5193.index);
          }
          catch(e:Error)
          {
@@ -314,66 +314,66 @@ package bh.platform
             applyControl(core,direction,senderId);
             return;
          }
-         var screen:Object = ScreenManager.var_14532;
-         var value:Object = class_549[String(class_549.__constructs__[index])];
+         var screen:Object = ScreenManager.screenTrainingMenu;
+         var value:Object = class_571[String(class_571.__constructs__[index])];
          if(value == null)
          {
             return;
          }
-         var row:Object = screen.var_3041 != null ? screen.var_3041.method_4935(value) : null;
+         var row:Object = screen.var_3096 != null ? screen.var_3096.method_5042(value) : null;
          if(row == null)
          {
-            row = new class_674();
-            row.var_5108 = value;
+            row = new class_704();
+            row.var_5193 = value;
          }
-         var local:Object = core.var_9499;
-         var players:Object = core.var_7050;
+         var local:Object = core.mClientEnt;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length); i++)
          {
-            if(players[i] != null && uint(players[i].var_14656) == senderId && players[i].var_8233 == null)
+            if(players[i] != null && uint(players[i].var_14924) == senderId && players[i].mBrain == null)
             {
-               core.var_9499 = players[i];
+               core.mClientEnt = players[i];
             }
          }
          applying = true;
          try
          {
-            screen.method_2907(row,direction);
-            screen.method_1502();
+            screen.method_2960(row,direction);
+            screen.ForceUpdate();
          }
          finally
          {
             applying = false;
-            core.var_9499 = local;
+            core.mClientEnt = local;
          }
       }
 
       public static function menuOpened(screen:Object) : void
       {
-         if(!active || screen.owner.var_9499 != null)
+         if(!active || screen.owner.mClientEnt != null)
          {
             return;
          }
          try
          {
             var core:Object = screen.owner;
-            var players:Object = core.var_7050;
+            var players:Object = core.mEntities;
             for(var i:int = 0; i < int(players.length); i++)
             {
                var p:Object = players[i];
-               if(p != null && p.var_8233 == null && uint(p.var_14656) == uint(core.var_14656) && p.var_13881 != null)
+               if(p != null && p.mBrain == null && uint(p.var_14924) == uint(core.var_14924) && p.mHeroType != null)
                {
-                  screen.var_1096 = int(HeroType.var_10653.indexOf(p.var_13881));
-                  screen.var_2964 = int(p.var_13881.var_10772.indexOf(p.var_108));
-                  if(p.var_108 != null && p.var_108.var_9162 && p.var_10767 != null)
+                  screen.var_1117 = int(HeroType.var_10844.indexOf(p.mHeroType));
+                  screen.var_3018 = int(p.mHeroType.mCostumes.indexOf(p.mCostumeType));
+                  if(p.mCostumeType != null && p.mCostumeType.var_9323 && p.var_10958 != null)
                   {
-                     screen.var_2964 = int(p.var_13881.var_10772.indexOf(p.var_10767[0]));
+                     screen.var_3018 = int(p.mHeroType.mCostumes.indexOf(p.var_10958[0]));
                   }
-                  screen.var_14908 = class_76.var_12696.indexOf(p.var_14421);
-                  screen.var_4103 = screen.var_1096;
-                  screen.var_6764 = screen.var_2964;
-                  screen.var_8985 = screen.var_14908;
-                  screen.method_1502();
+                  screen.var_15184 = ColorSchemeType.gColorSchemeById.indexOf(p.mColorScheme);
+                  screen.var_4174 = screen.var_1117;
+                  screen.var_6884 = screen.var_3018;
+                  screen.var_9145 = screen.var_15184;
+                  screen.ForceUpdate();
                   return;
                }
             }
@@ -413,18 +413,18 @@ package bh.platform
             {
                refuses("Training look " + flags);
             }
-            if(int(screen.var_2919) != int(screen.var_1566))
+            if(int(screen.var_2972) != int(screen.var_1595))
             {
                if(TrainingSync.usable)
                {
-                  TrainingSync.queueLocal(screen.owner,CONTROL_ROW,int(screen.var_2919));
+                  TrainingSync.queueLocal(screen.owner,CONTROL_ROW,int(screen.var_2972));
                }
                else
                {
-                  refuses("Training bot control " + screen.var_2919);
-                  screen.var_2919 = screen.var_1566;
+                  refuses("Training bot control " + screen.var_2972);
+                  screen.var_2972 = screen.var_1595;
                }
-               screen.var_1566 = screen.var_2919;
+               screen.var_1595 = screen.var_2972;
             }
          }
          catch(e:Error)
@@ -435,7 +435,7 @@ package bh.platform
 
       public static function applyLook(core:Object, look:Array, senderId:uint) : void
       {
-         var screen:Object = ScreenManager.var_14532;
+         var screen:Object = ScreenManager.screenTrainingMenu;
          var flags:uint = uint(look[0]);
          var saved:Object = {};
          var i:int;
@@ -444,15 +444,15 @@ package bh.platform
             saved[LOOK_FIELDS[i][0]] = screen[LOOK_FIELDS[i][0]];
             saved[LOOK_FIELDS[i][1]] = screen[LOOK_FIELDS[i][1]];
          }
-         var savedMode:Object = screen.var_2386;
-         var savedControl:int = int(screen.var_1566);
-         var local:Object = core.var_9499;
-         var loadouts:Object = core.var_261.var_2498;
+         var savedMode:Object = screen.var_2428;
+         var savedControl:int = int(screen.var_1595);
+         var local:Object = core.mClientEnt;
+         var loadouts:Object = core.mProfileManager.mProfileDatas;
          var sender:Object = null;
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(i = 0; i < int(players.length); i++)
          {
-            if(players[i] != null && uint(players[i].var_14656) == senderId && players[i].var_8233 == null)
+            if(players[i] != null && uint(players[i].var_14924) == senderId && players[i].mBrain == null)
             {
                sender = players[i];
             }
@@ -461,9 +461,9 @@ package bh.platform
          var failed:* = null;
          try
          {
-            core.var_261.var_2498 = new StringMap();
-            screen.var_2386 = screen.var_13997;
-            screen.var_1566 = screen.var_2919;
+            core.mProfileManager.mProfileDatas = new StringMap();
+            screen.var_2428 = screen.var_14251;
+            screen.var_1595 = screen.var_2972;
             for(var part:int = 0; part < 2; part++)
             {
                var from:int = part == 0 ? 0 : 3;
@@ -479,8 +479,8 @@ package bh.platform
                }
                if(any && (part == 1 || sender != null))
                {
-                  core.var_9499 = part == 0 ? sender : local;
-                  screen.method_8652();
+                  core.mClientEnt = part == 0 ? sender : local;
+                  screen.method_8833();
                }
             }
          }
@@ -489,11 +489,11 @@ package bh.platform
             failed = e;
          }
          applyingLook = false;
-         core.var_9499 = local;
-         core.var_261.var_2498 = loadouts;
-         screen.var_2386 = savedMode;
-         screen.var_1566 = savedControl;
-         var mine:Boolean = local != null && uint(local.var_14656) == senderId;
+         core.mClientEnt = local;
+         core.mProfileManager.mProfileDatas = loadouts;
+         screen.var_2428 = savedMode;
+         screen.var_1595 = savedControl;
+         var mine:Boolean = local != null && uint(local.var_14924) == senderId;
          for(i = 0; i < LOOK_FIELDS.length; i++)
          {
             var af:String = LOOK_FIELDS[i][0];
@@ -513,18 +513,18 @@ package bh.platform
 
       public static function applyControl(core:Object, mode:int, senderId:uint) : void
       {
-         var screen:Object = ScreenManager.var_14532;
+         var screen:Object = ScreenManager.screenTrainingMenu;
          var sender:Object = null;
          var previous:Object = null;
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length); i++)
          {
             var p:Object = players[i];
-            if(p != null && p.var_8233 == null && uint(p.var_14656) == senderId)
+            if(p != null && p.mBrain == null && uint(p.var_14924) == senderId)
             {
                sender = p;
             }
-            if(p != null && p.var_8233 == null && controlledBy != 0 && uint(p.var_14656) == controlledBy)
+            if(p != null && p.mBrain == null && controlledBy != 0 && uint(p.var_14924) == controlledBy)
             {
                previous = p;
             }
@@ -533,32 +533,32 @@ package bh.platform
          {
             return;
          }
-         var mine:Boolean = int(screen.var_2919) != int(screen.var_1566);
-         var menuValue:int = int(screen.var_2919);
+         var mine:Boolean = int(screen.var_2972) != int(screen.var_1595);
+         var menuValue:int = int(screen.var_2972);
          if(previous != null)
          {
-            previous.var_14147 = false;
+            previous.mbDoNotSendInputs = false;
          }
-         var local:Object = core.var_9499;
-         core.var_9499 = sender;
-         screen.var_2919 = mode;
+         var local:Object = core.mClientEnt;
+         core.mClientEnt = sender;
+         screen.var_2972 = mode;
          var failed:* = null;
          try
          {
-            screen.method_5507();
+            screen.method_5626();
          }
          catch(e:*)
          {
             failed = e;
          }
-         core.var_9499 = local;
+         core.mClientEnt = local;
          controlledBy = mode == 0 ? 0 : senderId;
          P2PSession.botController = controlledBy;
-         screen.var_1566 = mode;
-         screen.var_2919 = mine ? menuValue : mode;
+         screen.var_1595 = mode;
+         screen.var_2972 = mine ? menuValue : mode;
          try
          {
-            screen.method_1502();
+            screen.ForceUpdate();
          }
          catch(e2:*)
          {
@@ -586,7 +586,7 @@ package bh.platform
          {
             return;
          }
-         screen.owner.method_4932();
+         screen.owner.EndStatePause();
       }
    }
 }

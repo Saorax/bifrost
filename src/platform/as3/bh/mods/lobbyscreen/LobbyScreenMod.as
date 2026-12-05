@@ -21,14 +21,14 @@ package bh.mods.lobbyscreen
 
       private static function onShown(settings:Object) : void
       {
-         var page:String = settings === ScreenManager.var_14303 ? GameMenus.LOBBY : (settings === ScreenManager.var_14532 ? GameMenus.TRAINING : null);
+         var page:String = settings === ScreenManager.screenSettingsHub ? GameMenus.LOBBY : (settings === ScreenManager.screenTrainingMenu ? GameMenus.TRAINING : null);
          if(page != null && GameMenus.own(page))
          {
             GameMenus.offer(settings,page);
             return;
          }
          GameMenus.withdraw(settings);
-         if(settings === ScreenManager.var_14303 && !LobbySettingsScreen.closing)
+         if(settings === ScreenManager.screenSettingsHub && !LobbySettingsScreen.closing)
          {
             if(screen == null || ScreenManager.allScreens.indexOf(screen) < 0)
             {
@@ -37,7 +37,7 @@ package bh.mods.lobbyscreen
             }
             show(screen,settings);
          }
-         else if(settings === ScreenManager.var_14532 && !TrainingSettingsScreen.closing)
+         else if(settings === ScreenManager.screenTrainingMenu && !TrainingSettingsScreen.closing)
          {
             if(training == null || ScreenManager.allScreens.indexOf(training) < 0)
             {
@@ -51,9 +51,9 @@ package bh.mods.lobbyscreen
       private static function place(window:SettingsWindow) : void
       {
          ScreenManager.registerScreen(window);
-         if(ScreenManager.var_14744 != null)
+         if(ScreenManager.screenNewsPage != null)
          {
-            window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+            window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
          }
       }
 

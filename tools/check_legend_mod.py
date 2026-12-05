@@ -4,9 +4,9 @@
 
 the game checks its tables as it parses them, and a failed check throws: one bad row stops the whole archive from
 loading ("File Loading Error"). this applies the mods to the extracted tables the same way the loader does
-(``tools/preview_content_mod.py``), then runs the checks from the 10.11 code on every legend (HeroTypes row), stance
+(``tools/preview_content_mod.py``), then runs the checks from the 11.01.36 code on every legend (HeroTypes row), stance
 (RuneTypes row), skin (costumeTypes row), weapon skin and power swap (PowerSwapTypes row) a mod adds or changes.
-each finding cites the check's place in ``src/as3/10.11/scripts``. ``tools/check_mod.py`` runs these checks too,
+each finding cites the check's place in ``src/as3/11.01.36/scripts``. ``tools/check_mod.py`` runs these checks too,
 next to the ones for maps, modes and cosmetic items.
 
 exit 1 if any rule the game enforces is broken. warnings are for things the game accepts but that won't work as
@@ -38,6 +38,7 @@ DEFAULT_WEAPONS = ("Sword", "RocketLance")
 SWAP_GFX = ("CastGfx", "FireGfx", "HitGfx")
 SWAP_GFX_CITE = {"CastGfx": 410, "FireGfx": 487, "HitGfx": 449}
 STANCES = 10
+STAT_CITE = {"Strength": 190, "Dexterity": 194, "Speed": 198, "Weight": 202}
 
 
 def weapon_tag(weapon: str) -> str:
@@ -155,46 +156,46 @@ def check(t: Tables) -> tuple[list[str], list[str]]:
         where = f"legend {name}"
         for c in h:
             if c.tag not in HERO_FIELDS:
-                errors.append(f"{where}: unknown property {c.tag} (HeroType.as:621)")
+                errors.append(f"{where}: unknown property {c.tag} (HeroType.as:623)")
         hid = (field(h, "HeroID") or "").strip()
         if hid in ("", "0"):
-            errors.append(f"{where}: HeroID missing or 0 (HeroType.as:626)")
+            errors.append(f"{where}: HeroID missing or 0 (HeroType.as:628)")
         elif not hid.isdigit():
-            errors.append(f"{where}: HeroID {hid} is not a whole number (HeroType.as:372)")
+            errors.append(f"{where}: HeroID {hid} is not a whole number (HeroType.as:374)")
         elif int(hid) >= 65536:
             errors.append(f"{where}: HeroID {hid} is 65536 or more; the roster keys a crossover skin on HeroID | "
-                          "CostumeIndex << 16 and reads the legend back from the low 16 bits (HeroType.as:1020, 1032)")
+                          "CostumeIndex << 16 and reads the legend back from the low 16 bits (HeroType.as:1022, 1034)")
         if sum(1 for o in heroes if o.get("HeroName") == name) > 1:
-            errors.append(f"{where}: duplicate HeroName (HeroType.as:645)")
+            errors.append(f"{where}: duplicate HeroName (HeroType.as:647)")
         if hid and sum(1 for o in heroes if (field(o, "HeroID") or "").strip() == hid) > 1:
-            errors.append(f"{where}: duplicate HeroID {hid} (HeroType.as:649)")
+            errors.append(f"{where}: duplicate HeroID {hid} (HeroType.as:651)")
         stats = [field(h, s) for s in ("Strength", "Dexterity", "Speed", "Weight")]
         total = sum(int(s) for s in stats if s and s.strip().lstrip("-").isdigit())
         if total not in (0, 22):
-            errors.append(f"{where}: Strength+Dexterity+Speed+Weight is {total}, must be 22 (HeroType.as:655)")
+            errors.append(f"{where}: Strength+Dexterity+Speed+Weight is {total}, must be 22 (HeroType.as:657)")
         w1, w2 = hero_weapons(field, h)
         doll = field(h, "PaperDollWeapon")
         if doll and doll not in (w1, w2):
-            errors.append(f"{where}: PaperDollWeapon {doll} is neither weapon (HeroType.as:659)")
+            errors.append(f"{where}: PaperDollWeapon {doll} is neither weapon (HeroType.as:661)")
         active_random = truthy(field(h, "IsActive")) and truthy(field(h, "CanRandom"))
         if active_random:
             tags = listed(field(h, "MissionTags"))
             for i, w in enumerate((w1, w2)):
                 tag = weapon_tag(w)
                 if tag not in tags:
-                    errors.append(f"{where}: MissionTags lacks {tag} for weapon {w} (HeroType.as:741)")
+                    errors.append(f"{where}: MissionTags lacks {tag} for weapon {w} (HeroType.as:743)")
                 elif tags.index(tag) != i:
                     errors.append(f"{where}: {tag} must be listed {'first' if i == 0 else 'second'} in MissionTags "
-                                  "(HeroType.as:745)")
+                                  "(HeroType.as:747)")
             rewards = listed(field(h, "ColorRewards"))
             if not rewards:
-                errors.append(f"{where}: an active, randomable legend needs ColorRewards (HeroType.as:907)")
+                errors.append(f"{where}: an active, randomable legend needs ColorRewards (HeroType.as:909)")
             for c in rewards:
                 if c not in t.colours:
-                    errors.append(f"{where}: ColorRewards has unknown colour {c} (HeroType.as:923)")
+                    errors.append(f"{where}: ColorRewards has unknown colour {c} (HeroType.as:925)")
         if len(listed(field(h, "Rewards"))) != len(listed(field(h, "RewardLevels"))):
-            errors.append(f"{where}: Rewards and RewardLevels differ in length (HeroType.as:938)")
-        if active_random or truthy(field(h, "IsActive")):
+            errors.append(f"{where}: Rewards and RewardLevels differ in length (HeroType.as:940)")
+        if truthy(field(h, "IsActive")) and field(h, "HeroDisplayName") != "RANDOM":
             stance_rules(t, h, name, where, errors, warnings)
         for w in (w1, w2):
             if not any(s.get("OwnerHero") == name and s.get("BaseWeapon") == w for s in t.weapon_skins):
@@ -202,11 +203,11 @@ def check(t: Tables) -> tuple[list[str], list[str]]:
                                 "every game legend has one per weapon")
         skin = field(h, "CostumeName")
         if skin not in by_name:
-            errors.append(f"{where}: default skin {skin} is not in costumeTypes (HeroType.as:764)")
+            errors.append(f"{where}: default skin {skin} is not in costumeTypes (HeroType.as:766)")
         else:
             if by_name[skin].get("CostumeIndex", "").strip() not in ("0", ""):
                 errors.append(f"{where}: default skin {skin} has CostumeIndex {by_name[skin]['CostumeIndex']}, "
-                              "must be 0 (HeroType.as:768)")
+                              "must be 0 (HeroType.as:770)")
             if by_name[skin].get("OwnerHero") != name:
                 errors.append(f"{where}: default skin {skin} belongs to {by_name[skin].get('OwnerHero')}")
     rune_rows(t, {h.get("HeroName") for h in heroes}, errors, warnings)
@@ -219,7 +220,7 @@ def check(t: Tables) -> tuple[list[str], list[str]]:
         if bool(s.get("DbID", "").strip()) == bool(owners.get(name)):
             errors.append(f"weapon skin {name}: needs a DbID or a skin that owns it (a costumeTypes row whose "
                           "legend weapon + WeaponSet makes this name), not both or neither: the game stops at start-up "
-                          "(class_725.as:764)")
+                          "(WeaponSkinType.as:764)")
     alt_sig = {h.get("HeroName"): set(listed(field(h, "AltSigModeCostumes"))) for h in heroes}
     skin_names = {s["WeaponSkinName"] for s in t.weapon_skins}
     hero_names = set(weapons_of)
@@ -229,22 +230,27 @@ def check(t: Tables) -> tuple[list[str], list[str]]:
             continue
         where = f"skin {name}"
         if sum(1 for o in t.costumes if o["CostumeName"] == name) > 1:
-            errors.append(f"{where}: duplicate CostumeName (CostumeType.as:971)")
+            errors.append(f"{where}: duplicate CostumeName (CostumeType.as:973)")
         if sum(1 for o in t.costumes if o["CostumeID"] == c["CostumeID"]) > 1:
-            errors.append(f"{where}: duplicate CostumeID {c['CostumeID']} (CostumeType.as:975)")
+            errors.append(f"{where}: duplicate CostumeID {c['CostumeID']} (CostumeType.as:977)")
         if c.get("OwnerHero") not in hero_names:
-            errors.append(f"{where}: OwnerHero {c.get('OwnerHero')} is not a legend (CostumeType.as:980)")
+            errors.append(f"{where}: OwnerHero {c.get('OwnerHero')} is not a legend (CostumeType.as:982)")
         if " " in name:
-            errors.append(f"{where}: space in CostumeName (CostumeType.as:984)")
+            errors.append(f"{where}: space in CostumeName (CostumeType.as:986)")
         for w in weapons_of.get(c.get("OwnerHero"), ()):
             if w + c.get("WeaponSet", "") not in skin_names:
-                errors.append(f"{where}: its {w} skin {w + c.get('WeaponSet', '')} (weapon + WeaponSet) is not in "
-                              "weaponSkinTypes: the game stops at start-up (CostumeType.as:1058, HeroType.as:818)")
+                if any(name in s for s in alt_sig.values()):
+                    errors.append(f"{where}: its {w} skin {w + c.get('WeaponSet', '')} (weapon + WeaponSet) is not "
+                                  "in weaponSkinTypes, and an AltSigModeCostumes skin needs both: the game stops at "
+                                  "start-up (CostumeType.as:1060, HeroType.as:820)")
+                else:
+                    warnings.append(f"{where}: its {w} skin {w + c.get('WeaponSet', '')} (weapon + WeaponSet) is not "
+                                    "in weaponSkinTypes, so the skin has no weapon skin of its own (CostumeType.as:1060)")
         crossover_rules(c, by_name, name in t.added.get("costumeTypes", set()), where, errors, warnings)
         costume_index_rules(c, t.costumes, alt_sig.get(c.get("OwnerHero"), set()), where, warnings)
     upgrade_rules(t.costumes, "CostumeName", "OwnerHero", "skin", "CostumeType.as",
-                  (378, 382, 386, 405), t.touched.get("costumeTypes", set()), errors)
-    upgrade_rules(t.weapon_skins, "WeaponSkinName", "BaseWeapon", "weapon skin", "class_725.as",
+                  (380, 384, 388, 407), t.touched.get("costumeTypes", set()), errors)
+    upgrade_rules(t.weapon_skins, "WeaponSkinName", "BaseWeapon", "weapon skin", "WeaponSkinType.as",
                   (230, 234, 238, 242), t.touched.get("weaponSkinTypes", set()), errors)
     power_swap_rules(t, hero_names, by_name, errors, warnings)
     return errors, warnings
@@ -254,7 +260,7 @@ def stance_rules(t: Tables, h: ET.Element, name: str, where: str, errors: list[s
     group = t.stances.get(name)
     if group is None:
         errors.append(f"{where}: no stances in RuneTypes (a row with <HeroName>{name}</HeroName> and nine "
-                      "more): the game stops at start-up (class_356.as:328)")
+                      "more): the game stops at start-up (RuneType.as:328)")
         return
     seen: dict[str, int] = {}
     for s in group:
@@ -262,13 +268,13 @@ def stance_rules(t: Tables, h: ET.Element, name: str, where: str, errors: list[s
         seen[idx] = seen.get(idx, 0) + 1
         for stat in ("Strength", "Dexterity", "Weight", "Speed"):
             if s.get(stat, "0").isdigit() and int(s.get(stat, "0")) > 11:
-                errors.append(f"{where}: stance {idx} has {stat} {s[stat]}, above 11 (class_356.as:190)")
+                errors.append(f"{where}: stance {idx} has {stat} {s[stat]}, above 11 (RuneType.as:{STAT_CITE[stat]})")
     for idx, n in seen.items():
         if n > 1:
-            errors.append(f"{where}: duplicate stance index {idx} (class_356.as:206)")
+            errors.append(f"{where}: duplicate stance index {idx} (RuneType.as:206)")
     for i in range(STANCES):
         if str(i) not in seen:
-            errors.append(f"{where}: missing stance index {i} (class_356.as:{339 if i == 0 else 353})")
+            errors.append(f"{where}: missing stance index {i} (RuneType.as:{339 if i == 0 else 353})")
     base = next((s for s in group if s.get("RuneIndex") == "0"), None)
     wanted = {k: (field_of(h, k) or "").strip() for k in ("Strength", "Dexterity", "Weight", "Speed")}
     if base and any(base.get(k) != v for k, v in wanted.items()):
@@ -282,13 +288,13 @@ def rune_rows(t: Tables, hero_names: set[str], errors: list[str], warnings: list
         if first.find("HeroName") is None:
             errors.append(f"RuneTypes rows of {mod_id}: the first one (RuneIndex {first.findtext('RuneIndex')}) has no "
                           f"HeroName, so they join {hero}'s stances; a row without HeroName belongs to the last HeroName "
-                          "above it (class_356.as:147)")
+                          "above it (RuneType.as:147)")
         for r, owner in rows:
             idx = (r.findtext("RuneIndex") or "").strip()
             if not idx.isdigit() or int(idx) >= STANCES:
                 errors.append(f"RuneTypes row of {mod_id} for {owner}: RuneIndex {idx or '(none)'}; a legend's stances "
                               f"are a fixed list of {STANCES} (0-9), so the game stops while reading RuneTypes "
-                              "(class_356.as:151, 181)")
+                              "(RuneType.as:151, 181)")
         for owner in sorted({o for _, o in rows if o is not None} - hero_names):
             warnings.append(f"RuneTypes rows of {mod_id}: stances for {owner}, which is not a legend in HeroTypes")
 
@@ -311,43 +317,43 @@ def crossover_rules(c: dict, by_name: dict, added: bool, where: str, errors: lis
     g = lambda k: (c.get(k) or "").strip()
     if bool(g("ReplacementPortrait")) != bool(g("ReplacementPortraitFileName")):
         errors.append(f"{where}: ReplacementPortrait and ReplacementPortraitFileName must be set together "
-                      "(CostumeType.as:988)")
+                      "(CostumeType.as:990)")
     if bool(g("CrossoverGem")) != bool(g("CrossoverGemFileName")):
-        errors.append(f"{where}: CrossoverGem and CrossoverGemFileName must be set together (CostumeType.as:992)")
+        errors.append(f"{where}: CrossoverGem and CrossoverGemFileName must be set together (CostumeType.as:994)")
     parent, roster = g("ParentCrossover"), number(g("RosterOrderID"))
     if truthy(g("IsCrossover")):
         if (roster != 0) == bool(parent):
             errors.append(f"{where}: a crossover needs a RosterOrderID or a ParentCrossover, not both or neither "
-                          "(CostumeType.as:1001)")
+                          "(CostumeType.as:1003)")
         if not g("ReplacementPortrait") and not parent:
             errors.append(f"{where}: a crossover without ParentCrossover needs a ReplacementPortrait "
-                          "(CostumeType.as:1005)")
+                          "(CostumeType.as:1007)")
         if bool(g("CrossoverGem")) == bool(parent):
             text = (f"{where}: a crossover needs a CrossoverGem or a ParentCrossover, not both or neither "
-                    "(CostumeType.as:1009)")
+                    "(CostumeType.as:1011)")
             if added:
                 warnings.append(text + "; bifrost waives this one for skins a mod adds (ContentMods.waiveCheck), "
                                        "the stock client stops")
             else:
                 errors.append(text)
         if number(g("CostumeIndex")) == 0:
-            errors.append(f"{where}: a crossover can't have CostumeIndex 0 (CostumeType.as:1014)")
+            errors.append(f"{where}: a crossover can't have CostumeIndex 0 (CostumeType.as:1016)")
     else:
         if parent:
-            errors.append(f"{where}: ParentCrossover {parent} but IsCrossover isn't TRUE (CostumeType.as:1021)")
+            errors.append(f"{where}: ParentCrossover {parent} but IsCrossover isn't TRUE (CostumeType.as:1023)")
         if roster > 0:
-            errors.append(f"{where}: RosterOrderID {roster} but IsCrossover isn't TRUE (CostumeType.as:1025)")
+            errors.append(f"{where}: RosterOrderID {roster} but IsCrossover isn't TRUE (CostumeType.as:1027)")
     if parent:
         p = by_name.get(parent)
         if p is None:
-            errors.append(f"{where}: ParentCrossover {parent} is not a skin (CostumeType.as:354)")
+            errors.append(f"{where}: ParentCrossover {parent} is not a skin (CostumeType.as:356)")
         else:
             if not truthy(p.get("IsCrossover")):
-                errors.append(f"{where}: ParentCrossover {parent} is not a crossover (CostumeType.as:360)")
+                errors.append(f"{where}: ParentCrossover {parent} is not a crossover (CostumeType.as:362)")
             if p.get("OwnerHero") != c.get("OwnerHero"):
-                errors.append(f"{where}: ParentCrossover {parent} belongs to {p.get('OwnerHero')} (CostumeType.as:364)")
+                errors.append(f"{where}: ParentCrossover {parent} belongs to {p.get('OwnerHero')} (CostumeType.as:366)")
             if (p.get("ParentCrossover") or "").strip():
-                errors.append(f"{where}: ParentCrossover {parent} has a ParentCrossover itself (CostumeType.as:368)")
+                errors.append(f"{where}: ParentCrossover {parent} has a ParentCrossover itself (CostumeType.as:370)")
 
 
 def costume_index_rules(c: dict, costumes: list[dict], alt_sig: set[str], where: str, warnings: list[str]) -> None:
@@ -356,7 +362,7 @@ def costume_index_rules(c: dict, costumes: list[dict], alt_sig: set[str], where:
             and o.get("CostumeIndex", "").strip() == index]
     if same:
         warnings.append(f"{where}: CostumeIndex {index} is also {same[0]}'s; owned skins are a bit mask by index "
-                        "(class_719.method_8971), so they would share ownership")
+                        "(UnlockManager.CheckOwnsCostume), so they would share ownership")
     if not index.isdigit():
         return
     mine = int(index)
@@ -370,9 +376,9 @@ def costume_index_rules(c: dict, costumes: list[dict], alt_sig: set[str], where:
         if mine % 32 == 0 and high in alt_sig:
             continue
         warnings.append(f"{where}: CostumeIndex {index} uses ownership bit {mine % 32}, the same as {o['CostumeName']} "
-                        f"(CostumeIndex {other}); the mask is 32 bits and the shift count wraps (class_719.method_8971), "
-                        "so they are owned together. only the alternate form in AltSigModeCostumes may share the "
-                        "default skin's bit (index 32)")
+                        f"(CostumeIndex {other}); the mask is 32 bits and the shift count wraps "
+                        "(UnlockManager.CheckOwnsCostume), so they are owned together. only the alternate form in "
+                        "AltSigModeCostumes may share the default skin's bit (index 32)")
 
 
 def upgrade_rules(rows: list[dict], key: str, owner: str, kind: str, source: str, lines: tuple[int, int, int, int],
@@ -400,7 +406,7 @@ def upgrade_rules(rows: list[dict], key: str, owner: str, kind: str, source: str
             errors.append(f"{where}: {owner} {by[name].get(owner)} but its upgrade {target} has "
                           f"{by[target].get(owner)} ({source}:{lines[2]})")
         if kind == "weapon skin" and (by[name].get("OwnerHero") or by[target].get("OwnerHero")):
-            errors.append(f"{where}: upgrades to {target} but one of them has an OwnerHero (class_725.as:253)")
+            errors.append(f"{where}: upgrades to {target} but one of them has an OwnerHero (WeaponSkinType.as:253)")
     for target, names in sorted(sources.items()):
         if len(names) > 1 and target in by and (target in touched or any(n in touched for n in names)):
             errors.append(f"{kind} {target}: the upgrade of both {names[0]} and {names[1]} (UpgradesTo); a {kind} can be "
@@ -427,9 +433,9 @@ def power_swap_rules(t: Tables, hero_names: set[str], by_name: dict, errors: lis
         if mine:
             for c in row:
                 if c.tag not in known:
-                    errors.append(f"{label}: unknown property {c.tag} (class_306.as:154)")
+                    errors.append(f"{label}: unknown property {c.tag} (class_312.as:154)")
             if any(x.startswith("Once:") for x in listed(row.findtext("HitSoundEvent"))):
-                errors.append(f"{label}: 'Once:' in HitSoundEvent belongs in powerTypes only (class_306.as:141)")
+                errors.append(f"{label}: 'Once:' in HitSoundEvent belongs in powerTypes only (class_312.as:141)")
         power = t.powers.get(target)
         if power is None:
             if mine:
@@ -440,9 +446,9 @@ def power_swap_rules(t: Tables, hero_names: set[str], by_name: dict, errors: lis
             for g in SWAP_GFX:
                 el = row.find(g)
                 if el is not None and len(el) and not (power.get(g + ".AnimClass") or "").strip():
-                    errors.append(f"{label}: a {g} swap, but {target} has no {g} (class_304.as:{SWAP_GFX_CITE[g]})")
+                    errors.append(f"{label}: a {g} swap, but {target} has no {g} (class_310.as:{SWAP_GFX_CITE[g]})")
             if (row.findtext("HitSoundEvent") or "").strip() and not (power.get("HitSoundEvent") or "").strip():
-                errors.append(f"{label}: a HitSoundEvent swap, but {target} has none (class_304.as:542)")
+                errors.append(f"{label}: a HitSoundEvent swap, but {target} has none (class_310.as:542)")
         skins = listed(owner) if owner is not None else None
         if row.get("OwnerHero") is not None:
             skins = skins or []
@@ -464,17 +470,17 @@ def power_swap_rules(t: Tables, hero_names: set[str], by_name: dict, errors: lis
         def register(cid: int, bot: str | None, skin: str | None) -> None:
             if bot is not None and bot not in t.spawn_bots:
                 if mine:
-                    errors.append(f"{label}: OwnerSpawnBot {bot} is not in SpawnBotTypes (class_306.as:379)")
+                    errors.append(f"{label}: OwnerSpawnBot {bot} is not in SpawnBotTypes (class_312.as:379)")
                 return
             bid = t.spawn_bots.get(bot, 0) if bot else 0
             key = ("asym", cid, pid) if asym else ("swap", pid, bid, cid)
             if asym and mine and (cid > 65535 or pid > 65535):
-                errors.append(f"{label}: AsymRight needs CostumeID and PowerID up to 65535 (class_306.as:186, 190)")
+                errors.append(f"{label}: AsymRight needs CostumeID and PowerID up to 65535 (class_312.as:186, 190)")
             prev = keys.get(key)
             if prev is not None and (mine or prev[1] or skin in touched_skins):
                 who = (f"skin {skin}" if skin else "any skin") + (f" and bot {bot}" if bot else "")
                 errors.append(f"{label}: {who} already has {'an AsymRight' if asym else 'a'} swap for {target} from "
-                              f"{prev[0]}; the game stops on a second one (class_306.as:{194 if asym else 215}). rows "
+                              f"{prev[0]}; the game stops on a second one (class_312.as:{194 if asym else 215}). rows "
                               "with OwnerHero apply to every skin of the legend that isn't a crossover")
             keys[key] = (label, mine or bool(prev and prev[1]))
 
@@ -486,7 +492,7 @@ def power_swap_rules(t: Tables, hero_names: set[str], by_name: dict, errors: lis
             c = by_name.get(skin)
             if c is None:
                 if mine:
-                    errors.append(f"{label}: OwnerCostume {skin} is not a skin (class_306.as:339)")
+                    errors.append(f"{label}: OwnerCostume {skin} is not a skin (class_312.as:339)")
                 continue
             for b in (bots if bots is not None else [None]):
                 register(number(c.get("CostumeID")), b, skin)

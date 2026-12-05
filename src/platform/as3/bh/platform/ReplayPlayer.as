@@ -74,12 +74,12 @@ package bh.platform
          try
          {
             var game:Object = ScreenManager.owner;
-            var hud:Object = ScreenManager.var_945;
-            if(game == null || hud == null || hud.var_5368 == null)
+            var hud:Object = ScreenManager.screenReplayPlaybackControls;
+            if(game == null || hud == null || hud.mReplayData == null)
             {
                return;
             }
-            var now:uint = uint(game.var_13849);
+            var now:uint = uint(game.mServerTimeLastTick);
             if(pending.stage == 0)
             {
                if(pending.seen == null || now < uint(pending.seen))
@@ -91,10 +91,10 @@ package bh.platform
                {
                   return;
                }
-               var end:uint = uint(hud.var_5368.var_12978);
-               var start:Number = Number(game.var_5300);
+               var end:uint = uint(hud.mReplayData.endtimeMS);
+               var start:Number = Number(game.mGameStartTime);
                var to:Number = pending.analyse ? end : Math.max(start,Number(pending.at) - LEAD_MS);
-               hud.method_5306(uint(to));
+               hud.method_5422(uint(to));
                pending.stage = 1;
                pending.end = end;
                last = (pending.analyse ? "getting stats: seeking to " : "jumped to ") + uint(to) + " in " + pending.name;
@@ -109,7 +109,7 @@ package bh.platform
                }
                return;
             }
-            if(now + 50 < uint(pending.end) && (uint(game.var_3595) & 2048) == 0)
+            if(now + 50 < uint(pending.end) && (uint(game.mGameState) & 2048) == 0)
             {
                return;
             }

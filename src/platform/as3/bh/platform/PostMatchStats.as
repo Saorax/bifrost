@@ -56,7 +56,7 @@ package bh.platform
                replaySaved = false;
                replayGaps = false;
                lastStep = 0;
-               GameApp.var_2095 = true;
+               GameApp.var_2134 = true;
                ownDump = true;
                tracking = true;
                fresh = false;
@@ -91,7 +91,7 @@ package bh.platform
          {
             if(ownDump)
             {
-               GameApp.var_2095 = true;
+               GameApp.var_2134 = true;
             }
          });
          Hooks.statsDumping.add(function(dumper:Object):Boolean
@@ -104,7 +104,7 @@ package bh.platform
             {
                ErrorLog.write("post-match stats: " + e + " at " + at);
             }
-            return ownDump && !GameApp.var_7504;
+            return ownDump && !GameApp.var_7639;
          });
          Hooks.scoreboardInput.add(function(board:Object, input:int):Boolean
          {
@@ -166,16 +166,16 @@ package bh.platform
 
       private static function record() : void
       {
-         if(on && !GameApp.var_2095)
+         if(on && !GameApp.var_2134)
          {
-            GameApp.var_2095 = true;
+            GameApp.var_2134 = true;
             ownDump = true;
          }
-         else if(!GameApp.var_2095)
+         else if(!GameApp.var_2134)
          {
             ownDump = false;
          }
-         tracking = GameApp.var_2095;
+         tracking = GameApp.var_2134;
       }
 
       public static function get on() : Boolean
@@ -193,7 +193,7 @@ package bh.platform
          try
          {
             var game:Object = ScreenManager.owner;
-            return game != null && (uint(game.var_3595) & (1024 | 2048 | 8192)) != 0;
+            return game != null && (uint(game.mGameState) & (1024 | 2048 | 8192)) != 0;
          }
          catch(e:Error)
          {
@@ -214,11 +214,11 @@ package bh.platform
          }
          if(replaying)
          {
-            if(!GameApp.var_2095)
+            if(!GameApp.var_2134)
             {
-               GameApp.var_2095 = true;
+               GameApp.var_2134 = true;
             }
-            if(!replaySaved && !replayGaps && tracking && (uint(ScreenManager.owner.var_3595) & 2048) != 0)
+            if(!replaySaved && !replayGaps && tracking && (uint(ScreenManager.owner.mGameState) & 2048) != 0)
             {
                replaySaved = true;
                var name:String = replayName();
@@ -273,21 +273,21 @@ package bh.platform
 
       private static function scoreboardShown() : Boolean
       {
-         return last != null && ScreenManager.var_6219 != null && ScreenManager.var_6219.isActive;
+         return last != null && ScreenManager.screenScoreboard != null && ScreenManager.screenScoreboard.isActive;
       }
 
       private static function watchStrings(stepTime:int = -1) : void
       {
-         if(!tracking || !(Platform.matchRunning || replayArmed && replaying) || !GameApp.var_2095)
+         if(!tracking || !(Platform.matchRunning || replayArmed && replaying) || !GameApp.var_2134)
          {
             return;
          }
          var game:GameCore = ScreenManager.owner;
-         if(game == null || game.var_7050 == null)
+         if(game == null || game.mEntities == null)
          {
             return;
          }
-         var now:uint = stepTime >= 0 ? uint(stepTime) : uint(game.var_13849);
+         var now:uint = stepTime >= 0 ? uint(stepTime) : uint(game.mServerTimeLastTick);
          if(now < lastTime)
          {
             rewound(now);
@@ -298,14 +298,14 @@ package bh.platform
             replayGaps = true;
          }
          lastTime = now;
-         var players:Object = game.var_7050;
+         var players:Object = game.mEntities;
          var n:int = int(players.length);
          var i:int;
-         var legend:class_123;
+         var legend:Entity;
          for(i = 0; i < n; i++)
          {
             legend = players[i];
-            if(legend == null || legend.var_4712 == 0)
+            if(legend == null || legend.var_4792 == 0)
             {
                continue;
             }
@@ -314,11 +314,11 @@ package bh.platform
             {
                mine = strings[i] = {};
             }
-            var end:uint = uint(legend.var_8895 + legend.var_9413 + 2 * STEP);
-            var rec:Object = mine[legend.var_4712];
+            var end:uint = uint(legend.mStunTimeStamp + legend.mStunTime + 2 * STEP);
+            var rec:Object = mine[legend.var_4792];
             if(rec == null)
             {
-               mine[legend.var_4712] = {"end":end,"attacker":attackerOf(players,i,n)};
+               mine[legend.var_4792] = {"end":end,"attacker":attackerOf(players,i,n)};
                noted++;
             }
             else if(end > uint(rec.end))
@@ -329,26 +329,26 @@ package bh.platform
          for(i = 0; i < n; i++)
          {
             legend = players[i];
-            dealt[i] = legend != null && legend.var_3140 != null ? legend.var_3140.var_409 : 0;
+            dealt[i] = legend != null && legend.mGameStats != null ? legend.mGameStats.mTotalDamageGiven : 0;
             noteDodge(legend,i);
          }
       }
 
-      private static function noteDodge(legend:class_123, i:int) : void
+      private static function noteDodge(legend:Entity, i:int) : void
       {
-         var s:GameStats = legend != null ? legend.var_3140 : null;
+         var s:GameStats = legend != null ? legend.mGameStats : null;
          if(s == null)
          {
             return;
          }
-         var count:int = int(s.var_38) + int(s.var_3280);
+         var count:int = int(s.var_39) + int(s.var_3341);
          var before:* = dodgeSeen[i];
          dodgeSeen[i] = count;
          if(before == null || count <= int(before))
          {
             return;
          }
-         var bits:uint = legend.var_10012 != null ? uint(legend.var_10012.var_13063) : 0;
+         var bits:uint = legend.mPlayerInput != null ? uint(legend.mPlayerInput.mCurrState) : 0;
          var row:int = (bits & 1) != 0 ? 0 : ((bits & 2) != 0 ? 2 : 1);
          var col:int = (bits & 4) != 0 ? 0 : ((bits & 8) != 0 ? 2 : 1);
          var times:Array = dodgeGrids[i];
@@ -364,12 +364,12 @@ package bh.platform
          var found:int = -1;
          for(var j:int = 0; j < n; j++)
          {
-            var legend:class_123 = players[j];
-            if(j == victim || legend == null || legend.var_3140 == null)
+            var legend:Entity = players[j];
+            if(j == victim || legend == null || legend.mGameStats == null)
             {
                continue;
             }
-            if(legend.var_3140.var_409 > Number(dealt[j]))
+            if(legend.mGameStats.mTotalDamageGiven > Number(dealt[j]))
             {
                if(found >= 0)
                {
@@ -478,8 +478,8 @@ package bh.platform
 
       private static function capture(game:GameCore, snapshot:Boolean = false) : void
       {
-         var end:uint = game != null ? (game.var_14357 != 0 ? uint(game.var_14357) : (replaying ? uint(game.var_13849) : 0)) : 0;
-         if(game == null || end == 0 || !GameApp.var_2095 || game.var_8999 == null)
+         var end:uint = game != null ? (game.mWinStateTimestamp != 0 ? uint(game.mWinStateTimestamp) : (replaying ? uint(game.mServerTimeLastTick) : 0)) : 0;
+         if(game == null || end == 0 || !GameApp.var_2134 || game.mGameSettings == null)
          {
             return;
          }
@@ -492,11 +492,11 @@ package bh.platform
          {
             tracking = false;
          }
-         for(var i:int = 0; i < game.var_7050.length; i++)
+         for(var i:int = 0; i < game.mEntities.length; i++)
          {
-            var legend:class_123 = game.var_7050[i];
-            var s:GameStats = legend != null ? legend.var_3140 : null;
-            if(s == null || s.var_5807 == null)
+            var legend:Entity = game.mEntities[i];
+            var s:GameStats = legend != null ? legend.mGameStats : null;
+            if(s == null || s.var_5911 == null)
             {
                continue;
             }
@@ -506,7 +506,7 @@ package bh.platform
             byLegend[i] = p;
             players.push(p);
             at = "player " + i + " combos";
-            combos = combos.concat(combosOn(i,s.var_5807,uint(game.var_5300 + 6000)));
+            combos = combos.concat(combosOn(i,s.var_5911,uint(game.mGameStartTime + 6000)));
          }
          if(!snapshot)
          {
@@ -534,11 +534,11 @@ package bh.platform
          at = "summary";
          last = {
             "players":players,
-            "length":end > uint(game.var_5300 + 6000) ? uint(uint(end - game.var_5300) - 6000) : 0,
+            "length":end > uint(game.mGameStartTime + 6000) ? uint(uint(end - game.mGameStartTime) - 6000) : 0,
             "bucket":BUCKET * STEP,
             "points":longest,
-            "teams":(game.var_8999.var_2458 & 1) != 0,
-            "mode":game.var_8999.var_615 != null ? class_256.method_1351(game.var_8999.var_615.mDisplayNameKey) : ""
+            "teams":(game.mGameSettings.mFlags & 1) != 0,
+            "mode":game.mGameSettings.mScoringType != null ? class_262.method_1369(game.mGameSettings.mScoringType.mDisplayNameKey) : ""
          };
          if(!snapshot && !replaying)
          {
@@ -549,40 +549,40 @@ package bh.platform
          noted = unmatched = singles = 0;
       }
 
-      private static function player(legend:class_123, s:GameStats, index:int) : Object
+      private static function player(legend:Entity, s:GameStats, index:int) : Object
       {
          at = "player " + index + " legend";
          var hero:HeroType = null;
-         if(legend.var_12798 != null && legend.var_12798.length > 0)
+         if(legend.mHeroDataList != null && legend.mHeroDataList.length > 0)
          {
-            hero = HeroType.var_1273[legend.var_12798[0].var_11835 & 0xFFFF];
+            hero = HeroType.gHeroTypesByID[legend.mHeroDataList[0].var_12052 & 0xFFFF];
          }
          at = "player " + index + " totals";
          var p:Object = {
-            "name":legend.var_6307 != null ? legend.var_6307.var_14792 : legend.var_4741,
+            "name":legend.var_6422 != null ? legend.var_6422.mCharName : legend.mAbbreviatedPlayerName,
             "legend":hero != null ? String(hero.mDisplayName) : "",
             "hero":hero != null ? String(hero.mHeroName) : "",
-            "team":legend.var_3540,
+            "team":legend.mTeam,
             "color":COLORS[index % COLORS.length],
-            "dealt":s.var_409,
-            "taken":s.var_7376 + s.var_14337,
-            "kos":s.var_6689,
-            "falls":s.var_8654,
-            "sds":s.var_4197,
-            "dodges":s.var_38,
-            "airDodges":s.var_3280,
-            "dashes":s.var_13326,
-            "jumps":s.var_11550,
-            "air":s.var_2463 * STEP,
-            "ground":s.var_14786 * STEP,
-            "wall":s.var_1009 * STEP,
-            "clashes":s.var_8215,
-            "score":legend.var_15029,
+            "dealt":s.mTotalDamageGiven,
+            "taken":s.mTotalDamageTaken + s.mTotalTeamDamageTaken,
+            "kos":s.mKills,
+            "falls":s.mDeaths,
+            "sds":s.mSuicides,
+            "dodges":s.var_39,
+            "airDodges":s.var_3341,
+            "dashes":s.var_13569,
+            "jumps":s.var_11758,
+            "air":s.var_2505 * STEP,
+            "ground":s.var_15054 * STEP,
+            "wall":s.var_1031 * STEP,
+            "clashes":s.var_8357,
+            "score":legend.mCurrScore,
             "combos":0,"comboDamage":0,"best":null
          };
          at = "player " + index + " damage";
          var damage:Array = [];
-         var seq:Array = s.var_5807;
+         var seq:Array = s.var_5911;
          var value:Number = 0;
          for(var k:int = 0; k < seq.length; k++)
          {
@@ -599,8 +599,8 @@ package bh.platform
          p.damage = damage;
          at = "player " + index + " attacks";
          var byKey:Object = {};
-         var damageBy:Object = Object(s.var_15334).h;
-         var usesBy:Object = Object(s.var_1957).h;
+         var damageBy:Object = Object(s.var_15620).h;
+         var usesBy:Object = Object(s.var_1992).h;
          var key:uint;
          var a:Object;
          for(var dk:* in damageBy)
@@ -636,10 +636,10 @@ package bh.platform
          if(a == null)
          {
             at = "attack " + key.toString(16);
-            var item:ItemType = ItemType.var_7348[(k >>> 16) & 0x0FFF];
-            var name:* = Object(class_79.var_5896).h[k & class_79.var_430];
+            var item:ItemType = ItemType.gItemTypesByID[(k >>> 16) & 0x0FFF];
+            var name:* = Object(CombatManager.var_6002).h[k & CombatManager.var_439];
             a = byKey[k] = {
-               "weapon":item != null ? String(item.var_12885) : "",
+               "weapon":item != null ? String(item.mItemName) : "",
                "name":name != null ? String(name) : "?",
                "damage":0,"uses":0,"hits":0,"kos":0
             };
@@ -699,8 +699,8 @@ package bh.platform
          }
          if(show)
          {
-            var screen:Object = inReplay ? ScreenManager.var_14460 : ScreenManager.var_6219;
-            Layers.put(buttonLayer,Layers.screenOf(screen != null && screen.var_2459 != null ? screen.var_2459.clip as DisplayObject : null),stage);
+            var screen:Object = inReplay ? ScreenManager.screenHUD : ScreenManager.screenScoreboard;
+            Layers.put(buttonLayer,Layers.screenOf(screen != null && screen.mWindow != null ? screen.mWindow.clip as DisplayObject : null),stage);
          }
          else if(buttonLayer.parent != null)
          {
@@ -737,7 +737,7 @@ package bh.platform
       {
          try
          {
-            var header:Object = ScreenManager.owner.var_5368;
+            var header:Object = ScreenManager.owner.mReplayData;
             return header != null && header.clipLibrary ? String(header.clipLibrary) + ".replay" : null;
          }
          catch(e:Error)
@@ -789,9 +789,9 @@ package bh.platform
          {
             window = new PostMatchStatsWindow(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!window.isActive)

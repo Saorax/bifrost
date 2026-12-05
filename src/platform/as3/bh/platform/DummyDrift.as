@@ -81,7 +81,7 @@ package bh.platform
             return false;
          }
          var core:Object = game();
-         if(!Platform.matchRunning || core == null || (uint(core.var_3595) & TRAINING_MODE) == 0 || OnlineTraining.active)
+         if(!Platform.matchRunning || core == null || (uint(core.mGameState) & TRAINING_MODE) == 0 || OnlineTraining.active)
          {
             return false;
          }
@@ -123,22 +123,22 @@ package bh.platform
             return false;
          }
          var core:Object = state.owner;
-         if(core == null || (uint(core.var_3595) & TRAINING_MODE) == 0 || OnlineTraining.active)
+         if(core == null || (uint(core.mGameState) & TRAINING_MODE) == 0 || OnlineTraining.active)
          {
             return false;
          }
-         var players:Object = core.var_7050;
-         if(int(players.length) < 2 || players[1].var_10012 !== state)
+         var players:Object = core.mEntities;
+         if(int(players.length) < 2 || players[1].mPlayerInput !== state)
          {
             return false;
          }
          var dummy:Object = players[1];
-         if(m != 0 && dummy.method_503())
+         if(m != 0 && dummy.mbStunned())
          {
             if(!holding)
             {
                holding = true;
-               bits = lastBits = bitsFor(m,Number(players[0].method_338()),Number(dummy.method_338()));
+               bits = lastBits = bitsFor(m,Number(players[0].get_mPhysPosX()),Number(dummy.get_mPhysPosX()));
                held++;
             }
             stunEnd = -1;
@@ -155,7 +155,7 @@ package bh.platform
                lastY = NaN;
                still = 0;
             }
-            var y:Number = Number(dummy.method_4344());
+            var y:Number = Number(dummy.get_mPhysPosY());
             if(time != lastT)
             {
                still = y == lastY ? still + 1 : 0;

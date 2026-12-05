@@ -28,6 +28,8 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from tools import game_version
 EXE = ".exe" if os.name == "nt" else ""
 LOCAL_RABCDASM = ROOT / ".tools/rabcdasm/bin"
 
@@ -271,14 +273,12 @@ def cmd_verify(args):
 
 
 def newest_version(root: Path = ROOT) -> str | None:
-    vdir = root / "versions"
-    vers = sorted((d.name for d in vdir.iterdir() if (d / "BrawlhallaAir.swf").is_file()),
-                  key=lambda v: [int(x) if x.isdigit() else x for x in v.split(".")]) if vdir.exists() else []
-    return vers[-1] if vers else None
+    found = game_version.installed(root)
+    return found[-1] if found else None
 
 
 def main():
-    ver = newest_version() or "10.11"
+    ver = newest_version() or game_version.current()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=["disasm", "build", "verify"])
     p.add_argument("--rabcdasm", help="directory containing the RABCDAsm executables")

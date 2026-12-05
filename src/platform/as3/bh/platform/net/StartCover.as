@@ -98,7 +98,7 @@ package bh.platform.net
             {
                return "none";
             }
-            var d:DisplayObject = screen.var_2459 != null ? screen.var_2459.clip as DisplayObject : null;
+            var d:DisplayObject = screen.mWindow != null ? screen.mWindow.clip as DisplayObject : null;
             var a:Number = 1;
             var on:Boolean = false;
             while(d != null)
@@ -143,7 +143,7 @@ package bh.platform.net
                   active.push(sc.clipName + (shown(sc).indexOf("off-stage") >= 0 ? "(off-stage)" : ""));
                }
             }
-            active.push("gameState " + Object(GameApp.mainInstance).var_13259.gameState);
+            active.push("gameState " + Object(GameApp.mainInstance).game.gameState);
          }
          catch(e:Error)
          {

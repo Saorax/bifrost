@@ -57,9 +57,9 @@ package bh.platform
          if(keys[text] == null)
          {
             keys[text] = "BH_UiKit_T" + nextKey++;
-            if(Localization.var_14676 != null)
+            if(Localization.var_14944 != null)
             {
-               Localization.var_14676.var_15061.method_65(keys[text],text);
+               Localization.var_14944.var_15341.method_65(keys[text],text);
             }
          }
          return keys[text];
@@ -288,12 +288,12 @@ package bh.platform
          panel.addChildAt(back,0);
          rect(back,-half + 7,-220 + 8,half * 2,640,0x04090E);
          rect(back,-half,-220,half * 2,640,PANEL);
-         screen.addLocalizedText(panel,"am_Header",key(title),Localization.var_13893);
-         var close:MovieClip = class_51.method_3081(panel,"am_Close");
+         screen.addLocalizedText(panel,"am_Header",key(title),Localization.var_14142);
+         var close:MovieClip = GameUtil.GetMovieClip(panel,"am_Close");
          if(close != null)
          {
             close.x += -half + 397.4;
-            screen.method_7481(close,onClose);
+            screen.method_7644(close,onClose);
          }
          var body:Sprite = new Sprite();
          panel.addChild(body);
@@ -303,7 +303,7 @@ package bh.platform
 
       public static function tabButton(parent:Sprite, label:String, x:Number, y:Number, scale:Number, onClick:Function) : MovieClip
       {
-         var clip:MovieClip = class_687.method_1497("a_TabButton","UI_EventCenter");
+         var clip:MovieClip = UIManager.method_1517("a_TabButton","UI_EventCenter");
          clip.x = x;
          clip.y = y;
          clip.scaleX = clip.scaleY = scale;

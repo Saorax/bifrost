@@ -56,7 +56,7 @@ package bh.platform
       private static var afterClose:Function;
 
       private var doc:Object;
-      private var previewScheme:class_76;
+      private var previewScheme:ColorSchemeType;
       private var heroIndex:int = 0;
       private var skinIndex:int = 0;
       private var previewHolder:MovieClip;
@@ -83,9 +83,9 @@ package bh.platform
          {
             window = new ColorEditor(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!window.isActive)
@@ -156,14 +156,14 @@ package bh.platform
          var out:Array = [];
          try
          {
-            for each(var s:class_76 in class_76.var_3762)
+            for each(var s:ColorSchemeType in ColorSchemeType.gColorSchemeList)
             {
-               if(s != null && s.var_3938 == 0 && s != class_76.NO_COLOR_SCHEME && s.var_10427 != null && s.var_10427.length > 0)
+               if(s != null && s.mTeamColor == 0 && s != ColorSchemeType.NO_COLOR_SCHEME && s.mColorSwaps != null && s.mColorSwaps.length > 0)
                {
                   out.push(s);
                }
             }
-            out.sortOn("var_14291",Array.NUMERIC);
+            out.sortOn("mOrderID",Array.NUMERIC);
          }
          catch(e:Error)
          {
@@ -175,7 +175,7 @@ package bh.platform
       {
          try
          {
-            return class_76.method_1421(name);
+            return ColorSchemeType.method_1440(name);
          }
          catch(e:Error)
          {
@@ -183,16 +183,16 @@ package bh.platform
          return -1;
       }
 
-      private static function baseScheme(name:String) : class_76
+      private static function baseScheme(name:String) : ColorSchemeType
       {
-         var s:class_76 = class_76.method_4680(name);
-         return s != null ? s : class_76.method_4680("Blue");
+         var s:ColorSchemeType = ColorSchemeType.GetColorSchemeByName(name);
+         return s != null ? s : ColorSchemeType.GetColorSchemeByName("Blue");
       }
 
       private function colors() : Array
       {
-         var base:class_76 = baseScheme(doc.base);
-         var out:Array = base != null && base.var_10427 != null ? base.var_10427.concat() : [];
+         var base:ColorSchemeType = baseScheme(doc.base);
+         var out:Array = base != null && base.mColorSwaps != null ? base.mColorSwaps.concat() : [];
          for each(var g:Array in GROUPS)
          {
             var adj:Array = doc.adjust[g[0]];
@@ -310,9 +310,9 @@ package bh.platform
          var out:Array = [];
          try
          {
-            for each(var h:HeroType in HeroType.var_12147)
+            for each(var h:HeroType in HeroType.gActiveHeroTypes)
             {
-               if(h != null && h.var_10527 != null)
+               if(h != null && h.var_10718 != null)
                {
                   out.push(h);
                }
@@ -331,12 +331,12 @@ package bh.platform
          {
             return out;
          }
-         out.push(hero.var_10527);
+         out.push(hero.var_10718);
          try
          {
-            for each(var c:CostumeType in CostumeType.var_12012)
+            for each(var c:CostumeType in CostumeType.gCostumeList)
             {
-               if(c != null && c.var_7289 == hero && c != hero.var_10527 && c.var_3789 != null && c.var_3789.length > 0)
+               if(c != null && c.var_7417 == hero && c != hero.var_10718 && c.mColorDefinitions != null && c.mColorDefinitions.length > 0)
                {
                   out.push(c);
                }
@@ -365,7 +365,7 @@ package bh.platform
       {
          try
          {
-            var s:String = class_256.method_1351(key);
+            var s:String = class_262.method_1369(key);
             if(s != null && s != "" && s != key)
             {
                return s;
@@ -389,7 +389,7 @@ package bh.platform
 
       private static function movements() : Object
       {
-         return class_454.var_11922 != null ? class_454.var_11922 : [];
+         return class_476.var_12141 != null ? class_476.var_12141 : [];
       }
 
       private function animCount() : int
@@ -397,7 +397,7 @@ package bh.platform
          switch(animKind)
          {
             case 2:
-               return class_629.var_4365 != null ? int(class_629.var_4365.length) : 0;
+               return TauntType.var_4440 != null ? int(TauntType.var_4440.length) : 0;
             case 3:
                return 3 * ATTACK_SLOTS.length;
             case 4:
@@ -414,7 +414,7 @@ package bh.platform
 
       private static function weaponItem(hero:HeroType, w:int) : ItemType
       {
-         return w == 2 ? ItemType.var_6395 : ItemType.method_8638(w == 0 ? hero.mBaseWeapon1 : hero.mBaseWeapon2);
+         return w == 2 ? ItemType.UNARMED_STANCE : ItemType.GetItemByName(w == 0 ? hero.mBaseWeapon1 : hero.mBaseWeapon2);
       }
 
       private static function weaponLabel(hero:HeroType, w:int) : String
@@ -438,21 +438,21 @@ package bh.platform
          else
          {
             var item:ItemType = weaponItem(hero,w);
-            name = item != null ? item.var_13621[slot] : null;
+            name = item != null ? item.mPowerList[slot] : null;
          }
-         return name != null ? PowerType.method_6087(name) : null;
+         return name != null ? PowerType.GetPowerByName(name) : null;
       }
 
       private function animLabel(costume:CostumeType) : String
       {
-         var hero:HeroType = costume != null ? costume.var_7289 : null;
+         var hero:HeroType = costume != null ? costume.var_7417 : null;
          var i:int = pickIndex();
          try
          {
             switch(animKind)
             {
                case 2:
-                  var taunt:class_629 = class_629.var_4365[i];
+                  var taunt:TauntType = TauntType.var_4440[i];
                   return gameText(taunt.mDisplayNameKey,taunt.mTauntName).toUpperCase();
                case 3:
                   var w:int = int(i / ATTACK_SLOTS.length);
@@ -472,25 +472,25 @@ package bh.platform
 
       private function animSpec(costume:CostumeType) : Array
       {
-         var hero:HeroType = costume.var_7289;
-         var selected:String = PaperDoll.method_637(hero,costume);
+         var hero:HeroType = costume.var_7417;
+         var selected:String = PaperDoll.method_646(hero,costume);
          var i:int = pickIndex();
          try
          {
             switch(animKind)
             {
                case 1:
-                  var idle:String = PaperDoll.method_4400(hero,costume);
+                  var idle:String = PaperDoll.method_4492(hero,costume);
                   return [idle,idle,null];
                case 2:
-                  var taunt:class_629 = class_629.var_4365[i];
-                  return [taunt.var_5358,taunt.method_1674(costume,null,false,false,0),null];
+                  var taunt:TauntType = TauntType.var_4440[i];
+                  return [taunt.mPowerName,taunt.method_1700(costume,null,false,false,0),null];
                case 3:
                   var power:PowerType = attackPower(hero,int(i / ATTACK_SLOTS.length),int(ATTACK_SLOTS[i % ATTACK_SLOTS.length]));
                   if(power != null)
                   {
-                     var attack:String = power.method_3298(costume,null).var_10352;
-                     return [attack,attack,ItemType.method_8638(power.var_13984)];
+                     var attack:String = power.method_3362(costume,null).castAnim;
+                     return [attack,attack,ItemType.GetItemByName(power.parentItem)];
                   }
                   break;
                case 4:
@@ -499,8 +499,8 @@ package bh.platform
                   var move:String = String(moves[i % moves.length]);
                   if(item != null)
                   {
-                     return [move,[move + costume.mCostumeName + item.var_12885,move + hero.mHeroName + item.var_12885,
-                        move + item.var_12885,move],item];
+                     return [move,[move + costume.mCostumeName + item.mItemName,move + hero.mHeroName + item.mItemName,
+                        move + item.mItemName,move],item];
                   }
             }
          }
@@ -527,11 +527,11 @@ package bh.platform
          clearDoll();
          if(previewScheme == null)
          {
-            previewScheme = new class_76();
+            previewScheme = new ColorSchemeType();
             previewScheme.mColorSchemeName = "BHColorEditorPreview";
-            previewScheme.var_9268 = "M";
+            previewScheme.mRarity = "M";
          }
-         previewScheme.var_10427 = colors();
+         previewScheme.mColorSwaps = colors();
          var costume:CostumeType = previewCostume();
          if(costume == null || previewHolder == null)
          {
@@ -548,7 +548,7 @@ package bh.platform
          }
          if(previewInfo != null)
          {
-            previewInfo.text = String(costume.var_7289.mDisplayName).toUpperCase() + ": " +
+            previewInfo.text = String(costume.var_7417.mDisplayName).toUpperCase() + ": " +
                gameText(costume.mDisplayNameKey,costume.mCostumeName) + (animPlays ? "" : "   (" + animLabel(costume) +
                ": not on this skin)") + "\n" + (doc.key != null ? "Saved as \"" + doc.name + "\"" : "Not saved yet");
          }
@@ -754,18 +754,18 @@ package bh.platform
             });
          });
          var bs:Array = bases();
-         var base:class_76 = baseScheme(doc.base);
+         var base:ColorSchemeType = baseScheme(doc.base);
          row(list,"START FROM",base != null ? gameText(base.mDisplayNameKey,base.mColorSchemeName) : doc.base,
             "The game's colour scheme the changes start from (your changes are kept when you switch).",function(dir:int):void
          {
             var at:int = Math.max(0,bs.indexOf(base));
-            var next:class_76 = bs[(at + dir + bs.length) % bs.length];
+            var next:ColorSchemeType = bs[(at + dir + bs.length) % bs.length];
             doc.base = next.mColorSchemeName;
             changed();
-         },null,null,base != null ? swatchesOf(base.var_10427,["Hair","Body1","Body2","Special","Cloth","Weapon"]) : null);
+         },null,null,base != null ? swatchesOf(base.mColorSwaps,["Hair","Body1","Body2","Special","Cloth","Weapon"]) : null);
          var cost:CostumeType = previewCostume();
          heading(list,"PREVIEW");
-         row(list,"PREVIEW LEGEND",cost != null ? String(cost.var_7289.mDisplayName).toUpperCase() : "-",
+         row(list,"PREVIEW LEGEND",cost != null ? String(cost.var_7417.mDisplayName).toUpperCase() : "-",
             "The legend on the left (only the preview: a scheme works with every legend and skin).",function(dir:int):void
          {
             heroIndex += dir;
@@ -888,7 +888,7 @@ package bh.platform
       {
          var cols:Array = columnsPanel();
          var all:Array = colors();
-         var base:class_76 = baseScheme(doc.base);
+         var base:ColorSchemeType = baseScheme(doc.base);
          var groups:Array = [];
          var heights:Array = [];
          for each(var g:Array in GROUPS)
@@ -923,7 +923,7 @@ package bh.platform
                   "Left/right: lighter or darker. " + Prompts.KEYS.select + ": type the colour (RRGGBB). " +
                   Prompts.KEYS.option + ": back to the group's colour." + (own ? " (* set here)" : ""),
                   shadeChanger(name),shadeTyper(name),shadeResetter(name),
-                  [base != null && base.var_10427 != null ? uint(base.var_10427[i]) : 0,uint(all[i])],
+                  [base != null && base.mColorSwaps != null ? uint(base.mColorSwaps[i]) : 0,uint(all[i])],
                   shade == "" ? "BASE" : (SHADE_NAMES[shade] != null ? SHADE_NAMES[shade] : shade).toUpperCase());
             }
          }
@@ -984,10 +984,10 @@ package bh.platform
          }
          for each(var s:Object in saved)
          {
-            var live:class_76 = class_76.method_4680(s.key);
+            var live:ColorSchemeType = ColorSchemeType.GetColorSchemeByName(s.key);
             row(list,String(s.name).toUpperCase(),s.key == doc.key ? "EDITING" : (deleteArmed == s.key ? "DELETE?" : ""),
                Prompts.KEYS.select + ": edit it. " + Prompts.KEYS.option + " twice: delete it.",null,
-               opener(s),deleter(s),live != null ? swatchesOf(live.var_10427,["Hair","Body1","Body2","Special","Cloth","Weapon"]) : null);
+               opener(s),deleter(s),live != null ? swatchesOf(live.mColorSwaps,["Hair","Body1","Body2","Special","Cloth","Weapon"]) : null);
          }
       }
 
@@ -1232,7 +1232,7 @@ package bh.platform
          var strings:Object = {"English":names};
          try
          {
-            var lang:String = Localization.var_14676.var_14508;
+            var lang:String = Localization.var_14944.var_14773;
             if(lang != null && lang != "English")
             {
                strings[lang] = names;
@@ -1254,11 +1254,11 @@ package bh.platform
 
       private static function rowXml(s:Object, id:String, order:String) : String
       {
-         var base:class_76 = baseScheme(s.base);
+         var base:ColorSchemeType = baseScheme(s.base);
          var x:String = "<ColorSchemeType ColorSchemeName=\"" + s.key + "\"><ColorSchemeID>" + id + "</ColorSchemeID>" +
             "<DefaultUnlocked>FALSE</DefaultUnlocked><DisplayNameKey>" + nameKey(s.key) + "</DisplayNameKey>" +
-            "<IconName>" + (base != null && base.var_2697 != null ? base.var_2697 : "a_ColorIcon_Blue") + "</IconName>" +
-            "<IconFileName>" + (base != null && base.var_11984 != null ? base.var_11984 : "UI_Icons") + "</IconFileName>" +
+            "<IconName>" + (base != null && base.mIconName != null ? base.mIconName : "a_ColorIcon_Blue") + "</IconName>" +
+            "<IconFileName>" + (base != null && base.var_12203 != null ? base.var_12203 : "UI_Icons") + "</IconFileName>" +
             "<OrderID>" + order + "</OrderID><Rarity>M</Rarity><TeamColor>0</TeamColor><BroadcasterEnabled>false</BroadcasterEnabled>";
          var team:Array = teamLinks(uint(s.colors["Body1"] != null ? s.colors["Body1"] : 0));
          if(team[0] != null)
@@ -1314,7 +1314,7 @@ package bh.platform
       {
          var stem:String = "BHMyColor_" + name.replace(/[^A-Za-z0-9]/g,"");
          var key:String = stem;
-         for(var n:int = 2; taken.indexOf(key) >= 0 || class_76.method_4680(key) != null; n++)
+         for(var n:int = 2; taken.indexOf(key) >= 0 || ColorSchemeType.GetColorSchemeByName(key) != null; n++)
          {
             key = stem + n;
          }
@@ -1371,52 +1371,52 @@ package bh.platform
       private static function nextId() : int
       {
          var top:int = 0;
-         for each(var s:class_76 in class_76.var_3762)
+         for each(var s:ColorSchemeType in ColorSchemeType.gColorSchemeList)
          {
-            top = Math.max(top,s.var_9518);
+            top = Math.max(top,s.mColorSchemeID);
          }
          return top + 1 < 160 ? top + 1 : -1;
       }
 
       private static function register(entry:Object) : void
       {
-         var lang:Object = Localization.var_14676;
+         var lang:Object = Localization.var_14944;
          if(lang != null)
          {
-            lang.var_15061.method_65(nameKey(entry.key),entry.name);
+            lang.var_15341.method_65(nameKey(entry.key),entry.name);
          }
-         var live:class_76 = class_76.method_4680(entry.key);
+         var live:ColorSchemeType = ColorSchemeType.GetColorSchemeByName(entry.key);
          if(live == null)
          {
             var order:int = 0;
-            for each(var s:class_76 in class_76.var_3762)
+            for each(var s:ColorSchemeType in ColorSchemeType.gColorSchemeList)
             {
-               order = Math.max(order,s.var_14291);
+               order = Math.max(order,s.mOrderID);
             }
-            class_76.method_8601(Xml.parse(rowXml(entry,String(nextId()),String(order + 1))).method_7292());
-            live = class_76.method_4680(entry.key);
+            ColorSchemeType.method_8782(Xml.parse(rowXml(entry,String(nextId()),String(order + 1))).firstElement());
+            live = ColorSchemeType.GetColorSchemeByName(entry.key);
             if(live == null)
             {
                throw new Error("the game refused the row");
             }
-            live.var_6656 = class_76.method_4680(live.var_10292);
-            if(live.var_6656 == null)
+            live.var_6774 = ColorSchemeType.GetColorSchemeByName(live.var_10476);
+            if(live.var_6774 == null)
             {
-               live.var_6656 = class_76.var_11546;
+               live.var_6774 = ColorSchemeType.COLOR_SCHEME_TEAM_POSITION_RED_ONE;
             }
-            if(live.var_3898 != null)
+            if(live.var_3965 != null)
             {
-               live.var_8795 = [];
-               for each(var other:String in live.var_3898.split(","))
+               live.mTeamPriorityList = [];
+               for each(var other:String in live.var_3965.split(","))
                {
-                  var o:class_76 = class_76.method_4680(other);
+                  var o:ColorSchemeType = ColorSchemeType.GetColorSchemeByName(other);
                   if(o != null)
                   {
-                     class_50.method_5679(live.var_8795,o.var_9518);
+                     MathUtil.UnlockGeneralThing(live.mTeamPriorityList,o.mColorSchemeID);
                   }
                }
             }
-            class_76.var_1809.sort(class_76.method_4693);
+            ColorSchemeType.gDefaultColorsList.sort(ColorSchemeType.ColorSort);
             if(ContentMods.added["ColorSchemeTypes"] == null)
             {
                ContentMods.added["ColorSchemeTypes"] = {};
@@ -1434,12 +1434,12 @@ package bh.platform
                   cols[i] = uint(entry.colors[name]);
                }
             }
-            live.var_10427 = cols;
-            live.var_14932 = uint(entry.colors["Body1"] != null ? entry.colors["Body1"] : 0xFFFFFF);
-            if(class_76.var_1809.indexOf(live) < 0)
+            live.mColorSwaps = cols;
+            live.mIndicatorColor = uint(entry.colors["Body1"] != null ? entry.colors["Body1"] : 0xFFFFFF);
+            if(ColorSchemeType.gDefaultColorsList.indexOf(live) < 0)
             {
-               class_76.var_1809.push(live);
-               class_76.var_1809.sort(class_76.method_4693);
+               ColorSchemeType.gDefaultColorsList.push(live);
+               ColorSchemeType.gDefaultColorsList.sort(ColorSchemeType.ColorSort);
             }
          }
       }
@@ -1464,10 +1464,10 @@ package bh.platform
             }
             data.schemes = kept;
             writeMod(data);
-            var live:class_76 = class_76.method_4680(key);
-            if(live != null && class_76.var_1809.indexOf(live) >= 0)
+            var live:ColorSchemeType = ColorSchemeType.GetColorSchemeByName(key);
+            if(live != null && ColorSchemeType.gDefaultColorsList.indexOf(live) >= 0)
             {
-               class_76.var_1809.splice(class_76.var_1809.indexOf(live),1);
+               ColorSchemeType.gDefaultColorsList.splice(ColorSchemeType.gDefaultColorsList.indexOf(live),1);
             }
             if(doc.key == key)
             {

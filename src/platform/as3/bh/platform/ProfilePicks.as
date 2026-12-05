@@ -4,9 +4,9 @@ package bh.platform
    public final class ProfilePicks
    {
       public static const KEY:String = "profilePicks";
-      private static const SETS:Array = [["koEffect","var_6605","var_13282"],["sidekick","var_3827","var_7450"],
-         ["frame","var_13887","var_14732"],["theme","var_9090","var_7635"],["podium","var_5174","var_10297"],
-         ["victory","var_3278","var_8912"],["defeat","var_4493","var_6340"]];
+      private static const SETS:Array = [["koEffect","var_6723","var_13524"],["sidekick","mEquippedSpawnBot","var_7585"],
+         ["frame","var_14137","var_15000"],["theme","var_9251","var_7771"],["podium","var_5263","var_10481"],
+         ["victory","var_3339","var_9072"],["defeat","var_4570","var_6456"]];
       private static const SETTLE:int = 90;
       public static const SNAPSHOT:int = 11021;
       private static const LOADOUT:int = 2471;
@@ -38,7 +38,7 @@ package bh.platform
                var inv:Object = inventory();
                if(inv != null)
                {
-                  inv.var_5698 = true;
+                  inv.var_5801 = true;
                }
             }
             return false;
@@ -48,7 +48,7 @@ package bh.platform
       private static function inventory() : Object
       {
          var core:Object = ScreenManager.owner;
-         return core != null ? core.var_8329 : null;
+         return core != null ? core.mUnlockManager : null;
       }
 
       private static function current(inv:Object) : Object
@@ -57,23 +57,23 @@ package bh.platform
          var emojis:Array = [];
          for(var i:int = 0; i < 8; i++)
          {
-            taunts.push(uint(inv.var_15310[i]));
+            taunts.push(uint(inv.mEquippedTaunts[i]));
          }
          for(i = 0; i < 20; i++)
          {
-            emojis.push(uint(inv.var_8804[i]));
+            emojis.push(uint(inv.var_8959[i]));
          }
          var sets:Object = {};
          for each(var set:Array in SETS)
          {
             var words:Array = [];
-            for each(var w:* in inv[set[1]].var_3813)
+            for each(var w:* in inv[set[1]].var_3879)
             {
                words.push(uint(w));
             }
             sets[set[0]] = words;
          }
-         return {"avatar":uint(inv.var_13799),"title":uint(inv.var_15092),"taunts":taunts,"emojis":emojis,"sets":sets};
+         return {"avatar":uint(inv.mEquippedAvatar),"title":uint(inv.var_15373),"taunts":taunts,"emojis":emojis,"sets":sets};
       }
 
       private static function changed(inv:Object) : Boolean
@@ -84,7 +84,7 @@ package bh.platform
          var v:uint;
          for(i = -2; i < 28; i++)
          {
-            v = i == -2 ? uint(inv.var_13799) : (i == -1 ? uint(inv.var_15092) : (i < 8 ? uint(inv.var_15310[i]) : uint(inv.var_8804[i - 8])));
+            v = i == -2 ? uint(inv.mEquippedAvatar) : (i == -1 ? uint(inv.var_15373) : (i < 8 ? uint(inv.mEquippedTaunts[i]) : uint(inv.var_8959[i - 8])));
             if(n >= seen.length || seen[n] != v)
             {
                diff = true;
@@ -94,7 +94,7 @@ package bh.platform
          }
          for each(var set:Array in SETS)
          {
-            var words:Object = inv[set[1]].var_3813;
+            var words:Object = inv[set[1]].var_3879;
             v = uint(words.length);
             if(n >= seen.length || seen[n] != v)
             {
@@ -130,13 +130,13 @@ package bh.platform
          {
             var core:Object = ScreenManager.owner;
             var inv:Object = inventory();
-            if(core == null || inv == null || uint(core.var_14656) == 0)
+            if(core == null || inv == null || uint(core.var_14924) == 0)
             {
                return;
             }
-            if(uint(core.var_14656) != player)
+            if(uint(core.var_14924) != player)
             {
-               player = uint(core.var_14656);
+               player = uint(core.var_14924);
                since = tick;
                restored = false;
             }
@@ -148,7 +148,7 @@ package bh.platform
                }
                if(serverAt >= since - 120)
                {
-                  Platform.log("profile picks: the server's (2471) kept, avatar " + inv.var_13799 + ", title " + inv.var_15092);
+                  Platform.log("profile picks: the server's (2471) kept, avatar " + inv.mEquippedAvatar + ", title " + inv.var_15373);
                }
                else
                {
@@ -205,7 +205,7 @@ package bh.platform
             }
          }
          core.sendToServer(packet);
-         packet.method_839();
+         packet.DestroyPacket();
       }
 
       private static function restore(inv:Object) : void
@@ -216,14 +216,14 @@ package bh.platform
             return;
          }
          var n:int = 0;
-         if(saved.avatar is Number && uint(saved.avatar) != uint(inv.var_13799))
+         if(saved.avatar is Number && uint(saved.avatar) != uint(inv.mEquippedAvatar))
          {
-            inv.method_5901(uint(saved.avatar),false);
+            inv.EquipAvatar(uint(saved.avatar),false);
             n++;
          }
-         if(saved.title is Number && uint(saved.title) != uint(inv.var_15092))
+         if(saved.title is Number && uint(saved.title) != uint(inv.var_15373))
          {
-            inv.method_2876(uint(saved.title));
+            inv.method_2928(uint(saved.title));
             n++;
          }
          var i:int;
@@ -231,9 +231,9 @@ package bh.platform
          {
             for(i = 0; i < 8 && i < saved.taunts.length; i++)
             {
-               if(uint(saved.taunts[i]) != uint(inv.var_15310[i]))
+               if(uint(saved.taunts[i]) != uint(inv.mEquippedTaunts[i]))
                {
-                  inv.method_7282(i,uint(saved.taunts[i]));
+                  inv.method_7437(i,uint(saved.taunts[i]));
                   n++;
                }
             }
@@ -242,9 +242,9 @@ package bh.platform
          {
             for(i = 0; i < 20 && i < saved.emojis.length; i++)
             {
-               if(uint(saved.emojis[i]) != uint(inv.var_8804[i]))
+               if(uint(saved.emojis[i]) != uint(inv.var_8959[i]))
                {
-                  inv.method_4534(i,uint(saved.emojis[i]));
+                  inv.method_4630(i,uint(saved.emojis[i]));
                   n++;
                }
             }
@@ -259,7 +259,7 @@ package bh.platform
                   continue;
                }
                var bits:Object = inv[set[1]];
-               if(JSON.stringify(words) == JSON.stringify(bits.var_3813))
+               if(JSON.stringify(words) == JSON.stringify(bits.var_3879))
                {
                   continue;
                }
@@ -272,12 +272,12 @@ package bh.platform
                {
                   continue;
                }
-               bits.method_4655(words);
+               bits.method_4751(words);
                inv[set[2]] = null;
                n++;
             }
          }
-         Platform.log("profile picks: " + n + " put back (avatar " + inv.var_13799 + ", title " + inv.var_15092 + ")");
+         Platform.log("profile picks: " + n + " put back (avatar " + inv.mEquippedAvatar + ", title " + inv.var_15373 + ")");
       }
    }
 }

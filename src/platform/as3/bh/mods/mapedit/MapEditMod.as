@@ -57,7 +57,7 @@ package bh.mods.mapedit
 
       private static function core() : Object
       {
-         return Object(GameApp.mainInstance).var_13259;
+         return Object(GameApp.mainInstance).game;
       }
 
       private static function onKey(event:Object) : Boolean
@@ -170,7 +170,7 @@ package bh.mods.mapedit
       {
          try
          {
-            levelName = String(core().var_14641.var_256.var_5173);
+            levelName = String(core().var_14909.mLevelType.mLevelName);
          }
          catch(e:Error)
          {
@@ -239,7 +239,7 @@ package bh.mods.mapedit
 
       private static function gameLevel(name:String) : String
       {
-         var map:Object = class_250.var_4065;
+         var map:Object = class_256.var_4135;
          var xml:Object = map.h[name] != null ? map.h[name] : map.getReserved(name);
          return xml.toString();
       }
@@ -306,10 +306,10 @@ package bh.mods.mapedit
          var c:Object = core();
          try
          {
-            var players:Object = c.var_7050;
+            var players:Object = c.mEntities;
             for(var i:int = 0; i < int(players.length); i++)
             {
-               var body:Object = players[i].var_11807 != null ? players[i].var_11807.mTheDO3D : null;
+               var body:Object = players[i].mGfx != null ? players[i].mGfx.mTheDO3D : null;
                if(body != null && body.parent != null)
                {
                   return body.parent;
@@ -319,7 +319,7 @@ package bh.mods.mapedit
          catch(e:Error)
          {
          }
-         return c.var_479;
+         return c.var_489;
       }
 
       private static function toStage(w:Object, x:Number, y:Number) : Point

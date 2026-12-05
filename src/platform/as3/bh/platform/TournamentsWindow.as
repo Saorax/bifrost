@@ -176,9 +176,9 @@ package bh.platform
          {
             window = new TournamentsWindow(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!listening)
@@ -3175,7 +3175,7 @@ package bh.platform
          });
          if(icon != null)
          {
-            var art:MovieClip = class_687.method_1714(icon,"UI_GameSettings");
+            var art:MovieClip = UIManager.CreateUIObject(icon,"UI_GameSettings");
             UiKit.gotoLabel(art,"Ready");
             UiKit.icon(s,art,left + 34,4,32);
          }
@@ -3257,7 +3257,7 @@ package bh.platform
 
       private static function weaponIcon(name:String) : MovieClip
       {
-         return class_687.method_1714("a_WeaponIcon_" + name,"UI_Icons");
+         return UIManager.CreateUIObject("a_WeaponIcon_" + name,"UI_Icons");
       }
 
       override protected function focused(it:Object) : void
@@ -3283,8 +3283,8 @@ package bh.platform
          var out:Array = [];
          for each(var id:Object in ids)
          {
-            var hero:HeroType = HeroType.method_7110(uint(id));
-            out.push(hero != null && hero.var_4421 ? String(hero.var_4421) : "Legend " + id);
+            var hero:HeroType = HeroType.method_7260(uint(id));
+            out.push(hero != null && hero.mBioName ? String(hero.mBioName) : "Legend " + id);
          }
          return out.length > 0 ? out.join(", ") : "none yet";
       }
@@ -3307,7 +3307,7 @@ package bh.platform
          var mark:String = newLegendRule == 2 ? "+ " : "X ";
          for each(var h:HeroType in heroes)
          {
-            names.push((newLegends.indexOf(int(h.var_12172)) >= 0 ? mark : "") + String(h.var_4421).toUpperCase());
+            names.push((newLegends.indexOf(int(h.var_12393)) >= 0 ? mark : "") + String(h.mBioName).toUpperCase());
          }
          pickFrom(newLegendRule == 2 ? "ALLOWED LEGENDS" : "BANNED LEGENDS",names,at,
             function(k:int):void
@@ -3317,7 +3317,7 @@ package bh.platform
                   build();
                   return;
                }
-               var id:int = int(heroes[k - 1].var_12172);
+               var id:int = int(heroes[k - 1].var_12393);
                var i:int = newLegends.indexOf(id);
                if(i >= 0)
                {
@@ -3338,8 +3338,8 @@ package bh.platform
                {
                   return null;
                }
-               var bm:Bitmap = LeaderboardWindow.legendIcon(int(heroes[k - 1].var_12172),50);
-               if(bm != null && (newLegends.indexOf(int(heroes[k - 1].var_12172)) >= 0) == (newLegendRule != 2))
+               var bm:Bitmap = LeaderboardWindow.legendIcon(int(heroes[k - 1].var_12393),50);
+               if(bm != null && (newLegends.indexOf(int(heroes[k - 1].var_12393)) >= 0) == (newLegendRule != 2))
                {
                   bm.alpha = 0.35;
                }

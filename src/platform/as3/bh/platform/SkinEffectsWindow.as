@@ -27,9 +27,9 @@ package bh.platform
          {
             window = new SkinEffectsWindow(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!window.isActive)
@@ -76,7 +76,7 @@ package bh.platform
       {
          try
          {
-            return e[0] == "c" ? uint(e[3].var_14823) : uint(e[3].var_11095);
+            return e[0] == "c" ? uint(e[3].mCostumeID) : uint(e[3].mWeaponSkinID);
          }
          catch(err:Error)
          {
@@ -155,7 +155,7 @@ package bh.platform
          var keep:Boolean = ClassicEffects.swapped(skin[0],skin[1]);
          UiKit.rect(c,0,0,w,TILE_H,keep ? UiKit.ROW_SELECTED : UiKit.BODY,6);
          UiKit.icon(c,picture(skin),6,(TILE_H - PIC) / 2,PIC);
-         var badge:DisplayObject = skin[0] == "c" ? legendIcon(group[2] as HeroType) : weaponIcon(String(skin[3].var_12803));
+         var badge:DisplayObject = skin[0] == "c" ? legendIcon(group[2] as HeroType) : weaponIcon(String(skin[3].mBaseWeapon));
          if(badge != null)
          {
             UiKit.icon(c,badge,PIC - BADGE + 9,TILE_H - BADGE - 3,BADGE);
@@ -192,7 +192,7 @@ package bh.platform
       {
          try
          {
-            return hero != null && hero.var_12260 ? still(class_687.method_1714(hero.var_12260 + "M",hero.var_6330)) : null;
+            return hero != null && hero.mPortrait ? still(UIManager.CreateUIObject(hero.mPortrait + "M",hero.var_6446)) : null;
          }
          catch(e:Error)
          {
@@ -204,7 +204,7 @@ package bh.platform
       {
          try
          {
-            var clip:MovieClip = base ? class_687.method_1714("a_WeaponIcon_" + base,"UI_Icons") : null;
+            var clip:MovieClip = base ? UIManager.CreateUIObject("a_WeaponIcon_" + base,"UI_Icons") : null;
             if(clip != null)
             {
                clip.stopAllMovieClips();
@@ -228,25 +228,25 @@ package bh.platform
                {
                   return null;
                }
-               if(c.var_753 != null && c.var_556 != null)
+               if(c.var_772 != null && c.var_566 != null)
                {
-                  var cross:MovieClip = still(class_687.method_1714(c.var_753 + "M",c.var_556));
+                  var cross:MovieClip = still(UIManager.CreateUIObject(c.var_772 + "M",c.var_566));
                   if(cross != null)
                   {
                      return cross;
                   }
                }
-               return c.var_12178 ? still(class_687.method_1714(c.var_12178,c.var_4697)) : null;
+               return c.mCostumeIcon ? still(UIManager.CreateUIObject(c.mCostumeIcon,c.var_4777)) : null;
             }
-            var w:class_725 = skin[3] as class_725;
-            var bmp:Bitmap = class_51.method_7309(ScreenManager.owner,w,null,PIC).method_7455();
+            var w:WeaponSkinType = skin[3] as WeaponSkinType;
+            var bmp:Bitmap = GameUtil.GetIconData(ScreenManager.owner,w,null,PIC).method_7618();
             if(bmp != null && bmp.bitmapData != null)
             {
                var copy:Bitmap = new Bitmap(bmp.bitmapData.clone());
                copy.smoothing = true;
                return copy;
             }
-            var icon:MovieClip = class_687.method_1714(w.var_2697 ? w.var_2697 : "a_WeaponIcon_" + w.var_12803,"UI_Icons");
+            var icon:MovieClip = UIManager.CreateUIObject(w.mIconName ? w.mIconName : "a_WeaponIcon_" + w.mBaseWeapon,"UI_Icons");
             if(icon != null)
             {
                icon.stopAllMovieClips();

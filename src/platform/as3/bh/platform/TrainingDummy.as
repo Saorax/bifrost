@@ -315,13 +315,13 @@ package bh.platform
             try
             {
                var core:Object = game();
-               var state:Object = core.var_7050[1].var_10012;
+               var state:Object = core.mEntities[1].mPlayerInput;
                flipped = mirror && recordedSide != 0 && side(core) == -recordedSide;
-               if(flipped && uint(core.var_5692) > 0)
+               if(flipped && uint(core.mInputDelay) > 0)
                {
                   mirroredPasses++;
                }
-               for(var t:uint = time; t < time + uint(core.var_5692); t += STEP)
+               for(var t:uint = time; t < time + uint(core.mInputDelay); t += STEP)
                {
                   RemoteInput.feed(state,t,mirrored(steps[((t - time) / STEP) % steps.length]));
                }
@@ -395,7 +395,7 @@ package bh.platform
 
       private static function inTraining(core:Object) : Boolean
       {
-         return core != null && (uint(core.var_3595) & TRAINING_MODE) != 0 && !OnlineTraining.active;
+         return core != null && (uint(core.mGameState) & TRAINING_MODE) != 0 && !OnlineTraining.active;
       }
 
       private static function onKey(event:Object) : Boolean
@@ -435,16 +435,16 @@ package bh.platform
          {
             return -1;
          }
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          if(int(players.length) < 2)
          {
             return -1;
          }
-         if(players[0].var_10012 === state)
+         if(players[0].mPlayerInput === state)
          {
             return 0;
          }
-         if(players[1].var_10012 === state)
+         if(players[1].mPlayerInput === state)
          {
             return 1;
          }
@@ -553,8 +553,8 @@ package bh.platform
       {
          try
          {
-            var p:Object = core.var_7050[i];
-            return {"x":Number(p.method_338()),"y":Number(p.method_4344())};
+            var p:Object = core.mEntities[i];
+            return {"x":Number(p.get_mPhysPosX()),"y":Number(p.get_mPhysPosY())};
          }
          catch(e:Error)
          {
@@ -566,10 +566,10 @@ package bh.platform
       {
          try
          {
-            var dummy:Object = core.var_7050[1];
-            dummy.method_6277(Number(startAt.x),Number(startAt.y));
-            dummy.var_10228.method_3135(dummy.var_6005,0);
-            dummy.var_10228.method_3135(dummy.var_4126,0);
+            var dummy:Object = core.mEntities[1];
+            dummy.UpdatePos(Number(startAt.x),Number(startAt.y));
+            dummy.var_6320.method_3193(dummy.mPhysCenterX_index,0);
+            dummy.var_6320.method_3193(dummy.mPhysCenterY_index,0);
          }
          catch(e:Error)
          {
@@ -592,7 +592,7 @@ package bh.platform
       {
          try
          {
-            var d:Number = Number(core.var_7050[1].method_338()) - Number(core.var_7050[0].method_338());
+            var d:Number = Number(core.mEntities[1].get_mPhysPosX()) - Number(core.mEntities[0].get_mPhysPosX());
             return d > 0 ? 1 : d < 0 ? -1 : 0;
          }
          catch(e:Error)
@@ -618,15 +618,15 @@ package bh.platform
       {
          try
          {
-            var one:Object = new class_362(core.var_7050[1]);
-            var bytes:Object = one.var_5133;
+            var one:Object = new SavedEntityState(core.mEntities[1]);
+            var bytes:Object = one.mByteArray;
             var h:uint = 2166136261;
             var n:int = int(bytes.length);
             for(var i:int = 0; i < n; i++)
             {
                h = uint((h ^ uint(bytes[i])) * 16777619);
             }
-            one.method_470();
+            one.DestroyState();
             lastPassHash = h.toString(16) + "/" + n;
             Platform.log("training dummy: pass " + passes + " ended at " + time + " ms, dummy " + lastPassHash);
          }

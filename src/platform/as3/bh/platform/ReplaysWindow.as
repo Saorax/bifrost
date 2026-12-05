@@ -92,9 +92,9 @@ package bh.platform
          {
             window.registrationIndex = over.registrationIndex;
          }
-         else if(ScreenManager.var_14744 != null)
+         else if(ScreenManager.screenNewsPage != null)
          {
-            window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+            window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
          }
          tabScreen = over;
          if(name != null)
@@ -116,7 +116,7 @@ package bh.platform
 
       public static function pressed(screen:Object, input:int) : Boolean
       {
-         if(!enabled || class_687.var_11971 != 2 || FORWARD.indexOf(input) < 0 || screen == null || !screen.isActive ||
+         if(!enabled || UIManager.sInputMode != 2 || FORWARD.indexOf(input) < 0 || screen == null || !screen.isActive ||
             window != null && window.isActive)
          {
             return false;
@@ -140,7 +140,7 @@ package bh.platform
          }
          if(window != null && window.isActive || screen == null || !screen.isActive ||
             !forwarded && screen === leftScreen && getTimer() - leftAt < 2000 ||
-            !forwarded && class_687.var_11971 == 2)
+            !forwarded && UIManager.sInputMode == 2)
          {
             return;
          }
@@ -205,7 +205,7 @@ package bh.platform
          var settled:Boolean = false;
          try
          {
-            var board:Object = ScreenManager.var_6219;
+            var board:Object = ScreenManager.screenScoreboard;
             settled = !Platform.matchRunning && !PostMatchStats.replaying && !(board != null && board.isActive) &&
                ScreenBase.getFocusedScreen() != null;
          }
@@ -303,7 +303,7 @@ package bh.platform
 
       private function folderOf(t:int) : File
       {
-         var main:File = class_51.method_3608();
+         var main:File = GameUtil.method_3682();
          return t == 0 ? main : t == 1 ? ReplayKeep.favorites() : main.resolvePath(ReplayKeep.OLDER);
       }
 
@@ -897,7 +897,7 @@ package bh.platform
          var found:String = name;
          try
          {
-            for each(var level:Object in LevelType.var_3683)
+            for each(var level:Object in LevelType.gLevelById)
             {
                if(level == null || !level.mDisplayName)
                {
@@ -906,7 +906,7 @@ package bh.platform
                var shown:String = String(level.mDisplayName).replace(/[^A-Za-z0-9]/g,"");
                if(shown == name || name.length >= 12 && shown.indexOf(name) == 0)
                {
-                  found = String(level.var_5173);
+                  found = String(level.mLevelName);
                   break;
                }
             }
@@ -1365,7 +1365,7 @@ package bh.platform
 
       override public function HandleInput(input:int) : Boolean
       {
-         if(input == 20 && method_5588() && !covered() && !pickerOpen && !keyboardOpen)
+         if(input == 20 && ShouldHandleInput() && !covered() && !pickerOpen && !keyboardOpen)
          {
             openFilters();
             return true;
@@ -1708,9 +1708,9 @@ package bh.platform
          var out:Object = {};
          for each(var h:Object in LeaderboardWindow.allLegends())
          {
-            if(h != null && h.var_4421)
+            if(h != null && h.mBioName)
             {
-               out[String(h.var_4421).toUpperCase()] = true;
+               out[String(h.mBioName).toUpperCase()] = true;
             }
          }
          bots = out;

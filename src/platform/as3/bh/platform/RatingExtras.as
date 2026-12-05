@@ -208,7 +208,7 @@ package bh.platform
             {
                return;
             }
-            var elo:Object = ScreenManager.var_14957;
+            var elo:Object = ScreenManager.screenEloChange;
             var previewing:Boolean = previewUntil > 0 && getTimer() < previewUntil && change != null;
             if(previewing || elo != null && elo.isActive && change != null && change.after != null && elo.panelClip != null &&
                DisplayObject(elo.panelClip).stage != null)
@@ -221,9 +221,9 @@ package bh.platform
                animate();
                return;
             }
-            var cs:Object = ScreenManager.var_4257;
-            if(cs != null && cs.isActive && cs.var_13266 != null && cs.var_13266.var_9693 && cs.var_13266.var_4483 != null &&
-               cs.var_13266.var_4483.stage != null)
+            var cs:Object = ScreenManager.screenSelectCharacter;
+            if(cs != null && cs.isActive && cs.mRanks != null && cs.mRanks.mbActive && cs.mRanks.mComponentMovieClip != null &&
+               cs.mRanks.mComponentMovieClip.stage != null)
             {
                var ladder:String = lobbyLadder(cs);
                var pair:Array = ladder == "2v2" ? lobbyPair(cs) : null;
@@ -242,14 +242,14 @@ package bh.platform
                   lobbyLegends = ladder == "1v1" ? legends(cs) : null;
                   lobbyMates = pair != null ? mates(cs) : null;
                   lobbyName = ladder;
-                  var covers:Array = [DisplayObject(cs.var_13266.var_4483),cs.var_13266.var_7696 != null ? cs.var_13266.var_7696.clip : null];
+                  var covers:Array = [DisplayObject(cs.mRanks.mComponentMovieClip),cs.mRanks.mBestLegend != null ? cs.mRanks.mBestLegend.clip : null];
                   var summaries:Array = [cs.mSeasonalSummary2v2_A,cs.mSeasonalSummary2v2_B];
                   for(var bi:int = 0; bi < 2; bi++)
                   {
                      covers.push(shownBox(summaries[bi]));
                   }
                   hide(covers);
-                  draw(s,"lobby",drawLobby,Layers.screenOf(DisplayObject(cs.var_13266.var_4483)));
+                  draw(s,"lobby",drawLobby,Layers.screenOf(DisplayObject(cs.mRanks.mComponentMovieClip)));
                   return;
                }
             }
@@ -263,17 +263,17 @@ package bh.platform
 
       private static function shownBox(box:Object) : DisplayObject
       {
-         if(box == null || box.var_4483 == null || box.var_6052 == null)
+         if(box == null || box.mComponentMovieClip == null || box.mUIComponentAsset == null)
          {
             return null;
          }
-         boxClips[box.var_4483] = box.var_6052;
-         return box.var_6052.isActive ? DisplayObject(box.var_4483) : null;
+         boxClips[box.mComponentMovieClip] = box.mUIComponentAsset;
+         return box.mUIComponentAsset.isActive ? DisplayObject(box.mComponentMovieClip) : null;
       }
 
       private static function mates(cs:Object) : Array
       {
-         var members:Object = cs.owner.var_6244.var_1751;
+         var members:Object = cs.owner.mCustomGameData.mPlayers;
          if(members == null || members.length != 2)
          {
             return null;
@@ -282,8 +282,8 @@ package bh.platform
          for(var i:int = 0; i < 2; i++)
          {
             var m:Object = members[i];
-            var id:uint = uint(m.var_14656);
-            var shown:String = m.var_6307 != null && m.var_6307.var_14792 ? String(m.var_6307.var_14792) : String(m.var_7572 || "");
+            var id:uint = uint(m.var_14924);
+            var shown:String = m.var_6422 != null && m.var_6422.mCharName ? String(m.var_6422.mCharName) : String(m.var_7708 || "");
             out.push({"id":id,"name":shown,"card":id != 0 ? ServerStats.get("ranked:2v2:" + id) : null});
          }
          return out;
@@ -293,7 +293,7 @@ package bh.platform
       {
          try
          {
-            var members:Object = ScreenManager.var_4257.owner.var_6244.var_1751;
+            var members:Object = ScreenManager.screenSelectCharacter.owner.mCustomGameData.mPlayers;
             return members != null && members.length == 2;
          }
          catch(e:Error)
@@ -304,14 +304,14 @@ package bh.platform
 
       private static function lobbyPair(cs:Object) : Array
       {
-         var members:Object = cs.owner.var_6244.var_1751;
+         var members:Object = cs.owner.mCustomGameData.mPlayers;
          if(members == null || members.length != 2)
          {
             return null;
          }
-         var me:uint = uint(cs.owner.var_14656);
-         var a:uint = uint(members[0].var_14656);
-         var b:uint = uint(members[1].var_14656);
+         var me:uint = uint(cs.owner.var_14924);
+         var a:uint = uint(members[0].var_14924);
+         var b:uint = uint(members[1].var_14924);
          if(me == 0 || a == 0 || b == 0 || a == b)
          {
             return [];
@@ -335,16 +335,16 @@ package bh.platform
 
       private static function lobbyLadder(cs:Object) : String
       {
-         var pl:Object = cs.owner.var_6244.var_2390;
-         if(pl == null || !pl.var_9135)
+         var pl:Object = cs.owner.mCustomGameData.var_2432;
+         if(pl == null || !pl.mbRanked)
          {
             return null;
          }
-         if(pl == class_301.PLAYLIST_RANKED1V1)
+         if(pl == PlaylistType.PLAYLIST_RANKED1V1)
          {
             return "1v1";
          }
-         if(pl == class_301.PLAYLIST_RANKED2V2)
+         if(pl == PlaylistType.PLAYLIST_RANKED2V2)
          {
             return "2v2";
          }
@@ -358,32 +358,32 @@ package bh.platform
          var picked:Array = null;
          try
          {
-            var rows:Array = core.var_12691 as Array;
+            var rows:Array = core.mHeroRatingHash as Array;
             for(var id:int = 0; rows != null && id < rows.length; id++)
             {
                var r:Object = rows[id];
-               if(r != null && uint(r.var_4699) > 0 && (best == null || int(r.var_12895) > int(best[1])))
+               if(r != null && uint(r.mGames) > 0 && (best == null || int(r.mRating) > int(best[1])))
                {
-                  best = [id,int(r.var_12895),int(r.var_14952),int(r.var_4699)];
+                  best = [id,int(r.mRating),int(r.var_15230),int(r.mGames)];
                }
             }
             for(var slot:int = 0; slot < 4; slot++)
             {
-               var p:Object = core.var_6244.method_8549(slot);
-               if(p == null || p.var_5540 == null || p.var_5540.var_13881 == null)
+               var p:Object = core.mCustomGameData.GetPlayerAtPlayerIndex(slot);
+               if(p == null || p.mPendingHero == null || p.mPendingHero.mHeroType == null)
                {
                   continue;
                }
-               if(p.hasOwnProperty("var_14656") && uint(p.var_14656) != 0 && uint(p.var_14656) != uint(core.var_14656))
+               if(p.hasOwnProperty("var_14924") && uint(p.var_14924) != 0 && uint(p.var_14924) != uint(core.var_14924))
                {
                   continue;
                }
-               var hero:Object = p.var_5540.var_13881;
+               var hero:Object = p.mPendingHero.mHeroType;
                if(String(hero.mHeroName).toLowerCase() != "random")
                {
-                  var hid:int = int(hero.var_12172);
+                  var hid:int = int(hero.var_12393);
                   var row:Object = rows != null && hid < rows.length ? rows[hid] : null;
-                  picked = row != null && uint(row.var_4699) > 0 ? [hid,int(row.var_12895),int(row.var_14952),int(row.var_4699)] :
+                  picked = row != null && uint(row.mGames) > 0 ? [hid,int(row.mRating),int(row.var_15230),int(row.mGames)] :
                      [hid,-1,0,0];
                }
                break;
@@ -397,9 +397,9 @@ package bh.platform
 
       private static function covered() : Boolean
       {
-         return BigWindow.anyOpen() || ScreenManager.var_638 != null && ScreenManager.var_638.isActive ||
-            ScreenManager.var_13854 != null && ScreenManager.var_13854.isActive ||
-            ScreenManager.var_10749 != null && ScreenManager.var_10749.isActive;
+         return BigWindow.anyOpen() || ScreenManager.var_650 != null && ScreenManager.var_650.isActive ||
+            ScreenManager.screenError != null && ScreenManager.screenError.isActive ||
+            ScreenManager.var_10938 != null && ScreenManager.var_10938.isActive;
       }
 
       private static function draw(s:Stage, kind:String, painter:Function, holder:DisplayObjectContainer) : void
@@ -502,7 +502,7 @@ package bh.platform
             {
                try
                {
-                  class_727.PostEvent("UI_Scoreboard_PvPRankUp_Play");
+                  SoundManager.PostEvent("UI_Scoreboard_PvPRankUp_Play");
                }
                catch(e:Error)
                {
@@ -1085,16 +1085,16 @@ package bh.platform
       {
          try
          {
-            var whole:MovieClip = class_687.method_1714("a_UISeasonal2v2","UI_1") as MovieClip;
-            var clip:MovieClip = whole != null ? class_51.method_3081(whole,"am_PanelInternal") : null;
-            var icon:MovieClip = clip != null ? class_51.method_3081(clip,"am_BannerIcon") : null;
+            var whole:MovieClip = UIManager.CreateUIObject("a_UISeasonal2v2","UI_1") as MovieClip;
+            var clip:MovieClip = whole != null ? GameUtil.GetMovieClip(whole,"am_PanelInternal") : null;
+            var icon:MovieClip = clip != null ? GameUtil.GetMovieClip(clip,"am_BannerIcon") : null;
             if(icon == null)
             {
                Platform.log("rank icon: no am_BannerIcon in a_UISeasonal2v2 (" + whole + ")");
                return null;
             }
             clip.parent.removeChild(clip);
-            var notches:MovieClip = class_51.method_3081(clip,"am_BannerNotches");
+            var notches:MovieClip = GameUtil.GetMovieClip(clip,"am_BannerNotches");
             for(var i:int = clip.numChildren - 1; i >= 0; i--)
             {
                var ch:DisplayObject = clip.getChildAt(i);
@@ -1103,7 +1103,7 @@ package bh.platform
                   clip.removeChildAt(i);
                }
             }
-            UiKit.gotoLabel(icon,class_189.method_7376(star));
+            UiKit.gotoLabel(icon,RatingInfo.GetTierFromIndex(star));
             if(notches != null && notch > 0)
             {
                UiKit.gotoLabel(notches,"Notch" + notch);

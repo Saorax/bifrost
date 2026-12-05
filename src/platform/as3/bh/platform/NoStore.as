@@ -15,18 +15,18 @@ package bh.platform
          {
             try
             {
-               var page:Object = ScreenManager.var_4066;
+               var page:Object = ScreenManager.screenRewards;
                if(page == null || !page.isActive)
                {
                   return;
                }
-               if(page.var_9234 != null && page.var_9234.clip.visible)
+               if(page.mGoldGroup != null && page.mGoldGroup.clip.visible)
                {
-                  page.var_9234.clip.visible = false;
+                  page.mGoldGroup.clip.visible = false;
                }
-               if(page.var_7277 != null && page.var_7277.clip.visible)
+               if(page.var_7404 != null && page.var_7404.clip.visible)
                {
-                  page.var_7277.clip.visible = false;
+                  page.var_7404.clip.visible = false;
                }
             }
             catch(e:Error)
@@ -39,9 +39,9 @@ package bh.platform
       {
          try
          {
-            if(screen.var_4260 != null)
+            if(screen.mBuyIdolsButton != null)
             {
-               screen.var_4260.clip.visible = false;
+               screen.mBuyIdolsButton.clip.visible = false;
             }
          }
          catch(e:Error)
@@ -52,7 +52,7 @@ package bh.platform
 
       public static function storeHighlight(screen:Object, target:Object) : Boolean
       {
-         return target == class_478.BUY_BUTTON;
+         return target == class_500.BUY_BUTTON;
       }
 
       public static function buyCoins(game:Object) : Boolean

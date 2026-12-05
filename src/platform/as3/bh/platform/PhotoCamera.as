@@ -123,29 +123,29 @@ package bh.platform
          nudge(0,0,e.delta > 0 ? 1.1 : 1 / 1.1);
       }
 
-      private static function placed(camera:class_52) : void
+      private static function placed(camera:Camera) : void
       {
          if(!active || stage == null)
          {
             return;
          }
          var game:GameCore = camera.owner;
-         var s:Number = game.var_9075.scaleX;
+         var s:Number = game.levelLayer.scaleX;
          if(s == 0)
          {
             return;
          }
-         var cx:Number = (stage.stageWidth / 2 - game.var_9075.x) / s + panX;
-         var cy:Number = (stage.stageHeight / 2 - game.var_9075.y) / s + panY;
+         var cx:Number = (stage.stageWidth / 2 - game.levelLayer.x) / s + panX;
+         var cy:Number = (stage.stageHeight / 2 - game.levelLayer.y) / s + panY;
          scale = s * zoom;
-         game.var_9075.scaleX = game.var_9075.scaleY = scale;
-         game.var_9075.x = stage.stageWidth / 2 - cx * scale;
-         game.var_9075.y = stage.stageHeight / 2 - cy * scale;
+         game.levelLayer.scaleX = game.levelLayer.scaleY = scale;
+         game.levelLayer.x = stage.stageWidth / 2 - cx * scale;
+         game.levelLayer.y = stage.stageHeight / 2 - cy * scale;
          if(game.levelLayer3D != null)
          {
             game.levelLayer3D.scaleX = game.levelLayer3D.scaleY = scale;
-            game.levelLayer3D.x = game.var_9075.x;
-            game.levelLayer3D.y = game.var_9075.y;
+            game.levelLayer3D.x = game.levelLayer.x;
+            game.levelLayer3D.y = game.levelLayer.y;
          }
       }
    }

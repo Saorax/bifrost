@@ -54,24 +54,24 @@ package bh.platform.net
          }
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var board:Object = ScreenManager.var_6219;
+            var core:Object = Object(GameApp.mainInstance).game;
+            var board:Object = ScreenManager.screenScoreboard;
             var wasQueue:Boolean = queueRunning;
             queueRunning = false;
-            if(!wasQueue || uint(core.var_10906) != 1 || board == null)
+            if(!wasQueue || uint(core.mOnlineGroupType) != 1 || board == null)
             {
                return;
             }
-            var missions:Boolean = Boolean(core.var_3805.var_9215);
-            core.var_3805.var_9215 = false;
-            board.var_3595 = 4;
-            board.method_4243();
-            var oldEntity:uint = uint(core.var_6937);
-            core.var_6937 = localEntity;
-            board.method_1790(board.var_1496);
-            core.var_6937 = oldEntity;
-            PrivateServer.log("queue match end: the scoreboard's online pages " + board.var_453.join(",") + " (" +
-               int(core.var_3805.var_12932.length) + " progression records so far" + (missions ? ", missions flag cleared" : "") + ")");
+            var missions:Boolean = Boolean(core.mMissionManager.mbMissionRewardsIncoming);
+            core.mMissionManager.mbMissionRewardsIncoming = false;
+            board.mGameState = 4;
+            board.method_4330();
+            var oldEntity:uint = uint(core.mClientEntID);
+            core.mClientEntID = localEntity;
+            board.GetClientEntityDisplayData(board.mPostgameData);
+            core.mClientEntID = oldEntity;
+            PrivateServer.log("queue match end: the scoreboard's online pages " + board.var_462.join(",") + " (" +
+               int(core.mMissionManager.mRewardDataList.length) + " progression records so far" + (missions ? ", missions flag cleared" : "") + ")");
          }
          catch(e:Error)
          {
@@ -83,9 +83,9 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var level:Object = core.var_6244.method_8645();
-            if(level == null || uint(level.var_8543) == 0)
+            var core:Object = Object(GameApp.mainInstance).game;
+            var level:Object = core.mCustomGameData.GetLevelToLoad();
+            if(level == null || uint(level.mLevelID) == 0)
             {
                PrivateServer.log("could not start P2P match: the lobby selected no level");
                return;
@@ -95,19 +95,19 @@ package bh.platform.net
                RoomNet.hostStarting(core);
             }
             var packet:NetPacket = new NetPacket(START_DETAILS);
-            packet.writeUint(uint(level.var_8543));
-            var candidates:Object = core.var_6244.method_3153();
+            packet.writeUint(uint(level.mLevelID));
+            var candidates:Object = core.mCustomGameData.GetLevelOptions();
             var n:int = int(candidates.length);
             packet.writeUint(uint(n));
             for(var i:int = 0; i < n; i++)
             {
-               packet.writeUint(uint(candidates[i].var_8543));
+               packet.writeUint(uint(candidates[i].mLevelID));
             }
-            packet.writeUint(LevelType.var_15021 != null ? uint(LevelType.var_15021.var_8543) : 0);
+            packet.writeUint(LevelType.RANDOM_LEVEL != null ? uint(LevelType.RANDOM_LEVEL.mLevelID) : 0);
             packet.writeUint(OnlineTraining.startFlags());
             core.sendToServer(packet);
-            packet.method_839();
-            PrivateServer.log("sent P2P start level " + uint(level.var_8543) + " and " + n + " level select candidates" +
+            packet.DestroyPacket();
+            PrivateServer.log("sent P2P start level " + uint(level.mLevelID) + " and " + n + " level select candidates" +
                (OnlineTraining.requested ? ", as Training" : ""));
          }
          catch(e:Error)
@@ -127,8 +127,8 @@ package bh.platform.net
          {
             try
             {
-               var lcore:Object = Object(GameApp.mainInstance).var_13259;
-               P2PSession.prepare(uint(lcore.var_6244.var_13482),uint(lcore.var_14656),lcore);
+               var lcore:Object = Object(GameApp.mainInstance).game;
+               P2PSession.prepare(uint(lcore.mCustomGameData.mGameName),uint(lcore.var_14924),lcore);
             }
             catch(e0:Error)
             {
@@ -177,15 +177,15 @@ package bh.platform.net
             var known:Boolean = false;
             var matches:uint = 0;
             var wins:uint = 0;
-            var bytes:Object = packet.var_5085.var_15327;
+            var bytes:Object = packet.payload.mByteList;
             var series:Object = {};
             var seriesGames:uint = 0;
-            if(int(bytes.length) * 8 - int(packet.var_5085.var_11198) >= 8)
+            if(int(bytes.length) * 8 - int(packet.payload.mReadBitIndex) >= 8)
             {
-               known = packet.method_5885();
+               known = packet.ReceiveBool();
                matches = packet.readUint();
                wins = packet.readUint();
-               if(int(bytes.length) * 8 - int(packet.var_5085.var_11198) >= 8)
+               if(int(bytes.length) * 8 - int(packet.payload.mReadBitIndex) >= 8)
                {
                   var n:uint = packet.readUint();
                   for(var i:uint = 0; i < n && i < 16; i++)
@@ -199,7 +199,7 @@ package bh.platform.net
             }
             RatingTags.reset();
             RatingExtras.reset();
-            if(int(bytes.length) * 8 - int(packet.var_5085.var_11198) >= 8)
+            if(int(bytes.length) * 8 - int(packet.payload.mReadBitIndex) >= 8)
             {
                var rn:uint = packet.readUint();
                for(var ri:uint = 0; ri < rn && ri < 16; ri++)
@@ -207,7 +207,7 @@ package bh.platform.net
                   var rid:uint = packet.readUint();
                   RatingTags.before[rid] = {"rating":packet.readUint(),"stars":packet.readUint(),"games":packet.readUint()};
                }
-               if(int(bytes.length) * 8 - int(packet.var_5085.var_11198) >= 16)
+               if(int(bytes.length) * 8 - int(packet.payload.mReadBitIndex) >= 16)
                {
                   try
                   {
@@ -219,7 +219,7 @@ package bh.platform.net
                }
             }
             teamLeaders = null;
-            if(int(bytes.length) * 8 - int(packet.var_5085.var_11198) >= 8)
+            if(int(bytes.length) * 8 - int(packet.payload.mReadBitIndex) >= 8)
             {
                var ln:uint = packet.readUint();
                for(var li:uint = 0; li < ln && li < 8; li++)
@@ -232,12 +232,12 @@ package bh.platform.net
             }
             queueMatch = {"room":room,"playlist":playlist,"known":known,"matches":matches,"wins":wins,"series":series,
                "seriesGames":seriesGames};
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            PrivateServer.log("queue match found: room " + room + ", playlist " + playlist + ", " + int(core.var_6244.var_1751.length)
+            var core:Object = Object(GameApp.mainInstance).game;
+            PrivateServer.log("queue match found: room " + room + ", playlist " + playlist + ", " + int(core.mCustomGameData.mPlayers.length)
                + " players, host " + host);
-            core.var_6244.var_14860 = null;
+            core.mCustomGameData.mTargetLevelType = null;
             sendStartDetails();
-            P2PSession.prepare(room,uint(core.var_14656),core);
+            P2PSession.prepare(room,uint(core.var_14924),core);
          }
          catch(e:Error)
          {
@@ -248,12 +248,12 @@ package bh.platform.net
       private static function levelSelectShowing() : Boolean
       {
          return ScreenManager.levelSelectScreen != null && ScreenManager.levelSelectScreen.isActive
-            || ScreenManager.var_11572 != null && ScreenManager.var_11572.isActive;
+            || ScreenManager.subScreenLevelRoulette != null && ScreenManager.subScreenLevelRoulette.isActive;
       }
 
       private static function onWaitFrame(e:Event) : void
       {
-         var roulette:Boolean = ScreenManager.var_11572 != null && ScreenManager.var_11572.isActive;
+         var roulette:Boolean = ScreenManager.subScreenLevelRoulette != null && ScreenManager.subScreenLevelRoulette.isActive;
          if(roulette && getTimer() - waitingSince < ROULETTE_WAIT)
          {
             return;
@@ -287,19 +287,19 @@ package bh.platform.net
          try
          {
             var before:Array = [];
-            var legends:Object = core.var_7050;
+            var legends:Object = core.mEntities;
             for(var i:int = 0; i < int(legends.length); i++)
             {
-               before.push(legends[i].var_14421 != null ? uint(legends[i].var_14421.var_9518) : 0);
+               before.push(legends[i].mColorScheme != null ? uint(legends[i].mColorScheme.mColorSchemeID) : 0);
             }
-            core.method_2719(uint(core.var_14656),core.var_8999,level,legends,null);
+            core.method_2770(uint(core.var_14924),core.mGameSettings,level,legends,null);
             var changed:Array = [];
             for(i = 0; i < int(legends.length); i++)
             {
-               var now:uint = legends[i].var_14421 != null ? uint(legends[i].var_14421.var_9518) : 0;
+               var now:uint = legends[i].mColorScheme != null ? uint(legends[i].mColorScheme.mColorSchemeID) : 0;
                if(now != uint(before[i]))
                {
-                  changed.push(legends[i].var_14656 + ": " + before[i] + " -> " + now);
+                  changed.push(legends[i].var_14924 + ": " + before[i] + " -> " + now);
                }
             }
             PrivateServer.log("P2P unique colours: " + (changed.length > 0 ? changed.join(", ") : "no change"));
@@ -317,56 +317,56 @@ package bh.platform.net
 
       private static function teamColours(core:Object, level:Object) : void
       {
-         var legends:Object = core.var_7050;
-         var me:uint = uint(core.var_14656);
+         var legends:Object = core.mEntities;
+         var me:uint = uint(core.var_14924);
          var mine:Object = null;
          for(var i:int = 0; i < int(legends.length); i++)
          {
-            if(uint(legends[i].var_14656) == me)
+            if(uint(legends[i].var_14924) == me)
             {
                mine = legends[i];
             }
          }
-         if(mine == null || uint(mine.var_3540) == 0)
+         if(mine == null || uint(mine.mTeam) == 0)
          {
             return;
          }
-         var bans:Array = level != null ? level.var_2334 as Array : null;
+         var bans:Array = level != null ? level.var_2376 as Array : null;
          var usable:Function = function(c:Object, not:Object):Boolean
          {
-            return c != null && c !== class_76.NO_COLOR_SCHEME && uint(c.var_9518) != 0 && !(uint(c.var_9518) >= 128 && uint(c.var_9518) <= 144) && c !== not &&
-               !(bans != null && class_50.method_1452(bans,uint(c.var_9518)));
+            return c != null && c !== ColorSchemeType.NO_COLOR_SCHEME && uint(c.mColorSchemeID) != 0 && !(uint(c.mColorSchemeID) >= 128 && uint(c.mColorSchemeID) <= 144) && c !== not &&
+               !(bans != null && MathUtil.CheckOwnsGeneralThing(bans,uint(c.mColorSchemeID)));
          };
-         var own:Object = mine.var_14421;
-         if(own == null || own === class_76.NO_COLOR_SCHEME || uint(own.var_9518) == 0 ||
-            uint(own.var_9518) >= 128 && uint(own.var_9518) <= 144)
+         var own:Object = mine.mColorScheme;
+         if(own == null || own === ColorSchemeType.NO_COLOR_SCHEME || uint(own.mColorSchemeID) == 0 ||
+            uint(own.mColorSchemeID) >= 128 && uint(own.mColorSchemeID) <= 144)
          {
-            own = usable(class_76.var_12696[1],null) ? class_76.var_12696[1] : class_76.var_12696[2];
+            own = usable(ColorSchemeType.gColorSchemeById[1],null) ? ColorSchemeType.gColorSchemeById[1] : ColorSchemeType.gColorSchemeById[2];
          }
          var leaderColour:Object = null;
          var others:Array = [];
          for(i = 0; i < int(legends.length); i++)
          {
             var l:Object = legends[i];
-            if(uint(l.var_3540) == uint(mine.var_3540) || uint(l.var_3540) == 0)
+            if(uint(l.mTeam) == uint(mine.mTeam) || uint(l.mTeam) == 0)
             {
                continue;
             }
-            if(uint(l.var_14656) == uint(teamLeaders[uint(l.var_3540)]))
+            if(uint(l.var_14924) == uint(teamLeaders[uint(l.mTeam)]))
             {
-               leaderColour = l.var_14421;
+               leaderColour = l.mColorScheme;
             }
             else
             {
-               others.push(l.var_14421);
+               others.push(l.mColorScheme);
             }
          }
          var enemy:Object = null;
-         var plain:Array = uint(own.var_9518) == 2 ? [class_76.var_12696[1],class_76.var_12696[2]] :
-            [class_76.var_12696[2],class_76.var_12696[1]];
+         var plain:Array = uint(own.mColorSchemeID) == 2 ? [ColorSchemeType.gColorSchemeById[1],ColorSchemeType.gColorSchemeById[2]] :
+            [ColorSchemeType.gColorSchemeById[2],ColorSchemeType.gColorSchemeById[1]];
          for(var id:int = 3; id < 400; id++)
          {
-            plain.push(class_76.var_12696[id]);
+            plain.push(ColorSchemeType.gColorSchemeById[id]);
          }
          for each(var c:Object in [leaderColour].concat(others,plain))
          {
@@ -380,14 +380,14 @@ package bh.platform.net
          for(i = 0; i < int(legends.length); i++)
          {
             l = legends[i];
-            var want:Object = uint(l.var_3540) == uint(mine.var_3540) ? own : (uint(l.var_3540) != 0 ? enemy : null);
-            if(want != null && l.var_14421 !== want)
+            var want:Object = uint(l.mTeam) == uint(mine.mTeam) ? own : (uint(l.mTeam) != 0 ? enemy : null);
+            if(want != null && l.mColorScheme !== want)
             {
-               changed.push(l.var_14656 + ": " + (l.var_14421 != null ? l.var_14421.var_9518 : 0) + " -> " + want.var_9518);
-               l.method_364(l.var_108,want,true);
+               changed.push(l.var_14924 + ": " + (l.mColorScheme != null ? l.mColorScheme.mColorSchemeID : 0) + " -> " + want.mColorSchemeID);
+               l.AssignCostume(l.mCostumeType,want,true);
             }
          }
-         PrivateServer.log("team colours: own team " + own.var_9518 + ", other team " + (enemy != null ? enemy.var_9518 : "-") +
+         PrivateServer.log("team colours: own team " + own.mColorSchemeID + ", other team " + (enemy != null ? enemy.mColorSchemeID : "-") +
             (changed.length > 0 ? " (" + changed.join(", ") + ")" : " (no change)"));
       }
 
@@ -397,11 +397,11 @@ package bh.platform.net
          for(var i:int = int(members.length) - 1; i >= 0; i--)
          {
             var m:Object = members[i];
-            if(m == null || m.method_4289())
+            if(m == null || m.IsABot())
             {
                continue;
             }
-            var id:uint = uint(m.var_14656);
+            var id:uint = uint(m.var_14924);
             if(seen[id])
             {
                members.splice(i,1);
@@ -416,25 +416,25 @@ package bh.platform.net
       {
          try
          {
-            if(ScreenManager.var_11572 != null && ScreenManager.var_11572.isActive)
+            if(ScreenManager.subScreenLevelRoulette != null && ScreenManager.subScreenLevelRoulette.isActive)
             {
-               ScreenManager.var_11572.Hide();
+               ScreenManager.subScreenLevelRoulette.Hide();
             }
             if(ScreenManager.levelSelectScreen != null && ScreenManager.levelSelectScreen.isActive)
             {
-               ScreenManager.levelSelectScreen.method_1159();
+               ScreenManager.levelSelectScreen.OnClose();
             }
-            var level:Object = LevelType.var_3683[levelID];
+            var level:Object = LevelType.gLevelById[levelID];
             if(level == null)
             {
                PrivateServer.log("P2P room " + room + " refused unknown level " + levelID);
                return;
             }
 
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            core.var_10906 = queueMatch != null ? 1 : 0;
+            var core:Object = Object(GameApp.mainInstance).game;
+            core.mOnlineGroupType = queueMatch != null ? 1 : 0;
             queueRunning = queueMatch != null;
-            var members:Object = core.var_6244.var_1751;
+            var members:Object = core.mCustomGameData.mPlayers;
             dropRepeatedMembers(room,members);
             var localFound:Boolean = false;
             var others:int = 0;
@@ -442,42 +442,42 @@ package bh.platform.net
             for(var i:int = 0; i < int(members.length); i++)
             {
                var member:Object = members[i];
-               if(member.method_4289())
+               if(member.IsABot())
                {
                   bots++;
                }
-               else if(uint(member.var_14656) == uint(core.var_14656))
+               else if(uint(member.var_14924) == uint(core.var_14924))
                {
-                  member.var_4125 = 0;
+                  member.mInputIndex = 0;
                   localFound = true;
                }
                else
                {
-                  member.var_4125 = uint(-1);
+                  member.mInputIndex = uint(-1);
                   others++;
                }
             }
             if(localFound && others == 0 && bots == 0)
             {
                PrivateServer.log("P2P room " + room + " not started: no other player left in the room");
-               core.method_384();
+               core.ExitLevelSelect();
                if(ScreenBase.getFocusedScreen() === ScreenManager.levelSelectScreen)
                {
-                  ScreenBase.setFocus(ScreenManager.var_4257);
+                  ScreenBase.setFocus(ScreenManager.screenSelectCharacter);
                }
                return;
             }
             if(!localFound)
             {
-               PrivateServer.log("P2P room " + room + " has no lobby entry for local player " + core.var_14656);
+               PrivateServer.log("P2P room " + room + " has no lobby entry for local player " + core.var_14924);
                return;
             }
 
-            P2PSession.begin(room,uint(core.var_14656),core);
+            P2PSession.begin(room,uint(core.var_14924),core);
             Rejoin.begin((flags & Rejoin.FLAG) != 0,room);
             MatchReport.started(room,seed);
-            core.var_6244.var_14860 = level;
-            class_50.var_5617.method_4224(seed);
+            core.mCustomGameData.mTargetLevelType = level;
+            MathUtil.var_5720.Seed(seed);
             SimRandom.start(seed);
             CheckpointExtras.reset();
             PrivateServer.log("P2P room " + room + " launching level " + levelID + " from shared seed " + seed +
@@ -490,17 +490,17 @@ package bh.platform.net
             else
             {
                launchLevel = queueRunning ? level : null;
-               core.method_4157(false,false,"bifrost");
+               core.BeginStateCouch(false,false,"bifrost");
                uniqueColours(core);
                if(queueRunning)
                {
-                  core.var_3805.method_6290();
-                  core.var_12029.method_5769(true);
+                  core.mMissionManager.method_6425();
+                  core.var_12248.method_5896(true);
                }
             }
-            localEntity = PeerTraining.remotePlayers(core,uint(core.var_14656));
+            localEntity = PeerTraining.remotePlayers(core,uint(core.var_14924));
             PeerTraining.sharedKeys(core,seed);
-            PrivateServer.log("P2P room " + room + " local match seed " + core.var_10040);
+            PrivateServer.log("P2P room " + room + " local match seed " + core.mRandomSeed);
          }
          catch(e:Error)
          {

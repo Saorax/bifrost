@@ -1,6 +1,6 @@
 """put the original bytecode back into the compiled AS3 and rebuild the game SWF.
 
-    python tools/splice_as3.py [--version 10.11] [--swc build/as3/<ver>/game.swc]
+    python tools/splice_as3.py [--version <ver>] [--swc build/as3/<ver>/game.swc]
                                [--renamed-swf build/as3/renamed.swf] [--out build/as3/<ver>/BrawlhallaAir.swf]
 
 steps: 1 disassemble, 2 regroup the compiled scripts into the original blocks, 3 splice BH_SPLICE stubs and script
@@ -28,6 +28,8 @@ import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import game_version
 if __package__:
     from . import abc_roundtrip, as3_edits, compare_methods
 else:
@@ -845,7 +847,7 @@ def verify(args: argparse.Namespace, report: dict) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--version", default="10.11")
+    p.add_argument("--version", default=game_version.current(), help="game version (default: the newest in versions/)")
     p.add_argument("--swc")
     p.add_argument("--renamed-swf", default=None,
                    help="the SWF the export came from (default build/as3/aliased.swf, else build/as3/renamed.swf)")

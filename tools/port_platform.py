@@ -1,7 +1,8 @@
 """port the extension layer and the bytecode mods to another game version.
 
-    python tools/port_platform.py --to 10.10 [--from 10.11]
+    python tools/port_platform.py --to 10.10 [--from 11.01.36]
 
+--from defaults to the version the layer's names are written in (src/platform/names-version.txt; 10.11 without it).
 carries each name by structure: FFDec name (from) -> original (from) -> version_match -> original (to) -> FFDec name
 (to). writes build/port-<to>/platform/, mods/ and PORT.txt; exit 1 if any name can't be translated.
 """
@@ -27,8 +28,16 @@ GETTERS = {"focusedScreen": "getFocusedScreen", "previousFocusedScreen": "getPre
 READ = re.compile(r'getproperty (QName\(PackageNamespace\(""\), ")(_-[A-Za-z0-9$]+)("\))')
 
 
+NAMES_FILE = ROOT / "src" / "platform" / "names-version.txt"
+NAMES_WITHOUT_FILE = "10.11"
+
+
 class PortError(Exception):
     pass
+
+
+def layer_version() -> str:
+    return NAMES_FILE.read_text(encoding="utf-8").strip() if NAMES_FILE.exists() else NAMES_WITHOUT_FILE
 
 
 class SymbolMap:
@@ -238,10 +247,14 @@ def port(src_ver: str, dst_ver: str, out: Path | None = None) -> tuple[Path, Por
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--from", dest="src", default="10.11")
+    p.add_argument("--from", dest="src", default=None)
     p.add_argument("--to", dest="dst", required=True)
     p.add_argument("--out", type=Path, help="output folder (default build/port-<to>)")
     args = p.parse_args(argv)
+    args.src = args.src or layer_version()
+    if args.src == args.dst:
+        print(f"port_platform: the layer is already in {args.dst}'s names", file=sys.stderr)
+        return 1
     try:
         out, porter = port(args.src, args.dst, args.out)
     except PortError as e:

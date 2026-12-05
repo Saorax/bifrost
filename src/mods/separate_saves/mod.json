@@ -4,8 +4,8 @@
   "block": "@document",
   "patches": [
     {
-      "class": "block-11/_-rm.class.asasm",
-      "method": "trait:_-v51",
+      "class": "block-11/_-z3i.class.asasm",
+      "method": "trait:_-35A",
       "after": "^pushstring\\s+\"sbSavedGameData\"$",
       "insert": [
         "pop",
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "class": "block-11/_-k4e_.class.asasm",
+      "class": "block-11/_-5T.class.asasm",
       "method": "trait:Init",
       "after": "^pushstring\\s+\"bhProfileData\"$",
       "insert": [
@@ -22,8 +22,8 @@
       ]
     },
     {
-      "class": "block-11/_-H2U.class.asasm",
-      "method": "trait:_-g5A",
+      "class": "block-11/_-63d.class.asasm",
+      "method": "trait:_-fk",
       "after": "^pushstring\\s+\"bhKeybinds\"$",
       "insert": [
         "pop",
@@ -31,8 +31,8 @@
       ]
     },
     {
-      "class": "block-11/_-H2U.class.asasm",
-      "method": "trait:_-R1e",
+      "class": "block-11/_-63d.class.asasm",
+      "method": "trait:_-41c",
       "after": "^pushstring\\s+\"bhKeybinds\"$",
       "insert": [
         "pop",
@@ -40,8 +40,8 @@
       ]
     },
     {
-      "class": "block-11/_-H2U.class.asasm",
-      "method": "trait:_-x2F",
+      "class": "block-11/_-63d.class.asasm",
+      "method": "trait:_-Z1m",
       "after": "^pushstring\\s+\"sbSavedData\"$",
       "insert": [
         "pop",
@@ -49,8 +49,8 @@
       ]
     },
     {
-      "class": "block-11/_-31h.class.asasm",
-      "method": "trait:_-A1Y",
+      "class": "block-11/_-Q1Q.class.asasm",
+      "method": "trait:_-E2R",
       "after": "^getproperty\\s+QName\\(PackageNamespace\\(\"\"(?:, \"#\\d+\")?\\), \"applicationStorageDirectory\"\\)$",
       "insert": [
         "pushstring \"Bifrost\"",
@@ -59,8 +59,8 @@
       "maxstack": 5
     },
     {
-      "class": "block-11/_-G2d.class.asasm",
-      "method": "trait:_-B6n",
+      "class": "block-11/_-c5O.class.asasm",
+      "method": "trait:_-94C",
       "after": "^getproperty\\s+QName\\(PackageNamespace\\(\"\"(?:, \"#\\d+\")?\\), \"applicationStorageDirectory\"\\)$",
       "insert": [
         "pushstring \"Bifrost\"",
@@ -69,8 +69,8 @@
       "maxstack": 6
     },
     {
-      "class": "block-11/_-G2d.class.asasm",
-      "method": "trait:_-EN",
+      "class": "block-11/_-c5O.class.asasm",
+      "method": "trait:_-d1Z",
       "after": "^getproperty\\s+QName\\(PackageNamespace\\(\"\"(?:, \"#\\d+\")?\\), \"applicationStorageDirectory\"\\)$",
       "insert": [
         "pushstring \"Bifrost\"",
@@ -79,8 +79,8 @@
       "maxstack": 4
     },
     {
-      "class": "block-11/_-G2d.class.asasm",
-      "method": "trait:_-V4s",
+      "class": "block-11/_-c5O.class.asasm",
+      "method": "trait:_-L3f",
       "after": "^getproperty\\s+QName\\(PackageNamespace\\(\"\"(?:, \"#\\d+\")?\\), \"applicationStorageDirectory\"\\)$",
       "insert": [
         "pushstring \"Bifrost\"",
@@ -89,8 +89,8 @@
       "maxstack": 5
     },
     {
-      "class": "block-11/_-G2d.class.asasm",
-      "method": "trait:_-T4a",
+      "class": "block-11/_-c5O.class.asasm",
+      "method": "trait:_-659",
       "after": "^getproperty\\s+QName\\(PackageNamespace\\(\"\"(?:, \"#\\d+\")?\\), \"applicationStorageDirectory\"\\)$",
       "insert": [
         "pushstring \"Bifrost\"",
@@ -99,8 +99,8 @@
       "maxstack": 4
     },
     {
-      "class": "block-11/_-G2d.class.asasm",
-      "method": "trait:_-Zp",
+      "class": "block-11/_-c5O.class.asasm",
+      "method": "trait:_-73R",
       "after": "^getproperty\\s+QName\\(PackageNamespace\\(\"\"(?:, \"#\\d+\")?\\), \"applicationStorageDirectory\"\\)$",
       "insert": [
         "pushstring \"Bifrost\"",
@@ -109,8 +109,8 @@
       "maxstack": 3
     },
     {
-      "class": "block-11/_-H2U.class.asasm",
-      "method": "trait:_-C3j",
+      "class": "block-11/_-63d.class.asasm",
+      "method": "trait:_-o4y",
       "after": "^getproperty\\s+QName\\(PackageNamespace\\(\"\"(?:, \"#\\d+\")?\\), \"applicationStorageDirectory\"\\)$",
       "insert": [
         "pushstring \"Bifrost\"",
@@ -119,8 +119,8 @@
       "maxstack": 4
     },
     {
-      "class": "block-11/_-H2U.class.asasm",
-      "method": "trait:_-K4N",
+      "class": "block-11/_-63d.class.asasm",
+      "method": "trait:_-l15",
       "after": "^getproperty\\s+QName\\(PackageNamespace\\(\"\"(?:, \"#\\d+\")?\\), \"applicationStorageDirectory\"\\)$",
       "insert": [
         "pushstring \"Bifrost\"",
@@ -129,8 +129,8 @@
       "maxstack": 4
     },
     {
-      "class": "block-11/_-h3q.class.asasm",
-      "method": "trait:_-j4b",
+      "class": "block-11/_-T3L.class.asasm",
+      "method": "trait:_-23R",
       "after": "^getproperty\\s+QName\\(PackageNamespace\\(\"\"(?:, \"#\\d+\")?\\), \"applicationStorageDirectory\"\\)$",
       "insert": [
         "pushstring \"Bifrost\"",

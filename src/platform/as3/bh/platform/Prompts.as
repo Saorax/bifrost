@@ -132,15 +132,15 @@ package bh.platform
             p.fallback = UiKit.text(bar,word(p.key),0,0,textSize,UiKit.LIGHT,UiKit.XBOLD);
             try
             {
-               var w:class_680 = new class_680(screen.owner,clip);
-               w.var_11925 = true;
+               var w:class_710 = new class_710(screen.owner,clip);
+               w.var_12144 = true;
                if(device != null)
                {
-                  w.method_6177(class_223(device),true);
+                  w.method_6310(InputDevice(device),true);
                }
                else
                {
-                  screen.method_2685(w);
+                  screen.RegisterHotKeyAsset(w);
                   w.Update();
                }
                p.widget = w;
@@ -168,16 +168,16 @@ package bh.platform
          var state:Object = bars[bar];
          if(state != null)
          {
-            for each(var w:class_680 in state.widgets)
+            for each(var w:class_710 in state.widgets)
             {
                try
                {
-                  if(screen.var_40 != null)
+                  if(screen.mHotKeyAssets != null)
                   {
-                     var i:int = screen.var_40.indexOf(w);
+                     var i:int = screen.mHotKeyAssets.indexOf(w);
                      if(i >= 0)
                      {
-                        screen.var_40.splice(i,1);
+                        screen.mHotKeyAssets.splice(i,1);
                      }
                   }
                   w.Destroy();

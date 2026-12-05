@@ -37,7 +37,7 @@ package bh.platform
          }
          try
          {
-            var own:Object = ScreenManager.var_13477 != null ? ScreenManager.var_13477.var_3415 : null;
+            var own:Object = ScreenManager.screenLoading != null ? ScreenManager.screenLoading.var_3478 : null;
             if(own != null && own.visible)
             {
                own.visible = false;
@@ -54,7 +54,7 @@ package bh.platform
          try
          {
             var core:Object = ScreenManager.owner;
-            show = GameApp.var_12250 && release != "" && !(core != null && core.gameState == 6);
+            show = GameApp.var_12472 && release != "" && !(core != null && core.gameState == 6);
          }
          catch(err:Error)
          {

@@ -34,13 +34,13 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var chat:Object = ScreenManager.var_3257;
-            if(core == null || core.var_5688 || chat == null || chat.panelClip == null)
+            var core:Object = Object(GameApp.mainInstance).game;
+            var chat:Object = ScreenManager.screenChatBox;
+            if(core == null || core.var_5791 || chat == null || chat.panelClip == null)
             {
                return;
             }
-            chat.panelClip.visible = GameApp.var_3689 != 2;
+            chat.panelClip.visible = GameApp.var_3754 != 2;
             PrivateServer.log("chat: the server lifted its mute; chat box shown again");
          }
          catch(e:Error)

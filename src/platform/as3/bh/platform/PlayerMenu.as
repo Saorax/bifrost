@@ -113,8 +113,8 @@ package bh.platform
          var muted:Boolean = false;
          try
          {
-            core = Object(GameApp.mainInstance).var_13259;
-            muted = Boolean(core.method_5635(pid));
+            core = Object(GameApp.mainInstance).game;
+            muted = Boolean(core.CheckIfIgnore(pid));
          }
          catch(e:Error)
          {
@@ -123,11 +123,11 @@ package bh.platform
          {
             try
             {
-               var packet:NetPacket = new NetPacket(LinkUpdater.var_6072);
-               packet.writeUint(core.var_14656);
+               var packet:NetPacket = new NetPacket(LinkUpdater.PKTTYPE_IGNORE_USER);
+               packet.writeUint(core.var_14924);
                packet.writeUint(pid);
                core.sendToServer(packet);
-               packet.method_839();
+               packet.DestroyPacket();
                DummyDrift.show(muted ? name + " unmuted." : name + " muted: no chat, invites or matches with them.",3000);
             }
             catch(e:Error)

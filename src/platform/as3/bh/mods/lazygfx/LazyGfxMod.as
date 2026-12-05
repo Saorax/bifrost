@@ -103,7 +103,7 @@ package bh.mods.lazygfx
          var out:Array = [];
          try
          {
-            var states:Object = Object(ArchiveLoader.var_13644).h;
+            var states:Object = Object(ArchiveLoader.var_13892).h;
             for(var name:String in states)
             {
                if(int(states[name]) == 1)
@@ -156,13 +156,13 @@ package bh.mods.lazygfx
          }
          try
          {
-            var core:Object = GameApp.mainInstance != null ? Object(GameApp.mainInstance).var_13259 : null;
+            var core:Object = GameApp.mainInstance != null ? Object(GameApp.mainInstance).game : null;
             var state:uint = core != null ? uint(core.gameState) : 0;
             if(core == null || inMatch || state == 3 || state == 5 || state == 6)
             {
                return;
             }
-            var states:Object = Object(ArchiveLoader.var_13644).h;
+            var states:Object = Object(ArchiveLoader.var_13892).h;
             var asked:int = 0;
             while(asked < BATCH && backlog.length > 0)
             {
@@ -174,7 +174,7 @@ package bh.mods.lazygfx
                waiting[name] = true;
                outstanding++;
                asked++;
-               ArchiveLoader.method_264(name);
+               ArchiveLoader.method_266(name);
             }
             askedAt = now;
          }

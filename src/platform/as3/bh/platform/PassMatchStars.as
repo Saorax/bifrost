@@ -25,8 +25,8 @@ package bh.platform
       {
          try
          {
-            var page:Object = ScreenManager.var_12129;
-            if(page == null || !page.isActive || !class_393.var_8974)
+            var page:Object = ScreenManager.var_12350;
+            if(page == null || !page.isActive || !class_405.var_9134)
             {
                shownAt = -1;
                done = false;
@@ -67,25 +67,25 @@ package bh.platform
 
       private static function popup() : Boolean
       {
-         return ScreenManager.var_8391 != null && ScreenManager.var_8391.isActive ||
-                ScreenManager.var_638 != null && ScreenManager.var_638.isActive;
+         return ScreenManager.var_8535 != null && ScreenManager.var_8535.isActive ||
+                ScreenManager.var_650 != null && ScreenManager.var_650.isActive;
       }
 
       private static function quiet(page:Object) : Boolean
       {
-         if(class_398.method_3411())
+         if(class_410.IsAnimating())
          {
             return false;
          }
-         for each(var list:Object in [page.var_2937,page.var_10604,page.var_1071])
+         for each(var list:Object in [page.var_2991,page.var_10795,page.var_1092])
          {
-            if(list == null || list.var_14219 == null)
+            if(list == null || list.var_14480 == null)
             {
                continue;
             }
-            for each(var row:Object in list.var_14219)
+            for each(var row:Object in list.var_14480)
             {
-               if(row != null && row.var_11559 && row.var_6725 < 1)
+               if(row != null && row.var_11767 && row.var_6843 < 1)
                {
                   return false;
                }
@@ -96,43 +96,43 @@ package bh.platform
 
       private static function fly() : void
       {
-         var c:Object = ScreenManager.owner.var_12029;
-         var bar:Object = ScreenManager.var_8969;
-         if(c == null || bar == null || class_375.var_13238)
+         var c:Object = ScreenManager.owner.var_12248;
+         var bar:Object = ScreenManager.var_9129;
+         if(c == null || bar == null || class_387.var_13480)
          {
             return;
          }
-         var gained:int = int(c.var_10477) - int(c.var_13962);
-         var n:int = gained - int(class_375.var_14176);
+         var gained:int = int(c.var_10665) - int(c.var_14214);
+         var n:int = gained - int(class_387.var_14436);
          if(n <= 0)
          {
             return;
          }
-         var from:DisplayObject = bar.var_2288 as DisplayObject;
+         var from:DisplayObject = bar.var_2330 as DisplayObject;
          if(from == null || from.stage == null)
          {
-            from = bar.var_2459 != null ? bar.var_2459.clip as DisplayObject : null;
+            from = bar.mWindow != null ? bar.mWindow.clip as DisplayObject : null;
          }
          if(from == null)
          {
             return;
          }
-         var path:uint = c.var_7060;
-         var tier:uint = c.method_707(path);
-         var max:uint = class_25.method_8846(path,c.var_6800);
-         if(path == c.var_5683 && tier == max)
+         var path:uint = c.var_7184;
+         var tier:uint = c.method_716(path);
+         var max:uint = class_23.method_9030(path,c.var_6920);
+         if(path == c.var_5786 && tier == max)
          {
             return;
          }
-         var star:uint = c.var_13962 % 12;
+         var star:uint = c.var_14214 % 12;
          var pos:uint = star + tier * 12;
          var end:uint = max * 12;
          if(end < pos)
          {
             return;
          }
-         class_377.var_11721 = 0;
-         var skip:uint = class_375.var_14176;
+         class_389.var_11935 = 0;
+         var skip:uint = class_387.var_14436;
          while(skip > 0)
          {
             if(pos + skip < end)
@@ -142,7 +142,7 @@ package bh.platform
                star = pos % 12;
                break;
             }
-            if(path == c.var_5683)
+            if(path == c.var_5786)
             {
                return;
             }
@@ -153,8 +153,8 @@ package bh.platform
                return;
             }
             path = next;
-            tier = c.method_707(path);
-            max = class_25.method_8846(path,c.var_6800);
+            tier = c.method_716(path);
+            max = class_23.method_9030(path,c.var_6920);
             star = 0;
             pos = tier * 12;
             end = max * 12;
@@ -163,7 +163,7 @@ package bh.platform
          {
             return;
          }
-         Platform.log("pass match stars: " + n + " (gained " + gained + ", " + class_375.var_14176 + " from quests)");
+         Platform.log("pass match stars: " + n + " (gained " + gained + ", " + class_387.var_14436 + " from quests)");
          for(var i:int = 0; i < n; i++)
          {
             var last:Boolean = false;
@@ -174,7 +174,7 @@ package bh.platform
                star = 0;
                if(tier >= max)
                {
-                  if(path == c.var_5683)
+                  if(path == c.var_5786)
                   {
                      star = 12;
                      last = true;
@@ -187,13 +187,13 @@ package bh.platform
                         return;
                      }
                      path = next;
-                     tier = c.method_707(path);
-                     max = class_25.method_8846(path,c.var_6800);
+                     tier = c.method_716(path);
+                     max = class_23.method_9030(path,c.var_6920);
                   }
                }
             }
-            bar.method_7968(from,340 + Math.random() * 80,-320 + Math.random() * 80,1.32,0.54,800,star,path,tier);
-            ++class_375.var_14176;
+            bar.method_8141(from,340 + Math.random() * 80,-320 + Math.random() * 80,1.32,0.54,800,star,path,tier);
+            ++class_387.var_14436;
             if(last)
             {
                return;
@@ -203,15 +203,15 @@ package bh.platform
 
       private static function nextPath(c:Object, full:uint) : uint
       {
-         class_377.var_11721 |= 1 << full;
-         var last:uint = uint(class_25.var_8404.method_4935(c.var_6800));
-         if(c.var_5683 < last)
+         class_389.var_11935 |= 1 << full;
+         var last:uint = uint(class_23.var_8548.method_5042(c.var_6920));
+         if(c.var_5786 < last)
          {
-            return c.var_5683;
+            return c.var_5786;
          }
          for(var p:int = 0; p < last + 1; p++)
          {
-            if(uint(p) != full && (class_377.var_11721 & 1 << p) == 0 && c.method_707(p) < class_25.method_8846(p,c.var_6800))
+            if(uint(p) != full && (class_389.var_11935 & 1 << p) == 0 && c.method_716(p) < class_23.method_9030(p,c.var_6920))
             {
                return p;
             }

@@ -20,13 +20,13 @@ package bh.platform
          }
          Hooks.stringsLoaded.add(function(language:Object):void
          {
-            language.var_15061.method_65(EXCLUSIVE_KEY,"Exclusive Fullscreen");
+            language.var_15341.method_65(EXCLUSIVE_KEY,"Exclusive Fullscreen");
          });
          Hooks.windowModeStepping.add(function(forward:Boolean):Boolean
          {
             var at:int = index();
             var next:Array = STEPS[(at + (forward ? 1 : -1) + STEPS.length) % STEPS.length];
-            GameApp.var_14131 = uint(next[0]);
+            GameApp.sWindowMode = uint(next[0]);
             pending = String(next[1]);
             return true;
          });
@@ -53,7 +53,7 @@ package bh.platform
 
       private static function index() : int
       {
-         var value:uint = GameApp.var_14131;
+         var value:uint = GameApp.sWindowMode;
          var mode:String = pending != null ? pending : EngineDisplay.mode;
          if(value == 0)
          {

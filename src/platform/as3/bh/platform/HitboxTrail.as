@@ -64,7 +64,7 @@ package bh.platform
 
       private static function inTraining(core:Object) : Boolean
       {
-         return core != null && (uint(core.var_3595) & TRAINING_MODE) != 0;
+         return core != null && (uint(core.mGameState) & TRAINING_MODE) != 0;
       }
 
       private static function onKey(event:Object) : Boolean
@@ -119,7 +119,7 @@ package bh.platform
       private static function onFrame() : void
       {
          var core:Object = game();
-         if(!Platform.matchRunning || !inTraining(core) || !core.var_5429)
+         if(!Platform.matchRunning || !inTraining(core) || !core.var_5526)
          {
             if(trail.length != 0)
             {
@@ -140,7 +140,7 @@ package bh.platform
 
       private static function update(core:Object) : void
       {
-         var now:uint = uint(core.var_13849);
+         var now:uint = uint(core.mServerTimeLastTick);
          var span:uint = uint(ModSettings.value("hitboxTrailMs")) || TRAIL_MS;
          if(now < lastStep)
          {
@@ -149,8 +149,8 @@ package bh.platform
          if(now != lastStep)
          {
             lastStep = now;
-            var clips:Object = core.var_331;
-            var used:int = Math.min(int(core.var_11526),int(clips.length));
+            var clips:Object = core.var_339;
+            var used:int = Math.min(int(core.var_11733),int(clips.length));
             for(var i:int = 0; i < used; i++)
             {
                var clip:Object = clips[i];

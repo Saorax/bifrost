@@ -29,9 +29,9 @@ package bh.platform
          {
             window = new SaveEditorWindow(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!window.isActive)

@@ -1,6 +1,6 @@
 """check the evidence-backed names (aliases) for a game version.
 
-    python tools/symbol_evidence.py check [--version 10.11]
+    python tools/symbol_evidence.py check [--version <ver>]
     python tools/symbol_evidence.py line FILE TEXT      # where TEXT occurs in the export (for writing evidence)
 
 ``client/symbols/<ver>.aliases.json`` gives readable names to
@@ -15,7 +15,8 @@ obfuscated classes and members, one entry per name:
 ``renamed`` is the FFDec name the AS3 export uses (``class_N`` or
 ``class_N.member``), ``original`` the name in the game's own bytecode; both
 come from the structural map ``client/symbols/<ver>.json``. Evidence lines
-point into the FFDec export (``build/as3/export/scripts``), which the
+point into the FFDec export of that version (``build/as3/<ver>/ffdec/export/scripts``, 10.11's in
+``build/as3/export/scripts``), which the
 committed FFDec reproduces exactly.
 
 ``check`` verifies, for every entry:
@@ -38,6 +39,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import game_version
 IDENT = re.compile(r"^[A-Za-z_$][A-Za-z0-9_$]*$")
 KEYWORDS = {"as", "break", "case", "catch", "class", "const", "continue", "default", "delete", "do", "else",
             "extends", "false", "finally", "for", "function", "if", "implements", "import", "in", "instanceof",
@@ -152,9 +155,12 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=["check", "line"])
     p.add_argument("args", nargs="*")
-    p.add_argument("--version", default="10.11")
-    p.add_argument("--export", type=Path, default=ROOT / "build" / "as3" / "export" / "scripts")
+    p.add_argument("--version", default=game_version.current(), help="game version (default: the newest in versions/)")
+    p.add_argument("--export", type=Path, help="the FFDec export (default: the version's, see above)")
     a = p.parse_args(argv)
+    from tools import compare_methods
+    work = compare_methods.ffdec_work(a.version)
+    a.export = a.export or work / "export" / "scripts"
     if a.command == "line":
         file, text = a.args
         for n, line in enumerate((a.export / file).read_text(encoding="utf-8").split("\n"), 1):
@@ -170,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"missing {path}: the full aliases (with their evidence) are kept there", file=sys.stderr)
         return 2
     aliases = json.loads(path.read_text(encoding="utf-8"))["aliases"]
-    renamed_swf = ROOT / "build" / "as3" / "renamed.swf"
+    renamed_swf = work / "renamed.swf"
     problems = check(aliases, classes, members, a.export, swf_strings(renamed_swf) if renamed_swf.exists() else None)
     for line in problems:
         print(line, file=sys.stderr)

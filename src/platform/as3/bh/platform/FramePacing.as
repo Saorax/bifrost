@@ -119,9 +119,9 @@ package bh.platform
          }
          try
          {
-            var matchTime:Boolean = Boolean(g.var_10934);
-            var now:Number = matchTime ? Number(g.var_12659) : Number(g.var_11938);
-            var before:Number = matchTime ? Number(g.var_13849) : Number(g.var_1171);
+            var matchTime:Boolean = Boolean(g.mbHasReceivedGameTime);
+            var now:Number = matchTime ? Number(g.mServerTimeThisTick) : Number(g.mTimeThisTick);
+            var before:Number = matchTime ? Number(g.mServerTimeLastTick) : Number(g.var_1192);
             stepped = Math.floor(now / 16) != Math.floor(before / 16);
             alpha = (now % 16) / 16;
             frames++;
@@ -140,10 +140,10 @@ package bh.platform
             active = t;
             active.length = 0;
             corrected = false;
-            var players:Object = g.var_7050;
+            var players:Object = g.mEntities;
             for(var i:int = 0; i < int(players.length); i++)
             {
-               var body:Object = players[i].var_11807 != null ? players[i].var_11807.mTheDO3D : null;
+               var body:Object = players[i].mGfx != null ? players[i].mGfx.mTheDO3D : null;
                if(body != null)
                {
                   var ln:PacedNode = entry(body);
@@ -159,10 +159,10 @@ package bh.platform
                corrections++;
             }
             pace(g.levelLayer3D,PacedNode.CAMERA);
-            layer(g.var_580);
-            layer(g.var_479);
-            layer(g.var_6167);
-            layer(g.var_11193);
+            layer(g.spawnBotLayer3D);
+            layer(g.var_489);
+            layer(g.itemLayer3D);
+            layer(g.playerEntLayer3D);
             layer(g.worldUILayer3D);
             for(i = 0; i < spare.length; i++)
             {
@@ -187,7 +187,7 @@ package bh.platform
       private static function paced(g:Object) : Boolean
       {
          var state:uint = uint(g.gameState);
-         var flags:uint = uint(g.var_3595);
+         var flags:uint = uint(g.mGameState);
          return state == 6 || state == 5 && (flags & 1024) != 0 || state == 3 && (flags & 4) != 0;
       }
 
@@ -223,7 +223,7 @@ package bh.platform
 
       private static function layer(l:Object) : void
       {
-         var children:Object = l != null ? l.var_12216 : null;
+         var children:Object = l != null ? l.mChildren : null;
          for(var c:int = 0; children != null && c < int(children.length); c++)
          {
             var child:Object = children[c];

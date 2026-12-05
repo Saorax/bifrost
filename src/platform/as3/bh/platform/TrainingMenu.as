@@ -89,7 +89,7 @@ package bh.platform
       {
          try
          {
-            var table:Object = class_256.var_5943.var_15061;
+            var table:Object = class_262.var_6052.var_15341;
             for each(var d:Object in defs())
             {
                if(d.refresh != null)
@@ -111,7 +111,7 @@ package bh.platform
 
       private static function find(row:Object) : Object
       {
-         var e:Object = row != null ? row.var_5108 : null;
+         var e:Object = row != null ? row.var_5193 : null;
          if(e == null || int(e.index) < FIRST)
          {
             return null;
@@ -133,9 +133,9 @@ package bh.platform
             registerNames();
             for each(var d:Object in defs())
             {
-               d.enumValue = new class_549(d.name,d.index,null);
-               screen.method_5946(d.enumValue,labelKey(d),4);
-               screen.var_15010.push(d.enumValue);
+               d.enumValue = new class_571(d.name,d.index,null);
+               screen.method_6074(d.enumValue,labelKey(d),4);
+               screen.var_15288.push(d.enumValue);
             }
          }
          catch(e:Error)
@@ -150,7 +150,7 @@ package bh.platform
          {
             return false;
          }
-         row.method_5050(true,false);
+         row.method_5161(true,false);
          return true;
       }
 
@@ -166,7 +166,7 @@ package bh.platform
          {
             i = 0;
          }
-         row.method_823(valueKey(d,i));
+         row.method_834(valueKey(d,i));
          return true;
       }
 
@@ -194,12 +194,12 @@ package bh.platform
          {
             if(d.name == name && d.enumValue != null)
             {
-               var row:Object = screen.var_3041.method_4935(d.enumValue);
+               var row:Object = screen.var_3096.method_5042(d.enumValue);
                if(row == null)
                {
                   return name + ": no row on this screen";
                }
-               row.method_4842(dir);
+               row.method_4944(dir);
                return name + " = " + d.values[int(d.get())];
             }
          }

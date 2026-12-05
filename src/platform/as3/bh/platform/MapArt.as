@@ -170,10 +170,10 @@ package bh.platform
       {
          try
          {
-            var type:LevelType = LevelType.method_2845(level);
-            if(type != null && type.var_14988 != null)
+            var type:LevelType = LevelType.GetLevelByName(level);
+            if(type != null && type.mThumbnail != null)
             {
-               var file:File = File.applicationDirectory.resolvePath(type.var_14988);
+               var file:File = File.applicationDirectory.resolvePath(type.mThumbnail);
                return file.exists ? file : null;
             }
          }
@@ -230,7 +230,7 @@ package bh.platform
 
       public static function levelLoading(desc:Xml) : void
       {
-         current = desc != null && desc.exists("LevelName") ? desc.method_4935("LevelName") : null;
+         current = desc != null && desc.exists("LevelName") ? desc.method_5042("LevelName") : null;
          chosen = null;
          mass = false;
          picks = {};

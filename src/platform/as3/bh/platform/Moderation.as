@@ -34,7 +34,7 @@ package bh.platform
          p.writeString(action);
          p.writeString(JSON.stringify(args || {}));
          core.sendToServer(p);
-         p.method_839();
+         p.DestroyPacket();
          Busy.start(BUSY,"ASKING THE SERVER",10000);
          return null;
       }
@@ -49,7 +49,7 @@ package bh.platform
          {
             try
             {
-               admin = packet.method_5885();
+               admin = packet.ReceiveBool();
                Platform.log("moderation: this account is " + (admin ? "" : "not ") + "a server admin (11099)");
             }
             catch(e:Error)

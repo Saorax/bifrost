@@ -61,10 +61,10 @@ package bh.platform.net
             }
             try
             {
-               var member:Object = screen.method_8614();
+               var member:Object = screen.GetSelectedUser();
                if(member != null)
                {
-                  send(FRIEND_ADD,uint(member.var_14656));
+                  send(FRIEND_ADD,uint(member.var_14924));
                }
             }
             catch(e:Error)
@@ -81,11 +81,11 @@ package bh.platform.net
             }
             try
             {
-               var ids:Object = screen.var_9597;
+               var ids:Object = screen.mUserIDEntityCache;
                var member:Object = ids != null && podium < int(ids.length) && uint(ids[podium]) != 0 ? screen.method_162(uint(ids[podium])) : null;
                if(member != null)
                {
-                  send(FRIEND_ADD,uint(member.var_14656));
+                  send(FRIEND_ADD,uint(member.var_14924));
                }
             }
             catch(e:Error)
@@ -102,16 +102,16 @@ package bh.platform.net
             }
             try
             {
-               var core:Object = Object(GameApp.mainInstance).var_13259;
-               var id:uint = uint(member.var_14656);
-               var steam:String = member.var_7572;
-               var gameOffers:Boolean = steam != null && steam != "" && steam != "0" && uint(member.var_1895) == 1 &&
-                  uint(core.var_15161) == 1;
-               if(id == 0 || id == uint(core.var_14656) || core.var_13870.h[id] != null || gameOffers)
+               var core:Object = Object(GameApp.mainInstance).game;
+               var id:uint = uint(member.var_14924);
+               var steam:String = member.var_7708;
+               var gameOffers:Boolean = steam != null && steam != "" && steam != "0" && uint(member.mPlatform) == 1 &&
+                  uint(core.mPlatformID) == 1;
+               if(id == 0 || id == uint(core.var_14924) || core.mFriendHash.h[id] != null || gameOffers)
                {
                   return;
                }
-               screen.var_12457.method_5926(class_64.var_1636[4],"",screen.method_7819(4),false);
+               screen.mDropdownMenu.LoadOption(ClanData.OPTION_NAMES[4],"",screen.GetOptionCallback(4),false);
             }
             catch(e:Error)
             {
@@ -126,10 +126,10 @@ package bh.platform.net
             }
             try
             {
-               var member:Object = screen.method_3250();
+               var member:Object = screen.method_3313();
                if(member != null)
                {
-                  send(FRIEND_ADD,uint(member.var_14656));
+                  send(FRIEND_ADD,uint(member.var_14924));
                }
             }
             catch(e:Error)
@@ -146,13 +146,13 @@ package bh.platform.net
             }
             try
             {
-               var friend:Object = screen.var_8915;
+               var friend:Object = screen.mSelectedFriend;
                if(friend == null)
                {
                   return;
                }
                ProfileMenu.friendEntry(screen,friend);
-               screen.var_12457.method_5926("Remove Friend","",function(_:Boolean):void
+               screen.mDropdownMenu.LoadOption("Remove Friend","",function(_:Boolean):void
                {
                   remove(screen,friend);
                },false,true,false);
@@ -171,7 +171,7 @@ package bh.platform.net
          answered = then;
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(WINDOW_COMMAND);
             packet.writeString(action);
             packet.writeString(who != null ? who : "");
@@ -179,7 +179,7 @@ package bh.platform.net
             {
                Busy.start(BUSY,action == "list" ? "LOADING FRIENDS" : "SENDING TO THE SERVER");
             }
-            packet.method_839();
+            packet.DestroyPacket();
             if(action != "list")
             {
                PrivateServer.log("friends: window " + action + " " + who);
@@ -223,27 +223,27 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var row:Object = core.var_13870.h[pid];
+            var core:Object = Object(GameApp.mainInstance).game;
+            var row:Object = core.mFriendHash.h[pid];
             if(row == null)
             {
                return;
             }
-            var list:Object = core.var_2825;
+            var list:Object = core.mFriendList;
             var at:int = int(list.indexOf(row));
             if(at >= 0)
             {
                list.splice(at,1);
             }
-            core.var_13870.remove(pid);
-            var tab:Object = ScreenManager.var_1534;
+            core.mFriendHash.remove(pid);
+            var tab:Object = ScreenManager.hubScreenFriends;
             if(tab != null)
             {
-               if(tab.var_8915 === row)
+               if(tab.mSelectedFriend === row)
                {
-                  tab.var_8915 = null;
+                  tab.mSelectedFriend = null;
                }
-               tab.var_243 = true;
+               tab.mbRedrawFriendsList = true;
             }
          }
          catch(e:Error)
@@ -257,7 +257,7 @@ package bh.platform.net
          try
          {
             var panel:Object = screen.panelClip;
-            var show:Boolean = PrivateServer.host != null && !screen.owner.var_12613 && !screen.owner.var_5582;
+            var show:Boolean = PrivateServer.host != null && !screen.owner.mbLostConnection && !screen.owner.mbProfileIsPrivate;
             if(tabPrompt == null)
             {
                if(!show || panel == null)
@@ -278,7 +278,7 @@ package bh.platform.net
                   FriendsWindow.open();
                });
             }
-            var header:Object = screen.var_2459 != null ? screen.var_2459.clip : null;
+            var header:Object = screen.mWindow != null ? screen.mWindow.clip : null;
             var title:Object = header != null ? header["am_Header"] : null;
             var into:Object = title != null ? title.parent : panel;
             if(into != null && tabPrompt.parent !== into)
@@ -311,19 +311,19 @@ package bh.platform.net
       {
          try
          {
-            var id:uint = uint(friend.var_14656);
+            var id:uint = uint(friend.var_14924);
             send(FRIEND_REMOVE,id);
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var list:Object = core.var_2825;
+            var core:Object = Object(GameApp.mainInstance).game;
+            var list:Object = core.mFriendList;
             var at:int = int(list.indexOf(friend));
             if(at >= 0)
             {
                list.splice(at,1);
             }
-            core.var_13870.remove(id);
-            screen.var_8915 = null;
-            screen.var_12457.Hide(false);
-            screen.var_243 = true;
+            core.mFriendHash.remove(id);
+            screen.mSelectedFriend = null;
+            screen.mDropdownMenu.Hide(false);
+            screen.mbRedrawFriendsList = true;
          }
          catch(e:Error)
          {
@@ -333,11 +333,11 @@ package bh.platform.net
 
       public static function send(type:int, id:uint) : void
       {
-         var core:Object = Object(GameApp.mainInstance).var_13259;
+         var core:Object = Object(GameApp.mainInstance).game;
          var packet:NetPacket = new NetPacket(type);
          packet.writeUint(id);
          core.sendToServer(packet);
-         packet.method_839();
+         packet.DestroyPacket();
          PrivateServer.log("friends: " + (type == FRIEND_ADD ? "asked to be friends with" : "asked to end the friendship with") +
             " player " + id);
       }

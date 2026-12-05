@@ -39,7 +39,7 @@ package bh.platform.net
                for(var i:int = 0; i < int(Math.min(n,100)); i++)
                {
                   lines.push({"ago":packet.readUint(),"pid":packet.readUint(),"name":packet.readString(),
-                     "text":packet.readString(),"officers":packet.method_5885()});
+                     "text":packet.readString(),"officers":packet.ReceiveBool()});
                }
                showHistory(lines,0);
             }
@@ -73,11 +73,11 @@ package bh.platform.net
             }
             try
             {
-               var gold:Object = screen.var_13537;
+               var gold:Object = screen.mGoldButton;
                gold.clip.visible = false;
-               var idol:Object = screen.var_5631;
+               var idol:Object = screen.var_5734;
                idol.clip.x = gold.clip.x + (902.6 - 656.5) / 2;
-               var glass:DisplayObjectContainer = class_51.method_3081(idol.clip,"am_Glass") as DisplayObjectContainer;
+               var glass:DisplayObjectContainer = GameUtil.GetMovieClip(idol.clip,"am_Glass") as DisplayObjectContainer;
                if(glass != null)
                {
                   var icon:DisplayObject = glass.getChildByName("am_Currency_Icon_Idol_49");
@@ -90,9 +90,9 @@ package bh.platform.net
                   {
                      for each(var text:Object in screen.localizedTexts)
                      {
-                        if(text.var_2544 == cost)
+                        if(text.var_2586 == cost)
                         {
-                           text.method_1229("UI_Guild_Creation");
+                           text.method_1245("UI_Guild_Creation");
                         }
                      }
                      var format:TextFormat = cost.getTextFormat();
@@ -100,8 +100,8 @@ package bh.platform.net
                      cost.setTextFormat(format);
                   }
                }
-               idol.method_6165();
-               gold.method_6165();
+               idol.EnableButton();
+               gold.EnableButton();
             }
             catch(e:Error)
             {
@@ -112,8 +112,8 @@ package bh.platform.net
 
       private static function showHistory(lines:Array, tries:int) : void
       {
-         var core:Object = Object(GameApp.mainInstance).var_13259;
-         var chat:Object = ScreenManager.var_3257;
+         var core:Object = Object(GameApp.mainInstance).game;
+         var chat:Object = ScreenManager.screenChatBox;
          if(core == null || chat == null)
          {
             if(tries < 30)
@@ -129,26 +129,26 @@ package bh.platform.net
             }
             return;
          }
-         if(core.var_5688)
+         if(core.var_5791)
          {
             return;
          }
-         var unread:Boolean = chat.var_8801;
-         var flagged:Boolean = chat.var_1582;
+         var unread:Boolean = chat.mbReceivedChat;
+         var flagged:Boolean = chat.mbIgnoreNotification;
          var now:Date = new Date();
          var shown:int = 0;
          try
          {
-            chat.method_8707("Guild chat history: the last " + lines.length + (lines.length == 1 ? " message" : " messages"));
+            chat.ReadUnsafeStatusText("Guild chat history: the last " + lines.length + (lines.length == 1 ? " message" : " messages"));
             for each(var line:Object in lines)
             {
-               if(core.method_5635(line.pid))
+               if(core.CheckIfIgnore(line.pid))
                {
                   continue;
                }
-               var channel:uint = line.officers ? class_59.var_910.var_11005 : class_59.var_8190.var_11005;
-               chat.method_8865(channel,line.name,"[" + when(now,uint(line.ago)) + "] " + line.text,
-                  line.pid == core.var_14656,line.pid);
+               var channel:uint = line.officers ? ChatChannelType.OFFICER_CHAT.mChatChannelTypeID : ChatChannelType.CLAN_CHAT.mChatChannelTypeID;
+               chat.ReceiveChannelChat(channel,line.name,"[" + when(now,uint(line.ago)) + "] " + line.text,
+                  line.pid == core.var_14924,line.pid);
                shown++;
             }
          }
@@ -156,8 +156,8 @@ package bh.platform.net
          {
             PrivateServer.log("clans: chat history stopped (" + e.message + ")");
          }
-         chat.var_8801 = unread;
-         chat.var_1582 = flagged;
+         chat.mbReceivedChat = unread;
+         chat.mbIgnoreNotification = flagged;
          PrivateServer.log("clans: chat history, " + shown + " of " + lines.length + " lines shown");
       }
 
@@ -174,9 +174,9 @@ package bh.platform.net
 
       private static function create(screen:Object) : void
       {
-         var field:Object = screen.var_2928;
-         var text:String = field.var_2544.text;
-         if(text == null || text.length == 0 || text == field.var_13977)
+         var field:Object = screen.var_2981;
+         var text:String = field.var_2586.text;
+         if(text == null || text.length == 0 || text == field.var_14229)
          {
             text = "";
          }
@@ -191,16 +191,16 @@ package bh.platform.net
          }
          if(text.length < 2 || text.length > 20)
          {
-            screen.method_3968(28);
+            screen.UpdateErrorText(28);
             return;
          }
-         screen.var_7815.method_397(false);
-         var core:Object = Object(GameApp.mainInstance).var_13259;
+         screen.var_7953.method_403(false);
+         var core:Object = Object(GameApp.mainInstance).game;
          var packet:NetPacket = new NetPacket(CREATE);
-         packet.method_7572(0);
+         packet.method_7737(0);
          packet.writeString(text);
          core.sendToServer(packet);
-         packet.method_839();
+         packet.DestroyPacket();
          PrivateServer.log("clans: asked to create \"" + text + "\"");
       }
    }

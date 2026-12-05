@@ -31,7 +31,7 @@ package bh.platform
             var core:Object = ScreenManager.owner;
             var p:NetPacket = new NetPacket(32);
             core.sendToServer(p);
-            p.method_839();
+            p.DestroyPacket();
             PrivateServer.log("queue match over: back to the own queue lobby (32)");
          }
          catch(e:Error)
@@ -51,97 +51,97 @@ package bh.platform
          inQueueMatch = true;
          try
          {
-            var playlist:Object = class_301.var_11302[uint(q.playlist)];
-            var screen:Object = playlist != null && playlist == class_301.PLAYLIST_RANKED1V1 ?
-               ScreenManager.sScreenMatchPreviewRanked1v1 : (playlist != null && playlist == class_301.PLAYLIST_RANKED2V2 ?
+            var playlist:Object = PlaylistType.gPlaylistTypesByID[uint(q.playlist)];
+            var screen:Object = playlist != null && playlist == PlaylistType.PLAYLIST_RANKED1V1 ?
+               ScreenManager.sScreenMatchPreviewRanked1v1 : (playlist != null && playlist == PlaylistType.PLAYLIST_RANKED2V2 ?
                ScreenManager.sScreenMatchPreviewRanked2v2 : null);
             if(screen == null)
             {
                return;
             }
-            core.var_4113.SetData(!q.known,uint(q.wins),uint(q.matches) - uint(q.wins));
-            info.var_12621 = uint(q.playlist);
+            core.var_4184.SetData(!q.known,uint(q.wins),uint(q.matches) - uint(q.wins));
+            info.playlistTypeID = uint(q.playlist);
             if(uint(q.seriesGames) > 0)
             {
-               info.var_5226 = true;
-               for each(var sp:Object in info.var_9485)
+               info.var_5316 = true;
+               for each(var sp:Object in info.playerList)
                {
-                  sp.var_6179 = uint(q.series[uint(sp.var_12098)] || 0);
+                  sp.var_6290 = uint(q.series[uint(sp.userID)] || 0);
                }
             }
-            for each(var pl:Object in info.var_9485)
+            for each(var pl:Object in info.playerList)
             {
-               if(class_76.var_12696[pl.var_11388] == null || pl.var_2833 == null ||
-                  CostumeType.var_12721[pl.var_2833.var_14823] == null)
+               if(ColorSchemeType.gColorSchemeById[pl.colorSchemeID] == null || pl.var_2883 == null ||
+                  CostumeType.gCostumeById[pl.var_2883.mCostumeID] == null)
                {
-                  PrivateServer.log("queue match: player " + pl.var_12098 + " has no colour or skin the preview can show; " +
+                  PrivateServer.log("queue match: player " + pl.userID + " has no colour or skin the preview can show; " +
                      "the plain preview stays");
                   return;
                }
             }
             P2PMatch.uniqueColours(core);
             matchColours(core,info);
-            screen.method_6837(info);
-            ScreenManager.var_12737.Hide();
+            screen.DisplayWithParams(info);
+            ScreenManager.screenMatchPreview.Hide();
             var shownColours:Array = [];
-            for each(var sc:Object in info.var_9485)
+            for each(var sc:Object in info.playerList)
             {
-               shownColours.push(sc.var_12098 + ":" + sc.var_11388);
+               shownColours.push(sc.userID + ":" + sc.colorSchemeID);
             }
             PrivateServer.log("queue match: preview colours " + shownColours.join(" "));
             if(screen === ScreenManager.sScreenMatchPreviewRanked1v1)
             {
-               var me:uint = uint(core.var_14656);
+               var me:uint = uint(core.var_14924);
                var them:uint = 0;
-               for each(var op:Object in info.var_9485)
+               for each(var op:Object in info.playerList)
                {
-                  if(uint(op.var_12098) != me)
+                  if(uint(op.userID) != me)
                   {
-                     them = uint(op.var_12098);
+                     them = uint(op.userID);
                   }
                }
-               RatingTags.preview([[screen.mPlayerPreview1.var_4483,me],[screen.mPlayerPreview2.var_4483,them]]);
+               RatingTags.preview([[screen.mPlayerPreview1.mComponentMovieClip,me],[screen.mPlayerPreview2.mComponentMovieClip,them]]);
                RatingExtras.series(q,me,them);
             }
             else
             {
-               var mine:uint = uint(core.var_14656);
+               var mine:uint = uint(core.var_14924);
                var myTeam:Object = null;
                var order:Array = [];
-               for each(var p2:Object in info.var_9485)
+               for each(var p2:Object in info.playerList)
                {
-                  if(uint(p2.var_12098) == mine)
+                  if(uint(p2.userID) == mine)
                   {
                      myTeam = p2.team;
                      order.push(mine);
                   }
                }
-               for each(var p3:Object in info.var_9485)
+               for each(var p3:Object in info.playerList)
                {
-                  if(uint(p3.var_12098) != mine && p3.team == myTeam)
+                  if(uint(p3.userID) != mine && p3.team == myTeam)
                   {
-                     order.push(uint(p3.var_12098));
+                     order.push(uint(p3.userID));
                   }
                }
-               for each(var p4:Object in info.var_9485)
+               for each(var p4:Object in info.playerList)
                {
-                  if(uint(p4.var_12098) != mine && p4.team != myTeam)
+                  if(uint(p4.userID) != mine && p4.team != myTeam)
                   {
-                     order.push(uint(p4.var_12098));
+                     order.push(uint(p4.userID));
                   }
                }
                var previews:Array = [screen.mPlayerPreview1,screen.mPlayerPreview2,screen.mPlayerPreview3,screen.mPlayerPreview4];
                var tagged:Array = [];
                for(var oi:int = 0; oi < order.length && oi < 4; oi++)
                {
-                  tagged.push([previews[oi].var_4483,order[oi]]);
+                  tagged.push([previews[oi].mComponentMovieClip,order[oi]]);
                }
                RatingTags.preview(tagged);
             }
             shown = screen;
             shownAt = getTimer();
             holding = true;
-            core.var_2677.method_2935();
+            core.var_2723.method_2989();
             PrivateServer.log("queue match: the ranked preview (" + (q.known ? q.wins + " of " + q.matches + " won before" :
                "no history") + (uint(q.seriesGames) > 0 ? ", rematch series " + JSON.stringify(q.series) : "") + ")");
          }
@@ -153,18 +153,18 @@ package bh.platform
 
       private static function matchColours(core:Object, info:Object) : void
       {
-         var legends:Object = core.var_7050;
-         for each(var row:Object in info.var_9485)
+         var legends:Object = core.mEntities;
+         for each(var row:Object in info.playerList)
          {
             for(var i:int = 0; i < int(legends.length); i++)
             {
                var p:Object = legends[i];
-               if(uint(p.var_14656) == uint(row.var_12098) && p.var_14421 != null &&
-                  uint(p.var_14421.var_9518) != uint(row.var_11388))
+               if(uint(p.var_14924) == uint(row.userID) && p.mColorScheme != null &&
+                  uint(p.mColorScheme.mColorSchemeID) != uint(row.colorSchemeID))
                {
-                  PrivateServer.log("queue match: player " + row.var_12098 + "'s preview colour " + row.var_11388 +
-                     " -> " + p.var_14421.var_9518 + " (the match's)");
-                  row.var_11388 = uint(p.var_14421.var_9518);
+                  PrivateServer.log("queue match: player " + row.userID + "'s preview colour " + row.colorSchemeID +
+                     " -> " + p.mColorScheme.mColorSchemeID + " (the match's)");
+                  row.colorSchemeID = uint(p.mColorScheme.mColorSchemeID);
                }
             }
          }
@@ -182,9 +182,9 @@ package bh.platform
             if(holding && getTimer() - shownAt >= SHOW_MS)
             {
                holding = false;
-               core.var_2677.method_2487();
+               core.var_2723.method_2533();
             }
-            if(core != null && !holding && uint(core.var_3500) == 0)
+            if(core != null && !holding && uint(core.mDisplayMatchPreviewTimeStamp) == 0)
             {
                if(shown.isActive)
                {

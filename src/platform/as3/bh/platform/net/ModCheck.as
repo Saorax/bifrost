@@ -46,7 +46,7 @@ package bh.platform.net
                PrivateServer.log("start refused by the server: " + why);
                try
                {
-                  Object(GameApp.mainInstance).var_13259.var_6244.method_6022();
+                  Object(GameApp.mainInstance).game.mCustomGameData.ReceivedEnterLevelSelectResponse();
                }
                catch(e2:Error)
                {
@@ -74,8 +74,8 @@ package bh.platform.net
             {
                p.writeString(entry);
             }
-            Object(GameApp.mainInstance).var_13259.sendToServer(p);
-            p.method_839();
+            Object(GameApp.mainInstance).game.sendToServer(p);
+            p.DestroyPacket();
          }
          catch(e:Error)
          {

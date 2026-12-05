@@ -62,7 +62,7 @@ package bh.platform
          }
          try
          {
-            return String(class_189.method_7376(stars)).toUpperCase() + " " + (6 - int(class_189.method_1542(stars)));
+            return String(RatingInfo.GetTierFromIndex(stars)).toUpperCase() + " " + (6 - int(RatingInfo.GetNotchFromIndex(stars)));
          }
          catch(e:Error)
          {
@@ -106,7 +106,7 @@ package bh.platform
          }
          try
          {
-            return String(class_189.method_7376(stars));
+            return String(RatingInfo.GetTierFromIndex(stars));
          }
          catch(e:Error)
          {
@@ -145,35 +145,35 @@ package bh.platform
                   }
                }
             }
-            else if(ScreenManager.var_6219 != null && ScreenManager.var_6219.isActive && !ScreenManager.var_14957.isActive &&
-               !ScreenManager.var_4066.isActive && !(ScreenManager.var_4776 != null && ScreenManager.var_4776.isActive) &&
-               !(ScreenManager.var_4268 != null && ScreenManager.var_4268.isActive) &&
-               !(ScreenManager.var_11413 != null && ScreenManager.var_11413.isActive) &&
-               !(ScreenManager.var_12129 != null && ScreenManager.var_12129.isActive))
+            else if(ScreenManager.screenScoreboard != null && ScreenManager.screenScoreboard.isActive && !ScreenManager.screenEloChange.isActive &&
+               !ScreenManager.screenRewards.isActive && !(ScreenManager.var_4857 != null && ScreenManager.var_4857.isActive) &&
+               !(ScreenManager.var_4342 != null && ScreenManager.var_4342.isActive) &&
+               !(ScreenManager.screenTimedEventProgress != null && ScreenManager.screenTimedEventProgress.isActive) &&
+               !(ScreenManager.var_12350 != null && ScreenManager.var_12350.isActive))
             {
-               var cards:Object = ScreenManager.var_6219.var_3126;
+               var cards:Object = ScreenManager.screenScoreboard.mPodiums;
                for(var i:int = 0; cards != null && int(cards.length) <= 2 && i < int(cards.length); i++)
                {
                   var card:Object = cards[i];
-                  if(card == null || card.var_1496 == null || card.var_4483 == null || !card.var_4483.visible ||
-                     card.var_4483.stage == null)
+                  if(card == null || card.mPostgameData == null || card.mComponentMovieClip == null || !card.mComponentMovieClip.visible ||
+                     card.mComponentMovieClip.stage == null)
                   {
                      continue;
                   }
-                  var slot:DisplayObject = card.var_7350 != null && card.var_7350.clip != null ? card.var_7350.clip : null;
-                  var at:DisplayObject = slot != null && slot.stage != null ? slot : card.var_4483;
-                  var emoji:DisplayObject = card.var_2145 != null && card.var_2145.isActive && card.var_2145.clip != null &&
-                     card.var_2145.clip.visible && card.var_2145.clip.stage != null ? card.var_2145.clip : null;
+                  var slot:DisplayObject = card.var_7478 != null && card.var_7478.clip != null ? card.var_7478.clip : null;
+                  var at:DisplayObject = slot != null && slot.stage != null ? slot : card.mComponentMovieClip;
+                  var emoji:DisplayObject = card.var_2185 != null && card.var_2185.isActive && card.var_2185.clip != null &&
+                     card.var_2185.clip.visible && card.var_2185.clip.stage != null ? card.var_2185.clip : null;
                   var menuOpen:Boolean = false;
                   try
                   {
-                     menuOpen = card.var_12747 != null && card.var_12747.var_2793 != null &&
-                        card.var_12747.var_2793.var_5063 != null && card.var_12747.var_2793.var_5063.visible;
+                     menuOpen = card.var_12982 != null && card.var_12982.var_2842 != null &&
+                        card.var_12982.var_2842.var_5148 != null && card.var_12982.var_2842.var_5148.visible;
                   }
                   catch(eMenu:Error)
                   {
                   }
-                  var pid:uint = uint(card.var_1496.var_14656);
+                  var pid:uint = uint(card.mPostgameData.var_14924);
                   var a:Array = after[pid];
                   var g:int = before[pid] != null ? int(before[pid].games) : 10;
                   var inPlacement:Boolean = a != null ? g + 1 < 10 : g < 10;

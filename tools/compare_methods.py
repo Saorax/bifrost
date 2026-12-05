@@ -1,6 +1,6 @@
 """compare every method body of the compiled AS3 with the original bytecode.
 
-    python tools/compare_methods.py [--version 10.11] [--compiled build/as3/<ver>/game.swc]
+    python tools/compare_methods.py [--version <ver>] [--compiled build/as3/<ver>/game.swc]
                                     [--original build/as3/renamed.swf] [--markdown PATH]
 
 both sides are parsed straight from their ABC blocks: the compiled side is the SWC's ``library.swf`` from
@@ -52,6 +52,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(ROOT))
+from tools import game_version
 
 from abc_reader import AbcError, _Stream, swf_abc_blocks
 
@@ -1267,7 +1269,7 @@ def markdown(report: dict, top: int = 40) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--version", default="10.11")
+    parser.add_argument("--version", default=game_version.current(), help="game version (default: the newest in versions/)")
     parser.add_argument("--compiled", type=Path, help="SWC or SWF (default build/as3/<ver>/game.swc)")
     parser.add_argument("--original", type=Path, help="SWF (default build/as3/aliased.swf, else build/as3/renamed.swf)")
     parser.add_argument("--fixups", type=Path, help="as3_fixups.py report (default build/as3/<ver>/as3-fixups.json)")

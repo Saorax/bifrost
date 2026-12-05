@@ -109,7 +109,7 @@ package bh.platform
             boneNames = [];
             for each(row in ContentMods.elements(xml))
             {
-               if(row.var_4402 == "Bone")
+               if(row.nodeName == "Bone")
                {
                   boneNames.push(ContentMods.textOf(row));
                }
@@ -133,12 +133,12 @@ package bh.platform
          {
             for each(row in ContentMods.elements(xml))
             {
-               if(row.var_4402 != "LevelType" || !row.exists("LevelName"))
+               if(row.nodeName != "LevelType" || !row.exists("LevelName"))
                {
                   continue;
                }
-               levelTypes.push({"name":row.method_4935("LevelName"),"devOnly":row.method_4935("DevOnly") == "true",
-                  "testLevel":row.method_4935("TestLevel") == "true","display":ContentMods.fieldText(row,"DisplayName"),
+               levelTypes.push({"name":row.method_5042("LevelName"),"devOnly":row.method_5042("DevOnly") == "true",
+                  "testLevel":row.method_5042("TestLevel") == "true","display":ContentMods.fieldText(row,"DisplayName"),
                   "thumb":ContentMods.fieldText(row,"ThumbnailPNGFile")});
             }
          }
@@ -146,21 +146,21 @@ package bh.platform
          {
             for each(row in ContentMods.elements(xml))
             {
-               if(row.var_4402 != "LevelSetType" || !row.exists("LevelSetName"))
+               if(row.nodeName != "LevelSetType" || !row.exists("LevelSetName"))
                {
                   continue;
                }
                var levels:String = ContentMods.fieldText(row,"LevelTypes");
-               levelSets.push({"name":row.method_4935("LevelSetName"),"levels":levels == null ? [] : levels.split(",")});
+               levelSets.push({"name":row.method_5042("LevelSetName"),"levels":levels == null ? [] : levels.split(",")});
             }
          }
       }
 
       private static function captureStrings(language:Localization) : void
       {
-         if(language != null && language.var_14508 == "English")
+         if(language != null && language.var_14773 == "English")
          {
-            english = language.var_15061;
+            english = language.var_15341;
          }
       }
 
@@ -171,9 +171,9 @@ package bh.platform
             return null;
          }
          var map:Object = english;
-         if(map == null && Localization.var_14676 != null)
+         if(map == null && Localization.var_14944 != null)
          {
-            map = Localization.var_14676.var_15061;
+            map = Localization.var_14944.var_15341;
          }
          if(map == null)
          {
@@ -181,7 +181,7 @@ package bh.platform
          }
          try
          {
-            var s:* = map.method_4935(key);
+            var s:* = map.method_5042(key);
             return s == null ? null : String(s);
          }
          catch(e:Error)
@@ -214,7 +214,7 @@ package bh.platform
          }
          try
          {
-            for each(var screen:Object in [ScreenManager.var_11898,ScreenManager.var_14744,ScreenManager.var_13854])
+            for each(var screen:Object in [ScreenManager.var_12117,ScreenManager.screenNewsPage,ScreenManager.screenError])
             {
                if(screen != null && screen.isActive)
                {
@@ -2269,7 +2269,7 @@ package bh.platform
       private static function ownedBy(x:Xml, attr:String, key:String) : String
       {
          var text:String = x.toString();
-         var from:String = attr + "=\"" + x.method_4935(attr) + "\"";
+         var from:String = attr + "=\"" + x.method_5042(attr) + "\"";
          var at:int = text.indexOf(from);
          if(at < 0)
          {
@@ -2301,7 +2301,7 @@ package bh.platform
          var text:String;
          for each(x in powerSwapRows)
          {
-            if(!listHas(x.method_4935("OwnerCostume"),key))
+            if(!listHas(x.method_5042("OwnerCostume"),key))
             {
                continue;
             }
@@ -2320,7 +2320,7 @@ package bh.platform
          for each(x in heroSwapRows)
          {
             target = ContentMods.fieldText(x,"TargetPower");
-            if(legend != "" && target != null && listHas(x.method_4935("OwnerHero"),legend))
+            if(legend != "" && target != null && listHas(x.method_5042("OwnerHero"),legend))
             {
                legendRows.set(target,x);
             }
@@ -2605,8 +2605,8 @@ package bh.platform
             {
                continue;
             }
-            var level:String = root.method_4935("LevelName");
-            var dir:String = root.exists("AssetDir") ? root.method_4935("AssetDir") : "";
+            var level:String = root.method_5042("LevelName");
+            var dir:String = root.exists("AssetDir") ? root.method_5042("AssetDir") : "";
             var base:String = "mapArt/" + (dir != null && dir != "" ? dir + "/" : "");
             var stack:Array = [root];
             while(stack.length > 0)
@@ -2614,10 +2614,10 @@ package bh.platform
                var node:Xml = stack.shift();
                if(node.exists("AssetName"))
                {
-                  var name:String = node.method_4935("AssetName");
+                  var name:String = node.method_5042("AssetName");
                   if(name != null && name != "" && !starts(name,".png"))
                   {
-                     var path:String = node.var_4402 == "Background" ? "mapArt/Backgrounds/" + name :
+                     var path:String = node.nodeName == "Background" ? "mapArt/Backgrounds/" + name :
                         (starts(name,"../") ? "mapArt/" + name.substr(3) : base + name);
                      addTo(refs,path,level);
                   }

@@ -28,7 +28,7 @@ package bh.platform
             }
             return false;
          }
-         if(c.var_15394 == null || int(c.var_15394.numControls) <= 0 || ModSettings.value("controllersInBackground") == true)
+         if(c.mDevice == null || int(c.mDevice.numControls) <= 0 || ModSettings.value("controllersInBackground") == true)
          {
             return false;
          }
@@ -39,15 +39,15 @@ package bh.platform
          }
          try
          {
-            c.var_15394.getCachedSamples(drain);
+            c.mDevice.getCachedSamples(drain);
          }
          catch(e:Error)
          {
          }
          drain.length = 0;
-         var now:Object = c.var_12051;
-         var before:Object = c.var_2864;
-         for each(var list:Object in [c.var_984,c.var_854])
+         var now:Object = c.mSampledDownState;
+         var before:Object = c.var_2915;
+         for each(var list:Object in [c.var_1006,c.mControlIDList])
          {
             if(list == null)
             {
@@ -92,12 +92,12 @@ package bh.platform
       {
          try
          {
-            if(pad != null && pad.var_594 != null)
+            if(pad != null && pad.mPlayerEnt != null)
             {
-               var player:Object = pad.var_594;
-               var core:Object = Object(GameApp.mainInstance).var_13259;
+               var player:Object = pad.mPlayerEnt;
+               var core:Object = Object(GameApp.mainInstance).game;
                var inMatch:Boolean = false;
-               var players:Object = core.var_7050;
+               var players:Object = core.mEntities;
                for(var i:int = 0; players != null && i < int(players.length); i++)
                {
                   if(players[i] === player)
@@ -106,9 +106,9 @@ package bh.platform
                      break;
                   }
                }
-               if(player.var_6307 == null || !inMatch)
+               if(player.var_6422 == null || !inMatch)
                {
-                  pad.var_594 = null;
+                  pad.mPlayerEnt = null;
                   write("removed pad " + pad.mID + " pointed at a player no longer in a match; cleared");
                }
             }
@@ -117,7 +117,7 @@ package bh.platform
          {
             try
             {
-               pad.var_594 = null;
+               pad.mPlayerEnt = null;
             }
             catch(e2:Error)
             {
@@ -152,10 +152,10 @@ package bh.platform
 
       private static function held(device:Object, what:String) : void
       {
-         var list:* = class_112.var_9206;
+         var list:* = DeviceManager.mControllerInputs;
          for(var i:int = 0; list != null && i < int(list.length); i++)
          {
-            if(list[i].var_8082 === device)
+            if(list[i].mGameInputDevice === device)
             {
                write(what + ": the game uses it as controller " + list[i].mID + " (" + list.length + " in use)");
                return;
@@ -174,8 +174,8 @@ package bh.platform
          try
          {
             var type:Object = match(device.name,device.numControls);
-            out += type != null ? ", table: " + type.mDisplayName + " (type " + type.var_1964 + ")" :
-               ", table: NO ENTRY for " + ControllerType.method_5723(device.name);
+            out += type != null ? ", table: " + type.mDisplayName + " (type " + type.mControllerTypeID + ")" :
+               ", table: NO ENTRY for " + ControllerType.GetKeyedDeviceName(device.name);
          }
          catch(e:Error)
          {
@@ -186,13 +186,13 @@ package bh.platform
 
       private static function match(name:String, controls:uint) : Object
       {
-         var table:* = ControllerType.var_4966;
+         var table:* = ControllerType.var_5049;
          if(table == null)
          {
             throw new Error("no table");
          }
-         var type:Object = table.method_4935(ControllerType.method_5723(name,controls));
-         return type != null ? type : table.method_4935(ControllerType.method_5723(name));
+         var type:Object = table.method_5042(ControllerType.GetKeyedDeviceName(name,controls));
+         return type != null ? type : table.method_5042(ControllerType.GetKeyedDeviceName(name));
       }
 
       private static function write(text:String) : void

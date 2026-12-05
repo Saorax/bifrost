@@ -12,17 +12,17 @@ package bh.platform
       {
       }
 
-      public static function build(holder:MovieClip, costume:CostumeType, scheme:class_76, built:String, names:Array,
+      public static function build(holder:MovieClip, costume:CostumeType, scheme:ColorSchemeType, built:String, names:Array,
          item:ItemType, x:Number, y:Number, scale:Number, what:String) : LegendDoll
       {
          var out:LegendDoll = new LegendDoll();
          try
          {
             out.doll = new PaperDoll(ScreenManager.owner,holder,null,x,y,null,scale);
-            PaperDoll.method_5580(costume,scheme,costume.var_7289,costume.var_15258,out.doll,built,null,null,item);
+            PaperDoll.BuildBasicPaperDoll(costume,scheme,costume.var_7417,costume.mWeaponSkinValues,out.doll,built,null,null,item);
             for each(var nm:String in names)
             {
-               if(nm != null && out.doll.var_11807 != null && out.doll.var_11807.var_142.var_2643.method_3355(nm) != null)
+               if(nm != null && out.doll.mGfx != null && out.doll.mGfx.mSeq.mAnimDef.GetMove(nm) != null)
                {
                   out.anim = nm;
                   break;
@@ -43,7 +43,7 @@ package bh.platform
          if(doll != null)
          {
             doll.method_39(anim != null ? anim : fallback,true,true);
-            doll.method_4082();
+            doll.ShowPaperDoll();
          }
       }
 
@@ -58,14 +58,14 @@ package bh.platform
             var first:Boolean = !posed;
             if(first)
             {
-               doll.method_1467(anim,false,true);
+               doll.PlayAnimation(anim,false,true);
                posed = true;
             }
-            var last:int = int(doll.var_11807.var_142.var_7804.var_14424);
-            doll.method_1301(anim,uint(Math.max(0,Math.min(frame,last))),1,false);
+            var last:int = int(doll.mGfx.mSeq.mCurrentMove.mFrameCount);
+            doll.method_1319(anim,uint(Math.max(0,Math.min(frame,last))),1,false);
             if(first)
             {
-               doll.method_4082();
+               doll.ShowPaperDoll();
             }
          }
          catch(e:Error)
@@ -79,7 +79,7 @@ package bh.platform
          {
             try
             {
-               doll.method_5548();
+               doll.DestroyPaperDoll();
             }
             catch(e:Error)
             {

@@ -34,22 +34,22 @@ package bh.platform.net
       public static function play(name:String, holdPort:int = 0) : String
       {
          stop();
-         var core:Object = Object(GameApp.mainInstance).var_13259;
-         if(holdPort > 0 && !(core.var_9913 != null && core.var_9913.isConnected()))
+         var core:Object = Object(GameApp.mainInstance).game;
+         if(holdPort > 0 && !(core.mSpectateServerConn != null && core.mSpectateServerConn.isConnected()))
          {
-            core.var_9913 = new TcpConnection(null,null);
-            core.var_9913.Connect("127.0.0.1",holdPort);
+            core.mSpectateServerConn = new TcpConnection(null,null);
+            core.mSpectateServerConn.Connect("127.0.0.1",holdPort);
          }
          var r:Object = readReplay(name);
          if(r.error != null)
          {
             return last = r.error;
          }
-         var replay:class_320 = r.replay;
+         var replay:ReplayData = r.replay;
          var heroes:uint = r.heroes;
          var start:NetPacket = r.start;
          rows = r.rows;
-         endAt = replay.var_12978;
+         endAt = replay.endtimeMS;
          next = 0;
          batches = 0;
          ended = false;
@@ -59,20 +59,20 @@ package bh.platform.net
             return last = "no link updater";
          }
          var begin:NetPacket = new NetPacket(BEGIN);
-         begin.method_5184(true);
+         begin.SendBool(true);
          Net.deliver(readable(begin));
          t0 = getTimer();
          stage = GameApp.mainInstance.stage;
          stage.addEventListener(Event.ENTER_FRAME,onFrame);
-         last = "playing " + r.file + ": seed " + replay.var_10040 + ", level " + replay.var_12531.var_8543 + ", " +
-            replay.var_4813.length + " players, " + heroes + " legends each, " + rows.length + " inputs, end " + endAt +
-            ", game mode now " + core.var_3595;
+         last = "playing " + r.file + ": seed " + replay.mRandomSeed + ", level " + replay.mLeveltype.mLevelID + ", " +
+            replay.mEntIDList.length + " players, " + heroes + " legends each, " + rows.length + " inputs, end " + endAt +
+            ", game mode now " + core.mGameState;
          return last;
       }
 
       private static function readReplay(name:String, startType:int = START) : Object
       {
-         var file:File = class_51.method_3608().resolvePath(name);
+         var file:File = GameUtil.method_3682().resolvePath(name);
          if(!file.exists)
          {
             return {"error":"no replay " + name};
@@ -82,23 +82,23 @@ package bh.platform.net
          s.open(file,FileMode.READ);
          s.readBytes(bytes);
          s.close();
-         ScreenManager.var_9407.method_834(bytes,file.name);
+         ScreenManager.subScreenReplays.method_845(bytes,file.name);
          var bits:BitStream = new BitStream(bytes);
-         var replay:class_320 = new class_320();
-         var ok:Boolean = replay.method_2646(file.name,bits);
-         bits.method_6958();
+         var replay:ReplayData = new ReplayData();
+         var ok:Boolean = replay.ReadFromBitStream(file.name,bits);
+         bits.DestroyBitStream();
          if(!ok)
          {
             return {"error":"replay not readable: " + file.name};
          }
-         var heroes:uint = replay.var_8999.method_327();
-         var start:NetPacket = startPacket(replay.var_10040,replay.var_12531.var_8543,0,replay.var_8999,heroes,
-            replay.var_4813,replay.var_14656,replay.var_13290,replay.var_7185,startType);
+         var heroes:uint = replay.mGameSettings.NumberOfHeroesPerPlayer();
+         var start:NetPacket = startPacket(replay.mRandomSeed,replay.mLeveltype.mLevelID,0,replay.mGameSettings,heroes,
+            replay.mEntIDList,replay.var_14924,replay.mCharacterName,replay.mPlayerDataList,startType);
          var out:Array = [];
-         for each(var ent:uint in replay.var_4813)
+         for each(var ent:uint in replay.mEntIDList)
          {
-            var times:Vector.<uint> = Object(replay.var_4180).h[ent];
-            var inputs:Vector.<uint> = Object(replay.var_6776).h[ent];
+            var times:Vector.<uint> = Object(replay.var_4249).h[ent];
+            var inputs:Vector.<uint> = Object(replay.var_6896).h[ent];
             if(times == null || inputs == null)
             {
                continue;
@@ -116,7 +116,7 @@ package bh.platform.net
          }
          for(var who:String in lastOf)
          {
-            out.push([uint(replay.var_12978 + 2500),uint(who),uint(lastOf[who])]);
+            out.push([uint(replay.endtimeMS + 2500),uint(who),uint(lastOf[who])]);
          }
          return {"replay":replay,"heroes":heroes,"start":start,"rows":out,"file":file.name};
       }
@@ -128,7 +128,7 @@ package bh.platform.net
          {
             return r.error;
          }
-         var lines:Array = [JSON.stringify({"t":0,"type":START,"hex":hexOf(NetPacket(r.start).method_7070())})];
+         var lines:Array = [JSON.stringify({"t":0,"type":START,"hex":hexOf(NetPacket(r.start).method_7220())})];
          var all:Array = r.rows;
          var batchCount:int = 0;
          var i:int = 0;
@@ -141,7 +141,7 @@ package bh.platform.net
                j++;
             }
             var p:NetPacket = inputsPacket(all.slice(i,j),UP_INPUTS);
-            lines.push(JSON.stringify({"t":Number(all[j - 1][0]) / 1000,"type":INPUTS,"hex":hexOf(p.method_7070())}));
+            lines.push(JSON.stringify({"t":Number(all[j - 1][0]) / 1000,"type":INPUTS,"hex":hexOf(p.method_7220())}));
             batchCount++;
             i = j;
          }
@@ -151,7 +151,7 @@ package bh.platform.net
          fs.writeUTFBytes(lines.join("\n") + "\n");
          fs.close();
          return "recorded " + r.file + " as " + file.nativePath + ": " + all.length + " rows in " + batchCount +
-            " batches, end " + class_320(r.replay).var_12978;
+            " batches, end " + ReplayData(r.replay).endtimeMS;
       }
 
       private static function hexOf(b:ByteArray) : String
@@ -195,8 +195,8 @@ package bh.platform.net
             {
                upTo++;
             }
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            if(next == 0 && core.var_9913 != null && !core.var_9913.isConnected())
+            var core:Object = Object(GameApp.mainInstance).game;
+            if(next == 0 && core.mSpectateServerConn != null && !core.mSpectateServerConn.isConnected())
             {
                last = last.split("; waiting")[0] + "; waiting for the spectate connection";
                t0 = getTimer();
@@ -225,22 +225,22 @@ package bh.platform.net
       private static function readable(packet:NetPacket) : NetPacket
       {
          var body:ByteArray = new ByteArray();
-         var written:ByteArray = packet.method_7070();
+         var written:ByteArray = packet.method_7220();
          body.writeBytes(written,0,written.length);
          body.position = 0;
          var type:int = int(packet.type);
-         packet.method_839();
+         packet.DestroyPacket();
          return new NetPacket(type,body);
       }
 
-      public static function startPacket(seed:uint, level:uint, teamMode:uint, settings:class_166, heroes:uint,
+      public static function startPacket(seed:uint, level:uint, teamMode:uint, settings:GameSettings, heroes:uint,
          entities:Object, playerIds:Object, names:Object, data:Object, type:int = START) : NetPacket
       {
          var p:NetPacket = new NetPacket(type);
          var extras:Boolean = false;
          for each(var e:uint in entities)
          {
-            if(data[e] != null && class_294(data[e]).var_9478 != null)
+            if(data[e] != null && PlayerData(data[e]).var_9643 != null)
             {
                extras = true;
             }
@@ -251,8 +251,8 @@ package bh.platform.net
          p.writeUint(0);
          p.writeUint(0);
          p.writeUint(heroes);
-         p.method_5184(extras);
-         settings.method_4231(p);
+         p.SendBool(extras);
+         settings.method_4317(p);
          var count:uint = 0;
          for each(e in entities)
          {
@@ -264,69 +264,69 @@ package bh.platform.net
          p.writeUint(count);
          for each(e in entities)
          {
-            var d:class_294 = data[e];
+            var d:PlayerData = data[e];
             if(d == null)
             {
                continue;
             }
             p.writeUint(e);
             p.writeUint(uint(playerIds[e]));
-            p.writeUint(d.var_9352);
+            p.writeUint(d.var_9516);
             p.writeString(names[e] != null ? String(names[e]) : "");
-            p.writeString(d.var_2901);
-            p.writeUint(d.var_2826);
-            p.writeUint(d.var_12895);
-            p.writeUint(d.var_3243);
-            p.writeUint(d.var_7774);
-            p.writeUint(d.var_7685);
-            p.writeUint(d.var_12935);
-            p.writeUint(d.var_8902);
-            p.writeUint(d.var_2464);
-            p.writeUint(d.var_11804);
+            p.writeString(d.mClanName);
+            p.writeUint(d.var_2876);
+            p.writeUint(d.mRating);
+            p.writeUint(d.var_3302);
+            p.writeUint(d.mColorID);
+            p.writeUint(d.mSpawnBotID);
+            p.writeUint(d.var_13173);
+            p.writeUint(d.var_9062);
+            p.writeUint(d.mTrailEffectID);
+            p.writeUint(d.mPlayerThemeID);
             for(var k:int = 0; k < 8; k++)
             {
-               p.writeUint(d.var_7882[k]);
+               p.writeUint(d.mTaunt0[k]);
             }
-            p.method_6483(d.var_2379);
-            p.method_6483(d.var_15112);
-            var flags:Array = d.var_2165.var_3813;
+            p.SendUnsignedShort(d.mWinTaunt);
+            p.SendUnsignedShort(d.mLoseTaunt);
+            var flags:Array = d.var_2204.var_3879;
             for(k = 0; k < flags.length; k += 2)
             {
-               p.method_5184(true);
+               p.SendBool(true);
                p.writeUint(uint(flags[k]));
                p.writeUint(k + 1 < flags.length ? uint(flags[k + 1]) : 0);
             }
-            p.method_5184(false);
-            p.method_6483(d.var_4349);
-            p.writeUint(d.var_6454);
-            p.writeUint(d.var_3540);
-            p.writeUint(d.var_6607);
-            p.method_6483(d.var_6061);
+            p.SendBool(false);
+            p.SendUnsignedShort(d.mAvatar);
+            p.writeUint(d.var_6570);
+            p.writeUint(d.mTeam);
+            p.writeUint(d.var_6725);
+            p.SendUnsignedShort(d.var_6171);
             for(k = 0; k < int(heroes); k++)
             {
-               var h:class_188 = d.var_12798[k];
-               p.writeUint(h.var_11835 & 0xFFFF);
-               p.writeUint(h.var_14823);
-               p.writeUint(h.var_3173);
-               p.writeUint(h.var_15258);
-               p.writeUint(h.var_9049);
+               var h:HeroData = d.mHeroDataList[k];
+               p.writeUint(h.var_12052 & 0xFFFF);
+               p.writeUint(h.mCostumeID);
+               p.writeUint(h.mRuneIndex);
+               p.writeUint(h.mWeaponSkinValues);
+               p.writeUint(h.mHeroLevel);
             }
             if(extras)
             {
-               var x:class_183 = d.var_9478;
-               p.method_5184(x != null);
+               var x:class_189 = d.var_9643;
+               p.SendBool(x != null);
                if(x != null)
                {
-                  p.method_6483(x.var_13360);
-                  p.writeUint(x.var_11025);
-                  p.writeUint(x.var_4371);
+                  p.SendUnsignedShort(x.var_13605);
+                  p.writeUint(x.var_11217);
+                  p.writeUint(x.var_4446);
                }
             }
          }
          if(type == UP_START)
          {
             p.writeUint(ITEMS_MARK);
-            p.writeUint(uint(Object(GameApp.mainInstance).var_13259.var_14656));
+            p.writeUint(uint(Object(GameApp.mainInstance).game.var_14924));
          }
          return type == START ? readable(p) : p;
       }
@@ -339,14 +339,14 @@ package bh.platform.net
       {
          try
          {
-            var bits:Object = packet.var_5085;
-            if(bits == null || uint(bits.var_11198) % 8 != 0)
+            var bits:Object = packet.payload;
+            if(bits == null || uint(bits.mReadBitIndex) % 8 != 0)
             {
                return false;
             }
-            var at:uint = uint(uint(bits.var_11198) / 8);
-            var host:uint = copyStart(new NetPacket(START,bits.var_15327,at),new NetPacket(START),0);
-            var me:uint = uint(Object(GameApp.mainInstance).var_13259.var_14656);
+            var at:uint = uint(uint(bits.mReadBitIndex) / 8);
+            var host:uint = copyStart(new NetPacket(START,bits.mByteList,at),new NetPacket(START),0);
+            var me:uint = uint(Object(GameApp.mainInstance).game.var_14924);
             if(host == 0 || host == me || !ModItems.knows(host))
             {
                if(host != 0 && host != me)
@@ -357,12 +357,12 @@ package bh.platform.net
             }
             mapped = 0;
             var w:NetPacket = new NetPacket(START);
-            copyStart(new NetPacket(START,bits.var_15327,at),w,host);
+            copyStart(new NetPacket(START,bits.mByteList,at),w,host);
             var r:NetPacket = readable(w);
             PrivateServer.log("spectate: match set-up with the host " + host + "'s mod item ids turned into this PC's (" + mapped +
                " changed)");
-            Object(GameApp.mainInstance).var_13259.linkUpdater.method_7460(r);
-            r.method_839();
+            Object(GameApp.mainInstance).game.linkUpdater.ReadSpectateHeaders(r);
+            r.DestroyPacket();
             return true;
          }
          catch(e:Error)
@@ -395,11 +395,11 @@ package bh.platform.net
          }
          var heroes:uint = r.readUint();
          w.writeUint(heroes);
-         var extras:Boolean = r.method_5885();
-         w.method_5184(extras);
-         var settings:class_166 = new class_166();
-         settings.method_1570(r);
-         settings.method_4231(w);
+         var extras:Boolean = r.ReceiveBool();
+         w.SendBool(extras);
+         var settings:GameSettings = new GameSettings();
+         settings.ReadFromPacket(r);
+         settings.method_4317(w);
          var count:uint = r.readUint();
          w.writeUint(count);
          for(var n:uint = 0; n < count; n++)
@@ -423,21 +423,21 @@ package bh.platform.net
             {
                w.writeUint(itemOf("TauntTypes",host,r.readUint()));
             }
-            w.method_6483(itemOf("TauntTypes",host,r.method_2544()));
-            w.method_6483(itemOf("TauntTypes",host,r.method_2544()));
-            while(r.method_5885())
+            w.SendUnsignedShort(itemOf("TauntTypes",host,r.ReceiveUnsignedShort()));
+            w.SendUnsignedShort(itemOf("TauntTypes",host,r.ReceiveUnsignedShort()));
+            while(r.ReceiveBool())
             {
-               w.method_5184(true);
+               w.SendBool(true);
                w.writeUint(r.readUint());
                w.writeUint(r.readUint());
             }
-            w.method_5184(false);
-            w.method_6483(itemOf("avatarTypes",host,r.method_2544()));
+            w.SendBool(false);
+            w.SendUnsignedShort(itemOf("avatarTypes",host,r.ReceiveUnsignedShort()));
             for(k = 0; k < 3; k++)
             {
                w.writeUint(r.readUint());
             }
-            w.method_6483(itemOf("MonikerTypes",host,r.method_2544()));
+            w.SendUnsignedShort(itemOf("MonikerTypes",host,r.ReceiveUnsignedShort()));
             for(k = 0; k < int(heroes); k++)
             {
                w.writeUint(r.readUint());
@@ -454,17 +454,17 @@ package bh.platform.net
             }
             if(extras)
             {
-               var has:Boolean = r.method_5885();
-               w.method_5184(has);
+               var has:Boolean = r.ReceiveBool();
+               w.SendBool(has);
                if(has)
                {
-                  w.method_6483(r.method_2544());
+                  w.SendUnsignedShort(r.ReceiveUnsignedShort());
                   w.writeUint(r.readUint());
                   w.writeUint(r.readUint());
                }
             }
          }
-         var rest:int = int(r.var_5085.var_15327.length) * 8 - int(r.var_5085.var_11198);
+         var rest:int = int(r.payload.mByteList.length) * 8 - int(r.payload.mReadBitIndex);
          if(rest >= 8 && r.readUint() == ITEMS_MARK)
          {
             return r.readUint();
@@ -478,9 +478,9 @@ package bh.platform.net
          p.writeUint(batch.length);
          for each(var r:Array in batch)
          {
-            p.method_2167(4,uint(r[1]));
+            p.SendBits(4,uint(r[1]));
             p.writeUint(uint(r[0]));
-            p.method_2167(14,uint(r[2]));
+            p.SendBits(14,uint(r[2]));
          }
          return type == INPUTS ? readable(p) : p;
       }
@@ -543,21 +543,21 @@ package bh.platform.net
          var n:NetPacket = NetPacket(packet);
          var player:uint = n.readUint();
          var host:String = n.readString();
-         var port:uint = n.method_2544();
+         var port:uint = n.ReceiveUnsignedShort();
          var ticket:String = n.readString();
          var extra:uint = n.readUint();
          var w:NetPacket = new NetPacket(TICKET);
          w.writeUint(player);
          w.writeString(host != "" ? host : PrivateServer.host);
-         w.method_6483(port != 0 ? port : PrivateServer.port);
+         w.SendUnsignedShort(port != 0 ? port : PrivateServer.port);
          w.writeString(ticket);
          w.writeUint(extra);
          var r:NetPacket = readable(w);
          startRejoin(ticket.indexOf(REJOIN_PREFIX) == 0);
          PrivateServer.log("spectate: 2420 for room " + extra + ", connecting to " + (host != "" ? host : PrivateServer.host) +
             ":" + (port != 0 ? port : PrivateServer.port) + (rejoining ? " (rejoining this PC's own match)" : ""));
-         Object(GameApp.mainInstance).var_13259.linkUpdater.method_7046(r);
-         r.method_839();
+         Object(GameApp.mainInstance).game.linkUpdater.ReadSpectateSuccess(r);
+         r.DestroyPacket();
          return true;
       }
 
@@ -579,8 +579,8 @@ package bh.platform.net
          restoreDelay();
          if(on)
          {
-            savedDelay = int(class_51.var_4540);
-            class_51.var_4540 = 0;
+            savedDelay = int(GameUtil.SPECTATE_PLAYBACK_DELAY);
+            GameUtil.SPECTATE_PLAYBACK_DELAY = 0;
          }
          rejoining = on;
          caughtUpAt = -1;
@@ -599,7 +599,7 @@ package bh.platform.net
       {
          if(savedDelay >= 0)
          {
-            class_51.var_4540 = uint(savedDelay);
+            GameUtil.SPECTATE_PLAYBACK_DELAY = uint(savedDelay);
             savedDelay = -1;
          }
       }
@@ -637,9 +637,9 @@ package bh.platform.net
                }
                return;
             }
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var stepped:Number = Number(core.var_12659);
-            var newest:Number = Number(core.var_13969);
+            var core:Object = Object(GameApp.mainInstance).game;
+            var stepped:Number = Number(core.mServerTimeThisTick);
+            var newest:Number = Number(core.mResyncThisTime);
             var gap:Number = newest - stepped;
             if(uint(core.gameState) == 2 || stepped + 1000 < lastStepped)
             {
@@ -690,7 +690,7 @@ package bh.platform.net
       {
          try
          {
-            var mode:uint = uint(Object(GameApp.mainInstance).var_13259.var_3595);
+            var mode:uint = uint(Object(GameApp.mainInstance).game.mGameState);
             return mode == SPECTATING || mode == 524288;
          }
          catch(e:Error)
@@ -712,14 +712,14 @@ package bh.platform.net
                earlyEnd = -1;
                return;
             }
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var now:uint = uint(core.var_12659);
+            var core:Object = Object(GameApp.mainInstance).game;
+            var now:uint = uint(core.mServerTimeThisTick);
             now -= now % 16;
             if(now > earlyEnd)
             {
                PrivateServer.log("spectate: reached the early end at " + now + " ms; back to the room");
                earlyEnd = -1;
-               core.method_4351();
+               core.EndStateSpectate();
             }
          }
          catch(e:Error)
@@ -733,16 +733,16 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var mode:uint = uint(core.var_3595);
+            var core:Object = Object(GameApp.mainInstance).game;
+            var mode:uint = uint(core.mGameState);
             if(mode != SPECTATING && mode != 524288 && mode != 2097152)
             {
                return;
             }
-            core.method_1002();
-            core.var_3595 = 8;
+            core.CloseSpectateServerConn();
+            core.mGameState = 8;
             core.setGameState(0);
-            core.method_862();
+            core.EndMatch();
             PrivateServer.log("spectate: the room again; the spectated match (mode " + mode + ") ended");
          }
          catch(err:Error)
@@ -768,33 +768,33 @@ package bh.platform.net
             {
                return;
             }
-            var limit:Number = Math.min(start + through,Number(core.var_13849));
+            var limit:Number = Math.min(start + through,Number(core.mServerTimeLastTick));
             var base:Number = start - 16;
             var batch:Array = [];
-            for each(var p:Object in core.var_7050)
+            for each(var p:Object in core.mEntities)
             {
-               var hist:Object = p.var_10012 != null ? p.var_10012.var_11813 : null;
+               var hist:Object = p.mPlayerInput != null ? p.mPlayerInput.mConfirmedInputs : null;
                if(hist == null)
                {
                   continue;
                }
-               var ent:uint = uint(p.var_11355);
+               var ent:uint = uint(p.mEntID);
                var after:Number = sentAt[ent] != null ? Number(sentAt[ent]) : -1;
                var i:int = int(hist.length) - 1;
-               while(i >= 0 && Number(hist[i].var_5941) > after)
+               while(i >= 0 && Number(hist[i].mInputTime) > after)
                {
                   i--;
                }
                var newest:Number = after;
                for(i++; i < int(hist.length); i++)
                {
-                  var t:Number = Number(hist[i].var_5941);
+                  var t:Number = Number(hist[i].mInputTime);
                   if(t > limit)
                   {
                      break;
                   }
-                  batch.push([t <= base ? 0 : uint(t - base),ent,uint(hist[i].var_1212)]);
-                  lastIn[ent] = uint(hist[i].var_1212);
+                  batch.push([t <= base ? 0 : uint(t - base),ent,uint(hist[i].mInputData)]);
+                  lastIn[ent] = uint(hist[i].mInputData);
                   newest = t;
                }
                sentAt[ent] = newest;
@@ -806,9 +806,9 @@ package bh.platform.net
                {
                   return;
                }
-               for each(p in core.var_7050)
+               for each(p in core.mEntities)
                {
-                  ent = uint(p.var_11355);
+                  ent = uint(p.mEntID);
                   batch.push([uint(now),ent,lastIn[ent] != null ? uint(lastIn[ent]) : 0]);
                }
                if(batch.length == 0)
@@ -823,7 +823,7 @@ package bh.platform.net
             batch.sortOn([0,1],[Array.NUMERIC,Array.NUMERIC]);
             var up:NetPacket = inputsPacket(batch,UP_INPUTS);
             core.sendToServer(up);
-            up.method_839();
+            up.DestroyPacket();
             uploaded++;
             uploadedRows += batch.length;
          }
@@ -836,31 +836,31 @@ package bh.platform.net
 
       private static function offerStart(core:Object) : Boolean
       {
-         var recorder:Object = core.var_7524;
-         var stream:Object = recorder != null ? recorder.var_12162 : null;
-         if(stream == null || stream.var_15327 == null || stream.var_15327.length == 0)
+         var recorder:Object = core.mReplayWrite;
+         var stream:Object = recorder != null ? recorder.mBitStream : null;
+         if(stream == null || stream.mByteList == null || stream.mByteList.length == 0)
          {
             PrivateServer.log("spectate: no replay recorder in this match; nothing offered");
             return false;
          }
          var bytes:ByteArray = new ByteArray();
-         bytes.writeBytes(stream.var_15327,0,stream.var_15327.length);
+         bytes.writeBytes(stream.mByteList,0,stream.mByteList.length);
          bytes.position = 0;
          var bits:BitStream = new BitStream(bytes);
-         var header:class_320 = new class_320();
-         header.method_2646("[sdr]spectate",bits,false);
-         bits.method_6958();
-         if(header.var_12531 == null || header.var_4813.length == 0)
+         var header:ReplayData = new ReplayData();
+         header.ReadFromBitStream("[sdr]spectate",bits,false);
+         bits.DestroyBitStream();
+         if(header.mLeveltype == null || header.mEntIDList.length == 0)
          {
             PrivateServer.log("spectate: the recorder's header didn't read back; nothing offered");
             return false;
          }
-         var up:NetPacket = startPacket(header.var_10040,header.var_12531.var_8543,0,header.var_8999,header.var_8999.method_327(),
-            header.var_4813,header.var_14656,header.var_13290,header.var_7185,UP_START);
+         var up:NetPacket = startPacket(header.mRandomSeed,header.mLeveltype.mLevelID,0,header.mGameSettings,header.mGameSettings.NumberOfHeroesPerPlayer(),
+            header.mEntIDList,header.var_14924,header.mCharacterName,header.mPlayerDataList,UP_START);
          core.sendToServer(up);
-         up.method_839();
-         PrivateServer.log("spectate: match set-up offered (seed " + header.var_10040 + ", level " + header.var_12531.var_8543 +
-            ", " + header.var_4813.length + " players)");
+         up.DestroyPacket();
+         PrivateServer.log("spectate: match set-up offered (seed " + header.mRandomSeed + ", level " + header.mLeveltype.mLevelID +
+            ", " + header.mEntIDList.length + " players)");
          return true;
       }
 
@@ -869,13 +869,13 @@ package bh.platform.net
          offered = true;
          sentAt = {};
          lastIn = {};
-         for each(var p:Object in core.var_7050)
+         for each(var p:Object in core.mEntities)
          {
-            var ent:uint = uint(p.var_11355);
+            var ent:uint = uint(p.mEntID);
             sentAt[ent] = at;
-            if(p.var_10012 != null)
+            if(p.mPlayerInput != null)
             {
-               lastIn[ent] = RemoteInput.bitsAt(p.var_10012,uint(at));
+               lastIn[ent] = RemoteInput.bitsAt(p.mPlayerInput,uint(at));
             }
          }
          lastUp = at - (start - 16);
@@ -889,12 +889,12 @@ package bh.platform.net
          {
             try
             {
-               var core:Object = Object(GameApp.mainInstance).var_13259;
+               var core:Object = Object(GameApp.mainInstance).game;
                var up:NetPacket = new NetPacket(UP_END);
-               up.method_5184(abrupt);
+               up.SendBool(abrupt);
                up.writeUint(uint(lastUp));
                core.sendToServer(up);
-               up.method_839();
+               up.DestroyPacket();
             }
             catch(err:Error)
             {

@@ -66,26 +66,26 @@ package bh.platform
 
       private static function legendName(player:Object) : String
       {
-         var hero:Object = player != null && player.var_5540 != null ? player.var_5540.var_13881 : null;
+         var hero:Object = player != null && player.mPendingHero != null ? player.mPendingHero.mHeroType : null;
          return hero != null ? String(hero.mHeroName) : null;
       }
 
       public static function capture(player:Object) : Object
       {
-         var w1:Object = player.method_5489(true);
-         var w2:Object = player.method_5489(false);
-         var sidekick:Object = getClass("class_574").var_14155[player.var_12740];
-         var companion:Object = player.var_5378 == 0 ? null : getClass("CompanionType").var_9851.method_4935(player.var_5378);
-         var emitter:Object = getClass("class_118").var_13975[player.var_12121];
+         var w1:Object = player.method_5607(true);
+         var w2:Object = player.method_5607(false);
+         var sidekick:Object = getClass("SpawnBotType").gSpawnBotsByID[player.mPendingSpawnbotID];
+         var companion:Object = player.var_5473 == 0 ? null : getClass("CompanionType").var_10031.method_5042(player.var_5473);
+         var emitter:Object = getClass("class_125").var_14227[player.var_12342];
          return {
-            "skin":player.var_2483 != null ? player.var_2483.mCostumeName : null,
-            "colour":player.var_13724 != null ? player.var_13724.mColorSchemeName : null,
+            "skin":player.mPendingCostume != null ? player.mPendingCostume.mCostumeName : null,
+            "colour":player.mPendingColor != null ? player.mPendingColor.mColorSchemeName : null,
             "weapon1":w1 != null ? w1.mWeaponSkinName : null,
             "weapon2":w2 != null ? w2.mWeaponSkinName : null,
             "sidekick":sidekick != null ? sidekick.mSpawnBotName : null,
-            "companion":companion != null ? companion.var_3857 : "",
-            "emitter":emitter != null ? emitter.var_2065 : null,
-            "stance":uint(player.var_5158)
+            "companion":companion != null ? companion.var_3922 : "",
+            "emitter":emitter != null ? emitter.var_2101 : null,
+            "stance":uint(player.mPendingRuneIndex)
          };
       }
 
@@ -117,28 +117,28 @@ package bh.platform
          {
             return;
          }
-         podium.var_7434 = category;
-         podium.var_14899 = 0;
-         podium.method_7373(player,slot,k,true);
+         podium.mPickerMenuMode = category;
+         podium.mLastColorSwapTime = 0;
+         podium.AdvancePicker(player,slot,k,true);
       }
 
       public static function apply(podium:Object, slot:uint, player:Object, s:Object) : void
       {
          var owner:Object = podium.owner;
-         var data:Object = owner.var_8329;
+         var data:Object = owner.mUnlockManager;
          if(s.skin != null)
          {
-            var skins:Object = data.method_6632(player.var_5540,owner.var_6244.var_2390);
-            step(podium,slot,player,0,delta(indexBy(skins,function(c:Object):Boolean { return c == player.var_2483; }),
+            var skins:Object = data.GetUsableCostumesForHero(player.mPendingHero,owner.mCustomGameData.var_2432);
+            step(podium,slot,player,0,delta(indexBy(skins,function(c:Object):Boolean { return c == player.mPendingCostume; }),
                indexBy(skins,function(c:Object):Boolean { return c.mCostumeName == s.skin; }),int(skins.length)));
          }
-         if(s.colour != null && player.var_13724 != null && player.var_13724.mColorSchemeName != s.colour)
+         if(s.colour != null && player.mPendingColor != null && player.mPendingColor.mColorSchemeName != s.colour)
          {
-            var c0:Object = player.var_13724;
+            var c0:Object = player.mPendingColor;
             var c:Object = c0;
             for(var n:int = 1; n <= 400; n++)
             {
-               c = owner.var_6244.method_1771(slot,player.var_2483,c,1,podium.var_5670);
+               c = owner.mCustomGameData.GetAppropriateColorScheme(slot,player.mPendingCostume,c,1,podium.var_5773);
                if(c == null || c == c0)
                {
                   break;
@@ -150,46 +150,46 @@ package bh.platform
                }
             }
          }
-         if(!podium.var_12638)
+         if(!podium.var_12870)
          {
             weapon(podium,slot,player,true,s.weapon1);
             weapon(podium,slot,player,false,s.weapon2);
          }
          if(s.sidekick != null)
          {
-            var bots:Object = data.method_7796();
-            var botType:Object = getClass("class_574").var_14155;
-            step(podium,slot,player,4,delta(indexBy(bots,function(id:uint):Boolean { return id == player.var_12740; }),
+            var bots:Object = data.GetUsableSpawnBotList();
+            var botType:Object = getClass("SpawnBotType").gSpawnBotsByID;
+            step(podium,slot,player,4,delta(indexBy(bots,function(id:uint):Boolean { return id == player.mPendingSpawnbotID; }),
                indexBy(bots,function(id:uint):Boolean { return botType[id] != null && botType[id].mSpawnBotName == s.sidekick; }),
                int(bots.length)));
          }
          if(s.companion != null)
          {
-            var comps:Object = data.method_225(player.var_2483,player);
-            var compType:Object = getClass("CompanionType").var_9851;
+            var comps:Object = data.method_226(player.mPendingCostume,player);
+            var compType:Object = getClass("CompanionType").var_10031;
             var count:int = int(comps.length) + 1;
-            var cur:int = player.var_5378 == 0 ? count - 1 : indexBy(comps,function(id:uint):Boolean { return id == player.var_5378; });
+            var cur:int = player.var_5473 == 0 ? count - 1 : indexBy(comps,function(id:uint):Boolean { return id == player.var_5473; });
             var want:int = s.companion == "" ? count - 1 : indexBy(comps,function(id:uint):Boolean
             {
-               var t:Object = compType.method_4935(id);
-               return t != null && t.var_3857 == s.companion;
+               var t:Object = compType.method_5042(id);
+               return t != null && t.var_3922 == s.companion;
             });
             step(podium,slot,player,5,delta(cur,want,count));
          }
          if(s.emitter != null)
          {
-            var ems:Object = data.method_6850();
-            var emType:Object = getClass("class_118").var_13975;
-            step(podium,slot,player,6,delta(indexBy(ems,function(id:uint):Boolean { return id == player.var_12121; }),
-               indexBy(ems,function(id:uint):Boolean { return emType[id] != null && emType[id].var_2065 == s.emitter; }),
+            var ems:Object = data.method_6994();
+            var emType:Object = getClass("class_125").var_14227;
+            step(podium,slot,player,6,delta(indexBy(ems,function(id:uint):Boolean { return id == player.var_12342; }),
+               indexBy(ems,function(id:uint):Boolean { return emType[id] != null && emType[id].var_2101 == s.emitter; }),
                int(ems.length)));
          }
-         for(var i:int = 0; s.stance != null && i < 12 && uint(player.var_5158) != uint(s.stance); i++)
+         for(var i:int = 0; s.stance != null && i < 12 && uint(player.mPendingRuneIndex) != uint(s.stance); i++)
          {
             step(podium,slot,player,7,1);
          }
-         podium.var_7434 = 0;
-         podium.method_853(player,slot,false);
+         podium.mPickerMenuMode = 0;
+         podium.DisplayCharacterMenuByMode(player,slot,false);
       }
 
       private static function weapon(podium:Object, slot:uint, player:Object, first:Boolean, name:String) : void
@@ -199,7 +199,7 @@ package bh.platform
          {
             return;
          }
-         var cur:Object = player.method_5489(first);
+         var cur:Object = player.method_5607(first);
          step(podium,slot,player,first ? 2 : 3,delta(indexBy(list,function(w:Object):Boolean { return w == cur; }),
             indexBy(list,function(w:Object):Boolean { return w != null && w.mWeaponSkinName == name; }),int(list.length)));
       }
@@ -330,14 +330,14 @@ package bh.platform
 
       private static function topCategory(podium:Object, slot:int) : int
       {
-         var was:uint = podium.var_7434;
+         var was:uint = podium.mPickerMenuMode;
          var top:int = 0;
          try
          {
             for(var c:int = 0; c < 8; c++)
             {
-               podium.var_7434 = c;
-               if(!podium.method_7977(slot))
+               podium.mPickerMenuMode = c;
+               if(!podium.IsInIllegalPickerMode(slot))
                {
                   top = c;
                   break;
@@ -346,15 +346,15 @@ package bh.platform
          }
          finally
          {
-            podium.var_7434 = was;
+            podium.mPickerMenuMode = was;
          }
          return top;
       }
 
       private static function deviceOf(player:Object) : Object
       {
-         var at:int = player.method_5111() ? int(player.var_4125) : -1;
-         var devs:Array = class_112.var_5048;
+         var at:int = player.IsAHuman() ? int(player.mInputIndex) : -1;
+         var devs:Array = DeviceManager.mInputDevices;
          return at >= 0 && devs != null && at < devs.length ? devs[at] : null;
       }
 
@@ -365,9 +365,9 @@ package bh.platform
             return null;
          }
          var owner:Object = screen.owner;
-         var podium:Object = screen.method_8904(slot);
-         var player:Object = podium != null ? owner.var_6244.method_8549(slot) : null;
-         if(player == null || !podium.var_5326)
+         var podium:Object = screen.GetPodiumAtPlayerIndex(slot);
+         var player:Object = podium != null ? owner.mCustomGameData.GetPlayerAtPlayerIndex(slot) : null;
+         if(player == null || !podium.mbHasCharacterMenuOpen)
          {
             return null;
          }
@@ -402,7 +402,7 @@ package bh.platform
                st.main = capture(x.player);
             }
             apply(x.podium,slot,x.player,list[e.i]);
-            screen.method_3789();
+            screen.Refresh();
             st.last = e.i;
          }
          else if(e.kind == "window" && confirm)
@@ -440,7 +440,7 @@ package bh.platform
             if(st.main != null)
             {
                apply(x.podium,slot,x.player,st.main);
-               screen.method_3789();
+               screen.Refresh();
             }
             st.last = -1;
             st.pick = 0;
@@ -457,7 +457,7 @@ package bh.platform
          try
          {
             var owner:Object = cs.owner;
-            var slot:int = owner.var_6244.method_4034(owner.var_14656,device,true);
+            var slot:int = owner.mCustomGameData.GetPlayerIndex(owner.var_14924,device,true);
             var x:Object = context(slot);
             if(x == null)
             {
@@ -475,7 +475,7 @@ package bh.platform
             }
             if(!st.focus)
             {
-               if(input == 4 && int(x.podium.var_7434) == topCategory(x.podium,slot) && x.legend != null)
+               if(input == 4 && int(x.podium.mPickerMenuMode) == topCategory(x.podium,slot) && x.legend != null)
                {
                   st.focus = true;
                   st.pick = st.last >= 0 ? st.last + 1 : 0;
@@ -585,13 +585,13 @@ package bh.platform
             {
                continue;
             }
-            var other:Object = screen.method_8904(i);
-            var wheel:Object = other != null && other.var_5326 ? other.var_11917 : null;
-            if(wheel == null || wheel.var_11879 == null || wheel.var_11879[0] == null)
+            var other:Object = screen.GetPodiumAtPlayerIndex(i);
+            var wheel:Object = other != null && other.mbHasCharacterMenuOpen ? other.mPickerMenu : null;
+            if(wheel == null || wheel.mVerticalIcons == null || wheel.mVerticalIcons[0] == null)
             {
                continue;
             }
-            var clip:DisplayObject = wheel.var_11879[0].clip as DisplayObject;
+            var clip:DisplayObject = wheel.mVerticalIcons[0].clip as DisplayObject;
             if(clip != null && clip.stage != null && clip.getBounds(parent).x < x - 20)
             {
                return true;
@@ -603,9 +603,9 @@ package bh.platform
       private static function draw(slot:int) : void
       {
          var x:Object = context(slot);
-         var wheel:Object = x != null ? x.podium.var_11917 : null;
+         var wheel:Object = x != null ? x.podium.mPickerMenu : null;
          var parent:Sprite = screen.panelClip as Sprite;
-         if(x == null || wheel == null || wheel.var_11879 == null || wheel.var_11879[0] == null || parent == null ||
+         if(x == null || wheel == null || wheel.mVerticalIcons == null || wheel.mVerticalIcons[0] == null || parent == null ||
             parent.stage == null || x.legend == null)
          {
             if(slot >= 0)
@@ -616,7 +616,7 @@ package bh.platform
             return;
          }
          var st:Object = x.st;
-         if(int(x.podium.var_7434) != topCategory(x.podium,slot))
+         if(int(x.podium.mPickerMenuMode) != topCategory(x.podium,slot))
          {
             st.focus = false;
          }
@@ -631,7 +631,7 @@ package bh.platform
          {
             parent.addChild(p.sprite);
          }
-         var top:Rectangle = DisplayObject(wheel.var_11879[0].clip).getBounds(parent);
+         var top:Rectangle = DisplayObject(wheel.mVerticalIcons[0].clip).getBounds(parent);
          var minX:Number = parent.globalToLocal(new Point(6,0)).x;
          var shown:int = Math.min(VISIBLE,es.length);
          var left:Boolean = podiumLeftOf(slot,top.x,parent);

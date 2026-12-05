@@ -75,7 +75,7 @@ package bh.platform
             return false;
          }
          var core:Object = game();
-         if(!Platform.matchRunning || core == null || (uint(core.var_3595) & TRAINING_MODE) == 0 || OnlineTraining.active)
+         if(!Platform.matchRunning || core == null || (uint(core.mGameState) & TRAINING_MODE) == 0 || OnlineTraining.active)
          {
             return false;
          }
@@ -85,27 +85,27 @@ package bh.platform
 
       private static function dummyBrain(core:Object) : Object
       {
-         if(core == null || (uint(core.var_3595) & TRAINING_MODE) == 0 || OnlineTraining.active)
+         if(core == null || (uint(core.mGameState) & TRAINING_MODE) == 0 || OnlineTraining.active)
          {
             return null;
          }
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          if(int(players.length) < 2 || players[1] == null)
          {
             return null;
          }
-         var b:Object = players[1].var_8233;
-         return b != null && b.var_15246 ? b : null;
+         var b:Object = players[1].mBrain;
+         return b != null && b.mbUseTrainerState ? b : null;
       }
 
       private static function recovering(b:Object) : Boolean
       {
-         return b != null && b.var_13063 != null && b.var_13063.var_13375 == RECOVERY_STATE;
+         return b != null && b.mCurrState != null && b.mCurrState.stateName == RECOVERY_STATE;
       }
 
       public static function wantsBack(dummy:Object) : Boolean
       {
-         return dummy != null && recovering(dummy.var_8233);
+         return dummy != null && recovering(dummy.mBrain);
       }
 
       private static function onFrame(core:Object) : void
@@ -119,19 +119,19 @@ package bh.platform
          {
             end(core);
          }
-         if(brain == null && b != null && mode != 0 && recovering(b) && core.var_7050[1].method_458())
+         if(brain == null && b != null && mode != 0 && recovering(b) && core.mEntities[1].mbAirborne())
          {
             start(core,b);
          }
-         if(brain != null && uint(core.var_7050[1].var_661) == 3)
+         if(brain != null && uint(core.mEntities[1].mEntState) == 3)
          {
             knockedOut = true;
          }
          if(brain != null && waiting && episode == LATE)
          {
-            var target:Object = brain.var_13063.var_12777;
-            var dummy:Object = core.var_7050[1];
-            if(target != null && Number(dummy.method_4344()) > Number(target.startY) + LATE_DROP)
+            var target:Object = brain.mCurrState.var_13012;
+            var dummy:Object = core.mEntities[1];
+            if(target != null && Number(dummy.get_mPhysPosY()) > Number(target.startY) + LATE_DROP)
             {
                waiting = false;
                setUp();
@@ -142,11 +142,11 @@ package bh.platform
       private static function start(core:Object, b:Object) : void
       {
          brain = b;
-         level = uint(b.var_9930);
-         kinds = uint(b.var_13033);
+         level = uint(b.mDifficulty);
+         kinds = uint(b.var_13275);
          episode = mode == RANDOM ? FULL + uint(Math.random() * 3) : mode;
          waiting = episode != FULL;
-         startedAt = uint(core.var_13849);
+         startedAt = uint(core.mServerTimeLastTick);
          knockedOut = false;
          episodes++;
          if(episode == FULL)
@@ -157,20 +157,20 @@ package bh.platform
 
       private static function setUp() : void
       {
-         brain.var_9930 = CHOSEN;
-         brain.var_13033 = kinds | JUMPS;
+         brain.mDifficulty = CHOSEN;
+         brain.var_13275 = kinds | JUMPS;
       }
 
       private static function end(core:Object) : void
       {
-         if(uint(brain.var_9930) == CHOSEN)
+         if(uint(brain.mDifficulty) == CHOSEN)
          {
-            brain.var_9930 = level;
-            brain.var_13033 = kinds;
+            brain.mDifficulty = level;
+            brain.var_13275 = kinds;
          }
-         var dummy:Object = core != null && core.var_7050.length > 1 ? core.var_7050[1] : null;
-         lastEnd = NAMES[episode] + (knockedOut ? " KO, " : " ") + (dummy == null ? "gone" : (dummy.method_458() ? "in the air" :
-            "landed") + " state " + dummy.var_661) + " +" + (uint(core.var_13849) - startedAt) + " ms";
+         var dummy:Object = core != null && core.mEntities.length > 1 ? core.mEntities[1] : null;
+         lastEnd = NAMES[episode] + (knockedOut ? " KO, " : " ") + (dummy == null ? "gone" : (dummy.mbAirborne() ? "in the air" :
+            "landed") + " state " + dummy.mEntState) + " +" + (uint(core.mServerTimeLastTick) - startedAt) + " ms";
          brain = null;
          waiting = false;
       }
@@ -192,7 +192,7 @@ package bh.platform
             return false;
          }
          var core:Object = state.owner;
-         if(core == null || int(core.var_7050.length) < 2 || core.var_7050[1].var_10012 !== state)
+         if(core == null || int(core.mEntities.length) < 2 || core.mEntities[1].mPlayerInput !== state)
          {
             return false;
          }
@@ -206,28 +206,28 @@ package bh.platform
       public static function describe() : String
       {
          var core:Object = game();
-         if(core == null || core.var_7050.length < 2)
+         if(core == null || core.mEntities.length < 2)
          {
             return "no dummy";
          }
-         var dummy:Object = core.var_7050[1];
-         var b:Object = dummy.var_8233;
-         var st:Object = b != null ? b.var_13063 : null;
-         var s:String = Number(dummy.method_338()).toFixed(0) + "," + Number(dummy.method_4344()).toFixed(0) + " " +
-            (dummy.method_458() ? "air" : "ground") + " s" + dummy.var_661 + (dummy.method_503() ? " stun" : "");
+         var dummy:Object = core.mEntities[1];
+         var b:Object = dummy.mBrain;
+         var st:Object = b != null ? b.mCurrState : null;
+         var s:String = Number(dummy.get_mPhysPosX()).toFixed(0) + "," + Number(dummy.get_mPhysPosY()).toFixed(0) + " " +
+            (dummy.mbAirborne() ? "air" : "ground") + " s" + dummy.mEntState + (dummy.mbStunned() ? " stun" : "");
          if(st != null)
          {
-            s += " " + st.var_13375;
-            if(st.var_13375 == RECOVERY_STATE)
+            s += " " + st.stateName;
+            if(st.stateName == RECOVERY_STATE)
             {
-               s += " phase " + st.var_752 + (st.var_12777 != null ? " ledge " + Number(st.var_12777.startX).toFixed(0) + "," +
-                  Number(st.var_12777.startY).toFixed(0) + ".." + Number(st.var_12777.var_165).toFixed(0) : "");
+               s += " phase " + st.var_771 + (st.var_13012 != null ? " ledge " + Number(st.var_13012.startX).toFixed(0) + "," +
+                  Number(st.var_13012.startY).toFixed(0) + ".." + Number(st.var_13012.endX).toFixed(0) : "");
             }
          }
          if(b != null)
          {
-            s += " level " + b.var_9930 + " kinds " + b.var_13033 + " think " + b.var_5696 + " react " + b.var_8922 + "@" +
-               b.var_3371 + " held " + b.var_433 + " wait " + b.var_5750 + " flag " + dummy.var_5351;
+            s += " level " + b.mDifficulty + " kinds " + b.var_13275 + " think " + b.mNextThinkTime + " react " + b.mPowerAction + "@" +
+               b.var_3432 + " held " + b.var_442 + " wait " + b.var_5854 + " flag " + dummy.mbSuddenDeathFreeze;
          }
          return s + (brain != null ? " [" + NAMES[episode] + (waiting ? " waiting" : "") + "]" : "");
       }

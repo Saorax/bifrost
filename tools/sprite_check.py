@@ -1,6 +1,6 @@
 """check that every sprite in a SWF survives what the game does with bone sprites, on the game's own runtime.
 
-    python tools/sprite_check.py mods/bmod-x/bones/Bones_X.swf [--game versions/10.11] [--timeout 300]
+    python tools/sprite_check.py mods/bmod-x/bones/Bones_X.swf [--game versions/<ver>] [--timeout 300]
 
 the game recolours a skin's bone sprites by reading their vector data back and drawing it again (readGraphicsData,
 drawGraphicsData, BitmapData.draw); some art crashes the runtime there natively, with no script error. this runs
@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import bmod_import
 import setup_as3_compiler
+sys.path.insert(0, str(ROOT))
+from tools import game_version
 
 WORK = ROOT / "build" / "sprite_check"
 
@@ -98,7 +100,8 @@ def check(swf: Path, game: Path, timeout: int, only: list[str] | None = None, st
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("swf", type=Path)
-    p.add_argument("--game", type=Path, default=ROOT / "versions" / "10.11")
+    p.add_argument("--game", type=Path, default=ROOT / "versions" / game_version.current(),
+                   help="the game install (default: the newest in versions/)")
     p.add_argument("--timeout", type=int, default=300)
     p.add_argument("--only", action="append", help="check only this class (repeatable)")
     p.add_argument("--start", type=int, default=0, help="skip the first N classes")

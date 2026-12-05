@@ -115,9 +115,9 @@ package bh.platform.net
             var n:uint = packet.readUint();
             for(var i:uint = 0; i < n; i++)
             {
-               var ent:uint = packet.method_8473(4);
+               var ent:uint = packet.ReceiveBits(4);
                var t:uint = packet.readUint();
-               var bits:uint = packet.method_8473(14);
+               var bits:uint = packet.ReceiveBits(14);
                pending.push([t,ent,bits]);
             }
             batches++;
@@ -137,14 +137,14 @@ package bh.platform.net
          if(pending.length > 0)
          {
             var states:Object = {};
-            for each(var p:Object in core.var_7050)
+            for each(var p:Object in core.mEntities)
             {
-               if(p.var_10012 != null)
+               if(p.mPlayerInput != null)
                {
-                  states[uint(p.var_11355)] = p.var_10012;
+                  states[uint(p.mEntID)] = p.mPlayerInput;
                }
             }
-            var simulated:uint = uint(core.var_13849);
+            var simulated:uint = uint(core.mServerTimeLastTick);
             for each(var row:Array in pending)
             {
                var state:Object = states[uint(row[1])];
@@ -172,18 +172,18 @@ package bh.platform.net
             return late;
          }
          var goal:Number = start + through;
-         var time:Number = Number(uint(core.var_12659));
+         var time:Number = Number(uint(core.mServerTimeThisTick));
          if(time + 16 < goal)
          {
             var to:Number = Math.min(goal,time + JUMP);
-            core.var_12659 = uint(to);
+            core.mServerTimeThisTick = uint(to);
             jumps++;
             jumpedMs += to - time;
             Smoothing.jumped();
          }
          if(caughtUpAt < 0)
          {
-            var gap:Number = goal - Number(uint(core.var_13849));
+            var gap:Number = goal - Number(uint(core.mServerTimeLastTick));
             if(jumps > 0 && lastFrameAt > 0)
             {
                slowest = Math.max(slowest,now - lastFrameAt);
@@ -196,7 +196,7 @@ package bh.platform.net
                }
                else if(now - nearSince >= HOLD)
                {
-                  caughtUpAt = Number(uint(core.var_13849)) - start;
+                  caughtUpAt = Number(uint(core.mServerTimeLastTick)) - start;
                   PrivateServer.log("rejoin: rebuilt match caught up at " + uint(caughtUpAt) + " ms (stream " + uint(through) +
                      " ms), " + ((now - startedAt) / 1000).toFixed(1) + " s after the start; " + jumps + " catch-up frames, " +
                      "slowest " + slowest + " ms");
@@ -208,7 +208,7 @@ package bh.platform.net
                if(now - lastLog >= 1000)
                {
                   lastLog = now;
-                  PrivateServer.log("rejoin: simulated " + uint(Number(uint(core.var_13849)) - start) + " ms, stream " +
+                  PrivateServer.log("rejoin: simulated " + uint(Number(uint(core.mServerTimeLastTick)) - start) + " ms, stream " +
                      uint(through) + " ms, gap " + int(gap) + " ms");
                }
             }

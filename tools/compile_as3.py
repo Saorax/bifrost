@@ -25,6 +25,8 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import game_version
 if __package__:
     from . import setup_as3_compiler
 else:
@@ -120,7 +122,7 @@ def markdown(report: dict, top: int = 40) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--version", default="10.11")
+    parser.add_argument("--version", default=game_version.current(), help="game version (default: the newest in versions/)")
     parser.add_argument("--src", type=Path, help="exported scripts folder (default src/as3/<ver>/scripts)")
     parser.add_argument("--out", type=Path, help="output SWC (default build/as3/<ver>/game.swc)")
     parser.add_argument("--strict", action="store_true")

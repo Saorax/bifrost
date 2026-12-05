@@ -15,33 +15,33 @@ package bh.platform
       {
       }
 
-      public static function forSlot(mgr:class_310, slot:uint) : class_309
+      public static function forSlot(mgr:ProfileManager, slot:uint) : ProfileData
       {
          nameForSlot(mgr, slot);
          return null;
       }
 
-      public static function nameForSlot(mgr:class_310, slot:uint) : String
+      public static function nameForSlot(mgr:ProfileManager, slot:uint) : String
       {
          controlsNameForSlot(mgr, slot);
          return null;
       }
 
-      public static function controlsProfile(screen:Object, slot:uint, fallback:class_309) : class_309
+      public static function controlsProfile(screen:Object, slot:uint, fallback:ProfileData) : ProfileData
       {
-         var mgr:class_310 = screen != null && screen.owner != null ? screen.owner.var_261 as class_310 : null;
+         var mgr:ProfileManager = screen != null && screen.owner != null ? screen.owner.mProfileManager as ProfileManager : null;
          var name:String = controlsNameForSlot(mgr, slot);
-         var p:class_309 = name == null ? null : byName(mgr, name);
+         var p:ProfileData = name == null ? null : byName(mgr, name);
          return p != null ? p : fallback;
       }
 
-      public static function controlsNameForSlot(mgr:class_310, slot:uint) : String
+      public static function controlsNameForSlot(mgr:ProfileManager, slot:uint) : String
       {
-         if(mgr == null || slot >= 8 || class_112.var_5048 == null || slot >= uint(class_112.var_5048.length))
+         if(mgr == null || slot >= 8 || DeviceManager.mInputDevices == null || slot >= uint(DeviceManager.mInputDevices.length))
          {
             return null;
          }
-         var dev:class_223 = class_112.var_5048[slot];
+         var dev:InputDevice = DeviceManager.mInputDevices[slot];
          if(dev == null)
          {
             return null;
@@ -54,19 +54,19 @@ package bh.platform
          return name;
       }
 
-      public static function deviceProfile(mgr:class_310, controllerID:uint) : String
+      public static function deviceProfile(mgr:ProfileManager, controllerID:uint) : String
       {
          if(controllerID != 0)
          {
             restore(mgr, controllerID);
-            var p:class_309 = mgr == null ? null : mgr.var_14320.method_4935(controllerID) as class_309;
-            return p == null ? DEFAULT : p.var_11943;
+            var p:ProfileData = mgr == null ? null : mgr.mControllerIDToProfile.method_5042(controllerID) as ProfileData;
+            return p == null ? DEFAULT : p.mProfileName;
          }
          var saved:* = ModSettings.value("keyboardProfile");
          return saved is String && byName(mgr, saved) != null ? saved : DEFAULT;
       }
 
-      public static function assignDevice(mgr:class_310, controllerID:uint, name:String) : Boolean
+      public static function assignDevice(mgr:ProfileManager, controllerID:uint, name:String) : Boolean
       {
          if(mgr == null || name == null || name == BOT)
          {
@@ -78,7 +78,7 @@ package bh.platform
          }
          if(controllerID != 0)
          {
-            if(!mgr.method_1819(name, controllerID))
+            if(!mgr.SetProfileToControllerInputID(name, controllerID))
             {
                return false;
             }
@@ -130,68 +130,68 @@ package bh.platform
          return (saved is String ? saved : DEFAULT) != loadedKeyProfile;
       }
 
-      public static function current(mgr:class_310, slot:uint) : String
+      public static function current(mgr:ProfileManager, slot:uint) : String
       {
          var name:String = controlsNameForSlot(mgr, slot);
          return name == null ? DEFAULT : name;
       }
 
-      public static function names(mgr:class_310) : Array
+      public static function names(mgr:ProfileManager) : Array
       {
          var out:Array = [DEFAULT];
          if(mgr == null)
          {
             return out;
          }
-         for each(var p:class_309 in mgr.var_3341)
+         for each(var p:ProfileData in mgr.var_3403)
          {
-            if(p != null && p.var_11943 != DEFAULT && p.var_11943 != BOT && !p.var_14065)
+            if(p != null && p.mProfileName != DEFAULT && p.mProfileName != BOT && !p.mbTemporary)
             {
-               out.push(p.var_11943);
+               out.push(p.mProfileName);
             }
          }
          return out;
       }
 
-      public static function validName(mgr:class_310, name:String) : Boolean
+      public static function validName(mgr:ProfileManager, name:String) : Boolean
       {
          return mgr != null && name != null && /^[A-Za-z0-9 _\-]{1,16}$/.test(name) && name != BOT
             && byName(mgr, name) == null;
       }
 
-      public static function create(mgr:class_310, name:String) : Boolean
+      public static function create(mgr:ProfileManager, name:String) : Boolean
       {
-         if(!validName(mgr, name) || !mgr.method_4596(name, true))
+         if(!validName(mgr, name) || !mgr.CreateNewProfile(name, true))
          {
             return false;
          }
-         var p:class_309 = byName(mgr, name);
-         if(p != null && mgr.var_3341.indexOf(p) < 0)
+         var p:ProfileData = byName(mgr, name);
+         if(p != null && mgr.var_3403.indexOf(p) < 0)
          {
-            mgr.var_3341.push(p);
+            mgr.var_3403.push(p);
          }
          ErrorLog.write("profiles: created \"" + name + "\"");
          return true;
       }
 
-      public static function assign(mgr:class_310, slot:uint, name:String) : Boolean
+      public static function assign(mgr:ProfileManager, slot:uint, name:String) : Boolean
       {
-         var dev:class_223 = class_112.var_5048 != null && slot < 8 && slot < uint(class_112.var_5048.length) ? class_112.var_5048[slot] : null;
+         var dev:InputDevice = DeviceManager.mInputDevices != null && slot < 8 && slot < uint(DeviceManager.mInputDevices.length) ? DeviceManager.mInputDevices[slot] : null;
          return dev != null && assignDevice(mgr, dev.mControllerID, name);
       }
 
-      public static function remove(mgr:class_310, name:String) : Boolean
+      public static function remove(mgr:ProfileManager, name:String) : Boolean
       {
-         var p:class_309 = byName(mgr, name);
+         var p:ProfileData = byName(mgr, name);
          if(p == null || name == DEFAULT || name == BOT)
          {
             return false;
          }
-         var pad:* = mgr.var_12201.exists(name) ? mgr.var_12201.method_4935(name) : null;
-         mgr.method_2375(name);
+         var pad:* = mgr.mProfileNameToControllerID.exists(name) ? mgr.mProfileNameToControllerID.method_5042(name) : null;
+         mgr.method_2419(name);
          if(pad != null && uint(pad) != 0)
          {
-            mgr.method_1819(DEFAULT, uint(pad));
+            mgr.SetProfileToControllerInputID(DEFAULT, uint(pad));
          }
          if(ModSettings.value("keyboardProfile") == name)
          {
@@ -206,13 +206,13 @@ package bh.platform
             }
          }
          ModSettings.setValue("controllerProfiles", map);
-         mgr.var_2498.remove(name);
-         var i:int = mgr.var_3341.indexOf(p);
+         mgr.mProfileDatas.remove(name);
+         var i:int = mgr.var_3403.indexOf(p);
          if(i >= 0)
          {
-            mgr.var_3341.splice(i, 1);
+            mgr.var_3403.splice(i, 1);
          }
-         var data:Object = mgr.var_12819.data;
+         var data:Object = mgr.mCachedProfiles.data;
          var list:Array = data.profileList as Array;
          if(list != null && list.indexOf(name) >= 0)
          {
@@ -226,7 +226,7 @@ package bh.platform
          {
             gone.push(pre + name);
          }
-         for each(var m:String in p.var_1727)
+         for each(var m:String in p.mControlsArray)
          {
             for each(pre in ["displayname", "dpadmove", "jumponup", "mappingname", "pickuplightattack",
                "disablerightsticktaunts", "simplestickread"])
@@ -254,7 +254,7 @@ package bh.platform
          }
          try
          {
-            mgr.var_12819.flush();
+            mgr.mCachedProfiles.flush();
          }
          catch(e:Error)
          {
@@ -287,7 +287,7 @@ package bh.platform
          return true;
       }
 
-      public static function cycleDevice(mgr:class_310, controllerID:uint, dir:int) : String
+      public static function cycleDevice(mgr:ProfileManager, controllerID:uint, dir:int) : String
       {
          var list:Array = names(mgr);
          var i:int = list.indexOf(deviceProfile(mgr, controllerID));
@@ -298,14 +298,14 @@ package bh.platform
       public static function devices() : Array
       {
          var out:Array = [{"id":0, "name":"Keyboard"}];
-         for each(var c:class_87 in class_112.var_9206)
+         for each(var c:ControllerInput in DeviceManager.mControllerInputs)
          {
             if(c != null && c.mID != 0)
             {
                var label:String = null;
                try
                {
-                  label = c.var_8082 != null ? c.var_8082.name : null;
+                  label = c.mGameInputDevice != null ? c.mGameInputDevice.name : null;
                }
                catch(e:Error)
                {
@@ -316,9 +316,9 @@ package bh.platform
          return out;
       }
 
-      private static function restore(mgr:class_310, controllerID:uint) : void
+      private static function restore(mgr:ProfileManager, controllerID:uint) : void
       {
-         var pad:class_87 = controllerOf(controllerID);
+         var pad:ControllerInput = controllerOf(controllerID);
          if(mgr == null || pad == null || restored[pad])
          {
             return;
@@ -326,10 +326,10 @@ package bh.platform
          restored[pad] = true;
          var key:String = deviceKey(controllerID);
          var name:* = controllerMap()[key];
-         var p:class_309 = mgr.var_14320.method_4935(controllerID) as class_309;
-         if(name is String && byName(mgr, name) != null && (p == null || p.var_11943 == DEFAULT))
+         var p:ProfileData = mgr.mControllerIDToProfile.method_5042(controllerID) as ProfileData;
+         if(name is String && byName(mgr, name) != null && (p == null || p.mProfileName == DEFAULT))
          {
-            mgr.method_1819(name, controllerID);
+            mgr.SetProfileToControllerInputID(name, controllerID);
             ErrorLog.write("profiles: " + key + " (controller " + controllerID + ") uses its saved \"" + name + "\"");
          }
       }
@@ -339,14 +339,14 @@ package bh.platform
          var mine:String = null;
          var ids:Array = [];
          var all:Array = [];
-         for each(var c:class_87 in class_112.var_9206)
+         for each(var c:ControllerInput in DeviceManager.mControllerInputs)
          {
             if(c != null && c.mID != 0)
             {
                var n:String = "Controller";
                try
                {
-                  n = c.var_8082 != null && c.var_8082.name ? c.var_8082.name : n;
+                  n = c.mGameInputDevice != null && c.mGameInputDevice.name ? c.mGameInputDevice.name : n;
                }
                catch(e:Error)
                {
@@ -373,9 +373,9 @@ package bh.platform
          return mine + "#" + (ids.indexOf(controllerID) + 1);
       }
 
-      private static function controllerOf(controllerID:uint) : class_87
+      private static function controllerOf(controllerID:uint) : ControllerInput
       {
-         for each(var c:class_87 in class_112.var_9206)
+         for each(var c:ControllerInput in DeviceManager.mControllerInputs)
          {
             if(c != null && c.mID == controllerID)
             {
@@ -391,9 +391,9 @@ package bh.platform
          return m != null && typeof m == "object" ? m : {};
       }
 
-      private static function byName(mgr:class_310, name:String) : class_309
+      private static function byName(mgr:ProfileManager, name:String) : ProfileData
       {
-         return mgr == null || name == null ? null : mgr.var_2498.method_4935(name) as class_309;
+         return mgr == null || name == null ? null : mgr.mProfileDatas.method_5042(name) as ProfileData;
       }
    }
 }

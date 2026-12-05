@@ -116,9 +116,9 @@ package bh.mods.examplescreen
       public function ModsScreen(game:GameCore)
       {
          super(game,"a_ScreenNews","am_PanelInternal","UI_NewsPage");
-         var_3798 = "FadeIn";
-         var_14711 = "FadeOut";
-         var_5327 = true;
+         mFadeInAnim = "FadeIn";
+         mFadeOutAnim = "FadeOut";
+         mbOverlay = true;
       }
 
       private static function key(text:String) : String
@@ -126,9 +126,9 @@ package bh.mods.examplescreen
          if(keys[text] == null)
          {
             keys[text] = "BH_Mods_T" + nextKey++;
-            if(Localization.var_14676 != null)
+            if(Localization.var_14944 != null)
             {
-               Localization.var_14676.var_15061.method_65(keys[text],text);
+               Localization.var_14944.var_15341.method_65(keys[text],text);
             }
          }
          return keys[text];
@@ -326,7 +326,7 @@ package bh.mods.examplescreen
          var gap:Number = Math.min(200,(r.width - 72) / TABS.length);
          for(i = 0; i < TABS.length; i++)
          {
-            var clip:MovieClip = class_687.method_1497("a_TabButton","UI_EventCenter");
+            var clip:MovieClip = UIManager.method_1517("a_TabButton","UI_EventCenter");
             clip.x = r.x + 36 + i * gap;
             clip.y = r.y + 60;
             clip.scaleX = clip.scaleY = 0.85 * gap / 200;
@@ -399,7 +399,7 @@ package bh.mods.examplescreen
 
       private function bottomButton(label:String, x:Number, act:Function, y:Number, scale:Number = 0.95) : void
       {
-         var b:MovieClip = class_687.method_1497("a_TabButton","UI_EventCenter");
+         var b:MovieClip = UIManager.method_1517("a_TabButton","UI_EventCenter");
          b.x = x;
          b.y = y;
          b.scaleX = scale;
@@ -1126,24 +1126,24 @@ package bh.mods.examplescreen
          {
             if(item.kind == "Skin")
             {
-               var costume:CostumeType = CostumeType.method_5476(item.id);
-               return costume != null && costume.var_12178 ? class_687.method_1714(costume.var_12178,costume.var_4697) : null;
+               var costume:CostumeType = CostumeType.GetCostumeByName(item.id);
+               return costume != null && costume.mCostumeIcon ? UIManager.CreateUIObject(costume.mCostumeIcon,costume.var_4777) : null;
             }
             if(item.kind == "Avatar")
             {
-               var avatar:class_16 = class_16.method_4153(item.id);
-               return avatar != null ? avatar.method_7036() : null;
+               var avatar:AvatarType = AvatarType.GetAvatarTypeByName(item.id);
+               return avatar != null ? avatar.method_7185() : null;
             }
             if(item.kind == "Weapon skin")
             {
-               var weapon:class_725 = class_725.method_7621(item.id);
+               var weapon:WeaponSkinType = WeaponSkinType.GetWeaponSkinByName(item.id);
                if(weapon == null)
                {
                   return null;
                }
-               var own:String = weapon.var_2697 && ApplicationDomain.currentDomain.hasDefinition(weapon.var_2697) ?
-                  weapon.var_2697 : "a_WeaponIcon_" + weapon.var_12803;
-               return class_687.method_1714(own,"UI_Icons");
+               var own:String = weapon.mIconName && ApplicationDomain.currentDomain.hasDefinition(weapon.mIconName) ?
+                  weapon.mIconName : "a_WeaponIcon_" + weapon.mBaseWeapon;
+               return UIManager.CreateUIObject(own,"UI_Icons");
             }
          }
          catch(e:Error)
@@ -1156,7 +1156,7 @@ package bh.mods.examplescreen
       {
          if(item.kind == "Skin" && ContentMods.isLoaded(item.mod.id))
          {
-            var costume:CostumeType = CostumeType.method_5476(item.id);
+            var costume:CostumeType = CostumeType.GetCostumeByName(item.id);
             if(costume != null)
             {
                var box:Sprite = new Sprite();
@@ -1173,10 +1173,10 @@ package bh.mods.examplescreen
                {
                   var d:PaperDoll = new PaperDoll(owner,holder,null,20,43,null,0.11);
                   rowDolls.push(d);
-                  var anim:String = PaperDoll.method_637(costume.var_7289,costume);
-                  PaperDoll.method_5580(costume,null,costume.var_7289,costume.var_15258,d,anim,null,null);
+                  var anim:String = PaperDoll.method_646(costume.var_7417,costume);
+                  PaperDoll.BuildBasicPaperDoll(costume,null,costume.var_7417,costume.mWeaponSkinValues,d,anim,null,null);
                   d.method_39(anim,true,true);
-                  d.method_4082();
+                  d.ShowPaperDoll();
                }
                catch(e:Error)
                {
@@ -1196,7 +1196,7 @@ package bh.mods.examplescreen
          {
             try
             {
-               d.method_5548();
+               d.DestroyPaperDoll();
             }
             catch(e:Error)
             {
@@ -1225,7 +1225,7 @@ package bh.mods.examplescreen
          {
             try
             {
-               doll.method_5548();
+               doll.DestroyPaperDoll();
             }
             catch(e:Error)
             {
@@ -1263,10 +1263,10 @@ package bh.mods.examplescreen
          try
          {
             var d:PaperDoll = newDoll(holder,x,y,scale);
-            var anim:String = PaperDoll.method_637(costume.var_7289,costume);
-            PaperDoll.method_5580(costume,null,costume.var_7289,costume.var_15258,d,anim,null,null);
+            var anim:String = PaperDoll.method_646(costume.var_7417,costume);
+            PaperDoll.BuildBasicPaperDoll(costume,null,costume.var_7417,costume.mWeaponSkinValues,d,anim,null,null);
             d.method_39(anim,true,true);
-            d.method_4082();
+            d.ShowPaperDoll();
          }
          catch(e:Error)
          {
@@ -1274,7 +1274,7 @@ package bh.mods.examplescreen
          }
       }
 
-      private function weaponPreview(weapon:class_725, holder:MovieClip, x:Number, y:Number, scale:Number) : void
+      private function weaponPreview(weapon:WeaponSkinType, holder:MovieClip, x:Number, y:Number, scale:Number) : void
       {
          if(weapon == null)
          {
@@ -1283,12 +1283,12 @@ package bh.mods.examplescreen
          try
          {
             var d:PaperDoll = newDoll(holder,x,y,scale);
-            PaperDoll.method_387(d,weapon,null);
-            d.method_4082();
-            if(weapon.var_12803)
+            PaperDoll.method_393(d,weapon,null);
+            d.ShowPaperDoll();
+            if(weapon.mBaseWeapon)
             {
                var box:Sprite = holder.parent as Sprite;
-               icon(box,class_687.method_1714("a_WeaponIcon_" + weapon.var_12803,"UI_Icons"),6,6,24);
+               icon(box,UIManager.CreateUIObject("a_WeaponIcon_" + weapon.mBaseWeapon,"UI_Icons"),6,6,24);
             }
          }
          catch(e:Error)
@@ -1300,7 +1300,7 @@ package bh.mods.examplescreen
       private static function signaturesOf(costume:CostumeType) : Array
       {
          var out:Array = [];
-         var hero:HeroType = costume.var_7289;
+         var hero:HeroType = costume.var_7417;
          if(hero == null)
          {
             return out;
@@ -1314,7 +1314,7 @@ package bh.mods.examplescreen
             {
                continue;
             }
-            var pt:PowerType = PowerType.method_6087(power);
+            var pt:PowerType = PowerType.GetPowerByName(power);
             if(pt == null)
             {
                continue;
@@ -1383,15 +1383,15 @@ package bh.mods.examplescreen
          try
          {
             var pt:PowerType = sig.power;
-            PaperDoll.method_6642(signatureDoll,pt,signatureCostume,null,null);
-            signatureAnim = pt.method_3298(signatureCostume,null).var_10352;
-            var entity:Object = Object(signatureDoll).var_11807;
-            if(entity != null && entity.var_142 != null)
+            PaperDoll.method_6785(signatureDoll,pt,signatureCostume,null,null);
+            signatureAnim = pt.method_3362(signatureCostume,null).castAnim;
+            var entity:Object = Object(signatureDoll).mGfx;
+            if(entity != null && entity.mSeq != null)
             {
-               entity.var_142.var_1410 = true;
+               entity.mSeq.mbCommandLoop = true;
             }
-            signatureDoll.method_5389();
-            signatureDoll.method_4082();
+            signatureDoll.UnFreeze();
+            signatureDoll.ShowPaperDoll();
             signatureStart = getTimer();
             if(body != null && !body.hasEventListener(Event.ENTER_FRAME))
             {
@@ -1465,19 +1465,19 @@ package bh.mods.examplescreen
          unloadBanks();
          try
          {
-            if(costume.var_7289 != null)
+            if(costume.var_7417 != null)
             {
-               costume.var_7289.method_4649(false);
+               costume.var_7417.method_4745(false);
             }
             if(costume.mWeaponSkin1 != null)
             {
-               costume.mWeaponSkin1.method_4649(false);
+               costume.mWeaponSkin1.method_4745(false);
             }
             if(costume.mWeaponSkin2 != null)
             {
-               costume.mWeaponSkin2.method_4649(false);
+               costume.mWeaponSkin2.method_4745(false);
             }
-            costume.method_4649(false);
+            costume.method_4745(false);
             banksFor = costume;
          }
          catch(e:Error)
@@ -1494,18 +1494,18 @@ package bh.mods.examplescreen
          }
          try
          {
-            banksFor.method_4649(true);
+            banksFor.method_4745(true);
             if(banksFor.mWeaponSkin1 != null)
             {
-               banksFor.mWeaponSkin1.method_4649(true);
+               banksFor.mWeaponSkin1.method_4745(true);
             }
             if(banksFor.mWeaponSkin2 != null)
             {
-               banksFor.mWeaponSkin2.method_4649(true);
+               banksFor.mWeaponSkin2.method_4745(true);
             }
-            if(banksFor.var_7289 != null)
+            if(banksFor.var_7417 != null)
             {
-               banksFor.var_7289.method_4649(true);
+               banksFor.var_7417.method_4745(true);
             }
          }
          catch(e:Error)
@@ -1522,7 +1522,7 @@ package bh.mods.examplescreen
          }
          try
          {
-            class_727.PostEvent(plainEvent(event));
+            SoundManager.PostEvent(plainEvent(event));
          }
          catch(e:Error)
          {
@@ -1599,15 +1599,15 @@ package bh.mods.examplescreen
          }
          try
          {
-            var en:Object = Object(signatureDoll).var_11807;
-            var anim:Object = en != null ? en.var_142.var_7804 : null;
-            if(anim == null || int(anim.var_14424) <= 0)
+            var en:Object = Object(signatureDoll).mGfx;
+            var anim:Object = en != null ? en.mSeq.mCurrentMove : null;
+            if(anim == null || int(anim.mFrameCount) <= 0)
             {
                return;
             }
-            var last:int = int(anim.var_14424);
+            var last:int = int(anim.mFrameCount);
             var frame:int = int((getTimer() - signatureStart) * 60 / 1000) % (last + 24);
-            en.method_2961(Math.min(frame,last));
+            en.ForceFrame(Math.min(frame,last));
          }
          catch(err:Error)
          {
@@ -1656,12 +1656,12 @@ package bh.mods.examplescreen
          {
             if(item.kind == "Skin" && costume == null)
             {
-               costume = CostumeType.method_5476(item.id);
+               costume = CostumeType.GetCostumeByName(item.id);
                skinName = item.id;
             }
             else if(item.kind == "Weapon skin")
             {
-               var ws:class_725 = class_725.method_7621(item.id);
+               var ws:WeaponSkinType = WeaponSkinType.GetWeaponSkinByName(item.id);
                if(ws != null)
                {
                   weapons.push(ws);
@@ -1694,11 +1694,11 @@ package bh.mods.examplescreen
          {
             for(var i:int = 0; i < Math.min(4,weapons.length); i++)
             {
-               var weapon:class_725 = weapons[i];
+               var weapon:WeaponSkinType = weapons[i];
                var caption:String = "WEAPON";
                try
                {
-                  caption = String(class_256.method_1351(weapon.mDisplayNameKey)).toUpperCase();
+                  caption = String(class_262.method_1369(weapon.mDisplayNameKey)).toUpperCase();
                }
                catch(e:Error)
                {
@@ -2869,7 +2869,7 @@ package bh.mods.examplescreen
 
       override public function HandleInput(input:int) : Boolean
       {
-         if(!method_5588())
+         if(!ShouldHandleInput())
          {
             return false;
          }

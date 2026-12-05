@@ -45,8 +45,8 @@ package bh.platform
          {
             return;
          }
-         if(!shown(ScreenManager.var_10617) && !shown(ScreenManager.var_5652) && !shown(ScreenManager.var_9828) &&
-            !shown(ScreenManager.var_4976))
+         if(!shown(ScreenManager.screenMainMenu) && !shown(ScreenManager.var_5754) && !shown(ScreenManager.screenRankedOptions) &&
+            !shown(ScreenManager.var_5059))
          {
             return;
          }
@@ -75,7 +75,7 @@ package bh.platform
          var a:Object = activity;
          try
          {
-            var menu:Object = ScreenManager.var_10617;
+            var menu:Object = ScreenManager.screenMainMenu;
             if(menu != null && menu.buttons != null)
             {
                for(var i:String in MENU)
@@ -84,26 +84,26 @@ package bh.platform
                   tag(b != null ? b.clip : null,a != null ? a[MENU[i]] : null,false);
                }
             }
-            var casual:Object = ScreenManager.var_5652;
-            if(shown(casual) && casual.buttons != null && casual.var_4482 != null)
+            var casual:Object = ScreenManager.var_5754;
+            if(shown(casual) && casual.buttons != null && casual.var_4560 != null)
             {
                for(var c:int = 0; c < casual.buttons.length; c++)
                {
-                  var row:Object = c < casual.var_4482.length && c < int(casual.var_2295) ? casual.var_4482[c] : null;
-                  tag(casual.buttons[c].clip,a != null && row != null ? int(a.playlists[String(row.var_8356)]) : null,true);
+                  var row:Object = c < casual.var_4560.length && c < int(casual.var_2337) ? casual.var_4560[c] : null;
+                  tag(casual.buttons[c].clip,a != null && row != null ? int(a.playlists[String(row.mPlaylistID)]) : null,true);
                }
             }
-            var ranked:Object = ScreenManager.var_9828;
+            var ranked:Object = ScreenManager.screenRankedOptions;
             if(shown(ranked) && ranked.buttons != null)
             {
-               var rows:Array = [byName("1v1Ranked"),byName("2v2Ranked"),class_301.var_2273];
+               var rows:Array = [byName("1v1Ranked"),byName("2v2Ranked"),PlaylistType.var_2315];
                for(var r:int = 0; r < ranked.buttons.length; r++)
                {
                   var rr:Object = r < rows.length ? rows[r] : null;
-                  tag(ranked.buttons[r].clip,a != null && rr != null ? int(a.playlists[String(rr.var_8356)]) : null,true);
+                  tag(ranked.buttons[r].clip,a != null && rr != null ? int(a.playlists[String(rr.mPlaylistID)]) : null,true);
                }
             }
-            var offline:Object = ScreenManager.var_4976;
+            var offline:Object = ScreenManager.var_5059;
             if(shown(offline) && offline.buttons != null)
             {
                for(var o:int = 0; o < offline.buttons.length; o++)
@@ -120,7 +120,7 @@ package bh.platform
 
       private static function byName(name:String) : Object
       {
-         for each(var list:Object in [class_301.var_4530,class_301.var_5445,class_301.var_8617])
+         for each(var list:Object in [PlaylistType.var_4607,PlaylistType.var_5543,PlaylistType.var_8768])
          {
             if(list == null)
             {
@@ -128,7 +128,7 @@ package bh.platform
             }
             for each(var row:Object in list)
             {
-               if(row != null && row.var_6054 == name)
+               if(row != null && row.var_6164 == name)
                {
                   return row;
                }

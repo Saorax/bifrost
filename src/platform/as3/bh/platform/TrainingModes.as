@@ -17,9 +17,9 @@ package bh.platform
          try
          {
             var core:Object = menu.owner;
-            for each(var p:Object in core.var_7050)
+            for each(var p:Object in core.mEntities)
             {
-               if(p != null && p != core.var_9499 && p.var_8233 != null && !p.method_5882())
+               if(p != null && p != core.mClientEnt && p.mBrain != null && !p.method_6010())
                {
                   return p;
                }
@@ -33,19 +33,19 @@ package bh.platform
 
       public static function dummyOf(core:Object) : Object
       {
-         if(core == null || core.var_7050 == null || int(core.var_7050.length) < 2)
+         if(core == null || core.mEntities == null || int(core.mEntities.length) < 2)
          {
             return null;
          }
-         for(var i:int = 1; i < int(core.var_7050.length); i++)
+         for(var i:int = 1; i < int(core.mEntities.length); i++)
          {
-            var p:Object = core.var_7050[i];
-            if(p != null && !p.method_5882())
+            var p:Object = core.mEntities[i];
+            if(p != null && !p.method_6010())
             {
                return p;
             }
          }
-         return core.var_7050[1];
+         return core.mEntities[1];
       }
 
       public static function init() : void
@@ -60,9 +60,9 @@ package bh.platform
       private static function elements(node:Xml) : Array
       {
          var out:Array = [];
-         for each(var child:Xml in node.var_5236)
+         for each(var child:Xml in node.children)
          {
-            if(child.var_14625 == Xml.var_11889)
+            if(child.nodeType == Xml.Element)
             {
                out.push(child);
             }
@@ -74,7 +74,7 @@ package bh.platform
       {
          for each(var child:Xml in elements(row))
          {
-            if(child.var_4402 == name)
+            if(child.nodeName == name)
             {
                return child;
             }
@@ -89,7 +89,7 @@ package bh.platform
          {
             row.removeChild(old);
          }
-         row.addChild(Xml.parse("<" + name + ">" + value + "</" + name + ">").method_7292());
+         row.addChild(Xml.parse("<" + name + ">" + value + "</" + name + ">").firstElement());
       }
 
       private static function tableParsing(tableName:String, root:Object) : void
@@ -105,9 +105,9 @@ package bh.platform
             var maxId:int = 0;
             for each(var row:Xml in elements(xml))
             {
-               byName[row.method_4935("GameModeName")] = row;
+               byName[row.method_5042("GameModeName")] = row;
                var idField:Xml = field(row,"GameModeID");
-               var id:int = idField != null ? int(idField.var_5236[0] != null ? idField.var_5236[0].toString() : "0") : 0;
+               var id:int = idField != null ? int(idField.children[0] != null ? idField.children[0].toString() : "0") : 0;
                maxId = Math.max(maxId,id);
             }
             var added:Array = [];
@@ -118,7 +118,7 @@ package bh.platform
                {
                   continue;
                }
-               var copy:Xml = Xml.parse(source.toString()).method_7292();
+               var copy:Xml = Xml.parse(source.toString()).firstElement();
                copy.method_65("GameModeName",PREFIX + m[0]);
                setField(copy,"GameModeID",String(++maxId));
                setField(copy,"TrainingIcon",m[1]);

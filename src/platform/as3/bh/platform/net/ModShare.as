@@ -130,10 +130,10 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(LIBRARY_ASK);
             var sent:Boolean = core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
             if(sent)
             {
                libraryAsked = getTimer();
@@ -204,14 +204,14 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(type);
             if(write != null)
             {
                write(packet);
             }
             var sent:Boolean = core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
             return sent;
          }
          catch(e:Error)

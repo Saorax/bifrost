@@ -127,7 +127,7 @@ package bh.mods.matchload
          var file:String = null;
          try
          {
-            file = class_170.var_5202 != null ? String(Object(class_170.var_5202).h[symbol] || "") : "";
+            file = class_176.var_5292 != null ? String(Object(class_176.var_5292).h[symbol] || "") : "";
          }
          catch(e:Error)
          {
@@ -151,13 +151,13 @@ package bh.mods.matchload
          else
          {
             playResolves++;
-            var key:String = symbol + " @" + file + ":" + Object(ArchiveLoader.var_13644).h[file] +
-               (ArchiveLoader.method_5947(file) != null ? "+" : "");
+            var key:String = symbol + " @" + file + ":" + Object(ArchiveLoader.var_13892).h[file] +
+               (ArchiveLoader.GetResourceByName(file) != null ? "+" : "");
             playBySymbol[key] = int(playBySymbol[key]) + 1;
          }
          if(!(holding || holdFrom < 0) && late[file] === undefined)
          {
-            var state:* = Object(ArchiveLoader.var_13644).h[file];
+            var state:* = Object(ArchiveLoader.var_13892).h[file];
             if(state !== undefined && int(state) != 3)
             {
                late[file] = symbol;
@@ -186,7 +186,7 @@ package bh.mods.matchload
             holdFrom = now;
          }
          var queued:int = queuedCount();
-         var precacheDone:Boolean = uint(class_266.var_2356) == 3;
+         var precacheDone:Boolean = uint(class_272.var_2398) == 3;
          if((queued == 0 && precacheDone) || now - holdFrom > MAX_HOLD)
          {
             release(core,now,queued);
@@ -196,12 +196,12 @@ package bh.mods.matchload
          {
             return;
          }
-         var target:uint = uint(core.var_11938);
-         var from:uint = uint(core.var_1171);
+         var target:uint = uint(core.mTimeThisTick);
+         var from:uint = uint(core.var_1192);
          if(target > from)
          {
-            core.var_11938 = from;
-            core.var_171 = uint(core.var_171) + (target - from);
+            core.mTimeThisTick = from;
+            core.mTimeSpentPaused = uint(core.mTimeSpentPaused) + (target - from);
          }
       }
 
@@ -214,7 +214,7 @@ package bh.mods.matchload
             stopRecording();
          }
          var unloaded:int = 0;
-         var states:Object = Object(ArchiveLoader.var_13644).h;
+         var states:Object = Object(ArchiveLoader.var_13892).h;
          var unload:Boolean = ModSettings.flag("matchloadUnload",true);
          for(var name:String in states)
          {
@@ -222,8 +222,8 @@ package bh.mods.matchload
             {
                try
                {
-                  ArchiveLoader.method_3649(name);
-                  delete Object(ArchiveLoader.var_5266).h[name];
+                  ArchiveLoader.method_3723(name);
+                  delete Object(ArchiveLoader.mLoadedSwfs).h[name];
                   states[name] = 1;
                   unloaded++;
                }
@@ -243,7 +243,7 @@ package bh.mods.matchload
          var n:int = 0;
          try
          {
-            var states:Object = Object(ArchiveLoader.var_13644).h;
+            var states:Object = Object(ArchiveLoader.var_13892).h;
             for(var name:String in states)
             {
                if(int(states[name]) == 2)
@@ -262,7 +262,7 @@ package bh.mods.matchload
       {
          try
          {
-            return Object(ArchiveLoader.var_13644).h[name] !== undefined;
+            return Object(ArchiveLoader.var_13892).h[name] !== undefined;
          }
          catch(e:Error)
          {

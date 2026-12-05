@@ -133,7 +133,7 @@ package bh.mods.discordpresence
 
       private static function addStrings(language:Localization) : void
       {
-         var strings:Object = language.var_15061;
+         var strings:Object = language.var_15341;
          strings.method_65("UI_Bifrost_DiscordPresence","Discord Rich Presence");
          strings.method_65("UI_Bifrost_DiscordPresence_Tooltip","Show your current Bifrost activity in Discord.");
          strings.method_65("UI_Bifrost_DiscordJoin","Allow Discord Joining");
@@ -142,27 +142,27 @@ package bh.mods.discordpresence
 
       private static function addSettings(screen:Object) : void
       {
-         if(!(screen is class_540))
+         if(!(screen is class_562))
          {
             return;
          }
-         var list:Object = screen.var_4818;
+         var list:Object = screen.var_4901;
          addSetting(screen,list,"UI_Bifrost_DiscordPresence",PREF_ENABLED);
          addSetting(screen,list,"UI_Bifrost_DiscordJoin",PREF_JOIN);
-         list.method_5337();
+         list.method_5453();
       }
 
       private static function addSetting(screen:Object, list:Object, label:String, key:String) : void
       {
-         list.method_7864(label,function(e:MouseEvent,index:uint,change:int):void
+         list.method_8036(label,function(e:MouseEvent,index:uint,change:int):void
          {
             setPreference(key,!getPreference(key));
          },function(e:MouseEvent,index:uint):void
          {
-            screen.method_6916(e,index);
+            screen.OverButton(e,index);
          },function(index:uint):void
          {
-            list.method_786(index,getPreference(key) ? "UI_On" : "UI_Off");
+            list.method_796(index,getPreference(key) ? "UI_On" : "UI_Off");
          },"a_SocialHubBtnArrows");
       }
 
@@ -222,15 +222,15 @@ package bh.mods.discordpresence
          }
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var lobby:Object = core != null ? core.var_6244 : null;
+            var core:Object = Object(GameApp.mainInstance).game;
+            var lobby:Object = core != null ? core.mCustomGameData : null;
             if(core == null || lobby == null)
             {
                return activity;
             }
             var inMatch:Boolean = uint(core.gameState) == 6;
-            var spectating:Boolean = uint(lobby.var_486) == 1 || (inMatch && (uint(core.var_3595) & (262144 | 524288)) != 0);
-            var inLobby:Boolean = lobby.method_5131() != null || spectating || inMatch;
+            var spectating:Boolean = uint(lobby.mSocialState) == 1 || (inMatch && (uint(core.mGameState) & (262144 | 524288)) != 0);
+            var inLobby:Boolean = lobby.method_5242() != null || spectating || inMatch;
             if(!inLobby)
             {
                return activity;
@@ -240,7 +240,7 @@ package bh.mods.discordpresence
             var teams:Array = participantNames(core,lobby,true);
             var opponents:Array = participantNames(core,lobby,false);
             var withText:String = teams.length > 0 ? " with " + teams.join(", ") : "";
-            var searching:Boolean = Boolean(lobby.var_14129) || Boolean(lobby.var_5638) || queueRequested;
+            var searching:Boolean = Boolean(lobby.mbInQueue) || Boolean(lobby.mbStartMatch) || queueRequested;
             if(spectating)
             {
                activity.details = inMatch ? "Spectating a match · " + lobbyName : "Spectating · " + lobbyName;
@@ -259,7 +259,7 @@ package bh.mods.discordpresence
             }
             activity.details = shorten(String(activity.details));
 
-            var mode:uint = uint(lobby.var_9946);
+            var mode:uint = uint(lobby.mScreenMode);
             if(mode != 4 && mode != 32 && opponents.length > 0 && !searching)
             {
                activity.state = shorten("Versus " + opponents.join(", "));
@@ -295,26 +295,26 @@ package bh.mods.discordpresence
             var assets:Object = {};
             if(map != null)
             {
-               assets.large_image = artKey("map",uint(map.var_8543),mapUrl(map));
-               assets.large_text = shorten(String(map.mDisplayName || "Unknown Map") + " · Level " + uint(map.var_8543));
+               assets.large_image = artKey("map",uint(map.mLevelID),mapUrl(map));
+               assets.large_text = shorten(String(map.mDisplayName || "Unknown Map") + " · Level " + uint(map.mLevelID));
             }
             if(legend != "")
             {
                var hero:Object = currentHero(core,lobby,inMatch,searching);
-               assets.small_image = hero != null ? artKey("legend",uint(hero.var_12172),legendUrl(hero)) :
+               assets.small_image = hero != null ? artKey("legend",uint(hero.var_12393),legendUrl(hero)) :
                   "legend_placeholder";
                assets.small_text = shorten(legend);
             }
             activity.assets = assets;
 
-            var room:uint = uint(lobby.var_13482);
+            var room:uint = uint(lobby.mGameName);
             if(mode == 4 && room != 0)
             {
                var players:uint = Math.max(1,activePlayers(lobby));
-               var most:uint = Math.max(players,uint(lobby.var_8309));
-               activity.party = {"id":"bifrost-" + class_51.var_1352 + "-" + room,"size":[players,players >= most ?
+               var most:uint = Math.max(players,uint(lobby.mMaxCustomPlayersAllowed));
+               activity.party = {"id":"bifrost-" + GameUtil.GAME_CRASH_VERSION + "-" + room,"size":[players,players >= most ?
                   players + 1 : most]};
-               if(allowJoin && !inMatch && !spectating && PrivateServer.host != null && String(lobby.method_7083()) != "*****")
+               if(allowJoin && !inMatch && !spectating && PrivateServer.host != null && String(lobby.method_7233()) != "*****")
                {
                   activity.secrets = {"join":SECRET_PREFIX + room};
                   activity.instance = true;
@@ -330,11 +330,11 @@ package bh.mods.discordpresence
 
       private static function modeName(core:Object, lobby:Object) : String
       {
-         if(lobby.var_2390 != null)
+         if(lobby.var_2432 != null)
          {
-            return class_256.method_1351(String(lobby.var_2390.mDisplayNameKey));
+            return class_262.method_1369(String(lobby.var_2432.mDisplayNameKey));
          }
-         switch(uint(lobby.var_9946))
+         switch(uint(lobby.mScreenMode))
          {
             case 2:
                return "Couch Party";
@@ -355,22 +355,22 @@ package bh.mods.discordpresence
          var result:Array = [];
          try
          {
-            var local:Object = lobby.method_5131();
+            var local:Object = lobby.method_5242();
             if(local == null)
             {
                return result;
             }
-            var teamGame:Boolean = (uint(core.var_8999.var_2458) & 1) != 0;
-            for each(var member:Object in lobby.var_1751)
+            var teamGame:Boolean = (uint(core.mGameSettings.mFlags) & 1) != 0;
+            for each(var member:Object in lobby.mPlayers)
             {
-               if(member == null || member === local || uint(member.var_12512) == 1 || uint(member.var_12512) == 0)
+               if(member == null || member === local || uint(member.var_12739) == 1 || uint(member.var_12739) == 0)
                {
                   continue;
                }
-               var sameTeam:Boolean = teamGame && uint(local.var_3540) != 0 && uint(member.var_3540) == uint(local.var_3540);
+               var sameTeam:Boolean = teamGame && uint(local.mTeam) != 0 && uint(member.mTeam) == uint(local.mTeam);
                if(sameTeam == teammates)
                {
-                  var name:String = String(member.var_6307.var_14792 || "Player");
+                  var name:String = String(member.var_6422.mCharName || "Player");
                   if(result.indexOf(name) < 0)
                   {
                      result.push(name);
@@ -388,24 +388,24 @@ package bh.mods.discordpresence
       {
          try
          {
-            if(inMatch && !searching && core.var_9499 != null && core.var_9499.var_13881 != null)
+            if(inMatch && !searching && core.mClientEnt != null && core.mClientEnt.mHeroType != null)
             {
-               return String(core.var_9499.var_13881.mDisplayName);
+               return String(core.mClientEnt.mHeroType.mDisplayName);
             }
-            var member:Object = lobby.method_5131();
+            var member:Object = lobby.method_5242();
             if(member == null)
             {
                return "";
             }
-            if(uint(member.var_6607) == 0 && !searching)
+            if(uint(member.var_6725) == 0 && !searching)
             {
                return "";
             }
-            if(member.var_13625 != null && Boolean(member.var_13625.var_12905))
+            if(member.mHeroData != null && Boolean(member.mHeroData.mbRandom))
             {
                return "Random";
             }
-            var hero:Object = member.method_4742();
+            var hero:Object = member.method_4841();
             return hero != null ? String(hero.mDisplayName) : "";
          }
          catch(e:Error)
@@ -418,16 +418,16 @@ package bh.mods.discordpresence
       {
          try
          {
-            if(inMatch && !searching && core.var_9499 != null && core.var_9499.var_13881 != null)
+            if(inMatch && !searching && core.mClientEnt != null && core.mClientEnt.mHeroType != null)
             {
-               return core.var_9499.var_13881;
+               return core.mClientEnt.mHeroType;
             }
-            var member:Object = lobby.method_5131();
-            if(member == null || member.var_13625 != null && Boolean(member.var_13625.var_12905))
+            var member:Object = lobby.method_5242();
+            if(member == null || member.mHeroData != null && Boolean(member.mHeroData.mbRandom))
             {
                return null;
             }
-            return member.method_4742();
+            return member.method_4841();
          }
          catch(e:Error)
          {
@@ -480,20 +480,20 @@ package bh.mods.discordpresence
 
       private static function mapUrl(map:Object) : String
       {
-         var id:String = String(uint(map.var_8543));
+         var id:String = String(uint(map.mLevelID));
          if(mapUrls[id] == null)
          {
             var url:String = "map_placeholder";
             try
             {
-               var desc:Object = class_250.method_3445(LevelType(map));
-               var it:* = desc != null ? desc.method_5430() : null;
+               var desc:Object = class_256.method_3514(LevelType(map));
+               var it:* = desc != null ? desc.elements() : null;
                while(it != null && it.hasNext())
                {
                   var el:Object = it.next();
-                  if(el.var_4402 == "Background" && el.exists("AssetName"))
+                  if(el.nodeName == "Background" && el.exists("AssetName"))
                   {
-                     url = ART_URL + "maps/asset?dir=Backgrounds&name=" + encodeURIComponent(String(el.method_4935("AssetName")));
+                     url = ART_URL + "maps/asset?dir=Backgrounds&name=" + encodeURIComponent(String(el.method_5042("AssetName")));
                      break;
                   }
                }
@@ -508,12 +508,12 @@ package bh.mods.discordpresence
 
       private static function legendUrl(hero:Object) : String
       {
-         var portrait:String = hero.var_12260 != null ? String(hero.var_12260) : "";
+         var portrait:String = hero.mPortrait != null ? String(hero.mPortrait) : "";
          if(portrait == "")
          {
             return "legend_placeholder";
          }
-         var swf:String = hero.var_6330 != null && String(hero.var_6330) != "" ? String(hero.var_6330) : "UI_Icons";
+         var swf:String = hero.var_6446 != null && String(hero.var_6446) != "" ? String(hero.var_6446) : "UI_Icons";
          return ART_URL + "getGfx/" + encodeURIComponent(swf.replace(/\.swf$/i,"")) + "/" + encodeURIComponent(portrait + "M") +
             "?format=png";
       }
@@ -522,11 +522,11 @@ package bh.mods.discordpresence
       {
          try
          {
-            if(inMatch && core.var_14641 != null && core.var_14641.var_256 != null)
+            if(inMatch && core.var_14909 != null && core.var_14909.mLevelType != null)
             {
-               return core.var_14641.var_256;
+               return core.var_14909.mLevelType;
             }
-            return lobby.var_14860;
+            return lobby.mTargetLevelType;
          }
          catch(e:Error)
          {
@@ -539,9 +539,9 @@ package bh.mods.discordpresence
          var count:uint = 0;
          try
          {
-            for each(var member:Object in lobby.var_1751)
+            for each(var member:Object in lobby.mPlayers)
             {
-               if(member != null && uint(member.var_12512) != 0 && uint(member.var_12512) != 1)
+               if(member != null && uint(member.var_12739) != 0 && uint(member.var_12739) != 1)
                {
                   count++;
                }
@@ -727,13 +727,13 @@ package bh.mods.discordpresence
          }
          try
          {
-            var core:Object = GameApp.mainInstance != null ? Object(GameApp.mainInstance).var_13259 : null;
-            if(core == null || core.var_6244 == null || PrivateServer.host == null || core.serverConnection == null ||
+            var core:Object = GameApp.mainInstance != null ? Object(GameApp.mainInstance).game : null;
+            if(core == null || core.mCustomGameData == null || PrivateServer.host == null || core.serverConnection == null ||
                !core.serverConnection.isConnected())
             {
                return;
             }
-            if(uint(core.gameState) != 0 || uint(core.var_6244.var_486) != 0)
+            if(uint(core.gameState) != 0 || uint(core.mCustomGameData.mSocialState) != 0)
             {
                if(!pendingWarned)
                {
@@ -746,9 +746,9 @@ package bh.mods.discordpresence
             pendingRoom = 0;
             var packet:NetPacket = new NetPacket(SPECTATE);
             packet.writeUint(room);
-            packet.method_5184(true);
+            packet.SendBool(true);
             core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
             log("joining room " + room + " from Discord (sent 11006: play if there is room, else spectate)");
          }
          catch(e:Error)

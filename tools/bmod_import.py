@@ -1,7 +1,7 @@
 """import a .bmod as a new item next to the one it was made to replace.
 
     python tools/bmod_import.py "Hatsune Miku.bmod" [--out DIR] [--token BHMiku] [--name "Hatsune Miku"]
-        [--game versions/10.11] [--tables build/tabledata] [--from Xavier]
+        [--game versions/<ver>] [--tables build/tabledata] [--from Xavier]
 
 a .bmod (the community mod format) is an uncompressed SWF with a Metadata tag holding a JSON manifest:
 ``swfs`` maps a game SWF (``Gfx_Viking.swf``, ``Bones_Hammer.swf``, ...) to the sprites the mod redraws in it,
@@ -44,6 +44,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import game_version
 LOCAL_RABCDASM = ROOT / ".tools" / "rabcdasm" / "bin"
 EXE = ".exe" if os.name == "nt" else ""
 
@@ -1704,7 +1706,8 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("bmod", type=Path, nargs="+")
     p.add_argument("--out", type=Path, default=ROOT / "build" / "bmods", help="where the mod folders go")
-    p.add_argument("--game", type=Path, default=ROOT / "versions" / "10.11", help="the game install (its SWFs)")
+    p.add_argument("--game", type=Path, default=ROOT / "versions" / game_version.current(),
+                   help="the game install (its SWFs; default: the newest in versions/)")
     p.add_argument("--tables", type=Path, default=None, help="tables from tools/extract_client_data.mjs")
     p.add_argument("--token", help="the new item's name in the game data (default: BH + the mod's name)")
     p.add_argument("--name", help="the new item's display name (default: the mod's name)")

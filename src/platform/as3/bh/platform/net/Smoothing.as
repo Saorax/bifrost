@@ -71,11 +71,11 @@ package bh.platform.net
          }
          core = game;
          restore();
-         startTime = uint(game.var_13849);
+         startTime = uint(game.mServerTimeLastTick);
          startTime -= startTime % 16;
          try
          {
-            var list:Object = game.var_7050;
+            var list:Object = game.mEntities;
             for(var i:int = 0; i < int(list.length); i++)
             {
                var player:Object = list[i];
@@ -164,10 +164,10 @@ package bh.platform.net
          lastDraw = now;
          try
          {
-            var endTime:uint = uint(core.var_12659);
+            var endTime:uint = uint(core.mServerTimeThisTick);
             endTime -= endTime % 16;
             var steps:Number = endTime > startTime ? (endTime - startTime) / 16 : 0;
-            var list:Object = core.var_7050;
+            var list:Object = core.mEntities;
             for(var i:int = 0; i < int(list.length); i++)
             {
                var player:Object = list[i];
@@ -258,13 +258,13 @@ package bh.platform.net
 
       private static function spriteOf(player:Object) : Object
       {
-         var anim:Object = player.var_11807;
+         var anim:Object = player.mGfx;
          return anim != null ? anim.mTheDO3D : null;
       }
 
       private static function entry(player:Object) : Object
       {
-         var id:uint = uint(player.var_14656);
+         var id:uint = uint(player.var_14924);
          var p:Object = players[id];
          if(p == null)
          {

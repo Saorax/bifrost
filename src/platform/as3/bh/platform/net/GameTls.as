@@ -34,7 +34,7 @@ package bh.platform.net
             {
                return;
             }
-            if(connection.var_13035 is SecureSocket)
+            if(connection.socket is SecureSocket)
             {
                return;
             }
@@ -43,10 +43,10 @@ package bh.platform.net
             step = "trusting the kept certificate";
             trust(host,secure);
             step = "listening";
-            secure.addEventListener(Event.CONNECT,connection.method_4281);
-            secure.addEventListener(IOErrorEvent.IO_ERROR,connection.method_7570);
-            secure.addEventListener(SecurityErrorEvent.SECURITY_ERROR,connection.method_8242);
-            secure.addEventListener(Event.CLOSE,connection.method_5194);
+            secure.addEventListener(Event.CONNECT,connection.SocketConnected);
+            secure.addEventListener(IOErrorEvent.IO_ERROR,connection.SocketError);
+            secure.addEventListener(SecurityErrorEvent.SECURITY_ERROR,connection.method_8420);
+            secure.addEventListener(Event.CLOSE,connection.SocketClosed);
             secure.addEventListener(Event.CONNECT,function(e:Event):void
             {
                Platform.log("game tls: connected to " + host + ":" + port + " in TLS");
@@ -55,7 +55,7 @@ package bh.platform.net
             {
                Platform.log("game tls: " + host + ":" + port + " failed (" + e.text + "; certificate " + secure.serverCertificateStatus + "), not retried in plain");
             });
-            connection.var_13035 = secure;
+            connection.socket = secure;
             Platform.log("game tls: connecting to " + host + ":" + port + " in TLS");
          }
          catch(e:Error)

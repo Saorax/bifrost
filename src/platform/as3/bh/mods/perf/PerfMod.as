@@ -151,11 +151,11 @@ package bh.mods.perf
          memSim = System.totalMemoryNumber;
          try
          {
-            var mode:uint = uint(core.var_3595);
+            var mode:uint = uint(core.mGameState);
             var online:Boolean = (mode & (4 | 2 | 4194304 | 1024 | 2048 | 8192 | 262144 | 524288)) != 0;
             online = online || P2PSession.rollbackOn;
-            var to:uint = online ? uint(core.var_12659) : uint(core.var_11938);
-            var from:uint = online ? uint(core.var_13849) : uint(core.var_1171);
+            var to:uint = online ? uint(core.mServerTimeThisTick) : uint(core.mTimeThisTick);
+            var from:uint = online ? uint(core.mServerTimeLastTick) : uint(core.var_1192);
             to -= to % 16;
             from -= from % 16;
             steps = to > from ? int((to - from) / 16) : 0;
@@ -193,9 +193,9 @@ package bh.mods.perf
          {
             try
             {
-               var queued:int = class_266.var_14062 != null ? int(class_266.var_14062.length) : 0;
+               var queued:int = class_272.var_14316 != null ? int(class_272.var_14316.length) : 0;
                precacheItems = Math.max(precacheItems,queued);
-               if(class_266.var_2356 == 3 || (queued > 0 && class_266.var_316.var_9692 >= queued))
+               if(class_272.var_2398 == 3 || (queued > 0 && class_272.var_324.var_9867 >= queued))
                {
                   precacheDoneAt = now;
                }
@@ -645,7 +645,7 @@ package bh.mods.perf
          var gpu:String = "unknown";
          try
          {
-            var context:Object = class_582.var_3189.method_1662();
+            var context:Object = Stage3DManager.s3DManager.GetContextIfValid();
             if(context != null)
             {
                gpu = String(context.driverInfo);

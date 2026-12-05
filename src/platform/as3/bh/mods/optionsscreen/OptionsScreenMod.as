@@ -61,7 +61,7 @@ package bh.mods.optionsscreen
          {
             return;
          }
-         if(class_687.var_11971 == 2)
+         if(UIManager.sInputMode == 2)
          {
             waitingHub = hub;
             return;
@@ -75,9 +75,9 @@ package bh.mods.optionsscreen
          {
             screen = new OptionsScreen(ScreenManager.owner);
             ScreenManager.registerScreen(screen);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               screen.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               screen.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          screen.hub = hub;

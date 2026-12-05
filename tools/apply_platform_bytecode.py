@@ -1,6 +1,6 @@
 """insert bytecode-mode hook calls into the disassembled game SWF.
 
-    python tools/apply_platform_bytecode.py --src build/asasm-as3/<ver> [--version 10.11]
+    python tools/apply_platform_bytecode.py --src build/asasm-as3/<ver> [--version <ver>]
 
 a hook call site (``src/platform/patches.json``) with ``"mode": "bytecode"`` leaves the AS3 tree alone, so
 ``tools/splice_as3.py`` keeps the method's original bytecode, and this tool adds the hook call to that bytecode
@@ -56,7 +56,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import rename_back
+from tools import game_version, rename_back
 from tools.asasm_check import check as check_asasm
 
 PATCHES = ROOT / "src" / "platform" / "patches.json"
@@ -269,7 +269,7 @@ def apply(src: Path, version: str) -> list[str]:
             apply_patch(files[0], orig_method, patch, f"L{99001 + n}", names)
         except BytecodeError as e:
             raise BytecodeError(f"{patch['id']} ({cls}.{method} -> {orig_cls}.{orig_method}): {e}; src/platform/"
-                                f"patches.json names 10.11's tree (src/as3/10.11), ported to other versions") from None
+                                f"patches.json is in the layer's names ({game_version.layer()}), ported to other versions") from None
         done.append(f"{patch['id']} -> {orig_cls}.{orig_method}")
     return done
 
@@ -277,7 +277,7 @@ def apply(src: Path, version: str) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--src", type=Path, required=True, help="disassembled SWF (abc_roundtrip.py disasm)")
-    p.add_argument("--version", default="10.11")
+    p.add_argument("--version", default=game_version.current(), help="game version (default: the newest in versions/)")
     p.add_argument("--platform", type=Path, help="extension layer with the patches.json (default src/platform)")
     args = p.parse_args(argv)
     global PATCHES

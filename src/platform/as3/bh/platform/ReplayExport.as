@@ -102,7 +102,7 @@ package bh.platform
       public static function replayPlaying() : Boolean
       {
          var g:GameCore = game();
-         return g != null && (g.var_3595 & 1024) != 0 && g.var_5368 != null;
+         return g != null && (g.mGameState & 1024) != 0 && g.mReplayData != null;
       }
 
       public static function start() : Boolean
@@ -146,7 +146,7 @@ package bh.platform
             {
                return now;
             }
-            var t:uint = g != null && (g.var_3595 & 1024) != 0 ? g.var_12659 : 0;
+            var t:uint = g != null && (g.mGameState & 1024) != 0 ? g.mServerTimeThisTick : 0;
             if(t == 0 || t < seenReplayMs)
             {
                seenReplayMs = t;
@@ -162,13 +162,13 @@ package bh.platform
             }
          }
          virtualNow = uint(base + Math.floor(drawn * 1000 / fps));
-         g.var_12269 = uint(virtualNow - 16);
+         g.var_12492 = uint(virtualNow - 16);
          return virtualNow;
       }
 
       private static function begin(g:GameCore, now:uint) : Boolean
       {
-         if(g == null || (g.var_3595 & 1024) == 0)
+         if(g == null || (g.mGameState & 1024) == 0)
          {
             return false;
          }
@@ -184,11 +184,11 @@ package bh.platform
          skipped = 0;
          encodeMs = 0;
          startedMs = getTimer();
-         startReplayMs = g.var_12659;
+         startReplayMs = g.mServerTimeThisTick;
          running = true;
          stopping = false;
          musicMuted = true;
-         class_727.method_6088(true);
+         SoundManager.method_6219(true);
          Platform.log("replay export: started at replay time " + startReplayMs + " ms, " + fps + " fps");
          DummyDrift.show("Exporting the replay to video... (Ctrl+F9 stops)",2000);
          return true;
@@ -253,11 +253,11 @@ package bh.platform
          {
             stop("stopped (Ctrl+F9)");
          }
-         else if(g == null || (g.var_3595 & 1024) == 0)
+         else if(g == null || (g.mGameState & 1024) == 0)
          {
             stop("the replay ended");
          }
-         else if(g.var_5368.var_12978 != 0 && g.var_12659 > uint(g.var_5368.var_12978 + TAIL_MS))
+         else if(g.mReplayData.endtimeMS != 0 && g.mServerTimeThisTick > uint(g.mReplayData.endtimeMS + TAIL_MS))
          {
             stop("the replay ended");
          }
@@ -275,8 +275,8 @@ package bh.platform
          var real:uint = uint(getTimer());
          if(g != null && real > virtualNow)
          {
-            g.var_171 = uint(g.var_171 + (real - virtualNow));
-            g.var_12269 = uint(real - 16);
+            g.mTimeSpentPaused = uint(g.mTimeSpentPaused + (real - virtualNow));
+            g.var_12492 = uint(real - 16);
          }
          var frames:uint = 0;
          var seconds:Number = 0;
@@ -295,12 +295,12 @@ package bh.platform
          writer = null;
          if(musicMuted)
          {
-            class_727.method_6088(false);
+            SoundManager.method_6219(false);
             musicMuted = false;
          }
          seconds = frames / fps;
          var took:Number = (getTimer() - startedMs) / 1000;
-         var replayMs:uint = g != null ? uint(g.var_12659 - startReplayMs) : 0;
+         var replayMs:uint = g != null ? uint(g.mServerTimeThisTick - startReplayMs) : 0;
          last = frames + " frames (" + seconds.toFixed(2) + " s at " + fps + " fps), replay time " + replayMs +
             " ms, " + lastFiles.length + " file(s), took " + took.toFixed(1) + " s, encode " +
             (frames > 0 ? (encodeMs / frames).toFixed(1) : "0") + " ms/frame; " + why;

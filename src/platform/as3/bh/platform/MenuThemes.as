@@ -18,8 +18,8 @@ package bh.platform
       public static function pick(id:uint) : uint
       {
          server = id;
-         var t:class_70 = chosen();
-         return t != null ? t.var_11563 : id;
+         var t:class_72 = chosen();
+         return t != null ? t.var_11773 : id;
       }
 
       public static function started(cm:ClientManager) : void
@@ -41,7 +41,7 @@ package bh.platform
          var out:Array = [];
          try
          {
-            for each(var t:class_70 in class_70.var_11178)
+            for each(var t:class_72 in class_72.var_11379)
             {
                if(usable(t))
                {
@@ -56,7 +56,7 @@ package bh.platform
          return out;
       }
 
-      public static function chosen() : class_70
+      public static function chosen() : class_72
       {
          var name:* = ModSettings.value(KEY);
          if(!(name is String) || name == "")
@@ -65,7 +65,7 @@ package bh.platform
          }
          try
          {
-            var t:class_70 = class_70.method_5573(name);
+            var t:class_72 = class_72.method_5693(name);
             return usable(t) ? t : null;
          }
          catch(e:Error)
@@ -76,7 +76,7 @@ package bh.platform
 
       public static function label() : String
       {
-         var t:class_70 = chosen();
+         var t:class_72 = chosen();
          return t != null ? nameOf(t) : SERVER_DEFAULT;
       }
 
@@ -85,7 +85,7 @@ package bh.platform
          var shown:String = "the game's default";
          try
          {
-            var t:class_70 = class_70.method_1525(server);
+            var t:class_72 = class_72.method_1547(server);
             if(t != null)
             {
                shown = nameOf(t);
@@ -110,19 +110,19 @@ package bh.platform
          }
          else
          {
-            ModSettings.setValue(KEY,class_70(list[next - 1]).var_4015);
+            ModSettings.setValue(KEY,class_72(list[next - 1]).var_4083);
          }
          apply();
       }
 
-      public static function nameOf(t:class_70) : String
+      public static function nameOf(t:class_72) : String
       {
-         return String(t.var_4015).replace(/([a-z])([A-Z0-9])/g,"$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g,"$1 $2");
+         return String(t.var_4083).replace(/([a-z])([A-Z0-9])/g,"$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g,"$1 $2");
       }
 
-      private static function usable(t:class_70) : Boolean
+      private static function usable(t:class_72) : Boolean
       {
-         return t != null && t.var_11563 != 0 && t.var_3262 != "NotLive" && hasArt(t.var_7344);
+         return t != null && t.var_11773 != 0 && t.var_3322 != "NotLive" && hasArt(t.var_7472);
       }
 
       private static function hasArt(file:String) : Boolean
@@ -148,14 +148,14 @@ package bh.platform
 
       private static function apply() : void
       {
-         var cm:ClientManager = manager != null ? manager : (ClientManager.owner != null ? ClientManager.owner.var_5488 : null);
+         var cm:ClientManager = manager != null ? manager : (ClientManager.owner != null ? ClientManager.owner.var_5586 : null);
          if(cm == null)
          {
             return;
          }
          try
          {
-            cm.method_1737(server);
+            cm.method_1764(server);
             Platform.log("menu theme: " + label() + " (server's " + server + ")");
          }
          catch(e:Error)

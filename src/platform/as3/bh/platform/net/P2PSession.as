@@ -48,7 +48,7 @@ package bh.platform.net
 
       public static function base(core:Object) : Number
       {
-         return Number(uint(core.var_5300)) - shift;
+         return Number(uint(core.mGameStartTime)) - shift;
       }
 
       public static function timeShifted(by:Number) : void
@@ -377,7 +377,7 @@ package bh.platform.net
             hello.writeString(a);
          }
          core.sendToServer(hello);
-         hello.method_839();
+         hello.DestroyPacket();
          return addresses;
       }
 
@@ -398,9 +398,9 @@ package bh.platform.net
          Smoothing.start(rollback && PrivateServer.p2pSmoothing,PrivateServer.p2pSmoothingMs);
          try
          {
-            core.var_10934 = false;
-            core.var_12659 = 0;
-            core.var_13849 = 0;
+            core.mbHasReceivedGameTime = false;
+            core.mServerTimeThisTick = 0;
+            core.mServerTimeLastTick = 0;
          }
          catch(e:Error)
          {
@@ -464,11 +464,11 @@ package bh.platform.net
          {
             return;
          }
-         var members:Object = core.var_6244.var_1751;
+         var members:Object = core.mCustomGameData.mPlayers;
          var inRoom:Object = {};
          for(var i:int = 0; i < int(members.length); i++)
          {
-            var id:uint = uint(members[i].var_14656);
+            var id:uint = uint(members[i].var_14924);
             if(id != 0 && id != localId)
             {
                inRoom[id] = true;
@@ -479,7 +479,7 @@ package bh.platform.net
                }
                try
                {
-                  peers[id].name = String(members[i].var_6307.var_14792 || peers[id].name);
+                  peers[id].name = String(members[i].var_6422.mCharName || peers[id].name);
                }
                catch(e:Error)
                {
@@ -722,8 +722,8 @@ package bh.platform.net
             p.writeUint(r);
             p.writeString(ip || "");
             p.writeUint(port);
-            Object(GameApp.mainInstance).var_13259.sendToServer(p);
-            p.method_839();
+            Object(GameApp.mainInstance).game.sendToServer(p);
+            p.DestroyPacket();
          }
          catch(e:Error)
          {
@@ -844,7 +844,7 @@ package bh.platform.net
          {
             if(rollback)
             {
-               Object(GameApp.mainInstance).var_13259.var_10934 = false;
+               Object(GameApp.mainInstance).game.mbHasReceivedGameTime = false;
             }
          }
          catch(e:Error)
@@ -852,12 +852,12 @@ package bh.platform.net
          }
          try
          {
-            var members:Object = Object(GameApp.mainInstance).var_13259.var_6244.var_1751;
+            var members:Object = Object(GameApp.mainInstance).game.mCustomGameData.mPlayers;
             for(var i:int = 0; members != null && i < int(members.length); i++)
             {
-               if(members[i] != null && uint(members[i].var_4125) == uint(-1))
+               if(members[i] != null && uint(members[i].mInputIndex) == uint(-1))
                {
-                  members[i].var_4125 = 0;
+                  members[i].mInputIndex = 0;
                }
             }
          }
@@ -950,12 +950,12 @@ package bh.platform.net
             localHitchAt = now;
          }
          lastFrameAt = now;
-         core.var_5692 = delay;
+         core.mInputDelay = delay;
          if(rollback && !timeStarted)
          {
-            core.var_12659 = 0;
-            core.var_13849 = 0;
-            core.var_10934 = true;
+            core.mServerTimeThisTick = 0;
+            core.mServerTimeLastTick = 0;
+            core.mbHasReceivedGameTime = true;
             timeStarted = true;
             PrivateServer.log("P2P room " + room + ": match time started for rollback");
          }
@@ -964,14 +964,14 @@ package bh.platform.net
             keepPlayerCheckpoints(core);
             Smoothing.beforeSteps(core);
          }
-         if(uint(core.var_5300) == 0)
+         if(uint(core.mGameStartTime) == 0)
          {
             return;
          }
          var start:Number = base(core);
          if(rollback && !OnlineTraining.active)
          {
-            core.method_2838(uint(core.var_13849));
+            core.ClearOldSaveStates(uint(core.mServerTimeLastTick));
          }
          if(passT > confirmed && passT > ownT && confirmed >= 0 && !Rejoin.active)
          {
@@ -1008,7 +1008,7 @@ package bh.platform.net
             }
             if(anyPeer && final >= 0)
             {
-               Desync.collect(core,start,Math.min(start + final,Number(core.var_13849)));
+               Desync.collect(core,start,Math.min(start + final,Number(core.mServerTimeLastTick)));
             }
             if(selfPending != null)
             {
@@ -1029,7 +1029,7 @@ package bh.platform.net
          }
          var horizon:Number = Number.MAX_VALUE;
          var waitingOn:Object = null;
-         var simulated:uint = uint(core.var_13849);
+         var simulated:uint = uint(core.mServerTimeLastTick);
          var late:uint = uint.MAX_VALUE;
          if(Rejoin.active)
          {
@@ -1142,20 +1142,20 @@ package bh.platform.net
          if(late != uint.MAX_VALUE)
          {
             rolledAt = simulated;
-            core.method_4383(late);
+            core.CheckShouldRollback(late);
             Smoothing.rollingBack();
             if(diagnosed < DIAGNOSE)
             {
-               var back:uint = uint(core.var_7830);
+               var back:uint = uint(core.mServerTimeRollback);
                var found:Boolean = false;
                try
                {
-                  found = core.var_13110.method_3072(int(back + 16)) != null;
+                  found = core.mSavedGameStates.GetState(int(back + 16)) != null;
                }
                catch(err:Error)
                {
                }
-               pendingCheck = {"late":late - start,"at":simulated - start,"back":back - start,"found":found,"going":Boolean(core.var_14920)};
+               pendingCheck = {"late":late - start,"at":simulated - start,"back":back - start,"found":found,"going":Boolean(core.mbDoRollback)};
             }
             rollbacks++;
             var depth:uint = simulated - late + 16;
@@ -1168,7 +1168,7 @@ package bh.platform.net
          else if(rollback && selfCheck && heldLate == uint.MAX_VALUE && anyPeer && final >= 0 && ++selfFrames >= SELF_CHECK_EVERY)
          {
             selfFrames = 0;
-            selfForce(core,start,Math.min(start + final,Number(core.var_13849)));
+            selfForce(core,start,Math.min(start + final,Number(core.mServerTimeLastTick)));
          }
          if(rollback && OnlineTraining.active)
          {
@@ -1193,19 +1193,19 @@ package bh.platform.net
             return;
          }
          var limit:uint = uint(start + horizon + (rollback ? MAX_PREDICT : 0));
-         var target:uint = rollback ? uint(core.var_12659) : uint(core.var_11938);
+         var target:uint = rollback ? uint(core.mServerTimeThisTick) : uint(core.mTimeThisTick);
          if(target > limit)
          {
             var excess:uint = target - limit;
             if(rollback)
             {
-               core.var_12659 = limit;
+               core.mServerTimeThisTick = limit;
                holdCountdown(excess);
             }
             else
             {
-               core.var_11938 = limit;
-               core.var_171 = uint(core.var_171) + excess;
+               core.mTimeThisTick = limit;
+               core.mTimeSpentPaused = uint(core.mTimeSpentPaused) + excess;
             }
             if(stallStart < 0)
             {
@@ -1282,8 +1282,8 @@ package bh.platform.net
          {
             return;
          }
-         var simulated:uint = uint(core.var_13849);
-         core.method_4383(from);
+         var simulated:uint = uint(core.mServerTimeLastTick);
+         core.CheckShouldRollback(from);
          Smoothing.rollingBack();
          selfForced++;
          rollbacks++;
@@ -1314,8 +1314,8 @@ package bh.platform.net
                if(selfLogged < 16)
                {
                   selfLogged++;
-                  var player:Object = core.var_7050[i];
-                  PrivateServer.log("P2P self-check: player " + i + " (ID " + player.var_14656 + ") differs after a forced rollback at " +
+                  var player:Object = core.mEntities[i];
+                  PrivateServer.log("P2P self-check: player " + i + " (ID " + player.var_14924 + ") differs after a forced rollback at " +
                      (Number(c.t) - start) + " ms: " + uint(c.parts[i]).toString(16) + " -> " + uint(h.parts[i]).toString(16) + " " +
                      Desync.describe(h.states[i]) + " " + byteDiff(c.states[i],h.states[i]) + " sections " + sections(player));
                }
@@ -1327,22 +1327,22 @@ package bh.platform.net
       {
          try
          {
-            var probe:Object = new class_362(player as class_123);
-            var total:uint = probe.var_5133.length;
-            var parts:Array = [["bot",function():void { probe.method_6317(player.var_7753); }],
-               ["powers",function():void { probe.method_487(player.var_2000); }],
-               ["input",function():void { probe.method_6917(player.var_10012); }],
-               ["c560",function():void { probe.method_6773(player.var_11807.var_142); }],
-               ["stats",function():void { probe.method_7658(player.var_3140); }],
-               ["trail",function():void { probe.method_6206(player.var_4638); }]];
+            var probe:Object = new SavedEntityState(player as Entity);
+            var total:uint = probe.mByteArray.length;
+            var parts:Array = [["bot",function():void { probe.method_6453(player.mSpawnBot); }],
+               ["powers",function():void { probe.method_494(player.mCombatState); }],
+               ["input",function():void { probe.method_7063(player.mPlayerInput); }],
+               ["c560",function():void { probe.method_6916(player.mGfx.mSeq); }],
+               ["stats",function():void { probe.method_7827(player.mGameStats); }],
+               ["trail",function():void { probe.method_6339(player.mTrailEffect); }]];
             var sizes:Array = [];
             var sum:uint = 0;
             for each(var part:Array in parts)
             {
-               probe.var_5133 = new ByteArray();
+               probe.mByteArray = new ByteArray();
                part[1]();
-               sizes.push(part[0] + " " + probe.var_5133.length);
-               sum += probe.var_5133.length;
+               sizes.push(part[0] + " " + probe.mByteArray.length);
+               sum += probe.mByteArray.length;
             }
             return "[total " + total + ", fixed " + (total - sum - 15) + "+15 at the end; " + sizes.join(", ") + "]";
          }
@@ -1356,18 +1356,18 @@ package bh.platform.net
       private static function noteHistories(core:Object) : void
       {
          var out:Array = [];
-         for each(var p:Object in core.var_7050)
+         for each(var p:Object in core.mEntities)
          {
-            var h:Array = p.var_10012 != null ? p.var_10012.var_11813 as Array : null;
+            var h:Array = p.mPlayerInput != null ? p.mPlayerInput.mConfirmedInputs as Array : null;
             var pressed:int = 0;
             for each(var e:Object in h)
             {
-               if(uint(e.var_1212) != 0)
+               if(uint(e.mInputData) != 0)
                {
                   pressed++;
                }
             }
-            out.push("ID " + p.var_14656 + (p.var_8233 != null ? " (bot)" : "") + " " + (h != null ? h.length + "/" + pressed : "none"));
+            out.push("ID " + p.var_14924 + (p.mBrain != null ? " (bot)" : "") + " " + (h != null ? h.length + "/" + pressed : "none"));
          }
          historyLine = out.join(" | ");
       }
@@ -1404,17 +1404,17 @@ package bh.platform.net
 
       private static function watchPositions(core:Object) : void
       {
-         var t:uint = uint(core.var_13849);
+         var t:uint = uint(core.mServerTimeLastTick);
          var report:Array = [];
          try
          {
-            var players:Object = core.var_7050;
+            var players:Object = core.mEntities;
             for(var i:int = 0; i < int(players.length); i++)
             {
                var pl:Object = players[i];
-               var id:uint = uint(pl.var_14656);
-               var x:Number = Number(pl.method_338());
-               var y:Number = Number(pl.method_4344());
+               var id:uint = uint(pl.var_14924);
+               var x:Number = Number(pl.get_mPhysPosX());
+               var y:Number = Number(pl.get_mPhysPosY());
                var last:Object = lastPos[id];
                if(last != null && t > uint(last.t))
                {
@@ -1449,7 +1449,7 @@ package bh.platform.net
 
       private static function syncClock(core:Object, start:Number, now:int, elapsed:int) : void
       {
-         var mine:Number = Number(uint(core.var_12659)) - start;
+         var mine:Number = Number(uint(core.mServerTimeThisTick)) - start;
          var ahead:Number = 0;
          for each(var peer:Object in peers)
          {
@@ -1466,7 +1466,7 @@ package bh.platform.net
             var cut:Number = Math.min(ahead - 16,elapsed * 0.1);
             if(cut >= 1)
             {
-               core.var_12659 = uint(core.var_12659) - uint(cut);
+               core.mServerTimeThisTick = uint(core.mServerTimeThisTick) - uint(cut);
                syncedMs += uint(cut);
                holdCountdown(uint(cut));
             }
@@ -1477,15 +1477,15 @@ package bh.platform.net
       {
          try
          {
-            var c:Object = ScreenManager.var_1487;
-            if(ms == 0 || c == null || uint(c.var_11955) == 0)
+            var c:Object = ScreenManager.screenMatchBegin;
+            if(ms == 0 || c == null || uint(c.mTimeScreenOpened) == 0)
             {
                return;
             }
-            c.var_11955 = uint(c.var_11955) + ms;
-            if(uint(c.var_10330) != 0)
+            c.mTimeScreenOpened = uint(c.mTimeScreenOpened) + ms;
+            if(uint(c.mNextCountTime) != 0)
             {
-               c.var_10330 = uint(c.var_10330) + ms;
+               c.mNextCountTime = uint(c.mNextCountTime) + ms;
             }
          }
          catch(e:Error)
@@ -1497,13 +1497,13 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            if(uint(core.var_5300) == 0)
+            var core:Object = Object(GameApp.mainInstance).game;
+            if(uint(core.mGameStartTime) == 0)
             {
                return 0;
             }
             var start:Number = base(core);
-            var t:uint = rollback ? uint(core.var_12659) : uint(core.var_11938);
+            var t:uint = rollback ? uint(core.mServerTimeThisTick) : uint(core.mTimeThisTick);
             return t > start ? uint(t - start) : 0;
          }
          catch(e:Error)
@@ -1551,18 +1551,18 @@ package bh.platform.net
          {
             runsBots = botController == localId;
          }
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length); i++)
          {
             var player:Object = players[i];
-            var peer:Object = peers[uint(player.var_14656)];
-            if(peer != null && peer.state == null && player.var_10012 != null)
+            var peer:Object = peers[uint(player.var_14924)];
+            if(peer != null && peer.state == null && player.mPlayerInput != null)
             {
-               peer.state = player.var_10012;
+               peer.state = player.mPlayerInput;
             }
-            if(player.var_8233 != null && player.var_10012 != null)
+            if(player.mBrain != null && player.mPlayerInput != null)
             {
-               botStates[uint(player.var_11355)] = player.var_10012;
+               botStates[uint(player.mEntID)] = player.mPlayerInput;
             }
          }
          if(runsBots && !was && botsKnown)
@@ -1583,14 +1583,14 @@ package bh.platform.net
 
       private static function keepPlayerCheckpoints(core:Object) : void
       {
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length); i++)
          {
             var player:Object = players[i];
-            if(player.var_7944 == null)
+            if(player.mSavedStates == null)
             {
-               player.var_7944 = new class_361();
-               player.var_9577 = new IntMap();
+               player.mSavedStates = new class_367();
+               player.mPlayedSounds = new IntMap();
             }
          }
       }
@@ -1605,59 +1605,59 @@ package bh.platform.net
          {
             return true;
          }
-         if(state.var_594.var_8233 != null)
+         if(state.mPlayerEnt.mBrain != null)
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            if(runsBots && OnlineTraining.active && botSampled[uint(state.var_594.var_11355)] != null &&
-               time - base(core) < Number(botSampled[uint(state.var_594.var_11355)]))
+            var core:Object = Object(GameApp.mainInstance).game;
+            if(runsBots && OnlineTraining.active && botSampled[uint(state.mPlayerEnt.mEntID)] != null &&
+               time - base(core) < Number(botSampled[uint(state.mPlayerEnt.mEntID)]))
             {
                return true;
             }
             return !runsBots || OnlineTraining.active && TrainingSync.handoffBy(time,base(core));
          }
-         if(uint(state.var_594.var_14656) != localId)
+         if(uint(state.mPlayerEnt.var_14924) != localId)
          {
             return true;
          }
-         if(handBackT >= 0 && time - base(Object(GameApp.mainInstance).var_13259) < handBackT)
+         if(handBackT >= 0 && time - base(Object(GameApp.mainInstance).game) < handBackT)
          {
             return true;
          }
          return rollback && OnlineTraining.active && confirmed >= 0 &&
-            time - base(Object(GameApp.mainInstance).var_13259) < confirmed;
+            time - base(Object(GameApp.mainInstance).game) < confirmed;
       }
 
       private static function onSampled(state:Object, time:uint, bits:uint) : void
       {
          if(active)
          {
-            var passCore:Object = Object(GameApp.mainInstance).var_13259;
+            var passCore:Object = Object(GameApp.mainInstance).game;
             var passStart:Number = base(passCore);
-            if(uint(passCore.var_5300) != 0 && time >= passStart)
+            if(uint(passCore.mGameStartTime) != 0 && time >= passStart)
             {
                var passRel:int = int(time - passStart);
                if(passRel > passT)
                {
                   passT = passRel;
                }
-               if(state.var_594.var_8233 == null && uint(state.var_594.var_14656) == localId)
+               if(state.mPlayerEnt.mBrain == null && uint(state.mPlayerEnt.var_14924) == localId)
                {
                   ownT = passRel;
                }
             }
          }
-         if(active && runsBots && state.var_594.var_8233 != null)
+         if(active && runsBots && state.mPlayerEnt.mBrain != null)
          {
             botSampledAt(state,time,bits);
             return;
          }
-         if(!active || uint(state.var_594.var_14656) != localId)
+         if(!active || uint(state.mPlayerEnt.var_14924) != localId)
          {
             return;
          }
-         var core:Object = Object(GameApp.mainInstance).var_13259;
+         var core:Object = Object(GameApp.mainInstance).game;
          var start:Number = base(core);
-         if(uint(core.var_5300) == 0 || time < start)
+         if(uint(core.mGameStartTime) == 0 || time < start)
          {
             return;
          }
@@ -1695,13 +1695,13 @@ package bh.platform.net
       private static function takeBots(core:Object) : void
       {
          var start:Number = base(core);
-         var simulated:uint = uint(core.var_13849);
+         var simulated:uint = uint(core.mServerTimeLastTick);
          botsTakenAt = int(simulated - start);
          for(var entKey:String in botStates)
          {
             var state:Object = botStates[entKey];
             var bits:uint = RemoteInput.bitsAt(state,simulated);
-            state.var_13831 = bits;
+            state.var_14079 = bits;
             botLast[entKey] = bits;
             botSampled[entKey] = int(simulated - start);
             if(botChanges[entKey] == null)
@@ -1715,13 +1715,13 @@ package bh.platform.net
 
       private static function botSampledAt(state:Object, time:uint, bits:uint) : void
       {
-         var core:Object = Object(GameApp.mainInstance).var_13259;
+         var core:Object = Object(GameApp.mainInstance).game;
          var start:Number = base(core);
-         if(uint(core.var_5300) == 0 || time < start)
+         if(uint(core.mGameStartTime) == 0 || time < start)
          {
             return;
          }
-         var ent:uint = uint(state.var_594.var_11355);
+         var ent:uint = uint(state.mPlayerEnt.mEntID);
          var rel:int = int(time - start);
          if(botChanges[ent] == null)
          {
@@ -2514,11 +2514,11 @@ package bh.platform.net
       {
          var t:int = int(Math.ceil((Rejoin.through + 2 * delay) / 16)) * 16;
          var own:Object = null;
-         for each(var p:Object in core.var_7050)
+         for each(var p:Object in core.mEntities)
          {
-            if(uint(p.var_14656) == localId && p.var_8233 == null)
+            if(uint(p.var_14924) == localId && p.mBrain == null)
             {
-               own = p.var_10012;
+               own = p.mPlayerInput;
             }
          }
          if(own == null)
@@ -2526,7 +2526,7 @@ package bh.platform.net
             return;
          }
          var held:uint = RemoteInput.bitsAt(own,uint(start + t - 16));
-         own.var_13831 = held;
+         own.var_14079 = held;
          lastBits = held;
          changes = [];
          confirmed = t - 16;
@@ -2588,10 +2588,10 @@ package bh.platform.net
          }
          if(backJump >= 0)
          {
-            var mine:Number = Number(uint(core.var_12659)) - start;
+            var mine:Number = Number(uint(core.mServerTimeThisTick)) - start;
             if(backJump > mine + 16)
             {
-               core.var_12659 = uint(start + backJump);
+               core.mServerTimeThisTick = uint(start + backJump);
                Smoothing.jumped();
                PrivateServer.log("P2P room " + room + ": rejoin: match clock moved up " + uint(backJump - mine) +
                   " ms to the others'");

@@ -113,7 +113,7 @@ package bh.mods.optionsscreen
          var exit:MovieClip = UiKit.tabButton(body,"EXIT GAME",screen.right - 246,screen.bottom - 50,0.85,function():void
          {
             close();
-            ScreenManager.owner.method_8303();
+            ScreenManager.owner.ExitGame();
          });
          makeSearchBox();
       }
@@ -136,7 +136,7 @@ package bh.mods.optionsscreen
          }
          try
          {
-            GameApp.method_3078();
+            GameApp.StoreGameInfo();
          }
          catch(e:Error)
          {
@@ -149,15 +149,15 @@ package bh.mods.optionsscreen
                hub.panelClip.visible = true;
                if(hub.isActive)
                {
-                  var bar:Object = hub.var_6263;
-                  if(bar != null && bar.var_3094 == 7 && bar.isActive)
+                  var bar:Object = hub.mParentScreen;
+                  if(bar != null && bar.mCurrChild == 7 && bar.isActive)
                   {
-                     bar.method_4483();
-                     bar.method_3789();
+                     bar.method_4578();
+                     bar.Refresh();
                   }
                   if(hub.isActive)
                   {
-                     hub.method_905();
+                     hub.HideThisFrame();
                   }
                }
             }
@@ -181,10 +181,10 @@ package bh.mods.optionsscreen
          switch(i)
          {
             case 0:
-               buildGameRows(ScreenManager.var_15094);
+               buildGameRows(ScreenManager.screenSystemSettings);
                break;
             case 1:
-               buildGameRows(ScreenManager.var_7197);
+               buildGameRows(ScreenManager.var_7323);
                break;
             case 2:
                buildGraphics();
@@ -357,27 +357,27 @@ package bh.mods.optionsscreen
          }
          try
          {
-            if(lt.hasOwnProperty("var_3517") && lt.var_3517 != null)
+            if(lt.hasOwnProperty("var_3581") && lt.var_3581 != null)
             {
-               var s:String = class_256.method_1351(String(lt.var_3517));
-               if(lt.var_2348 != null)
+               var s:String = class_262.method_1369(String(lt.var_3581));
+               if(lt.var_2390 != null)
                {
-                  s = lt.var_2348 + s;
+                  s = lt.var_2390 + s;
                }
-               if(lt.var_9020 != null)
+               if(lt.var_9180 != null)
                {
-                  s += lt.var_9020;
+                  s += lt.var_9180;
                }
-               if(lt.var_5462 != null)
+               if(lt.var_5560 != null)
                {
-                  s = class_593.method_1974(s,(lt.var_5462 as Array).map(function(a:*, ...rest):String
+                  s = class_615.method_2008(s,(lt.var_5560 as Array).map(function(a:*, ...rest):String
                   {
-                     return class_256.method_1351(String(a));
+                     return class_262.method_1369(String(a));
                   }));
                }
                return s;
             }
-            return lt.var_2544 != null ? String(lt.var_2544.text) : "";
+            return lt.var_2586 != null ? String(lt.var_2586.text) : "";
          }
          catch(e:Error)
          {
@@ -389,7 +389,7 @@ package bh.mods.optionsscreen
       {
          try
          {
-            var s:String = class_256.method_1351(key);
+            var s:String = class_262.method_1369(key);
             return s != null && s != key ? s : "";
          }
          catch(e:Error)
@@ -406,7 +406,7 @@ package bh.mods.optionsscreen
          }
          try
          {
-            if(screen.var_4818 == null)
+            if(screen.var_4901 == null)
             {
                screen.createClip();
                if(screen.panelClip != null && screen.panelClip.parent != null)
@@ -414,11 +414,11 @@ package bh.mods.optionsscreen
                   screen.panelClip.parent.visible = false;
                }
             }
-            var list:Object = screen.var_4818;
+            var list:Object = screen.var_4901;
             var out:Array = [];
-            for(var i:int = 0; list != null && list.var_15010 != null && i < int(list.var_15010.length); i++)
+            for(var i:int = 0; list != null && list.var_15288 != null && i < int(list.var_15288.length); i++)
             {
-               out.push(list.var_15010[i]);
+               out.push(list.var_15288[i]);
             }
             return out;
          }
@@ -448,14 +448,14 @@ package bh.mods.optionsscreen
          {
             rows = rows.filter(function(r:Object, ... rest):Boolean
             {
-               return String(r.var_10161) != "UI_System_Settings_Display";
+               return String(r.var_10348) != "UI_System_Settings_Display";
             });
          }
          columns();
          var byKey:Object = {};
          for each(var r0:Object in rows)
          {
-            byKey[String(r0.var_10161)] = r0;
+            byKey[String(r0.var_10348)] = r0;
          }
          var placed:Array = [];
          for(var c:int = 0; c < 2; c++)
@@ -507,7 +507,7 @@ package bh.mods.optionsscreen
             var openLegal:Function = function():void
             {
                close();
-               ScreenManager.var_10749.Display();
+               ScreenManager.var_10938.Display();
             };
             button(legal,"LEGAL NOTICES",14,0,240,openLegal,30,14);
             items.push({"sprite":legal,"parent":legal.parent,"width":240,"height":30,"focusBox":[14,0,240,30],"use":openLegal,
@@ -527,7 +527,7 @@ package bh.mods.optionsscreen
                   try
                   {
                      menu.panelClip.visible = true;
-                     menu.method_3541(2);
+                     menu.OpenChildScreen(2);
                   }
                   catch(e:Error)
                   {
@@ -599,21 +599,21 @@ package bh.mods.optionsscreen
          catch(e:Error)
          {
          }
-         var label:String = textOf(r.var_279);
+         var label:String = textOf(r.var_285);
          if(label == "")
          {
-            label = localized(String(r.var_10161));
+            label = localized(String(r.var_10348));
          }
-         var value:String = textOf(r.var_9950);
-         if(r.var_6119 != null && r.var_9950 == null)
+         var value:String = textOf(r.var_10132);
+         if(r.var_6229 != null && r.var_10132 == null)
          {
-            value = String(int(Math.round(Number(r.var_6119.var_8050) * 100)));
+            value = String(int(Math.round(Number(r.var_6229.mHealthPerc) * 100)));
          }
-         else if(value == "" && r.var_14490 != null)
+         else if(value == "" && r.var_14755 != null)
          {
-            value = textOf(r.var_14490);
+            value = textOf(r.var_14755);
          }
-         colRow(label.toUpperCase(),value,localized(String(r.var_10161) + "_Tooltip"),rowChanger(r),!r.var_8623);
+         colRow(label.toUpperCase(),value,localized(String(r.var_10348) + "_Tooltip"),rowChanger(r),!r.var_8775);
       }
 
       private function rowChanger(r:Object) : Function
@@ -622,7 +622,7 @@ package bh.mods.optionsscreen
          {
             try
             {
-               r.method_4688(null,dir);
+               r.method_4785(null,dir);
             }
             catch(e:Error)
             {
@@ -1382,7 +1382,7 @@ package bh.mods.optionsscreen
 
       private function buildProfiles() : void
       {
-         var mgr:class_310 = owner.var_261;
+         var mgr:ProfileManager = owner.mProfileManager;
          var left:Sprite = scroller(side(area.x,LW),0,0,LW,area.height);
          UiKit.text(left,"WHO USES WHICH PROFILE",12,8,14,UiKit.GREY,UiKit.XBOLD);
          var y:Number = 32;
@@ -1444,7 +1444,7 @@ package bh.mods.optionsscreen
          }
       }
 
-      private function deviceChanger(mgr:class_310, id:uint) : Function
+      private function deviceChanger(mgr:ProfileManager, id:uint) : Function
       {
          return function(dir:int):void
          {
@@ -1452,7 +1452,7 @@ package bh.mods.optionsscreen
          };
       }
 
-      private function profileDeleter(mgr:class_310, name:String) : Function
+      private function profileDeleter(mgr:ProfileManager, name:String) : Function
       {
          return function():void
          {
@@ -1476,8 +1476,8 @@ package bh.mods.optionsscreen
 
       private function buildControls() : void
       {
-         var mapper:class_230 = owner.var_7206;
-         var dev:int = int(owner.var_12133);
+         var mapper:KeybindManager = owner.mKeybindManager;
+         var dev:int = int(owner.CONTEXT_GAMEPLAY);
          var multi:Boolean = Main.useMultiKeyboard;
          var left:Sprite = scroller(side(area.x,LW),0,0,LW,area.height);
          var pads:Array = connectedPads();
@@ -1486,9 +1486,9 @@ package bh.mods.optionsscreen
             controlsDevice = usingController() && pads.length > 0 ? 1 : 0;
          }
          var deviceNames:Array = ["Keyboard"];
-         for each(var pd:class_87 in pads)
+         for each(var pd:ControllerInput in pads)
          {
-            deviceNames.push(String(pd.var_12619.var_5585.var_15259));
+            deviceNames.push(String(pd.mController.mControllerType.var_15544));
          }
          row(left,8,RW,"DEVICE",deviceNames[controlsDevice] + (deviceNames.length > 1 ? "  (" + (controlsDevice + 1) + "/" +
             deviceNames.length + ")" : ""),"Which device's keys or buttons this tab shows. Left/right switch between the " +
@@ -1504,20 +1504,20 @@ package bh.mods.optionsscreen
             aboutPanel("ABOUT THIS BUTTON");
             return;
          }
-         UiKit.text(left,"KEYBOARD  (profile " + Profiles.deviceProfile(owner.var_261,0) + ")",12,y,14,UiKit.GREY,UiKit.XBOLD);
+         UiKit.text(left,"KEYBOARD  (profile " + Profiles.deviceProfile(owner.mProfileManager,0) + ")",12,y,14,UiKit.GREY,UiKit.XBOLD);
          y += 24;
-         row(left,y,RW,localizedKey("UI_Keybind_Prioritize").toUpperCase(),mapper.var_7146 ? "On" : "Off",
+         row(left,y,RW,localizedKey("UI_Keybind_Prioritize").toUpperCase(),mapper.mbTreatJumpAsUp ? "On" : "Off",
             "The game's own option from its keyboard Controls screen. Saved at once.",function(dir:int):void
             {
-               mapper.var_7146 = !mapper.var_7146;
+               mapper.mbTreatJumpAsUp = !mapper.mbTreatJumpAsUp;
                saveKeys();
             },!multi);
          y += 31;
-         row(left,y,RW,localizedKey("UI_ControllerDevices_PickUpWithQuick").toUpperCase(),!mapper.var_7262 ? "On" : "Off",
+         row(left,y,RW,localizedKey("UI_ControllerDevices_PickUpWithQuick").toUpperCase(),!mapper.mbLightAttackOnly ? "On" : "Off",
             "Light attack also picks up weapons and items, as the throw key does. The game's own keyboard option from its " +
             "old controller settings. Saved at once.",function(dir:int):void
             {
-               mapper.var_7262 = !mapper.var_7262;
+               mapper.mbLightAttackOnly = !mapper.mbLightAttackOnly;
                saveKeys();
             },!multi);
          y += 31;
@@ -1536,7 +1536,7 @@ package bh.mods.optionsscreen
                y += 22;
             }
             var action:int = KEY_ACTIONS[i];
-            var label:String = localizedKey(class_458.var_3962[i]);
+            var label:String = localizedKey(ScreenKeybind.var_4031[i]);
             var line:Sprite = new Sprite();
             line.x = 10;
             line.y = y;
@@ -1579,9 +1579,9 @@ package bh.mods.optionsscreen
             else
             {
                resetting = false;
-               mapper.method_2477(dev);
-               mapper.method_4618(dev);
-               mapper.var_7146 = false;
+               mapper.method_2523(dev);
+               mapper.method_4714(dev);
+               mapper.mbTreatJumpAsUp = false;
                applyKeys(mapper,dev);
                restartNote = "Keys reset to the game's defaults and saved.";
             }
@@ -1608,9 +1608,9 @@ package bh.mods.optionsscreen
       private static function connectedPads() : Array
       {
          var out:Array = [];
-         for each(var dev:class_87 in class_112.var_9206)
+         for each(var dev:ControllerInput in DeviceManager.mControllerInputs)
          {
-            if(dev != null && dev.mID != 0 && dev.var_12619 != null && dev.var_12619.var_5585 != null && dev.method_4184())
+            if(dev != null && dev.mID != 0 && dev.mController != null && dev.mController.mControllerType != null && dev.IsPluggedIn())
             {
                out.push(dev);
             }
@@ -1631,7 +1631,7 @@ package bh.mods.optionsscreen
             close();
             if(hub != null)
             {
-               hub.method_3541(4);
+               hub.OpenChildScreen(4);
             }
          };
          button(pad,"BUTTON MAPPING",380,6,240,padAct,28,13);
@@ -1645,14 +1645,14 @@ package bh.mods.optionsscreen
          var art:MovieClip = null;
          try
          {
-            var clipName:Object = hk.var_13723.method_4935(input);
+            var clipName:Object = hk.var_13971.method_5042(input);
             if(clipName != null)
             {
-               art = class_687.method_1714(String(clipName),hk.clipLibrary);
+               art = UIManager.CreateUIObject(String(clipName),hk.clipLibrary);
             }
-            if(art != null && hk.var_11561 != null && hk.var_11561.exists(input))
+            if(art != null && hk.var_11770 != null && hk.var_11770.exists(input))
             {
-               art.rotation = Number(hk.var_11561.method_4935(input));
+               art.rotation = Number(hk.var_11770.method_5042(input));
             }
          }
          catch(e:Error)
@@ -1667,14 +1667,14 @@ package bh.mods.optionsscreen
          line.getChildAt(1).x += 30;
       }
 
-      private function buildPads(left:Sprite, y:Number, only:class_87) : Number
+      private function buildPads(left:Sprite, y:Number, only:ControllerInput) : Number
       {
-         var mgr:class_310 = owner.var_261;
-         for each(var dev:class_87 in [only])
+         var mgr:ProfileManager = owner.mProfileManager;
+         for each(var dev:ControllerInput in [only])
          {
-            var type:ControllerType = dev.var_12619.var_5585;
-            var mapping:ControllerMappingType = dev.var_12619.var_10840;
-            UiKit.text(left,String(type.var_15259).toUpperCase() + "  (profile " + Profiles.deviceProfile(mgr,dev.mID) + ")",12,y,
+            var type:ControllerType = dev.mController.mControllerType;
+            var mapping:ControllerMappingType = dev.mController.mMapping;
+            UiKit.text(left,String(type.var_15544).toUpperCase() + "  (profile " + Profiles.deviceProfile(mgr,dev.mID) + ")",12,y,
                14,UiKit.GREY,UiKit.XBOLD);
             y += 24;
             for(var t:int = 0; t < PAD_TOGGLES.length; t++)
@@ -1683,15 +1683,15 @@ package bh.mods.optionsscreen
                   "option. Saved at once to this controller's profile.",padToggle(dev,t));
                y += 31;
             }
-            var hk:HotkeyType = type.var_11260;
-            for each(var input:String in hk.var_10910)
+            var hk:HotkeyType = type.var_11461;
+            for each(var input:String in hk.var_11100)
             {
-               if(Commands.var_9815.method_4935(input) || type.buttons.method_4935(input) == null)
+               if(Commands.COMMAND_MENU_INDEX_BY_COMMAND_NAMES.method_5042(input) || type.buttons.method_5042(input) == null)
                {
                   continue;
                }
                var shown:String = input.toUpperCase();
-               if(String(type.var_15259).indexOf("PS") == 0 && PS_NAMES[shown] != null)
+               if(String(type.var_15544).indexOf("PS") == 0 && PS_NAMES[shown] != null)
                {
                   shown = PS_NAMES[shown];
                }
@@ -1722,26 +1722,26 @@ package bh.mods.optionsscreen
 
       private static function padFlag(m:ControllerMappingType, i:int) : Boolean
       {
-         return i == 0 ? m.var_14864 : (i == 1 ? !m.var_948 : (i == 2 ? !m.var_7262 : !m.var_15264));
+         return i == 0 ? m.mbJumpOnUp : (i == 1 ? !m.mbDisableRightStickTaunts : (i == 2 ? !m.mbLightAttackOnly : !m.var_15549));
       }
 
       private static function setPadFlag(m:ControllerMappingType, i:int, on:Boolean) : void
       {
          if(i == 0)
          {
-            m.var_14864 = on;
+            m.mbJumpOnUp = on;
          }
          else if(i == 1)
          {
-            m.var_948 = !on;
+            m.mbDisableRightStickTaunts = !on;
          }
          else if(i == 2)
          {
-            m.var_7262 = !on;
+            m.mbLightAttackOnly = !on;
          }
          else
          {
-            m.var_15264 = !on;
+            m.var_15549 = !on;
          }
       }
 
@@ -1752,12 +1752,12 @@ package bh.mods.optionsscreen
       {
          if(mapping != null)
          {
-            for each(var id:uint in Commands.var_13267)
+            for each(var id:uint in Commands.MAPPING_INPUT_LIST)
             {
-               var on:Array = mapping.method_5841(false,id);
+               var on:Array = mapping.GetButtonList(false,id);
                if(on != null && on.indexOf(input) >= 0)
                {
-                  return String(Commands.var_10028.method_4935(id));
+                  return String(Commands.var_10212.method_5042(id));
                }
             }
          }
@@ -1767,38 +1767,38 @@ package bh.mods.optionsscreen
       private static function padCommandLabel(mapping:ControllerMappingType, input:String) : String
       {
          var command:String = padCommand(mapping,input);
-         var key:Object = Commands.var_12002.method_4935(command == "Disabled" ? "Disable" : command);
+         var key:Object = Commands.var_12221.method_5042(command == "Disabled" ? "Disable" : command);
          return key != null ? localizedKey(String(key)) : "Disabled";
       }
 
-      private static function padCopy(dev:class_87) : ControllerMappingType
+      private static function padCopy(dev:ControllerInput) : ControllerMappingType
       {
          var copy:ControllerMappingType = new ControllerMappingType();
-         ControllerMappingType.method_2641("Custom",copy,dev.var_12619.var_10840);
+         ControllerMappingType.MakeCopy("Custom",copy,dev.mController.mMapping);
          return copy;
       }
 
-      private function padSave(dev:class_87, copy:ControllerMappingType) : void
+      private function padSave(dev:ControllerInput, copy:ControllerMappingType) : void
       {
-         var name:String = Profiles.deviceProfile(owner.var_261,dev.mID);
-         var standard:ControllerMappingType = ControllerMappingType.method_7051(dev.var_12619.var_5585);
-         if(ControllerMappingType.method_8682(copy,standard))
+         var name:String = Profiles.deviceProfile(owner.mProfileManager,dev.mID);
+         var standard:ControllerMappingType = ControllerMappingType.GetDefaultMappingForControllerType(dev.mController.mControllerType);
+         if(ControllerMappingType.CheckForChanges(copy,standard))
          {
-            owner.var_261.method_4659(dev.var_10827,name,copy);
+            owner.mProfileManager.SaveCustomMappingForProfile(dev.mKeyedDeviceName,name,copy);
          }
          else
          {
-            owner.var_261.method_4659(dev.var_10827,name);
+            owner.mProfileManager.SaveCustomMappingForProfile(dev.mKeyedDeviceName,name);
          }
-         dev.var_12619.method_2657(copy);
+         dev.mController.SetMapping(copy);
          restartNote = "Saved to profile " + name + ".";
       }
 
-      private function padChanger(dev:class_87, input:String) : Function
+      private function padChanger(dev:ControllerInput, input:String) : Function
       {
          return function(dir:int):void
          {
-            if(!dev.method_4184())
+            if(!dev.IsPluggedIn())
             {
                return;
             }
@@ -1811,9 +1811,9 @@ package bh.mods.optionsscreen
       private static function padCommandNames() : Array
       {
          var names:Array = [];
-         for each(var n:String in Commands.var_9358)
+         for each(var n:String in Commands.MENU_COMMAND_NAMES)
          {
-            if(!Commands.var_4773.method_4935(n))
+            if(!Commands.var_4854.method_5042(n))
             {
                names.push(n);
             }
@@ -1821,25 +1821,25 @@ package bh.mods.optionsscreen
          return names;
       }
 
-      private static function padCommandName(dev:class_87, input:String) : String
+      private static function padCommandName(dev:ControllerInput, input:String) : String
       {
-         var current:String = padCommand(dev.var_12619.var_10840,input);
+         var current:String = padCommand(dev.mController.mMapping,input);
          return current == "Disabled" ? "Disable" : current;
       }
 
-      private function padSet(dev:class_87, input:String, command:String) : void
+      private function padSet(dev:ControllerInput, input:String, command:String) : void
       {
          var copy:ControllerMappingType = padCopy(dev);
-         copy.method_4012(false,input);
-         copy.method_5498(false,uint(Commands.var_6823.method_4935(command)),input);
+         copy.method_4093(false,input);
+         copy.method_5617(false,uint(Commands.COMMAND_INPUTS_BY_COMMAND_NAMES.method_5042(command)),input);
          padSave(dev,copy);
       }
 
-      private function padPicker(dev:class_87, input:String, shown:String) : Function
+      private function padPicker(dev:ControllerInput, input:String, shown:String) : Function
       {
          return function(e:MouseEvent = null):void
          {
-            if(!dev.method_4184())
+            if(!dev.IsPluggedIn())
             {
                return;
             }
@@ -1847,7 +1847,7 @@ package bh.mods.optionsscreen
             var labels:Array = [];
             for each(var n:String in names)
             {
-               var key:Object = Commands.var_12002.method_4935(n);
+               var key:Object = Commands.var_12221.method_5042(n);
                labels.push(key != null ? localizedKey(String(key)) : n);
             }
             pickFrom(shown + ": WHAT IT DOES",labels,names.indexOf(padCommandName(dev,input)),function(i:int):void
@@ -1858,11 +1858,11 @@ package bh.mods.optionsscreen
          };
       }
 
-      private function padToggle(dev:class_87, i:int) : Function
+      private function padToggle(dev:ControllerInput, i:int) : Function
       {
          return function(dir:int):void
          {
-            if(!dev.method_4184())
+            if(!dev.IsPluggedIn())
             {
                return;
             }
@@ -1872,16 +1872,16 @@ package bh.mods.optionsscreen
          };
       }
 
-      private function padReset(dev:class_87) : Function
+      private function padReset(dev:ControllerInput) : Function
       {
          return function():void
          {
-            if(!dev.method_4184())
+            if(!dev.IsPluggedIn())
             {
                return;
             }
             var copy:ControllerMappingType = new ControllerMappingType();
-            ControllerMappingType.method_2641("Custom",copy,ControllerMappingType.method_7051(dev.var_12619.var_5585));
+            ControllerMappingType.MakeCopy("Custom",copy,ControllerMappingType.GetDefaultMappingForControllerType(dev.mController.mControllerType));
             padSave(dev,copy);
             build();
          };
@@ -1896,7 +1896,7 @@ package bh.mods.optionsscreen
       {
          try
          {
-            var s:String = class_256.method_1351(key);
+            var s:String = class_262.method_1369(key);
             if(s != null && s != "")
             {
                return s;
@@ -1908,10 +1908,10 @@ package bh.mods.optionsscreen
          return key;
       }
 
-      private static function keyName(mapper:class_230, action:int, dev:int, secondary:Boolean) : String
+      private static function keyName(mapper:KeybindManager, action:int, dev:int, secondary:Boolean) : String
       {
-         var s:String = mapper.method_7962(mapper.method_932(action,dev,false,secondary,false));
-         return s == null || s == "" ? class_458.var_8162 : s;
+         var s:String = mapper.GetReadableKey(mapper.method_944(action,dev,false,secondary,false));
+         return s == null || s == "" ? ScreenKeybind.mUnboundKey : s;
       }
 
       private function paintKeyBoxes() : void
@@ -2008,8 +2008,8 @@ package bh.mods.optionsscreen
 
       private function catchKey(key:int) : void
       {
-         var mapper:class_230 = owner.var_7206;
-         if(!mapper.method_4054(key))
+         var mapper:KeybindManager = owner.mKeybindManager;
+         if(!mapper.method_4136(key))
          {
             restartNote = "That key can't be used. Pick another key for " + capturing.label + ".";
             build();
@@ -2018,7 +2018,7 @@ package bh.mods.optionsscreen
          var c:Object = capturing;
          stopCatching();
          bindKeyNow(int(c.action),key,Boolean(c.secondary));
-         restartNote = key == 255 ? c.label + ": key erased. Saved." : c.label + ": " + mapper.method_7962(key) + ". Saved.";
+         restartNote = key == 255 ? c.label + ": key erased. Saved." : c.label + ": " + mapper.GetReadableKey(key) + ". Saved.";
          build();
       }
 
@@ -2029,45 +2029,45 @@ package bh.mods.optionsscreen
 
       private function bindKeyNow(action:int, key:int, secondary:Boolean) : void
       {
-         var mapper:class_230 = owner.var_7206;
-         var dev:int = int(owner.var_12133);
-         mapper.method_2477(dev);
-         var twins:IMap = class_458.var_10202;
+         var mapper:KeybindManager = owner.mKeybindManager;
+         var dev:int = int(owner.CONTEXT_GAMEPLAY);
+         mapper.method_2523(dev);
+         var twins:IMap = ScreenKeybind.var_10388;
          if(key != 255 && !GameApp.isMac && twins != null && twins.exists(key))
          {
-            bindInCopy(mapper,dev,action,int(twins.method_4935(key)),!secondary);
+            bindInCopy(mapper,dev,action,int(twins.method_5042(key)),!secondary);
          }
          bindInCopy(mapper,dev,action,key,secondary);
          applyKeys(mapper,dev);
       }
 
-      private static function bindInCopy(mapper:class_230, dev:int, action:int, key:int, secondary:Boolean) : void
+      private static function bindInCopy(mapper:KeybindManager, dev:int, action:int, key:int, secondary:Boolean) : void
       {
-         var old:uint = uint(mapper.method_932(action,dev,true,secondary));
-         mapper.method_3104(old,dev,true,false);
-         mapper.method_3104(old,dev,true,true);
-         mapper.method_3104(key,dev,true,false);
-         mapper.method_3104(key,dev,true,true);
+         var old:uint = uint(mapper.method_944(action,dev,true,secondary));
+         mapper.method_3162(old,dev,true,false);
+         mapper.method_3162(old,dev,true,true);
+         mapper.method_3162(key,dev,true,false);
+         mapper.method_3162(key,dev,true,true);
          if(!secondary)
          {
             mapper.bindKey(action,key,dev,true,true);
          }
          else
          {
-            mapper.method_5455(action,key,dev,true,true);
+            mapper.method_5572(action,key,dev,true,true);
          }
       }
 
-      private function applyKeys(mapper:class_230, dev:int) : void
+      private function applyKeys(mapper:KeybindManager, dev:int) : void
       {
-         mapper.method_2683(dev);
+         mapper.method_2734(dev);
          saveKeys();
-         mapper.method_6846();
+         mapper.ClearBuffer();
       }
 
       private function saveKeys() : void
       {
-         ScreenManager.var_12001.method_3987();
+         ScreenManager.screenKeybinds.ApplyChangeSubHelper();
       }
 
       override public function HandleInput(input:int) : Boolean
@@ -2082,12 +2082,12 @@ package bh.mods.optionsscreen
             }
             return true;
          }
-         if(input == 20 && method_5588() && !blockInput() && !keyboardOpen)
+         if(input == 20 && ShouldHandleInput() && !blockInput() && !keyboardOpen)
          {
             searchWithKeyboard();
             return true;
          }
-         if((input == 18 || input == 19) && query != "" && method_5588() && !blockInput() && !keyboardOpen)
+         if((input == 18 || input == 19) && query != "" && ShouldHandleInput() && !blockInput() && !keyboardOpen)
          {
             setQuery("");
             return true;
@@ -2169,7 +2169,7 @@ package bh.mods.optionsscreen
             ["IMAGE RENDER TOOL","The game's tool for rendering legends and items to images.",function():void
             {
                close();
-               ScreenManager.var_7811.Display();
+               ScreenManager.var_7949.Display();
             }],
             ["UNLOCK ACHIEVEMENTS","Your Steam achievements: see which you have and unlock any of them (owner, 2026-10-12).",
             function():void
@@ -2299,7 +2299,7 @@ package bh.mods.optionsscreen
 
       private function searchWithKeyboard() : void
       {
-         if(class_687.var_11971 != 2 && searchBox != null)
+         if(UIManager.sInputMode != 2 && searchBox != null)
          {
             var box:TextField = searchBox;
             var once:Function = function(e:Event):void

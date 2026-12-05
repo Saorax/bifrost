@@ -24,9 +24,9 @@ package bh.platform
          {
             window = new AchievementsWindow(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!window.isActive)
@@ -94,7 +94,7 @@ package bh.platform
       {
          try
          {
-            return ScreenManager.owner.var_7918;
+            return ScreenManager.owner.mSteamAir;
          }
          catch(e:Error)
          {
@@ -107,9 +107,9 @@ package bh.platform
          var out:Array = [];
          try
          {
-            for each(var a:class_276 in class_276.var_8931)
+            for each(var a:MissionType in MissionType.var_9091)
             {
-               if(a != null && a.var_13601 != null)
+               if(a != null && a.mSteamLinkage != null)
                {
                   out.push(a);
                }
@@ -124,7 +124,7 @@ package bh.platform
       private static function events(a:Object) : Array
       {
          var out:Array = [];
-         for each(var e:String in a.var_15185)
+         for each(var e:String in a.mEvents)
          {
             out.push(e);
          }
@@ -143,7 +143,7 @@ package bh.platform
          if(kind == "heroLevel")
          {
             var parts:Array = e.split(".");
-            return parts.length == 3 && !a.var_13199 ? 1 : 2;
+            return parts.length == 3 && !a.mbCompleteAsBool ? 1 : 2;
          }
          if(kind == "play" || kind.indexOf("playlist") == 0 || kind == "place" || kind == "rematch")
          {
@@ -160,7 +160,7 @@ package bh.platform
       {
          try
          {
-            return steam != null && Boolean(steam.GetAchievement(a.var_13601));
+            return steam != null && Boolean(steam.GetAchievement(a.mSteamLinkage));
          }
          catch(e:Error)
          {
@@ -170,7 +170,7 @@ package bh.platform
 
       private static function nameOf(a:Object) : String
       {
-         var s:String = String(a.var_3794 || a.var_13601);
+         var s:String = String(a.mMissionName || a.mSteamLinkage);
          return s.replace(/([a-z])([A-Z0-9])/g,"$1 $2").replace(/([0-9])([A-Z])/g,"$1 $2").toUpperCase();
       }
 
@@ -182,12 +182,12 @@ package bh.platform
 
       private static function describe(a:Object) : String
       {
-         var n:int = int(a.var_11932);
+         var n:int = int(a.var_12151);
          var ev:Array = events(a);
          if(ev.length == 0)
          {
-            return a.var_3794 == "HordeSilver" ? "Reach wave 26 in Horde (counted by the game)." :
-               (a.var_3794 == "CatchBombsBronze" ? "Catch " + n + " bombs in a row (counted by the game)." : "");
+            return a.mMissionName == "HordeSilver" ? "Reach wave 26 in Horde (counted by the game)." :
+               (a.mMissionName == "CatchBombsBronze" ? "Catch " + n + " bombs in a row (counted by the game)." : "");
          }
          var p:Array = String(ev[0]).split(".");
          switch(p[0])
@@ -197,7 +197,7 @@ package bh.platform
             case "accountLevel":
                return "Reach account level " + p[1] + ".";
             case "heroLevel":
-               if(a.var_13199)
+               if(a.mbCompleteAsBool)
                {
                   return "Reach level " + p[p.length - 1] + " with legends of " + n + " different weapons.";
                }
@@ -233,7 +233,7 @@ package bh.platform
          }
          var content:Sprite = scroller(p,10,10,area.width - 20,area.height - 20);
          var at:int = 0;
-         for each(var a:class_276 in list())
+         for each(var a:MissionType in list())
          {
             if(tabOf(a) != i)
             {
@@ -244,7 +244,7 @@ package bh.platform
          }
       }
 
-      private function card(parent:Sprite, a:class_276, x:Number, y:Number) : void
+      private function card(parent:Sprite, a:MissionType, x:Number, y:Number) : void
       {
          var c:Sprite = new Sprite();
          c.x = x;
@@ -252,7 +252,7 @@ package bh.platform
          c.buttonMode = true;
          parent.addChild(c);
          var have:Boolean = unlocked(a);
-         var pending:Boolean = !have && asked[a.var_1741];
+         var pending:Boolean = !have && asked[a.mMissionID];
          UiKit.rect(c,0,0,CARD_W,CARD_H,have ? UiKit.ROW_SELECTED : UiKit.BODY,6);
          UiKit.fit(UiKit.text(c,nameOf(a),14,4,13,have ? UiKit.WHITE : UiKit.LIGHT,UiKit.XBOLD),CARD_W - 130);
          UiKit.fit(UiKit.text(c,describe(a),14,23,11,UiKit.GREY,UiKit.BOLD),CARD_W - 130);
@@ -340,13 +340,13 @@ package bh.platform
          {
             try
             {
-               class_4.method_9121(a.var_1741);
-               asked[a.var_1741] = true;
-               Platform.log("achievements: unlock asked for " + a.var_13601);
+               class_4.method_9310(a.mMissionID);
+               asked[a.mMissionID] = true;
+               Platform.log("achievements: unlock asked for " + a.mSteamLinkage);
             }
             catch(e:Error)
             {
-               Platform.log("achievements: unlock of " + a.var_13601 + " failed: " + e.message);
+               Platform.log("achievements: unlock of " + a.mSteamLinkage + " failed: " + e.message);
             }
          }
          refreshIn = 60;

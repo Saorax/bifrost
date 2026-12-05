@@ -150,7 +150,7 @@ package bh.platform
          }
          try
          {
-            var type:MusicType = MusicType.method_2373(slot);
+            var type:MusicType = MusicType.method_2417(slot);
             if(type != null && type.mDisplayName != null && type.mDisplayName != "")
             {
                return type.mDisplayName;
@@ -316,7 +316,7 @@ package bh.platform
          }
          try
          {
-            if(class_727.var_1732)
+            if(SoundManager.var_1766)
             {
                return nextSoundId;
             }
@@ -332,7 +332,7 @@ package bh.platform
                snd.load(new URLRequest(file.url));
                soundCache[file.nativePath] = snd;
             }
-            snd.play(0,0,new SoundTransform(class_727.var_7091 / 100));
+            snd.play(0,0,new SoundTransform(SoundManager.mSoundVolume / 100));
             if(!soundsLogged[event])
             {
                soundsLogged[event] = true;
@@ -384,9 +384,9 @@ package bh.platform
 
       private static function musicNamed(start:String) : MusicType
       {
-         for each(var type:MusicType in MusicType.var_7016)
+         for each(var type:MusicType in MusicType.var_7137)
          {
-            if(type.var_4366 == start)
+            if(type.var_4441 == start)
             {
                return type;
             }
@@ -396,9 +396,9 @@ package bh.platform
 
       private static function isLevelMusic(type:MusicType) : Boolean
       {
-         for each(var level:LevelType in LevelType.var_9426)
+         for each(var level:LevelType in LevelType.gLevelList)
          {
-            if(level.var_7718 == type || level.var_731 == type)
+            if(level.var_7856 == type || level.var_749 == type)
             {
                return true;
             }
@@ -421,7 +421,7 @@ package bh.platform
          {
             return null;
          }
-         var value:String = replacement(type.var_8440);
+         var value:String = replacement(type.var_8584);
          if(value == null && isLevelMusic(type))
          {
             value = replacement(BATTLE);
@@ -431,7 +431,7 @@ package bh.platform
 
       public static function play(start:String, stop:String) : uint
       {
-         if(start == null || stop == null || start == class_727.var_2141)
+         if(start == null || stop == null || start == SoundManager.var_2181)
          {
             return 0;
          }
@@ -442,13 +442,13 @@ package bh.platform
             {
                return 0;
             }
-            if(class_727.var_9091 != null)
+            if(SoundManager.var_9252 != null)
             {
-               class_727.method_7661();
+               SoundManager.StopMusic();
             }
             startTrack(t);
-            class_727.var_2141 = start;
-            class_727.var_9091 = stop;
+            SoundManager.var_2181 = start;
+            SoundManager.var_9252 = stop;
             return PLAYING_ID;
          }
          catch(e:Error)
@@ -464,13 +464,13 @@ package bh.platform
          {
             return false;
          }
-         if(stop != null && stop != class_727.var_9091)
+         if(stop != null && stop != SoundManager.var_9252)
          {
             return true;
          }
          stopTrack();
-         class_727.var_9091 = null;
-         class_727.var_2141 = null;
+         SoundManager.var_9252 = null;
+         SoundManager.var_2181 = null;
          return true;
       }
 
@@ -522,7 +522,7 @@ package bh.platform
 
       private static function volume() : Number
       {
-         return track == null ? 0 : class_727.var_13292 / 100 * Number(track.volume);
+         return track == null ? 0 : SoundManager.var_13534 / 100 * Number(track.volume);
       }
 
       private static function followVolume(e:TimerEvent) : void
@@ -537,14 +537,14 @@ package bh.platform
 
       public static function restartIfPlaying() : void
       {
-         var start:String = class_727.var_2141;
-         var stop:String = class_727.var_9091;
+         var start:String = SoundManager.var_2181;
+         var stop:String = SoundManager.var_9252;
          if(start == null || stop == null)
          {
             return;
          }
-         class_727.method_7661();
-         class_727.method_4888(start,stop);
+         SoundManager.StopMusic();
+         SoundManager.method_4992(start,stop);
       }
 
       public static function nowPlaying() : String
@@ -554,7 +554,7 @@ package bh.platform
             return track.id + " vol " + Math.round(appliedVolume * 100) + (channel != null ? " at " +
                Math.round(channel.position) + " ms" : "");
          }
-         return class_727.var_2141 != null ? "game:" + class_727.var_2141 : "none";
+         return SoundManager.var_2181 != null ? "game:" + SoundManager.var_2181 : "none";
       }
 
       private static function addRows(tableName:String, root:Object) : void
@@ -567,10 +567,10 @@ package bh.platform
          var names:Object = {};
          for each(var row:Xml in elementsOf(root as Xml))
          {
-            names[row.method_4935("MusicName")] = true;
+            names[row.method_5042("MusicName")] = true;
             for each(var field:Xml in elementsOf(row))
             {
-               if(field.var_4402 == "MusicID")
+               if(field.nodeName == "MusicID")
                {
                   next = Math.max(next,int(textOf(field)));
                }
@@ -588,7 +588,7 @@ package bh.platform
                }
                (root as Xml).addChild(Xml.parse("<MusicType MusicName=\"" + escape(t.id) + "\"><DisplayName>" + escape(t.title) +
                   "</DisplayName><MusicID>" + (++next) + "</MusicID><StartEvent>" + escape(PREFIX + t.id) +
-                  "</StartEvent><StopEvent>" + escape(STOP_PREFIX + t.id) + "</StopEvent></MusicType>").method_7292());
+                  "</StartEvent><StopEvent>" + escape(STOP_PREFIX + t.id) + "</StopEvent></MusicType>").firstElement());
                added++;
             }
          }
@@ -598,9 +598,9 @@ package bh.platform
       private static function elementsOf(x:Xml) : Array
       {
          var list:Array = [];
-         for each(var child:Xml in x.var_5236)
+         for each(var child:Xml in x.children)
          {
-            if(child.var_14625 == Xml.var_11889)
+            if(child.nodeType == Xml.Element)
             {
                list.push(child);
             }
@@ -611,11 +611,11 @@ package bh.platform
       private static function textOf(x:Xml) : String
       {
          var out:String = "";
-         for each(var child:Xml in x.var_5236)
+         for each(var child:Xml in x.children)
          {
-            if(child.var_14625 != Xml.var_11889 && child.var_3342 != null)
+            if(child.nodeType != Xml.Element && child.nodeValue != null)
             {
-               out += child.var_3342;
+               out += child.nodeValue;
             }
          }
          return out;

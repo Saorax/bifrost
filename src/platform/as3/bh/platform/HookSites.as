@@ -20,9 +20,9 @@ package bh.platform
 
       public static function precacheCollecting(param1:Boolean, param2:GameCore) : Boolean
       {
-         if(!param1 && class_266.var_2356 == 1 && Hooks.precacheCollecting.fireUntilHandled1(param2))
+         if(!param1 && class_272.var_2398 == 1 && Hooks.precacheCollecting.fireUntilHandled1(param2))
          {
-            class_266.var_2356 = 2;
+            class_272.var_2398 = 2;
             return true;
          }
          return false;

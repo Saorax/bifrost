@@ -196,7 +196,7 @@ package bh.platform
       {
          try
          {
-            var clip:MovieClip = hero ? class_687.method_1714("a_PortraitIconAnimations","UI_Icons") : null;
+            var clip:MovieClip = hero ? UIManager.CreateUIObject("a_PortraitIconAnimations","UI_Icons") : null;
             for each(var l:Object in clip != null ? clip.currentLabels : [])
             {
                if(l.name == hero)
@@ -217,7 +217,7 @@ package bh.platform
       {
          try
          {
-            var clip:MovieClip = weapon ? class_687.method_1714("a_WeaponIcon_" + weapon,"UI_Icons") : null;
+            var clip:MovieClip = weapon ? UIManager.CreateUIObject("a_WeaponIcon_" + weapon,"UI_Icons") : null;
             if(clip != null)
             {
                clip.stopAllMovieClips();

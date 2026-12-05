@@ -70,10 +70,10 @@ package bh.platform.net
             }
             answered = false;
             var g:Object = game();
-            if(g != null && String(g.var_13290) != pending)
+            if(g != null && String(g.mCharacterName) != pending)
             {
-               g.var_7572 = g.var_13290;
-               PrivateServer.log("name " + pending + " refused by the server; still " + g.var_13290);
+               g.var_7708 = g.mCharacterName;
+               PrivateServer.log("name " + pending + " refused by the server; still " + g.mCharacterName);
             }
             pending = null;
          });
@@ -100,7 +100,7 @@ package bh.platform.net
       {
          try
          {
-            return Object(GameApp.mainInstance).var_13259;
+            return Object(GameApp.mainInstance).game;
          }
          catch(e:Error)
          {
@@ -135,7 +135,7 @@ package bh.platform.net
          field.y = 48;
          field.width = 420;
          field.height = 32;
-         field.text = String(g.var_7572 || "");
+         field.text = String(g.var_7708 || "");
          box.addChild(field);
          note = label("Enter saves, Esc closes. 3-16 letters, digits, spaces, _ or -.",12,20,96,false);
          box.addChild(note);
@@ -176,7 +176,7 @@ package bh.platform.net
       public static function current() : String
       {
          var g:Object = game();
-         return g != null && g.var_7572 != null ? String(g.var_7572) : "";
+         return g != null && g.var_7708 != null ? String(g.var_7708) : "";
       }
 
       public static function change(name:String) : String
@@ -192,13 +192,13 @@ package bh.platform.net
             var p:NetPacket = new NetPacket(SET_NAME);
             p.writeString(name);
             var sent:Boolean = g != null && g.serverConnection != null && g.sendToServer(p);
-            p.method_839();
+            p.DestroyPacket();
             if(!sent)
             {
                return "not connected to the private server";
             }
-            g.var_7572 = name;
-            g.var_13290 = name;
+            g.var_7708 = name;
+            g.mCharacterName = name;
             pending = name;
             PrivateServer.log("name set to " + name);
          }

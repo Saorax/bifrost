@@ -166,7 +166,7 @@ package bh.platform
       {
          try
          {
-            return ScreenManager.owner != null && (uint(ScreenManager.owner.var_3595) & TRAINING_MODE) != 0 &&
+            return ScreenManager.owner != null && (uint(ScreenManager.owner.mGameState) & TRAINING_MODE) != 0 &&
                !OnlineTraining.active;
          }
          catch(e:Error)
@@ -179,17 +179,17 @@ package bh.platform
       {
          try
          {
-            var players:Object = ScreenManager.owner.var_7050;
+            var players:Object = ScreenManager.owner.mEntities;
             if(players == null || players.length == 0)
             {
                return;
             }
-            var main:Object = players[0].var_2000.var_9222;
-            if(main == null || uint(main.var_13001) == 0 || main.var_14247 == null)
+            var main:Object = players[0].mCombatState.mActivePower;
+            if(main == null || uint(main.var_13242) == 0 || main.mPowerType == null)
             {
                return;
             }
-            var name:String = String(main.var_14247.var_504);
+            var name:String = String(main.mPowerType.powerName);
             if(recent.length > 0 && recent[0] == name)
             {
                return;
@@ -216,9 +216,9 @@ package bh.platform
          {
             window = new MoveEditor(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!window.isActive)
@@ -380,7 +380,7 @@ package bh.platform
       public static function exists(name:String) : Boolean
       {
          index();
-         return loadedRows != null && loadedRows[name] != null && PowerType.method_6087(name) != null;
+         return loadedRows != null && loadedRows[name] != null && PowerType.GetPowerByName(name) != null;
       }
 
       public static function apply(name:String, col:String, value:String) : String
@@ -394,7 +394,7 @@ package bh.platform
          {
             return col + " can't be changed here.";
          }
-         var target:PowerType = PowerType.method_6087(name);
+         var target:PowerType = PowerType.GetPowerByName(name);
          var before:Array = currentRow(name);
          if(target == null || before == null)
          {
@@ -434,15 +434,15 @@ package bh.platform
 
       private static function parse(fields:Array, target:PowerType) : PowerType
       {
-         var name:String = target.var_504;
-         var list:Vector.<PowerType> = PowerType.var_10861;
+         var name:String = target.powerName;
+         var list:Vector.<PowerType> = PowerType.var_11051;
          var listLength:int = list.length;
-         var combos:int = PowerType.var_12899 != null ? int(PowerType.var_12899.length) : 0;
-         var id:* = target.var_8104;
-         var byId:* = PowerType.var_14377[id];
+         var combos:int = PowerType.var_13136 != null ? int(PowerType.var_13136.length) : 0;
+         var id:* = target.powerID;
+         var byId:* = PowerType.gPowerTypes[id];
          var made:PowerType = null;
-         var map:Object = PowerType.var_8260;
-         var table:class_99 = new class_99(headerLine + "\n" + ContentMods.joinCsv(fields) + "\n",0);
+         var map:Object = PowerType.gPowerTypesDict;
+         var table:class_101 = new class_101(headerLine + "\n" + ContentMods.joinCsv(fields) + "\n",0);
          try
          {
             if(name in StringMap.reserved)
@@ -453,8 +453,8 @@ package bh.platform
             {
                map.h[name] = null;
             }
-            PowerType.var_14377[id] = null;
-            var rows:Object = table.method_940();
+            PowerType.gPowerTypes[id] = null;
+            var rows:Object = table.method_952();
             if(rows.hasNext())
             {
                PowerType.method_52(rows.next(),false);
@@ -467,11 +467,11 @@ package bh.platform
          finally
          {
             list.length = listLength;
-            if(PowerType.var_12899 != null)
+            if(PowerType.var_13136 != null)
             {
-               PowerType.var_12899.length = combos;
+               PowerType.var_13136.length = combos;
             }
-            PowerType.var_14377[id] = byId;
+            PowerType.gPowerTypes[id] = byId;
             if(name in StringMap.reserved)
             {
                map.setReserved(name,target);
@@ -1078,7 +1078,7 @@ package bh.platform
          {
             return;
          }
-         var p:PowerType = PowerType.method_6087(move);
+         var p:PowerType = PowerType.GetPowerByName(move);
          var all:Array = HitboxView.parts(p);
          var cur:Array = currentRow(move);
          var game:Array = gameRow(move);
@@ -1244,15 +1244,15 @@ package bh.platform
       {
          try
          {
-            var players:* = ScreenManager.owner.var_7050;
+            var players:* = ScreenManager.owner.mEntities;
             var legend:Object = players != null && players.length > 0 ? players[0] : null;
-            if(legend == null || p == null || legend.var_108 == null)
+            if(legend == null || p == null || legend.mCostumeType == null)
             {
                return null;
             }
-            var costume:CostumeType = legend.var_108 as CostumeType;
-            return {"costume":costume,"scheme":legend.var_14421,"item":ItemType.method_8638(p.var_13984),
-               "anim":p.method_3298(costume,null).var_10352,"frames":HitboxView.gameFrames(p,legend)};
+            var costume:CostumeType = legend.mCostumeType as CostumeType;
+            return {"costume":costume,"scheme":legend.mColorScheme,"item":ItemType.GetItemByName(p.parentItem),
+               "anim":p.method_3362(costume,null).castAnim,"frames":HitboxView.gameFrames(p,legend)};
          }
          catch(e:Error)
          {

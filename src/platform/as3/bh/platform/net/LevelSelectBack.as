@@ -26,9 +26,9 @@ package bh.platform.net
          }
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var lobby:Object = core.var_6336;
-            if(lobby == null || int(lobby.var_10085) != 4 || PrivateServer.host == null)
+            var core:Object = Object(GameApp.mainInstance).game;
+            var lobby:Object = core.var_6452;
+            if(lobby == null || int(lobby.var_10269) != 4 || PrivateServer.host == null)
             {
                return false;
             }
@@ -40,7 +40,7 @@ package bh.platform.net
             asked = now;
             var p:NetPacket = new NetPacket(LEVEL_SELECT_BACK);
             core.sendToServer(p);
-            p.method_839();
+            p.DestroyPacket();
             PrivateServer.log("level select: Back, asked the server to call the vote off (11091)");
             return true;
          }
@@ -60,20 +60,20 @@ package bh.platform.net
          try
          {
             var who:uint = packet.readUint();
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var shown:Boolean = ScreenManager.levelSelectScreen != null && ScreenManager.levelSelectScreen.isActive;
             PrivateServer.log("level select: player " + who + " went back; vote off" + (shown ? ", back to the character select" : ""));
             if(shown)
             {
-               core.method_384();
+               core.ExitLevelSelect();
                if(ScreenBase.getFocusedScreen() === ScreenManager.levelSelectScreen)
                {
-                  ScreenBase.setFocus(ScreenManager.var_4257);
+                  ScreenBase.setFocus(ScreenManager.screenSelectCharacter);
                }
             }
             try
             {
-               core.var_6244.method_6022();
+               core.mCustomGameData.ReceivedEnterLevelSelectResponse();
             }
             catch(e2:Error)
             {

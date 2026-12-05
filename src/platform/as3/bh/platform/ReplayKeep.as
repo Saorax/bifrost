@@ -41,7 +41,7 @@ package bh.platform
 
       public static function folder() : File
       {
-         return class_51.method_3608();
+         return GameUtil.method_3682();
       }
 
       public static function prepare() : void

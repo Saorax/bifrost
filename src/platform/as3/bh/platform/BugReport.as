@@ -48,9 +48,9 @@ package bh.platform
          p.writeString(note);
          p.writeString(report.files);
          p.writeUint(report.size);
-         p.method_4571(report.bytes);
+         p.method_4667(report.bytes);
          core.sendToServer(p);
-         p.method_839();
+         p.DestroyPacket();
          status = "Sending the bug report...";
          Busy.start(BUSY,"SENDING THE BUG REPORT",15000);
          Platform.log("bug report sent: " + report.bytes.length + " bytes packed, " + report.size + " of text (" +

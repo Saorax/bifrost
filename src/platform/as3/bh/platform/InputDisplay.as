@@ -160,7 +160,7 @@ package bh.platform
 
       private static function onSample(state:Object, time:uint, bits:uint) : void
       {
-         var device:uint = uint(state.var_8184);
+         var device:uint = uint(state.var_8325);
          var p:Object = panels[state];
          if(p != null && device != 0 && p.device != device && (p.device == 2) != (device == 2))
          {
@@ -183,7 +183,7 @@ package bh.platform
          {
             try
             {
-               (p.pad as PadDisplay).poll(state.var_2223.var_12619,shown(p,uint(state.var_13063)));
+               (p.pad as PadDisplay).poll(state.mControllerInput.mController,shown(p,uint(state.mCurrState)));
             }
             catch(e:Error)
             {
@@ -206,7 +206,7 @@ package bh.platform
             var p:Object = order[i];
             if(p.pad == null)
             {
-               paintBits(p,shown(p,uint(p.state.var_13063)));
+               paintBits(p,shown(p,uint(p.state.mCurrState)));
             }
          }
          if(++dimTick % 4 == 0)
@@ -226,11 +226,11 @@ package bh.platform
          var bodies:Array = [];
          try
          {
-            var players:Object = core.var_7050;
+            var players:Object = core.mEntities;
             for(var i:int = 0; i < int(players.length); i++)
             {
-               var body:Sprite3D = players[i] != null && players[i].var_11807 != null ? players[i].var_11807.mTheDO3D : null;
-               if(body != null && body.var_10860 && body.parent != null)
+               var body:Sprite3D = players[i] != null && players[i].mGfx != null ? players[i].mGfx.mTheDO3D : null;
+               if(body != null && body.isActive && body.parent != null)
                {
                   var feet:Point = body.localToGlobal(new Point(0,0));
                   var head:Point = body.localToGlobal(new Point(0,-160));
@@ -264,8 +264,8 @@ package bh.platform
       {
          try
          {
-            var n:int = int(p.state.var_594.var_11355);
-            var count:int = int(p.state.owner.var_7050.length);
+            var n:int = int(p.state.mPlayerEnt.mEntID);
+            var count:int = int(p.state.owner.mEntities.length);
             return n > Math.max(1,int(count / 2)) ? 1 : 0;
          }
          catch(e:Error)
@@ -285,7 +285,7 @@ package bh.platform
                others++;
             }
          }
-         var players:* = core != null ? core.var_7050 : null;
+         var players:* = core != null ? core.mEntities : null;
          if(players == null || others >= MAX_OTHERS)
          {
             return;
@@ -295,13 +295,13 @@ package bh.platform
          {
             try
             {
-               if((uint(core.var_8999.var_2458) & 1) != 0)
+               if((uint(core.mGameSettings.mFlags) & 1) != 0)
                {
                   for(i = 0; i < players.length; i++)
                   {
-                     if(players[i] != null && (uint(players[i].var_1249) & LOCAL) != 0 && (uint(players[i].var_1249) & BOT) == 0)
+                     if(players[i] != null && (uint(players[i].mEntFlags) & LOCAL) != 0 && (uint(players[i].mEntFlags) & BOT) == 0)
                      {
-                        team = uint(players[i].var_3540);
+                        team = uint(players[i].mTeam);
                         break;
                      }
                   }
@@ -318,13 +318,13 @@ package bh.platform
          for(i = 0; i < players.length && others < MAX_OTHERS; i++)
          {
             var legend:Object = players[i];
-            var state:Object = legend != null ? legend.var_10012 : null;
+            var state:Object = legend != null ? legend.mPlayerInput : null;
             if(state == null || panels[state] != null)
             {
                continue;
             }
-            var flags:uint = uint(legend.var_1249);
-            if((flags & LOCAL) != 0 && (flags & BOT) == 0 || mates && uint(legend.var_3540) != team)
+            var flags:uint = uint(legend.mEntFlags);
+            if((flags & LOCAL) != 0 && (flags & BOT) == 0 || mates && uint(legend.mTeam) != team)
             {
                continue;
             }
@@ -347,15 +347,15 @@ package bh.platform
             var state:Object = p.state;
             if(p.device == 1)
             {
-               lightOnly = Boolean(state.owner.var_7206.var_7262);
+               lightOnly = Boolean(state.owner.mKeybindManager.mbLightAttackOnly);
             }
             else if(p.device == 2)
             {
-               lightOnly = Boolean(state.var_2223.var_12619.var_10840.var_7262);
+               lightOnly = Boolean(state.mControllerInput.mController.mMapping.mbLightAttackOnly);
             }
             else if(p.device == 3)
             {
-               lightOnly = Boolean(state.var_2313.var_7206.var_7262);
+               lightOnly = Boolean(state.mRawKeyboardInput.mKeybindManager.mbLightAttackOnly);
             }
          }
          catch(e:Error)
@@ -428,7 +428,7 @@ package bh.platform
          var name:String = "CONTROLLER";
          try
          {
-            var type:Object = state.var_2223.method_7757();
+            var type:Object = state.mControllerInput.method_7928();
             if(type != null && type.mDisplayName)
             {
                name = String(type.mDisplayName).toUpperCase();
@@ -463,7 +463,7 @@ package bh.platform
       {
          try
          {
-            return "P" + int(state.var_594.var_11355) + "  ";
+            return "P" + int(state.mPlayerEnt.mEntID) + "  ";
          }
          catch(e:Error)
          {
@@ -486,30 +486,30 @@ package bh.platform
          var name:String = "KEYBOARD";
          try
          {
-            profile = int(state.owner.var_12133);
+            profile = int(state.owner.CONTEXT_GAMEPLAY);
             if(device == 1)
             {
-               map = state.owner.var_7206;
+               map = state.owner.mKeybindManager;
             }
             else if(device == 3)
             {
-               map = state.var_2313.var_7206;
+               map = state.mRawKeyboardInput.mKeybindManager;
                name = "KEYBOARD 2";
             }
             else if(device == 0)
             {
-               name = (uint(state.var_594.var_1249) & BOT) != 0 ? "BOT" : "PLAYER";
+               name = (uint(state.mPlayerEnt.mEntFlags) & BOT) != 0 ? "BOT" : "PLAYER";
             }
             else
             {
                name = "CONTROLLER";
-               var type:Object = state.var_2223.method_7757();
+               var type:Object = state.mControllerInput.method_7928();
                if(type != null && type.mDisplayName)
                {
                   name = String(type.mDisplayName).toUpperCase();
                }
-               pad = state.var_2223.var_12619.var_10840;
-               playStation = type != null && String(type.var_15259).indexOf("PS") == 0;
+               pad = state.mControllerInput.mController.mMapping;
+               playStation = type != null && String(type.var_15544).indexOf("PS") == 0;
             }
          }
          catch(e:Error)
@@ -527,8 +527,8 @@ package bh.platform
                {
                   try
                   {
-                     var code:int = int(map.method_932(KEYS[i][1],profile,false,second == 1,false));
-                     var name1:String = code != 255 ? String(map.method_7962(code)) : "";
+                     var code:int = int(map.method_944(KEYS[i][1],profile,false,second == 1,false));
+                     var name1:String = code != 255 ? String(map.GetReadableKey(code)) : "";
                      if(name1.length > 0 && name1 != "null" && names.indexOf(name1) < 0)
                      {
                         names.push(name1);
@@ -544,7 +544,7 @@ package bh.platform
             {
                try
                {
-                  var buttons:Array = pad.method_5841(false,KEYS[i][0]);
+                  var buttons:Array = pad.GetButtonList(false,KEYS[i][0]);
                   if(buttons != null && buttons.length > 0)
                   {
                      key = buttons.slice(0,playStation ? 1 : 2).map(function(b:String, ...rest):String

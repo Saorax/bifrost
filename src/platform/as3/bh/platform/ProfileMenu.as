@@ -12,7 +12,7 @@ package bh.platform
       {
          try
          {
-            menu.var_12457.method_5926(class_64.var_1636[12],"",menu.method_7819(12),false);
+            menu.mDropdownMenu.LoadOption(ClanData.OPTION_NAMES[12],"",menu.GetOptionCallback(12),false);
          }
          catch(e:Error)
          {
@@ -22,9 +22,9 @@ package bh.platform
 
       public static function friendEntry(screen:Object, friend:Object) : void
       {
-         var id:uint = uint(friend.var_14656);
-         var name:String = String(friend.var_14792 || "");
-         screen.var_12457.method_5926(class_64.var_1636[12],"",function(_:Boolean):void
+         var id:uint = uint(friend.var_14924);
+         var name:String = String(friend.mCharName || "");
+         screen.mDropdownMenu.LoadOption(ClanData.OPTION_NAMES[12],"",function(_:Boolean):void
          {
             ProfileWindow.open(id,name);
          },false);
@@ -34,20 +34,20 @@ package bh.platform
       {
          try
          {
-            var list:Object = tab.owner.var_6244.var_7930;
-            var at:uint = uint(tab.var_7195 + class_209.method_2130(tab.var_7257,tab.var_11385));
+            var list:Object = tab.owner.mCustomGameData.mSmartLobbyList;
+            var at:uint = uint(tab.mLastOptionListDisplayIndex + HubUtil.GetFirstElementOnPage(tab.var_7383,tab.mUsersPerPage));
             if(at >= uint(list.length))
             {
                return;
             }
             var member:Object = list[at];
-            var id:uint = uint(member.var_14656);
+            var id:uint = uint(member.var_14924);
             if(id == 0)
             {
                return;
             }
-            var name:String = member.var_6307 != null ? String(member.var_6307.var_14792 || "") : "";
-            tab.var_12457.method_5926(class_64.var_1636[12],"",function(_:Boolean):void
+            var name:String = member.var_6422 != null ? String(member.var_6422.mCharName || "") : "";
+            tab.mDropdownMenu.LoadOption(ClanData.OPTION_NAMES[12],"",function(_:Boolean):void
             {
                ProfileWindow.open(id,name);
             },false);
@@ -64,37 +64,37 @@ package bh.platform
       {
          try
          {
-            if(board.var_9597 == null || board.var_5240 == null)
+            if(board.mUserIDEntityCache == null || board.mPodiumMenus == null)
             {
                return;
             }
-            for(var s:int = 0; s < int(board.var_9597.length); s++)
+            for(var s:int = 0; s < int(board.mUserIDEntityCache.length); s++)
             {
-               var entry:Object = board.method_162(board.var_9597[s]);
-               var menu:Object = board.var_5240[s];
-               if(entry == null || menu == null || menu.var_9906 == null || uint(entry.var_14656) == 0)
+               var entry:Object = board.method_162(board.mUserIDEntityCache[s]);
+               var menu:Object = board.mPodiumMenus[s];
+               if(entry == null || menu == null || menu.mOptionButtonCallbacks == null || uint(entry.var_14924) == 0)
                {
                   continue;
                }
                var used:int = 0;
                var have:Boolean = false;
-               for(var k:int = 0; k < int(menu.var_9906.length); k++)
+               for(var k:int = 0; k < int(menu.mOptionButtonCallbacks.length); k++)
                {
-                  if(menu.var_9906[k] != null)
+                  if(menu.mOptionButtonCallbacks[k] != null)
                   {
                      used++;
-                     have = have || menu.var_9906[k] === podiumViews[menu];
+                     have = have || menu.mOptionButtonCallbacks[k] === podiumViews[menu];
                   }
                }
-               if(have || used >= int(menu.var_9906.length))
+               if(have || used >= int(menu.mOptionButtonCallbacks.length))
                {
                   continue;
                }
-               var view:Function = podiumView(uint(entry.var_14656),entry.var_6307 != null ?
-                  String(entry.var_6307.var_14792 || "") : "");
+               var view:Function = podiumView(uint(entry.var_14924),entry.var_6422 != null ?
+                  String(entry.var_6422.mCharName || "") : "");
                podiumViews[menu] = view;
-               menu.method_5926(class_64.var_1636[12],"a_PodiumMenuIcon_Friends","UI_Icons",used,view);
-               menu.method_8229();
+               menu.LoadOption(ClanData.OPTION_NAMES[12],"a_PodiumMenuIcon_Friends","UI_Icons",used,view);
+               menu.method_8406();
             }
          }
          catch(e:Error)
@@ -107,7 +107,7 @@ package bh.platform
       {
          try
          {
-            return screen.var_12457.var_2448.join(" | ");
+            return screen.mDropdownMenu.mOptionNames.join(" | ");
          }
          catch(e:Error)
          {
@@ -128,10 +128,10 @@ package bh.platform
       {
          try
          {
-            var who:Object = menu.method_3250();
-            if(who != null && uint(who.var_14656) != 0)
+            var who:Object = menu.method_3313();
+            if(who != null && uint(who.var_14924) != 0)
             {
-               ProfileWindow.open(uint(who.var_14656));
+               ProfileWindow.open(uint(who.var_14924));
             }
          }
          catch(e:Error)

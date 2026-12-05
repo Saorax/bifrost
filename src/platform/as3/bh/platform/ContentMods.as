@@ -351,7 +351,7 @@ package bh.platform
          {
             try
             {
-               var info:Object = ArchiveLoader.method_3616(path);
+               var info:Object = ArchiveLoader.GetLoadedSwfByName(path);
                if(info == null || !info.applicationDomain.hasDefinition(name))
                {
                   continue;
@@ -359,7 +359,7 @@ package bh.platform
                var cls:Class = info.applicationDomain.getDefinition(name) as Class;
                var clip:Object = new cls();
                clip.stopAllMovieClips();
-               class_687.method_5827(clip as DisplayObjectContainer,interactive);
+               UIManager.EnableEmbeddedFontsAndDisableMouse(clip as DisplayObjectContainer,interactive);
                return clip;
             }
             catch(e:Error)
@@ -408,9 +408,9 @@ package bh.platform
                var name:String = "../../" + FOLDER + "/" + (mod.dir as File).name + "/" + bank;
                try
                {
-                  class_727.LoadBank(name,false);
+                  SoundManager.LoadBank(name,false);
                   report.push("sound bank " + bank + " of " + mod.id + ": " +
-                     (Object(class_727.var_2582).h[name] ? "loaded" : "not loaded (the sound engine refused " + name + ")"));
+                     (Object(SoundManager.mStaticSounds).h[name] ? "loaded" : "not loaded (the sound engine refused " + name + ")"));
                }
                catch(e:Error)
                {
@@ -445,9 +445,9 @@ package bh.platform
          }
          try
          {
-            var loader:Object = file.var_6415;
-            var info:Object = loader != null ? loader.contentLoaderInfo : ArchiveLoader.method_3616(name);
-            report.push("asset state " + name + ": " + file.var_6640);
+            var loader:Object = file.basicLoader;
+            var info:Object = loader != null ? loader.contentLoaderInfo : ArchiveLoader.GetLoadedSwfByName(name);
+            report.push("asset state " + name + ": " + file.currStatus);
             if(info == null)
             {
                report.push("asset loaded " + name + ": no LoaderInfo (the SWF didn't load)");
@@ -494,7 +494,7 @@ package bh.platform
                break;
             case "Avatar":
                table = "avatarTypes";
-               name = item.var_12772;
+               name = item.var_13007;
                break;
             case "Taunt":
                table = "TauntTypes";
@@ -502,11 +502,11 @@ package bh.platform
                break;
             case "Emoji":
                table = "EmojiTypes";
-               name = item.var_1856;
+               name = item.var_1890;
                break;
             case "KOEffect":
                table = "TrailEffectTypes";
-               name = item.var_7437;
+               name = item.mDataName;
                break;
             case "SpawnBot":
                table = "SpawnBotTypes";
@@ -514,7 +514,7 @@ package bh.platform
                break;
             case "Border":
                table = "SeasonBorderTypes";
-               name = item.var_13754;
+               name = item.var_14001;
                break;
             case "Podium":
                table = "PodiumTypes";
@@ -522,19 +522,19 @@ package bh.platform
                break;
             case "PlayerTheme":
                table = "PlayerThemeTypes";
-               name = item.var_11826;
+               name = item.mPlayerThemeName;
                break;
             case "Companion":
                table = "CompanionTypes";
-               name = item.var_3857;
+               name = item.var_3922;
                break;
             case "Moniker":
                table = "MonikerTypes";
-               name = item.var_5322;
+               name = item.mPlayerNameWithClan;
                break;
             case "EmitterGroup":
                table = "EmitterGroupTypes";
-               name = item.var_2065;
+               name = item.var_2101;
                break;
             default:
                return false;
@@ -558,7 +558,7 @@ package bh.platform
          {
             return false;
          }
-         if(hero != null && hero != costume.var_7289)
+         if(hero != null && hero != costume.var_7417)
          {
             return false;
          }
@@ -842,7 +842,7 @@ package bh.platform
             report.push("row skipped " + modId + " " + tableName + ": no row " + spec.copy + " to copy");
             return null;
          }
-         var row:Xml = Xml.parse(source.toString()).method_7292();
+         var row:Xml = Xml.parse(source.toString()).firstElement();
          rowSources[row] = source;
          for(var name:String in spec.set)
          {
@@ -854,12 +854,12 @@ package bh.platform
             }
             for each(var old:Xml in elements(row))
             {
-               if(old.var_4402 == name)
+               if(old.nodeName == name)
                {
                   row.removeChild(old);
                }
             }
-            row.addChild(Xml.parse("<" + name + ">" + escapeXml(value) + "</" + name + ">").method_7292());
+            row.addChild(Xml.parse("<" + name + ">" + escapeXml(value) + "</" + name + ">").firstElement());
          }
          return row;
       }
@@ -980,7 +980,7 @@ package bh.platform
          }
          try
          {
-            var x:Xml = Xml.parse(String(row)).method_7292();
+            var x:Xml = Xml.parse(String(row)).firstElement();
             return x == null || attributes(x).length == 0 ? null : keyValues(x);
          }
          catch(e:*)
@@ -1024,10 +1024,10 @@ package bh.platform
       {
          for each(var a:String in attributes(node))
          {
-            node.method_65(a,swapToken(node.method_4935(a),renames));
+            node.method_65(a,swapToken(node.method_5042(a),renames));
          }
          var kids:Array = elements(node);
-         if(kids.length == 0 && !KEEP_FIELDS[node.var_4402] && textOf(node) != "")
+         if(kids.length == 0 && !KEEP_FIELDS[node.nodeName] && textOf(node) != "")
          {
             setText(node,swapToken(textOf(node),renames));
          }
@@ -1063,7 +1063,7 @@ package bh.platform
          }
          try
          {
-            var x:Xml = Xml.parse(String(row)).method_7292();
+            var x:Xml = Xml.parse(String(row)).firstElement();
             renameInXml(x,renames);
             return x.toString();
          }
@@ -1243,11 +1243,11 @@ package bh.platform
                var t:String = textOf(child);
                if(t != "")
                {
-                  if(values[child.var_4402] == null)
+                  if(values[child.nodeName] == null)
                   {
-                     values[child.var_4402] = [];
+                     values[child.nodeName] = [];
                   }
-                  values[child.var_4402].push(t);
+                  values[child.nodeName].push(t);
                }
             }
          }
@@ -1275,7 +1275,7 @@ package bh.platform
          var have:Object = {};
          for each(var child:Xml in elements(row))
          {
-            var tag:String = child.var_4402;
+            var tag:String = child.nodeName;
             if(!idTags[tag])
             {
                continue;
@@ -1289,7 +1289,7 @@ package bh.platform
                   report.push("id " + tableName + "/" + tag + " " + t + " for " + key + " ignored: IDs are assigned (" + modId + ")");
                }
                row.removeChild(child);
-               row.addChild(Xml.parse("<" + tag + ">@id</" + tag + ">").method_7292());
+               row.addChild(Xml.parse("<" + tag + ">@id</" + tag + ">").firstElement());
             }
             else if(!isNew)
             {
@@ -1303,7 +1303,7 @@ package bh.platform
             {
                if(!have[need] && idTags[need] == "always")
                {
-                  row.addChild(Xml.parse("<" + need + ">@id</" + need + ">").method_7292());
+                  row.addChild(Xml.parse("<" + need + ">@id</" + need + ">").firstElement());
                }
             }
          }
@@ -1468,7 +1468,7 @@ package bh.platform
          {
             for each(var child:Xml in elements(row))
             {
-               out[child.var_4402] = true;
+               out[child.nodeName] = true;
             }
          }
          return out;
@@ -1478,10 +1478,10 @@ package bh.platform
       {
          for each(var child:Xml in elements(row))
          {
-            if(!known[child.var_4402])
+            if(!known[child.nodeName])
             {
                row.removeChild(child);
-               report.push("column dropped " + tableName + "/" + key + ": " + child.var_4402 + " is no column of " + tableName +
+               report.push("column dropped " + tableName + "/" + key + ": " + child.nodeName + " is no column of " + tableName +
                   " (the game stops loading on one) (" + modId + ")");
             }
          }
@@ -1503,7 +1503,7 @@ package bh.platform
             {
                for each(var child:Xml in elements(row))
                {
-                  if(child.var_4402 == "DefaultUnlocked")
+                  if(child.nodeName == "DefaultUnlocked")
                   {
                      setText(child,"FALSE");
                   }
@@ -1588,14 +1588,14 @@ package bh.platform
                   {
                      BoneIds.remap(anmBytes,mod.animationBones[path],"animation bones " + path + " of " + mod.id,report);
                   }
-                  class_13.method_2277(classes,anmBytes);
+                  class_11.method_2320(classes,anmBytes);
                   var keys:Array = [];
                   var count:int = 0;
                   for(var key:String in classes.h)
                   {
                      keys.push(key);
                      var def:Object = classes.h[key];
-                     for(var name:String in def.var_14598.h)
+                     for(var name:String in def.mAnimByName.h)
                      {
                         count++;
                         var id:String = key + "/" + name;
@@ -1603,7 +1603,7 @@ package bh.platform
                         {
                            report.push("conflict animation " + id + ": " + animationOwners[id].mod + " is overridden by " + mod.id);
                         }
-                        animationOwners[id] = {"mod":mod.id,"key":key,"name":name,"move":def.var_14598.h[name]};
+                        animationOwners[id] = {"mod":mod.id,"key":key,"name":name,"move":def.mAnimByName.h[name]};
                      }
                      if(animationFirst[key] == null)
                      {
@@ -1644,7 +1644,7 @@ package bh.platform
                classes.h[owner.key] = game;
                newClasses.push(owner.key);
             }
-            var was:Object = game.var_14598.h[owner.name];
+            var was:Object = game.mAnimByName.h[owner.name];
             if(was === owner.move)
             {
                continue;
@@ -1654,12 +1654,12 @@ package bh.platform
                changes[owner.mod] = true;
                continue;
             }
-            game.var_14598.h[owner.name] = owner.move;
-            var list:Object = game.var_11823;
+            game.mAnimByName.h[owner.name] = owner.move;
+            var list:Object = game.mAnimList;
             var at:int = -1;
             for(var i:int = 0; list != null && i < list.length; i++)
             {
-               if(list[i] === was || (list[i] != null && list[i].var_13246 == owner.name))
+               if(list[i] === was || (list[i] != null && list[i].mMoveName == owner.name))
                {
                   at = i;
                   break;
@@ -1708,7 +1708,7 @@ package bh.platform
       private static function fillHeroAnimations(setName:String) : void
       {
          var heroes:Object = added["HeroTypes"] || {};
-         var classes:Object = class_10.var_9468;
+         var classes:Object = AnimManager.sMasterAnimDict;
          if(classes == null)
          {
             return;
@@ -1718,7 +1718,7 @@ package bh.platform
          var filled:int = 0;
          for(var classKey:String in classes.h)
          {
-            var byName:Object = classes.h[classKey] == null ? null : classes.h[classKey].var_14598;
+            var byName:Object = classes.h[classKey] == null ? null : classes.h[classKey].mAnimByName;
             if(byName == null)
             {
                continue;
@@ -1762,7 +1762,7 @@ package bh.platform
                var from:String = mod.animationAliases[to];
                for(var classKey:String in classes.h)
                {
-                  var byName:Object = classes.h[classKey] == null ? null : classes.h[classKey].var_14598;
+                  var byName:Object = classes.h[classKey] == null ? null : classes.h[classKey].mAnimByName;
                   if(byName == null)
                   {
                      continue;
@@ -1860,20 +1860,20 @@ package bh.platform
                }
                try
                {
-                  var root:Xml = Xml.parse(readText(file)).method_7292();
+                  var root:Xml = Xml.parse(readText(file)).firstElement();
                   if(root != null && mod.fileRenames != null)
                   {
                      for each(var ra:String in attributes(root))
                      {
-                        root.method_65(ra,swapToken(root.method_4935(ra),mod.fileRenames));
+                        root.method_65(ra,swapToken(root.method_5042(ra),mod.fileRenames));
                      }
                   }
-                  if(root != null && root.var_4402 == "LevelDesc" && !hasChild(root,"Background"))
+                  if(root != null && root.nodeName == "LevelDesc" && !hasChild(root,"Background"))
                   {
-                     root.addChild(Xml.parse(DEFAULT_BACKGROUND).method_7292());
+                     root.addChild(Xml.parse(DEFAULT_BACKGROUND).firstElement());
                      report.push("file " + mod.id + "/" + path + ": no Background, which the game needs; added " + DEFAULT_BACKGROUND);
                   }
-                  if(root != null && root.var_4402 == "LevelDesc" && !hasChild(root,"NavNode"))
+                  if(root != null && root.nodeName == "LevelDesc" && !hasChild(root,"NavNode"))
                   {
                      report.push("file " + mod.id + "/" + path + ": WARNING no NavNode (bot navigation): a match with bots will crash."
                         + " Open it in tools/map-editor and use Generate bot navigation");
@@ -1882,13 +1882,13 @@ package bh.platform
                   {
                      report.push("file skipped " + mod.id + "/" + path + ": no element");
                   }
-                  else if(ArchiveLoader.parseTable(root.var_4402,root))
+                  else if(ArchiveLoader.parseTable(root.nodeName,root))
                   {
-                     report.push("file parsed " + mod.id + "/" + path + " as " + root.var_4402);
+                     report.push("file parsed " + mod.id + "/" + path + " as " + root.nodeName);
                   }
                   else
                   {
-                     report.push("file skipped " + mod.id + "/" + path + ": the game has no table " + root.var_4402);
+                     report.push("file skipped " + mod.id + "/" + path + ": the game has no table " + root.nodeName);
                   }
                }
                catch(e:*)
@@ -1907,10 +1907,10 @@ package bh.platform
 
       private static function hasChild(parent:Xml, tag:String) : Boolean
       {
-         var it:* = parent.method_5430();
+         var it:* = parent.elements();
          while(it.hasNext())
          {
-            if(Xml(it.next()).var_4402 == tag)
+            if(Xml(it.next()).nodeName == tag)
             {
                return true;
             }
@@ -2358,21 +2358,21 @@ package bh.platform
          var count:int = 0;
          for each(var mod:Object in mods)
          {
-            var table:Object = mod.strings[language.var_14508];
+            var table:Object = mod.strings[language.var_14773];
             if(table == null)
             {
                continue;
             }
             for(var key:String in table)
             {
-               language.var_15061.method_65(key,table[key]);
+               language.var_15341.method_65(key,table[key]);
                count++;
             }
          }
          stringsApplied++;
          if(stringsApplied <= 10)
          {
-            report.push("strings applied to " + language.var_14508 + ": " + count + " values");
+            report.push("strings applied to " + language.var_14773 + ": " + count + " values");
             writeReport();
          }
       }
@@ -2419,7 +2419,7 @@ package bh.platform
                {
                   try
                   {
-                     row = Xml.parse(text.add).method_7292();
+                     row = Xml.parse(text.add).firstElement();
                   }
                   catch(addErr:*)
                   {
@@ -2435,7 +2435,7 @@ package bh.platform
                }
                try
                {
-                  row = text is String ? Xml.parse(text).method_7292() : copyRow(root as Xml,text,mod.id,tableName);
+                  row = text is String ? Xml.parse(text).firstElement() : copyRow(root as Xml,text,mod.id,tableName);
                }
                catch(e:*)
                {
@@ -2458,49 +2458,49 @@ package bh.platform
                var refused:String = null;
                for each(var field:Xml in elements(row))
                {
-                  if(textOf(field) == "@id" && HASHED_IDS[tableName + "/" + field.var_4402] != null)
+                  if(textOf(field) == "@id" && HASHED_IDS[tableName + "/" + field.nodeName] != null)
                   {
-                     var hid:int = hashedId(keyValues(row),usedXmlIds(root as Xml,field.var_4402),HASHED_IDS[tableName + "/" + field.var_4402]);
+                     var hid:int = hashedId(keyValues(row),usedXmlIds(root as Xml,field.nodeName),HASHED_IDS[tableName + "/" + field.nodeName]);
                      if(hid <= 0)
                      {
-                        refused = "no free " + field.var_4402;
+                        refused = "no free " + field.nodeName;
                         break;
                      }
                      setText(field,String(hid));
-                     report.push("id " + tableName + "/" + field.var_4402 + " = " + hid + " for " + key + " (" + mod.id + ")");
+                     report.push("id " + tableName + "/" + field.nodeName + " = " + hid + " for " + key + " (" + mod.id + ")");
                   }
                   else if(textOf(field) == "@id")
                   {
-                     if(nextIds[field.var_4402] == null)
+                     if(nextIds[field.nodeName] == null)
                      {
-                        nextIds[field.var_4402] = maxField(root as Xml,field.var_4402) + 1;
+                        nextIds[field.nodeName] = maxField(root as Xml,field.nodeName) + 1;
                      }
-                     var id:int = nextIds[field.var_4402]++;
-                     var limit:* = ID_LIMITS[tableName + "/" + field.var_4402];
+                     var id:int = nextIds[field.nodeName]++;
+                     var limit:* = ID_LIMITS[tableName + "/" + field.nodeName];
                      if(limit != null && id >= int(limit))
                      {
-                        id = freeIdBelow(root as Xml,field.var_4402,int(limit));
+                        id = freeIdBelow(root as Xml,field.nodeName,int(limit));
                         if(id <= 0)
                         {
-                           refused = "no free " + field.var_4402 + " below " + limit + " (the game stops loading at " + limit + " or more)";
+                           refused = "no free " + field.nodeName + " below " + limit + " (the game stops loading at " + limit + " or more)";
                            break;
                         }
                      }
                      setText(field,String(id));
-                     report.push("id " + tableName + "/" + field.var_4402 + " = " + id + " for " + key + " (" + mod.id + ")");
+                     report.push("id " + tableName + "/" + field.nodeName + " = " + id + " for " + key + " (" + mod.id + ")");
                   }
                   else if(textOf(field).indexOf("@id/") == 0)
                   {
                      var spec:String = textOf(field).substr(4);
                      var value:String = groupValue(row,spec);
-                     var idKey:String = field.var_4402 + "/" + spec + "=" + value;
+                     var idKey:String = field.nodeName + "/" + spec + "=" + value;
                      if(nextIds[idKey] == null)
                      {
-                        nextIds[idKey] = maxField(root as Xml,field.var_4402,spec,value) + 1;
+                        nextIds[idKey] = maxField(root as Xml,field.nodeName,spec,value) + 1;
                      }
                      var gid:int = nextIds[idKey]++;
                      setText(field,String(gid));
-                     report.push("id " + tableName + "/" + field.var_4402 + " = " + gid + " for " + key + " (next free for " +
+                     report.push("id " + tableName + "/" + field.nodeName + " = " + gid + " for " + key + " (next free for " +
                         spec + " " + value + ", " + mod.id + ")");
                   }
                }
@@ -2589,7 +2589,7 @@ package bh.platform
       private static function attributes(node:Xml) : Array
       {
          var out:Array = [];
-         var it:* = node.method_5821();
+         var it:* = node.attributes();
          while(it.hasNext())
          {
             out.push(it.next());
@@ -2601,9 +2601,9 @@ package bh.platform
       internal static function elements(node:Xml) : Array
       {
          var out:Array = [];
-         for each(var child:Xml in node.var_5236)
+         for each(var child:Xml in node.children)
          {
-            if(child.var_14625 == Xml.var_11889)
+            if(child.nodeType == Xml.Element)
             {
                out.push(child);
             }
@@ -2615,7 +2615,7 @@ package bh.platform
       {
          for each(var f:Xml in elements(node))
          {
-            if(f.var_4402 == tag)
+            if(f.nodeName == tag)
             {
                return textOf(f);
             }
@@ -2635,9 +2635,9 @@ package bh.platform
          var children:Array = elements(node);
          if(attributes(node).length == 0 && children.length > 0)
          {
-            return node.var_4402 + "[" + children[0].var_4402 + "=" + textOf(children[0]) + "]";
+            return node.nodeName + "[" + children[0].nodeName + "=" + textOf(children[0]) + "]";
          }
-         return node.var_4402 + "[" + keyValues(node) + "]";
+         return node.nodeName + "[" + keyValues(node) + "]";
       }
 
       private static function keyValues(node:Xml) : String
@@ -2645,7 +2645,7 @@ package bh.platform
          var parts:Array = [];
          for each(var a:String in keyAttributes(node))
          {
-            parts.push(node.method_4935(a));
+            parts.push(node.method_5042(a));
          }
          return parts.join(",");
       }
@@ -2659,14 +2659,14 @@ package bh.platform
          }
          for each(var candidate:Xml in elements(root))
          {
-            if(candidate.var_4402 != row.var_4402)
+            if(candidate.nodeName != row.nodeName)
             {
                continue;
             }
             var same:Boolean = true;
             for each(var a:String in keys)
             {
-               if(candidate.method_4935(a) != row.method_4935(a))
+               if(candidate.method_5042(a) != row.method_5042(a))
                {
                   same = false;
                   break;
@@ -2689,11 +2689,11 @@ package bh.platform
             var index:String = null;
             for each(var f:Xml in elements(r))
             {
-               if(f.var_4402 == "HeroName")
+               if(f.nodeName == "HeroName")
                {
                   hero = textOf(f);
                }
-               else if(f.var_4402 == "RuneIndex")
+               else if(f.nodeName == "RuneIndex")
                {
                   index = textOf(f);
                }
@@ -2702,7 +2702,7 @@ package bh.platform
             {
                continue;
             }
-            var change:Xml = Xml.parse("<" + r.var_4402 + "/>").method_7292();
+            var change:Xml = Xml.parse("<" + r.nodeName + "/>").firstElement();
             for(var name:String in spec.set)
             {
                if(!/^[A-Za-z]\w*$/.test(name) || name == "HeroName" || name == "RuneIndex")
@@ -2710,7 +2710,7 @@ package bh.platform
                   report.push("row skipped " + modId + " " + label + ": can't set " + name);
                   return false;
                }
-               change.addChild(Xml.parse("<" + name + ">" + escapeXml(String(spec.set[name])) + "</" + name + ">").method_7292());
+               change.addChild(Xml.parse("<" + name + ">" + escapeXml(String(spec.set[name])) + "</" + name + ">").firstElement());
             }
             mergeRow(r,change);
             report.push("row changed " + label + " (" + modId + ")");
@@ -2724,14 +2724,14 @@ package bh.platform
       {
          for each(var a:String in attributes(row))
          {
-            target.method_65(a,row.method_4935(a));
+            target.method_65(a,row.method_5042(a));
          }
          for each(var field:Xml in elements(row))
          {
             var previous:String = null;
             for each(var old:Xml in elements(target))
             {
-               if(old.var_4402 == field.var_4402)
+               if(old.nodeName == field.nodeName)
                {
                   previous = textOf(old);
                   target.removeChild(old);
@@ -2749,11 +2749,11 @@ package bh.platform
       internal static function textOf(node:Xml) : String
       {
          var out:String = "";
-         for each(var child:Xml in node.var_5236)
+         for each(var child:Xml in node.children)
          {
-            if(child.var_14625 != Xml.var_11889 && child.var_3342 != null)
+            if(child.nodeType != Xml.Element && child.nodeValue != null)
             {
-               out += child.var_3342;
+               out += child.nodeValue;
             }
          }
          return out;
@@ -2761,11 +2761,11 @@ package bh.platform
 
       private static function setText(node:Xml, text:String) : void
       {
-         for each(var child:Xml in node.var_5236)
+         for each(var child:Xml in node.children)
          {
-            if(child.var_14625 != Xml.var_11889)
+            if(child.nodeType != Xml.Element)
             {
-               child.var_3342 = text;
+               child.nodeValue = text;
                return;
             }
          }
@@ -2775,12 +2775,12 @@ package bh.platform
       {
          if(spec.charAt(0) == "@")
          {
-            var a:String = row.method_4935(spec.substr(1));
+            var a:String = row.method_5042(spec.substr(1));
             return a == null ? "" : a;
          }
          for each(var child:Xml in elements(row))
          {
-            if(child.var_4402 == spec)
+            if(child.nodeName == spec)
             {
                return textOf(child);
             }
@@ -2799,7 +2799,7 @@ package bh.platform
             }
             for each(var child:Xml in elements(row))
             {
-               if(child.var_4402 == field)
+               if(child.nodeName == field)
                {
                   var text:String = textOf(child);
                   if(/^\s*-?\d+\s*$/.test(text) && int(text) > best)

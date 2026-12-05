@@ -19,7 +19,7 @@ package bh.platform
          {
             for each(var key:String in KEYS)
             {
-               var text:* = language.var_15061.method_4935(key);
+               var text:* = language.var_15341.method_5042(key);
                if(text != null)
                {
                   var t:String = String(text);
@@ -27,7 +27,7 @@ package bh.platform
                   {
                      t = t.split(name).join(name == "BRAWLHALLA" ? PROJECT.toUpperCase() : PROJECT);
                   }
-                  language.var_15061.method_65(key,t);
+                  language.var_15341.method_65(key,t);
                }
             }
          });

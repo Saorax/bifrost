@@ -240,7 +240,7 @@ package bh.platform
       {
          try
          {
-            var screen:* = ScreenManager.var_4377;
+            var screen:* = ScreenManager.screenTrainingOverlay;
             return screen != null && screen.panelClip != null && screen.panelClip.stage != null && screen.panelClip.visible;
          }
          catch(e:Error)

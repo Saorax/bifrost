@@ -84,9 +84,9 @@ package bh.platform
          {
             window = new LoadoutWindow(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          window.screen = cs;
@@ -153,11 +153,11 @@ package bh.platform
 
       override public function HandleInput(input:int) : Boolean
       {
-         if(device >= 0 && method_5588() && int(GameCore.var_10780) != device)
+         if(device >= 0 && ShouldHandleInput() && int(GameCore.var_10971) != device)
          {
             return true;
          }
-         if(input == 20 && tab != SETUPS_TAB && method_5588() && !blockInput() && !keyboardOpen)
+         if(input == 20 && tab != SETUPS_TAB && ShouldHandleInput() && !blockInput() && !keyboardOpen)
          {
             openSearch();
             return true;
@@ -237,7 +237,7 @@ package bh.platform
 
       private function openSearch() : void
       {
-         if(class_687.var_11971 != 2 && searchBox != null)
+         if(UIManager.sInputMode != 2 && searchBox != null)
          {
             var box:TextField = searchBox;
             var once:Function = function(e:Event):void
@@ -310,9 +310,9 @@ package bh.platform
          }
          try
          {
-            var podium:Object = screen.method_8904(slot);
-            var player:Object = podium != null ? screen.owner.var_6244.method_8549(slot) : null;
-            if(player == null || !podium.var_5326 || player.var_5540 == null)
+            var podium:Object = screen.GetPodiumAtPlayerIndex(slot);
+            var player:Object = podium != null ? screen.owner.mCustomGameData.GetPlayerAtPlayerIndex(slot) : null;
+            if(player == null || !podium.mbHasCharacterMenuOpen || player.mPendingHero == null)
             {
                return null;
             }
@@ -353,19 +353,19 @@ package bh.platform
             switch(i)
             {
                case 0:
-                  return !p.method_2129(slot);
+                  return !p.method_2168(slot);
                case 1:
-                  return !p.method_278(slot);
+                  return !p.ShouldAllowColorPicker(slot);
                case 2:
-                  return p.var_12638 || p.mUsableWeapon1Skins == null;
+                  return p.var_12870 || p.mUsableWeapon1Skins == null;
                case 3:
-                  return p.var_12638 || p.mUsableWeapon2Skins == null;
+                  return p.var_12870 || p.mUsableWeapon2Skins == null;
                case 4:
-                  return !p.method_1928(slot);
+                  return !p.ShouldAllowSpawnbotPicker(slot);
                case 5:
-                  return !p.method_4280(slot);
+                  return !p.method_4370(slot);
                case 6:
-                  return !p.method_6422(slot);
+                  return !p.method_6561(slot);
                case 7:
                   return stances(x).length < 2;
             }
@@ -380,7 +380,7 @@ package bh.platform
       {
          try
          {
-            var s:String = key != null ? class_256.method_1351(key) : null;
+            var s:String = key != null ? class_262.method_1369(key) : null;
             if(s != null && s != "" && s != key)
             {
                return s;
@@ -394,8 +394,8 @@ package bh.platform
 
       private function stances(x:Object) : Array
       {
-         var hero:Object = x.player.var_5540.var_13881;
-         var list:Object = x.owner.var_8329.method_842(hero);
+         var hero:Object = x.player.mPendingHero.mHeroType;
+         var list:Object = x.owner.mUnlockManager.GetUsableRunesForHero(hero);
          var out:Array = [];
          for(var i:int = 0; list != null && i < int(list.length); i++)
          {
@@ -406,11 +406,11 @@ package bh.platform
 
       private function colours(x:Object) : Array
       {
-         var list:Object = x.podium.var_5670;
+         var list:Object = x.podium.var_5773;
          if(list == null)
          {
-            var cs:Object = x.owner.var_6244;
-            list = cs.method_1642(slot,x.player.var_2483,x.player.var_13724,cs.var_1751[slot].var_3540);
+            var cs:Object = x.owner.mCustomGameData;
+            list = cs.method_1668(slot,x.player.mPendingCostume,x.player.mPendingColor,cs.mPlayers[slot].mTeam);
          }
          var out:Array = [];
          for(var i:int = 0; list != null && i < int(list.length); i++)
@@ -429,23 +429,23 @@ package bh.platform
          }
          at.sort(function(a:int, b:int):int
          {
-            var ca:Object = list[a].var_10030;
-            var cb:Object = list[b].var_10030;
+            var ca:Object = list[a].var_10214;
+            var cb:Object = list[b].var_10214;
             if((ca == null) != (cb == null))
             {
                return ca == null ? -1 : 1;
             }
             if(ca != null)
             {
-               var ha:int = list[a].var_10776 != null ? int(list[a].var_10776.var_12172) : 0;
-               var hb:int = list[b].var_10776 != null ? int(list[b].var_10776.var_12172) : 0;
+               var ha:int = list[a].var_10967 != null ? int(list[a].var_10967.var_12393) : 0;
+               var hb:int = list[b].var_10967 != null ? int(list[b].var_10967.var_12393) : 0;
                if(ha != hb)
                {
                   return ha < hb ? -1 : 1;
                }
-               if(int(ca.var_14823) != int(cb.var_14823))
+               if(int(ca.mCostumeID) != int(cb.mCostumeID))
                {
-                  return int(ca.var_14823) < int(cb.var_14823) ? -1 : 1;
+                  return int(ca.mCostumeID) < int(cb.mCostumeID) ? -1 : 1;
                }
             }
             return a < b ? -1 : a > b ? 1 : 0;
@@ -458,84 +458,84 @@ package bh.platform
          var out:Array = [];
          var p:Object = x.podium;
          var player:Object = x.player;
-         var data:Object = x.owner.var_8329;
+         var data:Object = x.owner.mUnlockManager;
          var list:Object;
          var i:int;
          var cur:int;
          switch(cat)
          {
             case 0:
-               list = data.method_6632(player.var_5540,x.owner.var_6244.var_2390);
-               cur = Setups.indexBy(list,function(c:Object):Boolean { return c == player.var_2483; });
+               list = data.GetUsableCostumesForHero(player.mPendingHero,x.owner.mCustomGameData.var_2432);
+               cur = Setups.indexBy(list,function(c:Object):Boolean { return c == player.mPendingCostume; });
                for(i = 0; i < int(list.length); i++)
                {
                   out.push({"label":text(list[i].mDisplayNameKey,list[i].mCostumeName),"current":i == cur,
-                     "pick":stepper(x,0,cur,i,int(list.length)),"icon":list[i].var_12178});
+                     "pick":stepper(x,0,cur,i,int(list.length)),"icon":list[i].mCostumeIcon});
                }
                break;
             case 1:
                var cl:Array = colours(x);
                for(i = 0; i < cl.length; i++)
                {
-                  out.push({"label":text(cl[i].mDisplayNameKey,cl[i].mColorSchemeName),"current":cl[i] == player.var_13724,
-                     "pick":colourPicker(x,cl[i]),"icon":cl[i].var_2697});
+                  out.push({"label":text(cl[i].mDisplayNameKey,cl[i].mColorSchemeName),"current":cl[i] == player.mPendingColor,
+                     "pick":colourPicker(x,cl[i]),"icon":cl[i].mIconName});
                }
                break;
             case 2:
             case 3:
                list = cat == 2 ? p.mUsableWeapon1Skins : p.mUsableWeapon2Skins;
-               var w:Object = player.method_5489(cat == 2);
+               var w:Object = player.method_5607(cat == 2);
                cur = Setups.indexBy(list,function(o:Object):Boolean { return o == w; });
                for each(i in weaponOrder(list))
                {
-                  out.push({"label":text(list[i].method_8192(p.var_5641),list[i].mWeaponSkinName),"current":i == cur,
-                     "pick":stepper(x,cat,cur,i,int(list.length)),"icon":weaponIcon(list[i],player.var_2483,true),
-                     "weapon":list[i],"owner":list[i].var_10030});
+                  out.push({"label":text(list[i].method_8369(p.var_5743),list[i].mWeaponSkinName),"current":i == cur,
+                     "pick":stepper(x,cat,cur,i,int(list.length)),"icon":weaponIcon(list[i],player.mPendingCostume,true),
+                     "weapon":list[i],"owner":list[i].var_10214});
                }
                break;
             case 4:
-               list = data.method_7796();
-               var bots:Object = getClass("class_574").var_14155;
-               cur = Setups.indexBy(list,function(id:uint):Boolean { return id == player.var_12740; });
+               list = data.GetUsableSpawnBotList();
+               var bots:Object = getClass("SpawnBotType").gSpawnBotsByID;
+               cur = Setups.indexBy(list,function(id:uint):Boolean { return id == player.mPendingSpawnbotID; });
                var botRows:Array = [];
                for(i = 0; i < int(list.length); i++)
                {
                   var bot:Object = bots[list[i]];
                   botRows.push({"label":text(bot != null ? bot.mDisplayNameKey : "UI_Random","Random"),"current":i == cur,
-                     "pick":sidekickPicker(x,uint(list[i])),"icon":bot != null ? bot.var_2697 : "","id":uint(list[i])});
+                     "pick":sidekickPicker(x,uint(list[i])),"icon":bot != null ? bot.mIconName : "","id":uint(list[i])});
                }
                botRows.sortOn("id",Array.NUMERIC);
                out = out.concat(botRows);
                break;
             case 5:
-               list = data.method_225(player.var_2483,player);
-               var comp:Object = getClass("CompanionType").var_9851;
+               list = data.method_226(player.mPendingCostume,player);
+               var comp:Object = getClass("CompanionType").var_10031;
                var n:int = int(list.length) + 1;
-               cur = player.var_5378 == 0 ? n - 1 : Setups.indexBy(list,function(id:uint):Boolean { return id == player.var_5378; });
+               cur = player.var_5473 == 0 ? n - 1 : Setups.indexBy(list,function(id:uint):Boolean { return id == player.var_5473; });
                for(i = 0; i < n; i++)
                {
-                  var t:Object = i < n - 1 ? comp.method_4935(list[i]) : null;
+                  var t:Object = i < n - 1 ? comp.method_5042(list[i]) : null;
                   out.push({"label":text(t != null ? t.mDisplayNameKey : "CompanionType_NoCompanion_DisplayName","None"),
-                     "current":i == cur,"pick":stepper(x,5,cur,i,n),"icon":t != null ? t.var_2697 : "a_Icon_Companion_NoCompanion"});
+                     "current":i == cur,"pick":stepper(x,5,cur,i,n),"icon":t != null ? t.mIconName : "a_Icon_Companion_NoCompanion"});
                }
                break;
             case 6:
-               list = data.method_6850();
-               var ems:Object = getClass("class_118").var_13975;
-               cur = Setups.indexBy(list,function(id:uint):Boolean { return id == player.var_12121; });
+               list = data.method_6994();
+               var ems:Object = getClass("class_125").var_14227;
+               cur = Setups.indexBy(list,function(id:uint):Boolean { return id == player.var_12342; });
                for(i = 0; i < int(list.length); i++)
                {
                   var em:Object = ems[list[i]];
                   out.push({"label":text(em != null ? em.mDisplayNameKey : null,"#" + list[i]),"current":i == cur,
-                     "pick":stepper(x,6,cur,i,int(list.length)),"icon":em != null ? em.var_2697 : ""});
+                     "pick":stepper(x,6,cur,i,int(list.length)),"icon":em != null ? em.mIconName : ""});
                }
                break;
             case 7:
                var st:Array = stances(x);
                for(i = 0; i < st.length; i++)
                {
-                  out.push({"label":text(p.method_4038(st[i]),"Stance " + i),"current":uint(st[i].var_3173) == uint(player.var_5158),
-                     "pick":stancePicker(x,uint(st[i].var_3173)),"icon":st[i].var_2697,"stance":st[i]});
+                  out.push({"label":text(p.method_4120(st[i]),"Stance " + i),"current":uint(st[i].mRuneIndex) == uint(player.mPendingRuneIndex),
+                     "pick":stancePicker(x,uint(st[i].mRuneIndex)),"icon":st[i].mIconName,"stance":st[i]});
                }
          }
          return out;
@@ -555,7 +555,7 @@ package bh.platform
       {
          return function():void
          {
-            var list:Object = x.owner.var_8329.method_7796();
+            var list:Object = x.owner.mUnlockManager.GetUsableSpawnBotList();
             var to:int = Setups.indexBy(list,function(v:uint):Boolean { return v == id; });
             var now:int = currentIndex(x,4);
             if(to >= 0 && now >= 0)
@@ -569,26 +569,26 @@ package bh.platform
       private function currentIndex(x:Object, cat:int) : int
       {
          var player:Object = x.player;
-         var data:Object = x.owner.var_8329;
+         var data:Object = x.owner.mUnlockManager;
          var list:Object;
          switch(cat)
          {
             case 0:
-               list = data.method_6632(player.var_5540,x.owner.var_6244.var_2390);
-               return Setups.indexBy(list,function(c:Object):Boolean { return c == player.var_2483; });
+               list = data.GetUsableCostumesForHero(player.mPendingHero,x.owner.mCustomGameData.var_2432);
+               return Setups.indexBy(list,function(c:Object):Boolean { return c == player.mPendingCostume; });
             case 2:
             case 3:
                list = cat == 2 ? x.podium.mUsableWeapon1Skins : x.podium.mUsableWeapon2Skins;
-               var w:Object = player.method_5489(cat == 2);
+               var w:Object = player.method_5607(cat == 2);
                return Setups.indexBy(list,function(o:Object):Boolean { return o == w; });
             case 4:
-               return Setups.indexBy(data.method_7796(),function(id:uint):Boolean { return id == player.var_12740; });
+               return Setups.indexBy(data.GetUsableSpawnBotList(),function(id:uint):Boolean { return id == player.mPendingSpawnbotID; });
             case 5:
-               list = data.method_225(player.var_2483,player);
-               return player.var_5378 == 0 ? int(list.length) :
-                  Setups.indexBy(list,function(id:uint):Boolean { return id == player.var_5378; });
+               list = data.method_226(player.mPendingCostume,player);
+               return player.var_5473 == 0 ? int(list.length) :
+                  Setups.indexBy(list,function(id:uint):Boolean { return id == player.var_5473; });
             case 6:
-               return Setups.indexBy(data.method_6850(),function(id:uint):Boolean { return id == player.var_12121; });
+               return Setups.indexBy(data.method_6994(),function(id:uint):Boolean { return id == player.var_12342; });
          }
          return -1;
       }
@@ -597,11 +597,11 @@ package bh.platform
       {
          return function():void
          {
-            var c0:Object = x.player.var_13724;
+            var c0:Object = x.player.mPendingColor;
             var c:Object = c0;
             for(var k:int = 1; k <= 400 && c0 != target; k++)
             {
-               c = x.owner.var_6244.method_1771(slot,x.player.var_2483,c,1,x.podium.var_5670);
+               c = x.owner.mCustomGameData.GetAppropriateColorScheme(slot,x.player.mPendingCostume,c,1,x.podium.var_5773);
                if(c == null || c == c0)
                {
                   break;
@@ -620,7 +620,7 @@ package bh.platform
       {
          return function():void
          {
-            for(var k:int = 0; k < 12 && uint(x.player.var_5158) != id; k++)
+            for(var k:int = 0; k < 12 && uint(x.player.mPendingRuneIndex) != id; k++)
             {
                Setups.step(x.podium,slot,x.player,7,1);
             }
@@ -630,9 +630,9 @@ package bh.platform
 
       private function done(x:Object, cat:int) : void
       {
-         x.podium.var_7434 = cat;
-         x.podium.method_853(x.player,slot,false);
-         screen.method_3789();
+         x.podium.mPickerMenuMode = cat;
+         x.podium.DisplayCharacterMenuByMode(x.player,slot,false);
+         screen.Refresh();
          dirty = true;
          note = "";
          deleteArmed = -1;
@@ -674,7 +674,7 @@ package bh.platform
          {
             try
             {
-               doll.method_5548();
+               doll.DestroyPaperDoll();
             }
             catch(e:Error)
             {
@@ -685,7 +685,7 @@ package bh.platform
          {
             try
             {
-               d.method_5548();
+               d.DestroyPaperDoll();
             }
             catch(e2:Error)
             {
@@ -720,22 +720,22 @@ package bh.platform
             return;
          }
          var player:Object = x.player;
-         var costume:CostumeType = player.var_2483 as CostumeType;
+         var costume:CostumeType = player.mPendingCostume as CostumeType;
          try
          {
             if(costume != null)
             {
-               var hero:HeroType = player.var_5540.var_13881 as HeroType;
+               var hero:HeroType = player.mPendingHero.mHeroType as HeroType;
                var holding:Boolean = focusCat == 2 || focusCat == 3;
                doll = new PaperDoll(owner,previewHolder,null,10 + (PREVIEW_W - 20) / 2 + (holding ? 40 : 0),DOLL_H - 8,null,
                   holding ? 0.8 : 0.95);
                var weapon:ItemType = holding && hero != null ?
-                  ItemType.method_8638(focusCat == 2 ? hero.mBaseWeapon1 : hero.mBaseWeapon2) : null;
-               var anim:String = weapon != null ? "Ready" : PaperDoll.method_637(costume.var_7289,costume);
-               PaperDoll.method_5580(costume,player.var_13724,costume.var_7289,weapon != null ? uint(player.var_12551) :
-                  costume.var_15258,doll,anim,null,null,weapon);
+                  ItemType.GetItemByName(focusCat == 2 ? hero.mBaseWeapon1 : hero.mBaseWeapon2) : null;
+               var anim:String = weapon != null ? "Ready" : PaperDoll.method_646(costume.var_7417,costume);
+               PaperDoll.BuildBasicPaperDoll(costume,player.mPendingColor,costume.var_7417,weapon != null ? uint(player.mPendingWeaponSkinValues) :
+                  costume.mWeaponSkinValues,doll,anim,null,null,weapon);
                doll.method_39(anim,true,true);
-               doll.method_4082();
+               doll.ShowPaperDoll();
                if(!holding)
                {
                   drawBuddies(player);
@@ -748,23 +748,23 @@ package bh.platform
          }
          drawExtras(x);
          drawStance(x);
-         var w1:Object = player.method_5489(true);
-         var w2:Object = player.method_5489(false);
-         previewInfo.text = String(player.var_5540.var_13881.mDisplayName).toUpperCase() + "  ·  PLAYER " + (slot + 1) + "\n" +
+         var w1:Object = player.method_5607(true);
+         var w2:Object = player.method_5607(false);
+         previewInfo.text = String(player.mPendingHero.mHeroType.mDisplayName).toUpperCase() + "  ·  PLAYER " + (slot + 1) + "\n" +
             (costume != null ? text(costume.mDisplayNameKey,costume.mCostumeName) : "") + "  ·  " +
-            (player.var_13724 != null ? text(player.var_13724.mDisplayNameKey,player.var_13724.mColorSchemeName) : "") + "\n" +
-            (w1 != null ? text(w1.method_8192(x.podium.var_5641),w1.mWeaponSkinName) : "") + "  ·  " +
-            (w2 != null ? text(w2.method_8192(x.podium.var_5641),w2.mWeaponSkinName) : "");
+            (player.mPendingColor != null ? text(player.mPendingColor.mDisplayNameKey,player.mPendingColor.mColorSchemeName) : "") + "\n" +
+            (w1 != null ? text(w1.method_8369(x.podium.var_5743),w1.mWeaponSkinName) : "") + "  ·  " +
+            (w2 != null ? text(w2.method_8369(x.podium.var_5743),w2.mWeaponSkinName) : "");
       }
 
       private function drawBuddies(player:Object) : void
       {
-         var bot:class_574 = null;
+         var bot:SpawnBotType = null;
          var comp:CompanionType = null;
          try
          {
-            bot = class_574.var_14155[int(player.var_12740)] as class_574;
-            comp = int(player.var_5378) != 0 ? CompanionType.var_9851.method_4935(uint(player.var_5378)) as CompanionType : null;
+            bot = SpawnBotType.gSpawnBotsByID[int(player.mPendingSpawnbotID)] as SpawnBotType;
+            comp = int(player.var_5473) != 0 ? CompanionType.var_10031.method_5042(uint(player.var_5473)) as CompanionType : null;
          }
          catch(e:Error)
          {
@@ -780,16 +780,16 @@ package bh.platform
             {
                var d:PaperDoll = new PaperDoll(owner,previewHolder,null,pk[1],DOLL_H - 8,null,pk[2]);
                extraDolls.push(d);
-               if(pk[0] is class_574)
+               if(pk[0] is SpawnBotType)
                {
-                  PaperDoll.method_8224(d,pk[0] as class_574,"Ready");
+                  PaperDoll.BuildSpawnbotPaperDoll(d,pk[0] as SpawnBotType,"Ready");
                }
                else
                {
-                  PaperDoll.method_2757(d,pk[0] as CompanionType,"Ready");
+                  PaperDoll.method_2808(d,pk[0] as CompanionType,"Ready");
                }
                d.method_39("Ready",true,true);
-               d.method_4082();
+               d.ShowPaperDoll();
             }
             catch(e2:Error)
             {
@@ -852,14 +852,14 @@ package bh.platform
          {
             if(x != null)
             {
-               var hero:HeroType = x.player.var_5540.var_13881 as HeroType;
-               var all:Object = hero != null ? class_356.method_285(hero.mHeroName) : null;
-               equipped = hero != null ? class_356.method_4432(hero,uint(x.player.var_5158)) : null;
+               var hero:HeroType = x.player.mPendingHero.mHeroType as HeroType;
+               var all:Object = hero != null ? RuneType.GetRuneList(hero.mHeroName) : null;
+               equipped = hero != null ? RuneType.GetRuneByHeroIDIndex(hero,uint(x.player.mPendingRuneIndex)) : null;
                base = all != null && int(all.length) > 0 ? all[0] : null;
                shown = stanceFocus != null && hero != null && stanceFocus.mHeroName == hero.mHeroName ? stanceFocus : equipped;
                if(shown != null)
                {
-                  name = text(x.podium.method_4038(shown),"Stance " + shown.var_3173);
+                  name = text(x.podium.method_4120(shown),"Stance " + shown.mRuneIndex);
                }
             }
          }
@@ -867,10 +867,10 @@ package bh.platform
          {
             shown = null;
          }
-         var vals:Array = shown != null ? [int(shown.var_692),int(shown.var_202),int(shown.var_3217),int(shown.var_6905)] : [];
-         var bases:Array = base != null ? [int(base.var_692),int(base.var_202),int(base.var_3217),int(base.var_6905)] : vals;
+         var vals:Array = shown != null ? [int(shown.mStrength),int(shown.mDexterity),int(shown.var_3276),int(shown.var_7024)] : [];
+         var bases:Array = base != null ? [int(base.mStrength),int(base.mDexterity),int(base.var_3276),int(base.var_7024)] : vals;
          var on:Boolean = shown != null && shown === equipped;
-         var key:String = shown != null ? shown.mHeroName + "|" + shown.var_3173 + "|" + on + "|" + name + "|" + vals.join(",") + "|" +
+         var key:String = shown != null ? shown.mHeroName + "|" + shown.mRuneIndex + "|" + on + "|" + name + "|" + vals.join(",") + "|" +
             bases.join(",") : "";
          if(key == stanceKey)
          {
@@ -886,7 +886,7 @@ package bh.platform
          var w:Number = PREVIEW_W - 20;
          var rowH:Number = Math.min(22,Math.floor((room - 38) / 4));
          UiKit.rect(stanceBox,0,0,w,38 + rowH * 4,UiKit.BODY,4);
-         var ic:DisplayObject = iconClip(shown.var_2697);
+         var ic:DisplayObject = iconClip(shown.mIconName);
          if(ic != null)
          {
             UiKit.icon(stanceBox,ic,8,5,24);
@@ -946,7 +946,7 @@ package bh.platform
       {
          var x:Object = context();
          pendingPictures = [];
-         picturesFor = x != null ? x.player.var_2483 : null;
+         picturesFor = x != null ? x.player.mPendingCostume : null;
          stanceFocus = null;
          drawStance(x);
          var p:Sprite = panel(LIST_X,area.y,LIST_W,area.height);
@@ -1039,7 +1039,7 @@ package bh.platform
             pendingPictures.push({"holder":holder,"weapon":weapon});
          }
          var badge:Number = 0;
-         var oc:DisplayObject = owner != null && owner.var_12178 != null ? iconClip(owner.var_12178) : null;
+         var oc:DisplayObject = owner != null && owner.mCostumeIcon != null ? iconClip(owner.mCostumeIcon) : null;
          if(oc != null)
          {
             badge = 30;
@@ -1124,7 +1124,7 @@ package bh.platform
                }
             }
          }
-         var costume:Object = x.player.var_2483;
+         var costume:Object = x.player.mPendingCostume;
          if(costume !== picturesFor)
          {
             picturesFor = costume;
@@ -1267,7 +1267,7 @@ package bh.platform
 
       private function buildSetups(x:Object, list:Sprite) : void
       {
-         var legend:String = String(x.player.var_5540.var_13881.mHeroName);
+         var legend:String = String(x.player.mPendingHero.mHeroType.mHeroName);
          var setups:Array = Setups.forLegend(legend);
          var r:int = 0;
          for(var i:int = 0; i < setups.length; i++)
@@ -1313,7 +1313,7 @@ package bh.platform
          return function():void
          {
             Setups.apply(x.podium,slot,x.player,s);
-            screen.method_3789();
+            screen.Refresh();
             dirty = true;
             deleteArmed = -1;
             note = s.name + " put on.";
@@ -1350,7 +1350,7 @@ package bh.platform
          {
             if(name != null && name != "")
             {
-               var clip:MovieClip = class_687.method_1714(name,"UI_Icons");
+               var clip:MovieClip = UIManager.CreateUIObject(name,"UI_Icons");
                if(clip != null)
                {
                   clip.stopAllMovieClips();
@@ -1380,7 +1380,7 @@ package bh.platform
          }
          try
          {
-            var bmp:Bitmap = class_51.method_7309(ScreenManager.owner,w as class_725,costume as CostumeType,64).method_7455();
+            var bmp:Bitmap = GameUtil.GetIconData(ScreenManager.owner,w as WeaponSkinType,costume as CostumeType,64).method_7618();
             if(bmp != null && bmp.bitmapData != null)
             {
                var data:BitmapData = bmp.bitmapData.clone();
@@ -1405,8 +1405,8 @@ package bh.platform
       {
          try
          {
-            return w.var_2697 && ApplicationDomain.currentDomain.hasDefinition(w.var_2697) ? w.var_2697 :
-               "a_WeaponIcon_" + w.var_12803;
+            return w.mIconName && ApplicationDomain.currentDomain.hasDefinition(w.mIconName) ? w.mIconName :
+               "a_WeaponIcon_" + w.mBaseWeapon;
          }
          catch(e:Error)
          {
@@ -1421,7 +1421,7 @@ package bh.platform
          while(pendingPictures.length > 0 && getTimer() - t0 < 4)
          {
             var p:Object = pendingPictures.shift();
-            var pic:Bitmap = x != null ? weaponIcon(p.weapon,x.player.var_2483) as Bitmap : null;
+            var pic:Bitmap = x != null ? weaponIcon(p.weapon,x.player.mPendingCostume) as Bitmap : null;
             if(pic == null || p.holder == null)
             {
                continue;

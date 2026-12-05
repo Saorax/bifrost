@@ -151,17 +151,17 @@ package bh.platform
          }
          try
          {
-            if(!packet.method_5885())
+            if(!packet.ReceiveBool())
             {
                held = {};
             }
             else
             {
                held = {"when":packet.readUint(),"size":packet.readUint(),"saved":packet.readUint(),"what":packet.readString()};
-               if(packet.method_5885())
+               if(packet.ReceiveBool())
                {
                   var data:ByteArray = new ByteArray();
-                  packet.method_606(data);
+                  packet.method_614(data);
                   compare(data);
                   return true;
                }
@@ -257,9 +257,9 @@ package bh.platform
          p.writeUint(FORMAT);
          p.writeUint(when);
          p.writeString(packed.what);
-         p.method_4571(blob);
+         p.method_4667(blob);
          core.sendToServer(p);
-         p.method_839();
+         p.DestroyPacket();
          lastSent = raw;
          writeState(when);
          Platform.log("server save sent: " + blob.length + " bytes (" + packed.what + ")");
@@ -275,7 +275,7 @@ package bh.platform
          ModSettings.setFlag(OFF,true);
          var p:NetPacket = new NetPacket(DELETE);
          core.sendToServer(p);
-         p.method_839();
+         p.DestroyPacket();
          Platform.log("server save: delete asked; not sent again until KEEP ON SERVER");
          return true;
       }

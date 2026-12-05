@@ -48,22 +48,22 @@ package bh.platform.net
       {
          try
          {
-            var hud:Object = ScreenManager.var_14460;
-            if(!P2PSession.active || hud == null || !hud.isActive || hud.var_11076 || hud.var_11218 == null)
+            var hud:Object = ScreenManager.screenHUD;
+            if(!P2PSession.active || hud == null || !hud.isActive || hud.var_11270 || hud.mConnectStrengthAnim == null)
             {
                hide();
                return;
             }
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var s:Stage = Object(GameApp.mainInstance).stage as Stage;
-            var icon:Object = hud.var_11218.mTheDO3D;
+            var icon:Object = hud.mConnectStrengthAnim.mTheDO3D;
             icon.isActive = true;
             var ping:int = P2PSession.ping;
             var level:int = ping < 0 ? 0 : (ping >= 368 ? 3 : (ping >= 240 ? 2 : (ping >= 144 ? 1 : 0)));
             if(level != colour)
             {
                colour = level;
-               hud.var_11218.method_1285(class_448.var_12904[level],0);
+               hud.mConnectStrengthAnim.ChoosePoseAndFrame(ScreenHUD.TIER_COLORS[level],0);
             }
             var delay:int = int(P2PSession.inputDelay);
             var sync:Boolean = Desync.mismatches == 0;
@@ -93,21 +93,21 @@ package bh.platform.net
                block.graphics.drawRoundRect(-6,-3,field.width + 12,field.height + 6,8,8);
                block.graphics.endFill();
             }
-            var scale:Number = Number(core.main.var_14514);
-            var rootX:Number = Number(core.var_12202.x);
-            var rootY:Number = Number(core.var_12202.y);
+            var scale:Number = Number(core.main.overallScale);
+            var rootX:Number = Number(core.UILayer.x);
+            var rootY:Number = Number(core.UILayer.y);
             var widthUi:Number = (field.width + 16) / scale;
-            var iconX:Number = Number(hud.var_11888.x) + Number(icon.x);
-            var iconY:Number = Number(hud.var_11888.y) + Number(icon.y);
+            var iconX:Number = Number(hud.var_12107.x) + Number(icon.x);
+            var iconY:Number = Number(hud.var_12107.y) + Number(icon.y);
             block.x = Math.round((iconX - widthUi + 2) * scale + rootX);
             block.y = Math.round((iconY - 4) * scale + rootY);
             if(block.parent == null)
             {
                s.addChild(block);
             }
-            var base:Number = -Number(hud.var_3523) * 65 - 23 - 46 - widthUi;
-            hud.var_5850.var_5063.x = base;
-            hud.var_7038.var_5063.x = base - 70;
+            var base:Number = -Number(hud.var_3587) * 65 - 23 - 46 - widthUi;
+            hud.mTimer.var_5148.x = base;
+            hud.mRoundTimer.var_5148.x = base - 70;
             showing = true;
          }
          catch(e:Error)

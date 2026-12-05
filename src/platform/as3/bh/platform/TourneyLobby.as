@@ -10,7 +10,7 @@ package bh.platform
       {
          try
          {
-            if(uint(room.var_9946) == 4 && uint(room.owner.var_8999.var_1100) == 2)
+            if(uint(room.mScreenMode) == 4 && uint(room.owner.mGameSettings.mMaxPlayers) == 2)
             {
                return 2;
             }
@@ -29,9 +29,9 @@ package bh.platform
             {
                return false;
             }
-            var room:Object = podium.owner.var_6244;
-            var game:Object = podium.owner.var_8999;
-            return room != null && game != null && uint(room.var_9946) == 4 && uint(game.var_1100) == 2;
+            var room:Object = podium.owner.mCustomGameData;
+            var game:Object = podium.owner.mGameSettings;
+            return room != null && game != null && uint(room.mScreenMode) == 4 && uint(game.mMaxPlayers) == 2;
          }
          catch(e:Error)
          {

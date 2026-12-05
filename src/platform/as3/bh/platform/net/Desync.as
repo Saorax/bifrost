@@ -127,15 +127,15 @@ package bh.platform.net
 
       public static function playersHash(core:Object, t:uint) : Object
       {
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          var all:uint = 2166136261;
          var parts:Array = [];
          var states:Array = [];
          for(var i:int = 0; i < int(players.length); i++)
          {
-            var keeper:Object = players[i].var_7944;
-            var cp:Object = keeper != null ? keeper.method_3072(t) : null;
-            var bytes:ByteArray = cp != null ? cp.var_5133 as ByteArray : null;
+            var keeper:Object = players[i].mSavedStates;
+            var cp:Object = keeper != null ? keeper.GetState(t) : null;
+            var bytes:ByteArray = cp != null ? cp.mByteArray as ByteArray : null;
             if(bytes == null)
             {
                return null;
@@ -180,7 +180,7 @@ package bh.platform.net
       private static function playerHash(player:Object, bytes:ByteArray) : uint
       {
          var len:int = int(bytes.length);
-         var bot:int = player.var_7753 != null ? sidekickSize(bytes) : 0;
+         var bot:int = player.mSpawnBot != null ? sidekickSize(bytes) : 0;
          var powersAt:int = FIXED + bot;
          var statsAt:int = -1;
          var statsEnd:int = len - TAIL - TRAIL;
@@ -189,7 +189,7 @@ package bh.platform.net
          {
             bytes.position = powersAt + 88;
             var n:int = bytes.readInt();
-            statsAt = powersAt + 92 + Math.max(n,0) * 4 + (player.var_10012 != null ? 28 : 0) + 64;
+            statsAt = powersAt + 92 + Math.max(n,0) * 4 + (player.mPlayerInput != null ? 28 : 0) + 64;
          }
          catch(e:Error)
          {
@@ -334,9 +334,9 @@ package bh.platform.net
                   var v:uint = b[k];
                   hex.push((v < 16 ? "0" : "") + v.toString(16));
                }
-               var p:Object = core.var_7050[i];
-               PrivateServer.log("P2P checkpoint at " + rel + " ms, player " + i + " (ID " + uint(p.var_14656) + ", flags " +
-                  uint(p.var_1249) + ", " + b.length + " bytes): " + hex.join(""));
+               var p:Object = core.mEntities[i];
+               PrivateServer.log("P2P checkpoint at " + rel + " ms, player " + i + " (ID " + uint(p.var_14924) + ", flags " +
+                  uint(p.mEntFlags) + ", " + b.length + " bytes): " + hex.join(""));
             }
          }
          catch(e:Error)

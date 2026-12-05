@@ -1,7 +1,7 @@
 """list the game's sound event names (for sound packs).
 
     python tools/sound_events.py [filter, e.g. Announcer_InGame] [--where] [--out names.json]
-        [--version 10.11] [--scripts src/as3/10.11/scripts] [--tables build/tabledata]
+        [--version <ver>] [--scripts src/as3/<ver>/scripts] [--tables build/tabledata]
 
 every sound the game plays is a Wwise event posted by name; a mod's ``"sounds"`` replaces events by these names. they
 come from the game code (string literals ending in ``_Play``/``_Stop``, plus the built
@@ -10,7 +10,7 @@ columns named ``...Sound...``, XML also ``...Event``, holding full event names).
 aren't listed.
 
 prints the names sorted (``--out``: ``{"version", "events": {name: where}}`` as JSON; ``where`` is one place the name
-comes from, the code first, e.g. ``code:class_525`` or ``table:HeroTypes.NameSoundEvent``).
+comes from, the code first, e.g. ``code:ScreenScoreboard`` or ``table:HeroTypes.NameSoundEvent``).
 """
 
 from __future__ import annotations
@@ -24,9 +24,11 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import game_version
 EVENT = re.compile(r"^[A-Za-z0-9_]+_(?:Play|Stop)$")
 LITERAL = re.compile(r'"([A-Za-z0-9_]+_(?:Play|Stop))"')
-BUILT = [("VO_Announcer_InGame_Player", "Wins_Play", [str(n) for n in range(1, 5)], "class_525 (player number)")]
+BUILT = [("VO_Announcer_InGame_Player", "Wins_Play", [str(n) for n in range(1, 5)], "ScreenScoreboard (player number)")]
 TAILS = {tail for _, tail, _, _ in BUILT}
 
 
@@ -84,8 +86,8 @@ def collect(scripts: Path, tables: Path | None) -> dict[str, str]:
     return {name: sorted(merged[name])[0] for name in sorted(merged)}
 
 
-def load(version: str = "10.11", scripts: Path | None = None, tables: Path | None = None) -> dict[str, str]:
-    scripts = scripts or ROOT / "src" / "as3" / version / "scripts"
+def load(version: str | None = None, scripts: Path | None = None, tables: Path | None = None) -> dict[str, str]:
+    scripts = scripts or ROOT / "src" / "as3" / (version or game_version.current()) / "scripts"
     if not scripts.is_dir():
         raise FileNotFoundError(f"no game scripts at {scripts}")
     tables = tables or ROOT / "build" / "tabledata"
@@ -96,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("filter", nargs="?", default="",
                         help="only names containing this (any case), e.g. Announcer or Announcer_InGame")
-    parser.add_argument("--version", default="10.11")
+    parser.add_argument("--version", default=game_version.current(), help="game version (default: the newest in versions/)")
     parser.add_argument("--scripts", type=Path)
     parser.add_argument("--tables", type=Path)
     parser.add_argument("--where", action="store_true", help="also print where each name comes from")

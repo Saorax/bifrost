@@ -17,12 +17,12 @@ package bh.platform
       public static function add(key:String, title:String, text:String, icon:String, actions:Array = null) : Boolean
       {
          var core:Object = ScreenManager.owner;
-         if(core == null || core.var_8451 == null || core.var_8451.var_9554 == null)
+         if(core == null || core.var_8594 == null || core.var_8594.mNotificationList == null)
          {
             return false;
          }
          remove(key,false);
-         var list:Object = core.var_8451.var_9554;
+         var list:Object = core.var_8594.mNotificationList;
          var mine:Array = [];
          for each(var e:Object in list)
          {
@@ -37,15 +37,15 @@ package bh.platform
          }
          try
          {
-            if(class_282.var_1505 != null && class_282.var_1505.h[TYPE] == null)
+            if(NotificationData.NOTIFICATION_STRING != null && NotificationData.NOTIFICATION_STRING.h[TYPE] == null)
             {
-               class_282.var_1505.h[TYPE] = "Empty_String";
+               NotificationData.NOTIFICATION_STRING.h[TYPE] = "Empty_String";
             }
          }
          catch(err:Error)
          {
          }
-         var entry:class_282 = new class_282(TYPE);
+         var entry:NotificationData = new NotificationData(TYPE);
          notes[entry] = {"key":key,"title":title,"text":text,"icon":icon,"actions":actions || []};
          list.unshift(entry);
          refresh();
@@ -78,9 +78,9 @@ package bh.platform
       {
          var out:Array = [];
          var core:Object = ScreenManager.owner;
-         if(core != null && core.var_8451 != null)
+         if(core != null && core.var_8594 != null)
          {
-            for each(var e:Object in core.var_8451.var_9554)
+            for each(var e:Object in core.var_8594.mNotificationList)
             {
                var n:Object = notes[e];
                if(n != null)
@@ -100,17 +100,17 @@ package bh.platform
          }
          for each(var row:Object in list)
          {
-            var n:Object = row != null ? notes[row.var_14927] : null;
+            var n:Object = row != null ? notes[row.var_15204] : null;
             if(n == null)
             {
                continue;
             }
-            row.var_4355 = "Empty_String";
-            row.var_13044 = n.title;
-            row.var_14009 = "Empty_String";
-            row.var_11786 = "";
-            row.var_1221 = n.text;
-            row.var_12946 = n.icon;
+            row.var_4430 = "Empty_String";
+            row.var_13286 = n.title;
+            row.var_14263 = "Empty_String";
+            row.var_12002 = "";
+            row.var_1242 = n.text;
+            row.var_13185 = n.icon;
          }
       }
 
@@ -119,8 +119,8 @@ package bh.platform
          var n:Object = selected(hub);
          if(n != null)
          {
-            hub.var_12457.method_7982(n.title);
-            hub.var_12457.method_3789();
+            hub.mDropdownMenu.SetUserName(n.title);
+            hub.mDropdownMenu.Refresh();
          }
       }
 
@@ -131,12 +131,12 @@ package bh.platform
          {
             return;
          }
-         var entry:Object = hub.method_1885();
+         var entry:Object = hub.method_1915();
          for each(var a:Object in n.actions)
          {
-            hub.var_12457.method_5926(String(a.label),"",press(hub,entry,a.action),false,true,false);
+            hub.mDropdownMenu.LoadOption(String(a.label),"",press(hub,entry,a.action),false,true,false);
          }
-         hub.var_12457.method_5926("DISMISS","",press(hub,entry,null),false,true,false);
+         hub.mDropdownMenu.LoadOption("DISMISS","",press(hub,entry,null),false,true,false);
       }
 
       private static function press(hub:Object, entry:Object, action:Function) : Function
@@ -145,8 +145,8 @@ package bh.platform
          {
             var n:Object = notes[entry];
             drop(entry);
-            hub.var_13237 = hub.method_4811();
-            ScreenManager.var_11733.method_3789();
+            hub.var_13479 = hub.method_4911();
+            ScreenManager.screenSocialHub.Refresh();
             if(action != null)
             {
                try
@@ -167,7 +167,7 @@ package bh.platform
          {
             return null;
          }
-         var e:Object = hub.method_1885();
+         var e:Object = hub.method_1915();
          return e != null ? notes[e] : null;
       }
 
@@ -175,9 +175,9 @@ package bh.platform
       {
          delete notes[entry];
          var core:Object = ScreenManager.owner;
-         if(core != null && core.var_8451 != null)
+         if(core != null && core.var_8594 != null)
          {
-            core.var_8451.method_3728(entry.var_10501);
+            core.var_8594.RemoveNotification(entry.mNotificationID);
          }
       }
 
@@ -185,13 +185,13 @@ package bh.platform
       {
          try
          {
-            if(ScreenManager.var_8315 != null)
+            if(ScreenManager.hubScreenNotifications != null)
             {
-               ScreenManager.var_8315.method_8886();
+               ScreenManager.hubScreenNotifications.method_9071();
             }
-            if(ScreenManager.var_11733 != null)
+            if(ScreenManager.screenSocialHub != null)
             {
-               ScreenManager.var_11733.method_3789();
+               ScreenManager.screenSocialHub.Refresh();
             }
          }
          catch(e:Error)

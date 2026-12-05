@@ -94,15 +94,15 @@ package bh.mods.lobbyscreen
          }
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var pl:Object = core.var_6244.var_2390;
-            var ev:Object = pl != null ? core.method_7678(pl.var_8356) : null;
-            var level:Object = ev != null ? LevelType.var_3683[name == "Lobby_BanLevel" ? ev.var_1343 : ev.var_9762] : null;
+            var core:Object = Object(GameApp.mainInstance).game;
+            var pl:Object = core.mCustomGameData.var_2432;
+            var ev:Object = pl != null ? core.method_7848(pl.mPlaylistID) : null;
+            var level:Object = ev != null ? LevelType.gLevelById[name == "Lobby_BanLevel" ? ev.var_1366 : ev.var_9938] : null;
             if(level == null)
             {
                return;
             }
-            var pic:Bitmap = LeaderboardWindow.mapThumb({"map":level.var_5173},48,27);
+            var pic:Bitmap = LeaderboardWindow.mapThumb({"map":level.mLevelName},48,27);
             if(pic != null)
             {
                pic.x = width - 56;
@@ -119,8 +119,8 @@ package bh.mods.lobbyscreen
       {
          try
          {
-            var pl:Object = Object(GameApp.mainInstance).var_13259.var_6244.var_2390;
-            return pl != null && Boolean(pl.var_9135);
+            var pl:Object = Object(GameApp.mainInstance).game.mCustomGameData.var_2432;
+            return pl != null && Boolean(pl.mbRanked);
          }
          catch(e:Error)
          {
@@ -198,7 +198,7 @@ package bh.mods.lobbyscreen
          {
             if(dir == 0)
             {
-               var icons:Object = it.w.var_11509;
+               var icons:Object = it.w.mIconList;
                if(icons != null && modeCursor >= 0 && modeCursor < int(icons.length))
                {
                   pickIcon(it.w,icons[modeCursor]);
@@ -292,7 +292,7 @@ package bh.mods.lobbyscreen
          var scoring:Object = null;
          for each(var w:Object in widgets(0))
          {
-            if(optionName(w) == "Game_TrainingGameModeType" && w.var_3713)
+            if(optionName(w) == "Game_TrainingGameModeType" && w.var_3779)
             {
                trainingModes = true;
                return w;
@@ -326,21 +326,21 @@ package bh.mods.lobbyscreen
          {
             if(trainingModes && !(modeIcon is String))
             {
-               var gm:Object = class_163.var_13378[uint(modeIcon.var_6750)];
+               var gm:Object = GameModeType.gGameModeById[uint(modeIcon.mValue)];
                if(gm != null)
                {
                   return gm;
                }
             }
-            var iconName:String = modeIcon is String ? String(modeIcon) : String(modeIcon.var_2697);
-            var byId:Object = modeIcon is String ? null : ScoringType.var_11920[uint(modeIcon.var_6750)];
-            if(byId != null && byId.var_2697 == iconName)
+            var iconName:String = modeIcon is String ? String(modeIcon) : String(modeIcon.mIconName);
+            var byId:Object = modeIcon is String ? null : ScoringType.gScoringById[uint(modeIcon.mValue)];
+            if(byId != null && byId.mIconName == iconName)
             {
                return byId;
             }
-            for each(var st:Object in ScoringType.var_11790)
+            for each(var st:Object in ScoringType.gScoringList)
             {
-               if(st != null && st.var_2697 == iconName)
+               if(st != null && st.mIconName == iconName)
                {
                   return st;
                }
@@ -424,7 +424,7 @@ package bh.mods.lobbyscreen
          var shown:Array = [];
          for each(var w:Object in widgets(tabIndex))
          {
-            if(w.var_3713 && !skip(w))
+            if(w.var_3779 && !skip(w))
             {
                shown.push(w);
                byName[optionName(w)] = w;
@@ -527,9 +527,9 @@ package bh.mods.lobbyscreen
 
       private function describeCursorMode(it:Object) : void
       {
-         var icons:Object = it.w != null ? it.w.var_11509 : null;
+         var icons:Object = it.w != null ? it.w.mIconList : null;
          var st:Object = icons != null && modeCursor >= 0 && modeCursor < int(icons.length) ? scoringFor(icons[modeCursor]) : null;
-         showDescription(st != null ? localized(st.mDisplayNameKey) : "",st != null && st.var_13223 ? localized(st.var_13223) : "");
+         showDescription(st != null ? localized(st.mDisplayNameKey) : "",st != null && st.var_13465 ? localized(st.var_13465) : "");
       }
 
       private function buildRules() : void
@@ -539,14 +539,14 @@ package bh.mods.lobbyscreen
          var mode:Object = modeWidget();
          var left:Sprite = panel(area.x,area.y,GRID_W,listHeight);
          var info:Object = instruction();
-         var st2:Object = mode != null && mode.var_11509 != null && mode.var_11419 < mode.var_11509.length ?
-            scoringFor(mode.var_11509[mode.var_11419]) : null;
-         var picked:String = info != null ? textOf(info.var_8515) : (st2 != null ? localized(st2.mDisplayNameKey) : "");
+         var st2:Object = mode != null && mode.mIconList != null && mode.var_11625 < mode.mIconList.length ?
+            scoringFor(mode.mIconList[mode.var_11625]) : null;
+         var picked:String = info != null ? textOf(info.var_8662) : (st2 != null ? localized(st2.mDisplayNameKey) : "");
          UiKit.fit(UiKit.text(left,"GAME MODE" + (picked != "" ? "  ·  " + picked.toUpperCase() : ""),12,8,14,UiKit.GREY,
             UiKit.XBOLD),GRID_W - 24);
-         if(mode != null && mode.var_11509 != null)
+         if(mode != null && mode.mIconList != null)
          {
-            var icons:Object = mode.var_11509;
+            var icons:Object = mode.mIconList;
             var tiles:Array = [];
             var grid:Sprite = 34 + Math.ceil(int(icons.length) / COLS) * 74 > listHeight ? scroller(left,0,30,GRID_W,listHeight - 34) : left;
             var gridY:Number = grid == left ? 34 : 4;
@@ -561,8 +561,8 @@ package bh.mods.lobbyscreen
                var on:Boolean = iconSelected(mode,icon);
                UiKit.rect(tile,0,0,100,68,on ? UiKit.TEAL : UiKit.LINE,8);
                UiKit.rect(tile,2,2,96,64,on ? UiKit.ROW_SELECTED : UiKit.BODY,8);
-               var art:MovieClip = class_687.method_1714(icon.var_2697,"UI_GameSettings") ||
-                  class_687.method_1714(ScoringType.TIMED.var_2697,"UI_GameSettings");
+               var art:MovieClip = UIManager.CreateUIObject(icon.mIconName,"UI_GameSettings") ||
+                  UIManager.CreateUIObject(ScoringType.TIMED.mIconName,"UI_GameSettings");
                if(art != null)
                {
                   UiKit.gotoLabel(art,on ? "Ready" : "Inactive");
@@ -576,7 +576,7 @@ package bh.mods.lobbyscreen
             }
             if(modeCursor < 0 || modeCursor >= tiles.length)
             {
-               modeCursor = Math.min(tiles.length - 1,int(mode.var_11419));
+               modeCursor = Math.min(tiles.length - 1,int(mode.var_11625));
             }
             var cursor:Shape = new Shape();
             cursor.graphics.lineStyle(3,UiKit.WHITE);
@@ -653,17 +653,17 @@ package bh.mods.lobbyscreen
                row = w;
             }
          }
-         if(row == null || row.var_11509 == null)
+         if(row == null || row.mIconList == null)
          {
             return false;
          }
          var n:int = 0;
-         for each(var icon:Object in row.var_11509)
+         for each(var icon:Object in row.mIconList)
          {
-            if(on.indexOf(uint(icon.var_12730)) >= 0 && n < 12)
+            if(on.indexOf(uint(icon.var_12964)) >= 0 && n < 12)
             {
-               var art:MovieClip = class_687.method_1714(icon.var_2697,"UI_GameSettings") ||
-                  class_687.method_1714(ScoringType.TIMED.var_2697,"UI_GameSettings");
+               var art:MovieClip = UIManager.CreateUIObject(icon.mIconName,"UI_GameSettings") ||
+                  UIManager.CreateUIObject(ScoringType.TIMED.mIconName,"UI_GameSettings");
                if(art != null)
                {
                   UiKit.gotoLabel(art,"Ready");
@@ -678,9 +678,9 @@ package bh.mods.lobbyscreen
       private function capture() : Object
       {
          var mode:Object = modeWidget();
-         var picked:Object = mode != null && mode.var_11509 != null && mode.var_11419 < mode.var_11509.length ?
-            mode.var_11509[mode.var_11419] : null;
-         var modeIcon:String = picked != null ? String(picked.var_2697) : null;
+         var picked:Object = mode != null && mode.mIconList != null && mode.var_11625 < mode.mIconList.length ?
+            mode.mIconList[mode.var_11625] : null;
+         var modeIcon:String = picked != null ? String(picked.mIconName) : null;
          var values:Array = [];
          var summary:Array = [];
          for each(var i:int in [0,1])
@@ -688,7 +688,7 @@ package bh.mods.lobbyscreen
             for each(var w:Object in widgets(i))
             {
                var k:String = kindOf(w);
-               if(!w.var_3713 || k == "Instruction" || k == "InputText" || optionName(w) == "Game_ScoringType")
+               if(!w.var_3779 || k == "Instruction" || k == "InputText" || optionName(w) == "Game_ScoringType")
                {
                   continue;
                }
@@ -696,11 +696,11 @@ package bh.mods.lobbyscreen
                if(k == "IconGroup" || k == "IconGroupFull")
                {
                   var on:Array = [];
-                  for each(var icon:Object in w.var_11509)
+                  for each(var icon:Object in w.mIconList)
                   {
                      if(iconSelected(w,icon))
                      {
-                        on.push(uint(icon.var_12730));
+                        on.push(uint(icon.var_12964));
                      }
                   }
                   v.icons = on;
@@ -718,7 +718,7 @@ package bh.mods.lobbyscreen
          }
          var st:Object = picked != null ? scoringFor(picked) : null;
          return {"name":(st != null ? localized(st.mDisplayNameKey) : "Mode") + " · " + summary.join(" · "),"mode":modeIcon,
-                 "modeId":picked != null ? uint(picked.var_6750) : null,"values":values};
+                 "modeId":picked != null ? uint(picked.mValue) : null,"values":values};
       }
 
       private var applying:Object = null;
@@ -759,12 +759,12 @@ package bh.mods.lobbyscreen
             var mode:Object = modeWidget();
             if(mode != null && a.p.mode != null)
             {
-               for each(var icon:Object in mode.var_11509)
+               for each(var icon:Object in mode.mIconList)
                {
-                  if((a.p.modeId != null ? uint(icon.var_6750) == uint(a.p.modeId) : icon.var_2697 == a.p.mode) &&
+                  if((a.p.modeId != null ? uint(icon.mValue) == uint(a.p.modeId) : icon.mIconName == a.p.mode) &&
                      !iconSelected(mode,icon))
                   {
-                     mode.method_3941(null,icon);
+                     mode.method_4019(null,icon);
                      a.wait = 6;
                   }
                }
@@ -781,7 +781,7 @@ package bh.mods.lobbyscreen
          }
          var v:Object = values[a.i];
          var w:Object = findWidget(int(v.tab),String(v.option));
-         if(w == null || !w.var_3713 || w.var_3019)
+         if(w == null || !w.var_3779 || w.var_3074)
          {
             a.missed.push(v.label);
             next(a);
@@ -792,14 +792,14 @@ package bh.mods.lobbyscreen
             if(v.icons is Array)
             {
                var changed:Boolean = false;
-               for each(var ic:Object in w.var_11509)
+               for each(var ic:Object in w.mIconList)
                {
-                  var want:Boolean = (v.icons as Array).indexOf(uint(ic.var_12730)) >= 0;
-                  if(want != iconSelected(w,ic) && (want || w.var_15084))
+                  var want:Boolean = (v.icons as Array).indexOf(uint(ic.var_12964)) >= 0;
+                  if(want != iconSelected(w,ic) && (want || w.var_15364))
                   {
-                     w.method_3941(null,ic);
+                     w.method_4019(null,ic);
                      changed = true;
-                     if(!w.var_15084)
+                     if(!w.var_15364)
                      {
                         break;
                      }
@@ -825,7 +825,7 @@ package bh.mods.lobbyscreen
             {
                a.start = now;
             }
-            w.method_3428(null,1);
+            w.method_3497(null,1);
             a.steps++;
             a.wait = 2;
          }
@@ -1008,7 +1008,7 @@ package bh.mods.lobbyscreen
          var room:uint = 0;
          try
          {
-            room = uint(Object(GameApp.mainInstance).var_13259.var_6244.var_13482);
+            room = uint(Object(GameApp.mainInstance).game.mCustomGameData.mGameName);
          }
          catch(e:Error)
          {

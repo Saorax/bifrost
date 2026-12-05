@@ -73,7 +73,7 @@ package bh.platform
 
       private static function inTraining(core:Object) : Boolean
       {
-         return core != null && (uint(core.var_3595) & TRAINING_MODE) != 0;
+         return core != null && (uint(core.mGameState) & TRAINING_MODE) != 0;
       }
 
       private static function onKey(event:Object) : Boolean
@@ -110,7 +110,7 @@ package bh.platform
          }
          if(!on)
          {
-            if(uint(core.var_13849) >= HINT_AFTER)
+            if(uint(core.mServerTimeLastTick) >= HINT_AFTER)
             {
                hint();
             }

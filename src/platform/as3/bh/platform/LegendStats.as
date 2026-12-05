@@ -6,12 +6,12 @@ package bh.platform
    {
       public static const TABLE:String = "RuneTypes";
       public static const STATS:Array = [
-         ["Strength","Strength","var_692","Knockback the legend's hits give (StatTypes ImpulseMult, class_79.method_783)."],
-         ["Dexterity","Dexterity","var_202","Recovery after moves, signature recovery and charge, weapon wear (StatTypes RecoverMod, " +
+         ["Strength","Strength","mStrength","Knockback the legend's hits give (StatTypes ImpulseMult, CombatManager.method_793)."],
+         ["Dexterity","Dexterity","mDexterity","Recovery after moves, signature recovery and charge, weapon wear (StatTypes RecoverMod, " +
             "SigRecoverMod, MinChargeMod, DurabilityMod)."],
-         ["Weight","Defense","var_3217","How fast knockback wears off: higher flies less far (StatTypes Recovery; \"Weight\" in " +
+         ["Weight","Defense","var_3276","How fast knockback wears off: higher flies less far (StatTypes Recovery; \"Weight\" in " +
             "the game's table)."],
-         ["Speed","Speed","var_6905","Run and air speed, acceleration, friction and animation speed (StatTypes)."]];
+         ["Speed","Speed","var_7024","Run and air speed, acceleration, friction and animation speed (StatTypes)."]];
       public static const POINTS_TABLE:String = "StatTypes";
       public static const POINT_FIELDS:Object = {
          "ImpulseMult":"Knockback the legend's hits give, as a multiplier.",
@@ -79,9 +79,9 @@ package bh.platform
       private static function elements(node:Xml) : Array
       {
          var out:Array = [];
-         for each(var child:Xml in node.var_5236)
+         for each(var child:Xml in node.children)
          {
-            if(child.var_14625 == Xml.var_11889)
+            if(child.nodeType == Xml.Element)
             {
                out.push(child);
             }
@@ -92,11 +92,11 @@ package bh.platform
       private static function textOf(node:Xml) : String
       {
          var out:String = "";
-         for each(var child:Xml in node.var_5236)
+         for each(var child:Xml in node.children)
          {
-            if(child.var_14625 != Xml.var_11889 && child.var_3342 != null)
+            if(child.nodeType != Xml.Element && child.nodeValue != null)
             {
-               out += child.var_3342;
+               out += child.nodeValue;
             }
          }
          return out;
@@ -109,7 +109,7 @@ package bh.platform
          {
             for each(var r:Xml in elements(root))
             {
-               var name:String = r.method_4935("StatName");
+               var name:String = r.method_5042("StatName");
                if(name == null || name == "Template")
                {
                   continue;
@@ -117,7 +117,7 @@ package bh.platform
                var fields:Object = {};
                for each(var f:Xml in elements(r))
                {
-                  fields[f.var_4402] = textOf(f);
+                  fields[f.nodeName] = textOf(f);
                }
                out[name] = fields;
             }
@@ -138,7 +138,7 @@ package bh.platform
             var fields:Object = {};
             for each(var f:Xml in elements(r))
             {
-               fields[f.var_4402] = textOf(f);
+               fields[f.nodeName] = textOf(f);
             }
             if(fields.HeroName != null)
             {
@@ -167,9 +167,9 @@ package bh.platform
          var out:Array = [];
          try
          {
-            for each(var h:HeroType in HeroType.var_1273)
+            for each(var h:HeroType in HeroType.gHeroTypesByID)
             {
-               if(h != null && h.mHeroName != null && class_356.method_285(h.mHeroName) != null && out.indexOf(h.mHeroName) < 0)
+               if(h != null && h.mHeroName != null && RuneType.GetRuneList(h.mHeroName) != null && out.indexOf(h.mHeroName) < 0)
                {
                   out.push(h.mHeroName);
                }
@@ -191,11 +191,11 @@ package bh.platform
       {
          try
          {
-            for each(var h:HeroType in HeroType.var_1273)
+            for each(var h:HeroType in HeroType.gHeroTypesByID)
             {
                if(h != null && h.mHeroName == hero)
                {
-                  var shown:String = class_256.method_1351(h.mDisplayName);
+                  var shown:String = class_262.method_1369(h.mDisplayName);
                   return shown != null && shown != "" ? shown : hero;
                }
             }
@@ -209,7 +209,7 @@ package bh.platform
       public static function stances(hero:String) : Array
       {
          var out:Array = [];
-         var v:Vector.<class_356> = class_356.method_285(hero);
+         var v:Vector.<RuneType> = RuneType.GetRuneList(hero);
          if(v != null)
          {
             for(var i:int = 0; i < v.length; i++)
@@ -223,17 +223,17 @@ package bh.platform
          return out;
       }
 
-      public static function stanceName(stance:class_356) : String
+      public static function stanceName(stance:RuneType) : String
       {
-         var icon:String = String(stance.var_2697);
+         var icon:String = String(stance.mIconName);
          var name:String = icon.replace(/^a_StanceIcon_?/,"").replace(/([a-z])([A-Z])/g,"$1 $2");
          name = name == "Weight" ? "Defense" : name.replace("Super Weight","Super Defense");
-         return name == "" || name == "null" ? "STANCE " + stance.var_3173 : name.toUpperCase();
+         return name == "" || name == "null" ? "STANCE " + stance.mRuneIndex : name.toUpperCase();
       }
 
       public static function value(hero:String, index:int, col:String) : int
       {
-         var s:class_356 = stance(hero,index);
+         var s:RuneType = stance(hero,index);
          return s == null ? 0 : int(s[field(col)]);
       }
 
@@ -243,9 +243,9 @@ package bh.platform
          return p != null && p[col] != null ? int(p[col]) : value(hero,index,col);
       }
 
-      private static function stance(hero:String, index:int) : class_356
+      private static function stance(hero:String, index:int) : RuneType
       {
-         var v:Vector.<class_356> = class_356.method_285(hero);
+         var v:Vector.<RuneType> = RuneType.GetRuneList(hero);
          return v != null && index >= 0 && index < v.length ? v[index] : null;
       }
 
@@ -263,7 +263,7 @@ package bh.platform
 
       public static function apply(hero:String, index:int, col:String, n:int) : String
       {
-         var s:class_356 = stance(hero,index);
+         var s:RuneType = stance(hero,index);
          if(s == null || field(col) == null)
          {
             return "No " + col + " for " + hero + " stance " + index + ".";
@@ -291,13 +291,13 @@ package bh.platform
          var n:int = 0;
          try
          {
-            var players:Object = ScreenManager.owner != null ? ScreenManager.owner.var_7050 : null;
+            var players:Object = ScreenManager.owner != null ? ScreenManager.owner.mEntities : null;
             for(var i:int = 0; players != null && i < players.length; i++)
             {
-               var p:class_123 = players[i];
-               if(p != null && p.var_13881 != null && p.var_13881.mHeroName == hero && int(p.var_3173) == index)
+               var p:Entity = players[i];
+               if(p != null && p.mHeroType != null && p.mHeroType.mHeroName == hero && int(p.mRuneIndex) == index)
                {
-                  p.method_1870(p.var_13881,p.var_3173);
+                  p.LoadHeroType(p.mHeroType,p.mRuneIndex);
                   n++;
                }
             }
@@ -313,10 +313,10 @@ package bh.platform
       {
          try
          {
-            var players:Object = ScreenManager.owner.var_7050;
-            if(players != null && players.length > 0 && players[0].var_13881 != null)
+            var players:Object = ScreenManager.owner.mEntities;
+            if(players != null && players.length > 0 && players[0].mHeroType != null)
             {
-               return [String(players[0].var_13881.mHeroName),int(players[0].var_3173)];
+               return [String(players[0].mHeroType.mHeroName),int(players[0].mRuneIndex)];
             }
          }
          catch(e:Error)
@@ -330,12 +330,12 @@ package bh.platform
          var out:Array = [];
          try
          {
-            var players:Object = ScreenManager.owner.var_7050;
+            var players:Object = ScreenManager.owner.mEntities;
             for(var i:int = 0; i < players.length; i++)
             {
-               var p:class_123 = players[i];
-               out.push("p" + i + " " + (p.var_13881 != null ? p.var_13881.mHeroName : "?") + "/" + p.var_3173 + " str " +
-                  p.var_5999 + " dex " + p.var_14833 + " def " + p.var_7615 + " spd " + p.var_2956 + " (run " + p.var_2921 + ")");
+               var p:Entity = players[i];
+               out.push("p" + i + " " + (p.mHeroType != null ? p.mHeroType.mHeroName : "?") + "/" + p.mRuneIndex + " str " +
+                  p.mStrengthStat + " dex " + p.var_15105 + " def " + p.mDefenseStat + " spd " + p.m4KdjXIAppearPosY_offset + " (run " + p.mRunSpeed + ")");
             }
          }
          catch(e:Error)
@@ -477,7 +477,7 @@ package bh.platform
          {
             return col + " can't be 0 (the game divides by it).";
          }
-         var target:class_583 = class_583.method_931(row);
+         var target:StatType = StatType.GetStatTypeByName(row);
          if(target == null || loadedPoints == null || loadedPoints[row] == null)
          {
             return "No stat row " + row + ".";
@@ -490,14 +490,14 @@ package bh.platform
             xml += "<" + k + ">" + fields[k] + "</" + k + ">";
          }
          xml += "</StatType>";
-         var map:Object = Object(class_583.var_4552).h;
-         var list:Array = class_583.var_14813;
+         var map:Object = Object(StatType.gStatTypesDict).h;
+         var list:Array = StatType.gStatTypes;
          var count:int = list.length;
-         var fresh:class_583 = null;
+         var fresh:StatType = null;
          try
          {
             delete map[row];
-            class_583.method_4149(Xml.parse(xml).method_7292());
+            StatType.method_4235(Xml.parse(xml).firstElement());
             fresh = map[row];
          }
          catch(e:Error)
@@ -532,13 +532,13 @@ package bh.platform
          var n:int = 0;
          try
          {
-            var players:Object = ScreenManager.owner != null ? ScreenManager.owner.var_7050 : null;
+            var players:Object = ScreenManager.owner != null ? ScreenManager.owner.mEntities : null;
             for(var i:int = 0; players != null && i < players.length; i++)
             {
-               var p:class_123 = players[i];
-               if(p != null && p.var_13881 != null)
+               var p:Entity = players[i];
+               if(p != null && p.mHeroType != null)
                {
-                  p.method_1870(p.var_13881,p.var_3173);
+                  p.LoadHeroType(p.mHeroType,p.mRuneIndex);
                   n++;
                }
             }

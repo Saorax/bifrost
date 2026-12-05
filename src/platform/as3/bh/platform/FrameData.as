@@ -74,7 +74,7 @@ package bh.platform
 
       private static function inTraining(core:Object) : Boolean
       {
-         return core != null && (uint(core.var_3595) & TRAINING_MODE) != 0;
+         return core != null && (uint(core.mGameState) & TRAINING_MODE) != 0;
       }
 
       private static function onKey(event:Object) : Boolean
@@ -145,9 +145,9 @@ package bh.platform
 
       private static function update(core:Object) : void
       {
-         var now:uint = uint(core.var_13849);
+         var now:uint = uint(core.mServerTimeLastTick);
          var frame:uint = now / STEP + 1;
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          var n:int = int(players.length);
          for(var i:int = 0; i < n; i++)
          {
@@ -155,14 +155,14 @@ package bh.platform
             var s:Object = legends[i];
             if(s == null || s.player != p)
             {
-               s = legends[i] = {"player":p,"seq":null,"hit":uint(p.var_8895)};
+               s = legends[i] = {"player":p,"seq":null,"hit":uint(p.mStunTimeStamp)};
             }
             trackMoves(s,i,p,frame);
-            var hit:uint = uint(p.var_8895);
+            var hit:uint = uint(p.mStunTimeStamp);
             if(hit != s.hit)
             {
                s.hit = hit;
-               if(hit != 0 && p.method_503() && n == 2)
+               if(hit != 0 && p.mbStunned() && n == 2)
                {
                   onHit(legends[1 - i],1 - i,s,i,p,hit);
                }
@@ -177,14 +177,14 @@ package bh.platform
 
       private static function trackMoves(s:Object, i:int, p:Object, frame:uint) : void
       {
-         var main:Object = p.var_2000.var_9222;
-         if(main != null && uint(main.var_13001) == 0)
+         var main:Object = p.mCombatState.mActivePower;
+         if(main != null && uint(main.var_13242) == 0)
          {
             main = null;
          }
-         var until:uint = main != null ? uint(main.var_402) : 0;
+         var until:uint = main != null ? uint(main.mRecoverTime) : 0;
          var seq:Object = s.seq;
-         if(main != null && seq == null && s.ended != null && followsUp(s.ended,main.var_14247,frame))
+         if(main != null && seq == null && s.ended != null && followsUp(s.ended,main.mPowerType,frame))
          {
             seq = s.seq = s.ended;
             seq.end = 0;
@@ -193,20 +193,20 @@ package bh.platform
          {
             if(seq == null)
             {
-               seq = s.seq = {"who":i,"start":uint(main.var_13001),"powers":[],"seen":new Dictionary(true),"until":0,
+               seq = s.seq = {"who":i,"start":uint(main.var_13242),"powers":[],"seen":new Dictionary(true),"until":0,
                   "end":0,"hit":false};
                last = seq;
             }
             if(seq.seen[main] == null)
             {
                seq.seen[main] = true;
-               seq.powers.push(main.var_14247);
-               seq.cur = main.var_14247;
-               seq.curStart = uint(main.var_13001);
+               seq.powers.push(main.mPowerType);
+               seq.cur = main.mPowerType;
+               seq.curStart = uint(main.var_13242);
                if(ModSettings.value("frameDataLog") == true)
                {
-                  Platform.log("frame data: P" + (i + 1) + " starts " + main.var_14247.var_504 + " at " + main.var_13001 +
-                     " (seen " + frame + "), recovery end " + main.var_402 + ", combo " + main.var_14247.var_3463);
+                  Platform.log("frame data: P" + (i + 1) + " starts " + main.mPowerType.powerName + " at " + main.var_13242 +
+                     " (seen " + frame + "), recovery end " + main.mRecoverTime + ", combo " + main.mPowerType.comboName);
                }
             }
             if(until != 0)
@@ -234,9 +234,9 @@ package bh.platform
          {
             return false;
          }
-         var name:String = String(next.var_504);
-         if(name == prev.var_3463 || name == prev.var_7476 || name == prev.var_2949 || name == prev.var_4757 ||
-            name == prev.var_12573)
+         var name:String = String(next.powerName);
+         if(name == prev.comboName || name == prev.mComboOverrideIfHit || name == prev.mComboOverrideIfRelease || name == prev.mComboOverrideIfWall ||
+            name == prev.var_12802)
          {
             return true;
          }
@@ -247,7 +247,7 @@ package bh.platform
       {
          if(result != null)
          {
-            recent.unshift((result.power != null ? String(result.power.var_504) : "?") + "  " +
+            recent.unshift((result.power != null ? String(result.power.powerName) : "?") + "  " +
                (result.done ? signed(result.advantage) + (result.seq == null ? " (?)" : "") : result.victimFree == 0 ? "combo" : "?") +
                (result.combo > 1 ? "  x" + result.combo : ""));
             if(recent.length > RECENT)
@@ -268,7 +268,7 @@ package bh.platform
          }
          result = {"attacker":ai,"victim":di,"seq":seq,"player":victim,"at":hit,"hitFrame":hitFrame,
             "power":seq != null ? seq.cur : null,
-            "stun":uint(victim.var_9413) / STEP,"combo":combo,"victimFree":0,"attackerFree":0,"done":false,
+            "stun":uint(victim.mStunTime) / STEP,"combo":combo,"victimFree":0,"attackerFree":0,"done":false,
             "advantage":0};
       }
 
@@ -276,9 +276,9 @@ package bh.platform
       {
          var r:Object = result;
          var victim:Object = r.player;
-         if(r.victimFree == 0 && (!victim.method_503() || uint(victim.var_8895) != r.at))
+         if(r.victimFree == 0 && (!victim.mbStunned() || uint(victim.mStunTimeStamp) != r.at))
          {
-            var ended:uint = uint(victim.var_4497);
+            var ended:uint = uint(victim.mTimeStampExitedStun);
             r.victimFree = ended >= r.at ? ended / STEP : frame;
          }
          if(r.attackerFree == 0 && r.seq != null && r.seq.end != 0 && frame > uint(r.seq.end) + 2)
@@ -294,7 +294,7 @@ package bh.platform
                   " attacker free " + r.attackerFree);
             }
             r.advantage = r.seq != null ? int(r.victimFree) - int(r.attackerFree) : 0;
-            lastLine = names(r.seq) + " hit " + (r.power != null ? r.power.var_504 + " frame " : "") + r.hitFrame + " stun " + r.stun + " adv " + r.advantage + " combo " + r.combo;
+            lastLine = names(r.seq) + " hit " + (r.power != null ? r.power.powerName + " frame " : "") + r.hitFrame + " stun " + r.stun + " adv " + r.advantage + " combo " + r.combo;
             Platform.log("frame data: " + lastLine);
          }
       }
@@ -308,7 +308,7 @@ package bh.platform
          var out:Array = [];
          for each(var t:Object in seq.powers)
          {
-            out.push(String(t.var_504));
+            out.push(String(t.powerName));
          }
          return out.join(" > ");
       }
@@ -340,9 +340,9 @@ package bh.platform
          {
             lines.push((seq.who == 0 ? "P1  " : "P" + (seq.who + 1) + "  ") + names(seq));
             var t:Object = result != null && result.seq == seq && result.power != null ? result.power : seq.powers[0];
-            var startup:uint = t.var_13330 != null && t.var_13330.length > 0 ? uint(t.var_13330[0]) : 0;
-            lines.push(String(t.var_504) + ": startup " + startup + "  recovery " + (uint(t.var_6131) + uint(t.var_13412)) + "  cooldown " +
-               uint(t.var_11660) + "  stun " + uint(t.var_3066));
+            var startup:uint = t.castTimeList != null && t.castTimeList.length > 0 ? uint(t.castTimeList[0]) : 0;
+            lines.push(String(t.powerName) + ": startup " + startup + "  recovery " + (uint(t.fixedRecoverTime) + uint(t.recoverTime)) + "  cooldown " +
+               uint(t.mCooldownTime) + "  stun " + uint(t.mFixedStunTime));
             if(seq.end != 0)
             {
                lines.push("Length " + (int(seq.end) - int(seq.start)) + " frames" + (seq.hit ? "" : "  (no hit)"));
@@ -355,7 +355,7 @@ package bh.platform
          var r:Object = result;
          if(r != null)
          {
-            var head:String = "Hit on frame " + r.hitFrame + (r.power != null ? " of " + r.power.var_504 : "") + "  stun " + r.stun + (r.combo > 1 ? "  COMBO x" + r.combo : "");
+            var head:String = "Hit on frame " + r.hitFrame + (r.power != null ? " of " + r.power.powerName : "") + "  stun " + r.stun + (r.combo > 1 ? "  COMBO x" + r.combo : "");
             lines.push(head);
             if(r.done)
             {

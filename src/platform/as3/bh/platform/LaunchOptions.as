@@ -78,45 +78,45 @@ package bh.platform
             switch(flag)
             {
                case "-noskulls":
-                  GameApp.var_2797 = on;
+                  GameApp.sbNoSkullMode = on;
                   break;
                case "-broadcaster":
-                  GameApp.var_5356 = on;
+                  GameApp.var_5451 = on;
                   break;
                case "-writestats":
-                  GameApp.var_7504 = on;
+                  GameApp.var_7639 = on;
                   break;
                case "-showversion":
-                  GameApp.var_12250 = on;
+                  GameApp.var_12472 = on;
                   break;
                case "-nvidiareflex":
-                  Main.var_12796 = on;
+                  Main.var_13031 = on;
                   var core:GameCore = ScreenManager.owner;
-                  if(!on && core != null && core.var_9592 != null)
+                  if(!on && core != null && core.var_9763 != null)
                   {
-                     core.var_9592.isActive = false;
+                     core.var_9763.isActive = false;
                   }
                   break;
                case "-spectatedelay":
                   if(on)
                   {
-                     class_51.var_14536 = true;
-                     class_540.var_11626 = 2;
-                     class_51.var_6543 = class_51.var_4540 = int(value);
-                     class_51.var_10215 = class_51.var_36 = int(value);
+                     GameUtil.var_14801 = true;
+                     class_562.var_11839 = 2;
+                     GameUtil.var_6661 = GameUtil.SPECTATE_PLAYBACK_DELAY = int(value);
+                     GameUtil.var_10401 = GameUtil.SPECTATE_CONNECT_DELAY = int(value);
                   }
                   else
                   {
-                     class_51.var_14536 = false;
-                     class_51.var_36 = GameApp.var_7605 ? 3000 : 1000;
-                     class_51.var_4540 = GameApp.var_7605 ? 3000 : 1000;
-                     class_540.var_11626 = GameApp.var_7605 ? 0 : 1;
+                     GameUtil.var_14801 = false;
+                     GameUtil.SPECTATE_CONNECT_DELAY = GameApp.var_7741 ? 3000 : 1000;
+                     GameUtil.SPECTATE_PLAYBACK_DELAY = GameApp.var_7741 ? 3000 : 1000;
+                     class_562.var_11839 = GameApp.var_7741 ? 0 : 1;
                   }
                   break;
                case "-tinywindow":
                   if(on && Lib.current.stage.displayState == StageDisplayState.NORMAL)
                   {
-                     GameApp.method_2919(960,540);
+                     GameApp.method_2972(960,540);
                   }
                   break;
             }

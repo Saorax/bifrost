@@ -31,8 +31,8 @@ package bh.platform.net
          var out:Array = [];
          try
          {
-            var bytes:Object = packet.var_5085.var_15327;
-            if(int(bytes.length) * 8 - int(packet.var_5085.var_11198) < 8)
+            var bytes:Object = packet.payload.mByteList;
+            if(int(bytes.length) * 8 - int(packet.payload.mReadBitIndex) < 8)
             {
                return out;
             }
@@ -170,7 +170,7 @@ package bh.platform.net
             p.writeUint(room);
             p.writeUint(direct ? 1 : 0);
             core.sendToServer(p);
-            p.method_839();
+            p.DestroyPacket();
          }
          catch(e:Error)
          {
@@ -191,7 +191,7 @@ package bh.platform.net
          var members:Object = null;
          try
          {
-            members = Object(GameApp.mainInstance).var_13259.var_6244.var_1751;
+            members = Object(GameApp.mainInstance).game.mCustomGameData.mPlayers;
          }
          catch(e:Error)
          {
@@ -203,9 +203,9 @@ package bh.platform.net
             {
                for(var i:int = 0; members != null && i < int(members.length); i++)
                {
-                  if(uint(members[i].var_14656) == id && members[i].var_6307.var_14792)
+                  if(uint(members[i].var_14924) == id && members[i].var_6422.mCharName)
                   {
-                     name = String(members[i].var_6307.var_14792);
+                     name = String(members[i].var_6422.mCharName);
                   }
                }
             }

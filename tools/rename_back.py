@@ -1,6 +1,6 @@
 """give the AS3-built game SWF its original identifiers back.
 
-    python tools/rename_back.py [--version 10.11] [--swf build/as3/<ver>/BrawlhallaAir.swf]
+    python tools/rename_back.py [--version <ver>] [--swf build/as3/<ver>/BrawlhallaAir.swf]
                                 [--out build/as3/<ver>/BrawlhallaAir.original-names.swf]
 
 rewrites each ABC block's string pool from FFDec's renamed identifiers (and the aliases) back to the original strings
@@ -21,7 +21,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import abc_roundtrip, compare_methods, name_map
+from tools import abc_roundtrip, compare_methods, game_version, name_map
 
 
 class RenameError(Exception):
@@ -118,7 +118,7 @@ def rename_abc(abc: bytes, back: dict[str, str]) -> tuple[bytes, int]:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--version", default="10.11")
+    p.add_argument("--version", default=game_version.current(), help="game version (default: the newest in versions/)")
     p.add_argument("--swf", help="AS3-built SWF (default build/as3/<ver>/BrawlhallaAir.swf)")
     p.add_argument("--original", help="original SWF (default versions/<ver>/BrawlhallaAir.swf)")
     p.add_argument("--map", help="name map (default client/symbols/<ver>.json)")

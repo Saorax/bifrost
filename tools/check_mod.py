@@ -7,7 +7,7 @@ loading ("File Loading Error"). this applies the mods to the extracted tables th
 (``tools/preview_content_mod.py``) and checks every row a mod adds or changes in LevelTypes, LevelSetTypes,
 GameModeTypes, ScoringTypes, avatarTypes, TauntTypes, EmojiTypes, SpawnBotTypes, TrailEffectTypes,
 SeasonBorderTypes and MonikerTypes. when a mod touches legends, skins, weapon skins, stances or power swaps it also
-runs the checks of ``tools/check_legend_mod.py``. each finding cites the check's place in ``src/as3/10.11/scripts``;
+runs the checks of ``tools/check_legend_mod.py``. each finding cites the check's place in ``src/as3/11.01.36/scripts``;
 the item id limits are Bifrost's: src/mods/raise_id_limits raises the game's taunt 447, sidekick 255,
 KO effect 63 and border 127 limits to 1023.
 
@@ -36,23 +36,23 @@ EXTRA_COLUMNS = {"LevelTypes": {"BulletWaves", "ShadowTint"}, "GameModeTypes": {
                  "ScoringTypes": {"RoguePlayer"}, "EmojiTypes": {"SpriteType"}}
 SPECS = {
     "LevelTypes": dict(kind="map", key="LevelName", id="LevelID", file="LevelType.as", unknown=435, name=450, dup_id=454,
-                       cap=320),
-    "LevelSetTypes": dict(kind="level set", key="LevelSetName", id="LevelSetID", file="class_248.as", unknown=125,
-                          name=132, dup_id=136, cap=128),
-    "GameModeTypes": dict(kind="game mode", key="GameModeName", id="GameModeID", file="class_163.as", unknown=283,
-                          name=294, dup_id=288, cap=256),
+                       cap=(320, 456)),
+    "LevelSetTypes": dict(kind="level set", key="LevelSetName", id="LevelSetID", file="LevelSetType.as", unknown=125,
+                          name=132, dup_id=136, cap=(128, 158)),
+    "GameModeTypes": dict(kind="game mode", key="GameModeName", id="GameModeID", file="GameModeType.as", unknown=283,
+                          name=294, dup_id=288, cap=(256, 296)),
     "ScoringTypes": dict(kind="scoring type", key="ScoringName", id="ScoringID", file="ScoringType.as", unknown=573,
-                         name=700, dup_id=694, cap=128),
-    "TauntTypes": dict(kind="emote", key="TauntName", id="TauntID", file="class_629.as", unknown=223, name=236,
-                       dup_id=240, zero=228, limit=(1023, 244)),
-    "EmojiTypes": dict(kind="emoji", key="EmojiName", id="EmojiID", file="class_120.as", unknown=187),
-    "SpawnBotTypes": dict(kind="sidekick", key="SpawnBotName", id="SpawnBotID", file="class_574.as", unknown=227,
+                         name=700, dup_id=694, cap=(128, 680)),
+    "TauntTypes": dict(kind="emote", key="TauntName", id="TauntID", file="TauntType.as", unknown=228, name=241,
+                       dup_id=245, zero=233, limit=(1023, 249)),
+    "EmojiTypes": dict(kind="emoji", key="EmojiName", id="EmojiID", file="class_127.as", unknown=187),
+    "SpawnBotTypes": dict(kind="sidekick", key="SpawnBotName", id="SpawnBotID", file="SpawnBotType.as", unknown=227,
                           name=239, dup_id=243, zero=232, limit=(1023, 247)),
-    "TrailEffectTypes": dict(kind="KO effect", key="TrailEffectName", id="TrailEffectID", file="class_650.as",
+    "TrailEffectTypes": dict(kind="KO effect", key="TrailEffectName", id="TrailEffectID", file="TrailEffectType.as",
                              unknown=229, name=241, dup_id=245, zero=249, limit=(1023, 255)),
-    "SeasonBorderTypes": dict(kind="border", key="SeasonBorderName", id="SeasonBorderID", file="class_559.as",
+    "SeasonBorderTypes": dict(kind="border", key="SeasonBorderName", id="SeasonBorderID", file="class_581.as",
                               unknown=103, name=116, dup_id=120, limit=(1023, 124)),
-    "MonikerTypes": dict(kind="title", key="MonikerName", id="MonikerID", file="class_279.as", unknown=103),
+    "MonikerTypes": dict(kind="title", key="MonikerName", id="MonikerID", file="class_285.as", unknown=103),
 }
 TEAM_COLOURS = {"Red", "Blue", "Yellow", "Purple"}
 VARIATIONS = {"relay", "scramble", "shift"}
@@ -203,9 +203,10 @@ def basic(t: XmlTable, errors: list[str], warnings: list[str], rows: list[ET.Ele
         if spec.get("limit") and number(value) >= spec["limit"][0]:
             errors.append(f"{w}: {spec['id']} {value} is {spec['limit'][0]} or more; the client stops (the limit "
                           f"src/mods/raise_id_limits sets) {cite(spec['limit'][1])}")
-        if spec.get("cap") and number(value) >= spec["cap"]:
-            warnings.append(f"{w}: {spec['id']} {value} is {spec['cap']} or more, past the official server's table "
-                            "size (the client only builds a message it never shows); keep mod ids below it")
+        if spec.get("cap") and number(value) >= spec["cap"][0]:
+            warnings.append(f"{w}: {spec['id']} {value} is {spec['cap'][0]} or more, past the official server's table "
+                            f"size (the client only builds a message it never shows); keep mod ids below it "
+                            f"{cite(spec['cap'][1])}")
 
 
 def check_levels(mt: ModTables, errors: list[str], warnings: list[str]) -> None:
@@ -291,7 +292,7 @@ def check_level_sets(mt: ModTables, errors: list[str], warnings: list[str]) -> N
         w = where(t, r)
         names = listed(text(r, "LevelTypes"))
         if not names and number(text(r, "LevelSetID")) != 0:
-            errors.append(f"{w}: no levels in LevelTypes (class_248.as:156)")
+            errors.append(f"{w}: no levels in LevelTypes (LevelSetType.as:156)")
         original = mt.originals["LevelSetTypes"].get(id(r))
         before = set(listed(text(original, "LevelTypes"))) if original is not None else set()
         for n in names:
@@ -407,7 +408,7 @@ def check_modes(mt: ModTables, errors: list[str], warnings: list[str]) -> None:
         w = where(t, r)
         variation = text(r, "Variation")
         if variation and variation.lower() not in VARIATIONS:
-            errors.append(f"{w}: Variation {variation}; Relay, Scramble, Shift or blank (class_163.as:308)")
+            errors.append(f"{w}: Variation {variation}; Relay, Scramble, Shift or blank (GameModeType.as:308)")
         name = text(r, "ScoringType")
         if scoring is not None and name not in {s.get("ScoringName") for s in scoring.rows}:
             errors.append(f"{w}: ScoringType {name or '(none)'} is not in ScoringTypes. the loader doesn't check it, "
@@ -430,12 +431,13 @@ def check_items(mt: ModTables, errors: list[str], warnings: list[str]) -> None:
         power_names = {p["PowerName"] for p in powers[1]} if powers else None
         for r in taunts.mine:
             w = where(taunts, r)
-            for col, line in (("OffsetStore", 190), ("OffsetStoreMini", 206), ("OffsetInventory", 214)):
+            for col, line in (("OffsetStore", 195), ("OffsetStorePrompt", 203), ("OffsetStoreMini", 211),
+                              ("OffsetInventory", 219)):
                 if text(r, col) is not None and not float3(text(r, col)):
-                    errors.append(f"{w}: {col} {text(r, col)} is not three comma-separated numbers (class_629.as:{line})")
+                    errors.append(f"{w}: {col} {text(r, col)} is not three comma-separated numbers (TauntType.as:{line})")
             power = text(r, "PowerName")
             if power_names is not None and power not in power_names:
-                errors.append(f"{w}: PowerName {power} is not in powerTypes (class_629.as:344)")
+                errors.append(f"{w}: PowerName {power} is not in powerTypes (TauntType.as:339)")
             shared = [o.get("TauntName") for o in taunts.rows if o is not r and text(o, "PowerName") == power]
             if power and shared:
                 warnings.append(f"{w}: PowerName {power} is also {shared[0]}'s; the client maps a power to one emote "
@@ -456,7 +458,7 @@ def check_items(mt: ModTables, errors: list[str], warnings: list[str]) -> None:
                          and place(o) == place(r)]
                 if other:
                     errors.append(f"{w}: DefaultUnlocked like {other[0]}, the default of category {place(r)}; one "
-                                  "default per category (class_120.as:225). a copy of a default emoji keeps the flag: "
+                                  "default per category (class_127.as:225). a copy of a default emoji keeps the flag: "
                                   "set DefaultUnlocked to false")
             value = text(r, "EmojiID")
             if value and sum(1 for o in emoji.rows if text(o, "EmojiID") == value) > 1:
@@ -469,21 +471,22 @@ def check_items(mt: ModTables, errors: list[str], warnings: list[str]) -> None:
             for col, line in (("OffsetStore", 200), ("OffsetStoreMini", 208), ("OffsetInventory", 216),
                               ("OffsetPreviewer", 224)):
                 if text(r, col) is not None and not float3(text(r, col)):
-                    errors.append(f"{w}: {col} {text(r, col)} is not three comma-separated numbers (class_650.as:{line})")
+                    errors.append(f"{w}: {col} {text(r, col)} is not three comma-separated numbers "
+                                  f"(TrailEffectType.as:{line})")
             if truthy(text(r, "UseCustomHead")) and not truthy(text(r, "UseCostume")):
-                errors.append(f"{w}: UseCustomHead without UseCostume (class_650.as:253)")
+                errors.append(f"{w}: UseCustomHead without UseCostume (TrailEffectType.as:253)")
             names = listed(text(r, "EmitterTypes"))
             if not names:
-                errors.append(f"{w}: no EmitterTypes (class_650.as:322)")
+                errors.append(f"{w}: no EmitterTypes (TrailEffectType.as:322)")
             for e in names:
                 if emitters is not None and e not in {x.get("EmitterName") for x in emitters.rows}:
-                    errors.append(f"{w}: EmitterTypes has {e}, which is not in EmitterTypes (class_650.as:315)")
+                    errors.append(f"{w}: EmitterTypes has {e}, which is not in EmitterTypes (TrailEffectType.as:315)")
     borders = mt.xml("SeasonBorderTypes") if mt.touches("SeasonBorderTypes") else None
     if borders is not None:
         for r in borders.mine:
             for col, line in (("DisplayNameKey", 111), ("AnimRig", 129)):
                 if not has(r, col):
-                    errors.append(f"{where(borders, r)}: no {col} (class_559.as:{line})")
+                    errors.append(f"{where(borders, r)}: no {col} (class_581.as:{line})")
     titles = mt.xml("MonikerTypes") if mt.touches("MonikerTypes") else None
     if titles is not None:
         for r in titles.mine:
@@ -503,14 +506,15 @@ def check_items(mt: ModTables, errors: list[str], warnings: list[str]) -> None:
                 continue
             w = f"avatar {name}"
             if number(r.get("AvatarID")) == 0:
-                errors.append(f"{w}: AvatarID missing or 0; 10.11 drops the row (class_16.as:197), 11.00.49 stops")
+                warnings.append(f"{w}: AvatarID missing or 0; the game skips the row, so the avatar never loads "
+                                "(AvatarType.as:197)")
             if sum(1 for o in rows if o.get("AvatarName") == name) > 1:
-                errors.append(f"{w}: duplicate AvatarName (class_16.as:210)")
+                errors.append(f"{w}: duplicate AvatarName (AvatarType.as:210)")
             if r.get("AvatarID") and sum(1 for o in rows if o.get("AvatarID") == r.get("AvatarID")) > 1:
-                errors.append(f"{w}: duplicate AvatarID {r.get('AvatarID')} (class_16.as:214)")
+                errors.append(f"{w}: duplicate AvatarID {r.get('AvatarID')} (AvatarType.as:214)")
             for col, line in (("DisplayNameKey", 204), ("FlagArt", 219), ("FlagArtFile", 224), ("IconName", 229)):
                 if col in avatars[0] and not (r.get(col) or "").strip():
-                    errors.append(f"{w}: no {col} (class_16.as:{line})")
+                    errors.append(f"{w}: no {col} (AvatarType.as:{line})")
 
 
 def check(mt: ModTables) -> tuple[list[str], list[str]]:

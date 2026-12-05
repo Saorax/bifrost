@@ -45,7 +45,7 @@ package bh.platform
          var enabled:Object = {};
          for each(var lang:Xml in elements(root))
          {
-            var name:String = lang.method_4935("LanguageName");
+            var name:String = lang.method_5042("LanguageName");
             ids[name] = uint(field(lang,"LanguageID"));
             if(field(lang,"Enabled").toLowerCase() == "true" && name != "Template")
             {
@@ -60,10 +60,10 @@ package bh.platform
             ContentMods.report.push("language " + modName + " (" + table[modName] + "): LanguageID " + ids[modName] +
                ", text and fonts from " + base);
          }
-         if(enabled[GameApp.var_3705] == null)
+         if(enabled[GameApp.var_3771] == null)
          {
-            ContentMods.report.push("saved language " + GameApp.var_3705 + " isn't there (its mod is off or gone): English");
-            GameApp.var_3705 = 1;
+            ContentMods.report.push("saved language " + GameApp.var_3771 + " isn't there (its mod is off or gone): English");
+            GameApp.var_3771 = 1;
          }
          ContentMods.writeReport();
       }
@@ -81,7 +81,7 @@ package bh.platform
                   if(child(row,name + suffix) == null && child(row,base + suffix) != null)
                   {
                      row.addChild(Xml.parse("<" + name + suffix + ">" + escape(field(row,base + suffix)) + "</" + name +
-                        suffix + ">").method_7292());
+                        suffix + ">").firstElement());
                      filled++;
                   }
                }
@@ -96,7 +96,7 @@ package bh.platform
 
       private static function languageLoading(language:Localization) : Boolean
       {
-         var info:Object = added[language.var_14508];
+         var info:Object = added[language.var_14773];
          if(info == null || info.baseId == null)
          {
             return false;
@@ -111,15 +111,15 @@ package bh.platform
             stream.readBytes(bytes);
             stream.close();
             bytes.uncompress();
-            language.method_7158(bytes);
-            language.var_10997 = false;
-            Platform.log("language " + language.var_14508 + ": text from " + info.base + " (language." + info.baseId +
+            language.method_7310(bytes);
+            language.var_11188 = false;
+            Platform.log("language " + language.var_14773 + ": text from " + info.base + " (language." + info.baseId +
                ".bin) and the mods");
             return true;
          }
          catch(e:Error)
          {
-            Platform.log("language " + language.var_14508 + ": can't read " + info.base + "'s text: " + e.message);
+            Platform.log("language " + language.var_14773 + ": can't read " + info.base + "'s text: " + e.message);
          }
          return false;
       }
@@ -127,9 +127,9 @@ package bh.platform
       private static function elements(node:Xml) : Array
       {
          var out:Array = [];
-         for each(var c:Xml in node.var_5236)
+         for each(var c:Xml in node.children)
          {
-            if(c.var_14625 == Xml.var_11889)
+            if(c.nodeType == Xml.Element)
             {
                out.push(c);
             }
@@ -141,7 +141,7 @@ package bh.platform
       {
          for each(var c:Xml in elements(node))
          {
-            if(c.var_4402 == name)
+            if(c.nodeName == name)
             {
                return c;
             }
@@ -157,11 +157,11 @@ package bh.platform
             return "";
          }
          var out:String = "";
-         for each(var t:Xml in c.var_5236)
+         for each(var t:Xml in c.children)
          {
-            if(t.var_14625 != Xml.var_11889 && t.var_3342 != null)
+            if(t.nodeType != Xml.Element && t.nodeValue != null)
             {
-               out += t.var_3342;
+               out += t.nodeValue;
             }
          }
          return out;

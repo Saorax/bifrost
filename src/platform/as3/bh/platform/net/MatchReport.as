@@ -52,8 +52,8 @@ package bh.platform.net
             try
             {
                var back:NetPacket = new NetPacket(BACK_FROM_SCOREBOARD);
-               Object(GameApp.mainInstance).var_13259.sendToServer(back);
-               back.method_839();
+               Object(GameApp.mainInstance).game.sendToServer(back);
+               back.DestroyPacket();
             }
             catch(e:Error)
             {
@@ -82,12 +82,12 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var level:Object = core.var_14641.var_256;
-            var scoring:Object = core.var_8999.var_615;
+            var core:Object = Object(GameApp.mainInstance).game;
+            var level:Object = core.var_14909.mLevelType;
+            var scoring:Object = core.mGameSettings.mScoringType;
             var packet:NetPacket = new NetPacket(REPORT);
             var text:Array = [];
-            var players:Object = core.var_7050;
+            var players:Object = core.mEntities;
             var n:int = int(players.length);
             var details:Array = [];
             for(var d:int = 0; d < n; d++)
@@ -97,20 +97,20 @@ package bh.platform.net
             packet.writeUint(2);
             packet.writeUint(room);
             packet.writeUint(seed);
-            packet.writeUint(uint(level.var_8543));
-            packet.writeString(clip(String(level.var_5173)));
+            packet.writeUint(uint(level.mLevelID));
+            packet.writeString(clip(String(level.mLevelName)));
             packet.writeString(clip(scoring != null ? String(scoring.mDisplayNameKey) : ""));
-            packet.writeUint(uint(core.var_14357));
+            packet.writeUint(uint(core.mWinStateTimestamp));
             packet.writeUint(n);
-            text.push("room " + room + ", seed " + seed + ", level " + uint(level.var_8543) + " " + level.var_5173 + ", " +
-               (scoring != null ? scoring.mDisplayNameKey : "") + ", " + uint(core.var_14357) + " ms");
+            text.push("room " + room + ", seed " + seed + ", level " + uint(level.mLevelID) + " " + level.mLevelName + ", " +
+               (scoring != null ? scoring.mDisplayNameKey : "") + ", " + uint(core.mWinStateTimestamp) + " ms");
             for(var i:int = 0; i < n; i++)
             {
                var pl:Object = players[i];
-               var hero:Object = pl.var_13881;
-               var st:Object = pl.var_3140;
-               var row:Array = [uint(pl.var_14656),hero != null ? uint(hero.var_12172) : 0,hero != null ? clip(String(hero.mHeroName)) : "",
-                  uint(pl.var_3540),uint(pl.var_7507),uint(st.var_6689),uint(st.var_8654),uint(st.var_4197),uint(st.var_409),uint(st.var_7376)];
+               var hero:Object = pl.mHeroType;
+               var st:Object = pl.mGameStats;
+               var row:Array = [uint(pl.var_14924),hero != null ? uint(hero.var_12393) : 0,hero != null ? clip(String(hero.mHeroName)) : "",
+                  uint(pl.mTeam),uint(pl.mCurrPlace),uint(st.mKills),uint(st.mDeaths),uint(st.mSuicides),uint(st.mTotalDamageGiven),uint(st.mTotalDamageTaken)];
                packet.writeUint(row[0]);
                packet.writeUint(row[1]);
                packet.writeString(row[2]);
@@ -119,7 +119,7 @@ package bh.platform.net
                   packet.writeUint(row[k]);
                }
                text.push("player " + row.join(" "));
-               if(uint(pl.var_14656) == P2PSession.myId)
+               if(uint(pl.var_14924) == P2PSession.myId)
                {
                   ServerStats.matchPlayed(pl);
                }
@@ -128,7 +128,7 @@ package bh.platform.net
             for(var j:int = 0; j < n; j++)
             {
                var values:Array = details[j];
-               packet.method_5184(values != null);
+               packet.SendBool(values != null);
                if(values != null)
                {
                   broken++;
@@ -140,7 +140,7 @@ package bh.platform.net
             }
             text.push(broken + " breakdowns");
             core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
             onScoreboard = true;
             last = text.join("; ");
             PrivateServer.log("match report sent: " + last,true);
@@ -159,15 +159,15 @@ package bh.platform.net
       {
          try
          {
-            var st:Object = pl.var_3140;
-            var hero:Object = pl.var_13881;
-            if(st == null || hero == null || st.var_15334 == null || st.var_1957 == null || st.var_11755 == null)
+            var st:Object = pl.mGameStats;
+            var hero:Object = pl.mHeroType;
+            if(st == null || hero == null || st.var_15620 == null || st.var_1992 == null || st.var_11970 == null)
             {
                return null;
             }
-            var damageBy:Object = Object(st.var_15334).h;
-            var usesBy:Object = Object(st.var_1957).h;
-            var heldBy:Object = Object(st.var_11755).h;
+            var damageBy:Object = Object(st.var_15620).h;
+            var usesBy:Object = Object(st.var_1992).h;
+            var heldBy:Object = Object(st.var_11970).h;
             var any:Boolean = false;
             var key:*;
             for(key in damageBy)
@@ -248,7 +248,7 @@ package bh.platform.net
             {
                out.push(uint(Math.round(x)));
             }
-            out = out.concat(kos,[held1,held2,uint(st.var_431)]);
+            out = out.concat(kos,[held1,held2,uint(st.mTeamKills)]);
             for(var g:int = 0; g < 5; g++)
             {
                out.push(g == 4 ? snowHits : uint(Math.round(gDmg[g])),gKos[g]);
@@ -269,7 +269,7 @@ package bh.platform.net
          {
             return 4;
          }
-         if(name.indexOf("Throw") == 0 || (key & class_79.var_430) == 1)
+         if(name.indexOf("Throw") == 0 || (key & CombatManager.var_439) == 1)
          {
             return 1;
          }
@@ -282,8 +282,8 @@ package bh.platform.net
 
       private static function itemName(index:uint) : String
       {
-         var item:ItemType = ItemType.var_7348[index];
-         return item != null ? String(item.var_12885) : "";
+         var item:ItemType = ItemType.gItemTypesByID[index];
+         return item != null ? String(item.mItemName) : "";
       }
 
       private static function clip(s:String) : String
@@ -305,7 +305,7 @@ package bh.platform.net
          }
          try
          {
-            var counted:Boolean = packet.method_5885();
+            var counted:Boolean = packet.ReceiveBool();
             var message:String = packet.readString();
             var change:Object = null;
             try

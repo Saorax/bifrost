@@ -49,9 +49,9 @@ package bh.platform
          var type:Object = null;
          try
          {
-            type = state.var_2223.method_7757();
+            type = state.mControllerInput.method_7928();
             padKind = kindOf(type);
-            invertY = type != null && Boolean(type.var_1470);
+            invertY = type != null && Boolean(type.mbInvertYAxis);
             for each(var n:String in BUTTONS.concat(["LT","RT","UP","DOWN","LEFT","RIGHT","LSX","LSY","RSX","RSY","DPAD"]))
             {
                var id:* = type.buttons.h[n];
@@ -93,7 +93,7 @@ package bh.platform
             }
             y += 16;
          }
-         poll(state.var_2223.var_12619,0);
+         poll(state.mControllerInput.mController,0);
       }
 
       private static function kindOf(type:Object) : String
@@ -103,7 +103,7 @@ package bh.platform
             return "xbox";
          }
          var name:String = String(type.mDisplayName).toLowerCase();
-         var style:String = String(type.var_15259);
+         var style:String = String(type.var_15544);
          if(name.indexOf("ps5") >= 0 || name.indexOf("dualsense") >= 0)
          {
             return "dualsense";
@@ -283,7 +283,7 @@ package bh.platform
          var map:Object = null;
          try
          {
-            map = controller.var_12051.h;
+            map = controller.mSampledDownState.h;
          }
          catch(e:Error)
          {

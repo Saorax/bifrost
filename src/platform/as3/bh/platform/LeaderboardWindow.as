@@ -188,22 +188,22 @@ package bh.platform
 
       private static function onButtonsBuilt(m:ScreenMainMenu) : void
       {
-         if(Localization.var_14676 != null)
+         if(Localization.var_14944 != null)
          {
             for(var key:String in STRINGS)
             {
-               if(!Localization.var_14676.var_15061.exists(key))
+               if(!Localization.var_14944.var_15341.exists(key))
                {
-                  Localization.var_14676.var_15061.method_65(key,STRINGS[key]);
+                  Localization.var_14944.var_15341.method_65(key,STRINGS[key]);
                }
             }
          }
          ServerStats.sendProfile();
          menu = m;
-         if(m.var_9668 != null && m.var_5281 != null && m.var_9668[BUTTON] != KEY_BUTTON)
+         if(m.var_9842 != null && m.var_5372 != null && m.var_9842[BUTTON] != KEY_BUTTON)
          {
-            m.var_9668[BUTTON] = KEY_BUTTON;
-            m.var_5281[BUTTON] = KEY_BUTTON_DESC;
+            m.var_9842[BUTTON] = KEY_BUTTON;
+            m.var_5372[BUTTON] = KEY_BUTTON_DESC;
             m.rebuildButtons();
             return;
          }
@@ -248,7 +248,7 @@ package bh.platform
                   clip.addEventListener(Event.ENTER_FRAME,hideBox);
                }
             }
-            b.var_15122 = function(e:MouseEvent, id:uint):void
+            b.mButtonClickFunc = function(e:MouseEvent, id:uint):void
             {
                if(menu != null)
                {
@@ -259,12 +259,12 @@ package bh.platform
          }
       }
 
-      private static function onMenuInput(m:ScreenMainMenu, input:int, device:class_223) : Boolean
+      private static function onMenuInput(m:ScreenMainMenu, input:int, device:InputDevice) : Boolean
       {
-         if((input == 11 || input == 17 || input == 23) && m.method_688() == BUTTON && device != null)
+         if((input == 11 || input == 17 || input == 23) && m.GetCursorIndex() == BUTTON && device != null)
          {
-            class_112.method_3429();
-            if(class_112.method_8187(device.mType,device.mControllerID) != null)
+            DeviceManager.UnassignAllDevices();
+            if(DeviceManager.ActivateAndGetDevice(device.mType,device.mControllerID) != null)
             {
                open();
             }
@@ -279,9 +279,9 @@ package bh.platform
          {
             window = new LeaderboardWindow(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!listening)
@@ -455,7 +455,7 @@ package bh.platform
 
       override public function HandleInput(input:int) : Boolean
       {
-         if(input == 20 && method_5588() && !covered() && !blockInput() && !keyboardOpen)
+         if(input == 20 && ShouldHandleInput() && !covered() && !blockInput() && !keyboardOpen)
          {
             openSearch();
             return true;
@@ -465,7 +465,7 @@ package bh.platform
 
       private function openSearch() : void
       {
-         if(class_687.var_11971 != 2 && searchBox != null)
+         if(UIManager.sInputMode != 2 && searchBox != null)
          {
             var box:TextField = searchBox;
             var once:Function = function(e:Event):void
@@ -670,14 +670,14 @@ package bh.platform
          var out:Array = [];
          try
          {
-            for each(var h:HeroType in HeroType.var_12147)
+            for each(var h:HeroType in HeroType.gActiveHeroTypes)
             {
-               if(h != null && h.var_10527 != null && h.var_12172 > 0 && h.var_4421)
+               if(h != null && h.var_10718 != null && h.var_12393 > 0 && h.mBioName)
                {
                   out.push(h);
                }
             }
-            out.sortOn("var_4421",Array.CASEINSENSITIVE);
+            out.sortOn("mBioName",Array.CASEINSENSITIVE);
          }
          catch(e:Error)
          {
@@ -696,21 +696,21 @@ package bh.platform
          var at:int = 0;
          for(var i:int = 0; i < heroes.length; i++)
          {
-            names.push(String(heroes[i].var_4421).toUpperCase());
-            if(int(heroes[i].var_12172) == legendId)
+            names.push(String(heroes[i].mBioName).toUpperCase());
+            if(int(heroes[i].var_12393) == legendId)
             {
                at = i;
             }
          }
          pickFrom("PICK A LEGEND",names,at,function(k:int):void
          {
-            legendId = int(heroes[k].var_12172);
+            legendId = int(heroes[k].var_12393);
             shownKey = "";
             ServerStats.get(boardQuery(tab));
             build();
          },function(k:int):Bitmap
          {
-            return legendIcon(int(heroes[k].var_12172),50);
+            return legendIcon(int(heroes[k].var_12393),50);
          });
       }
 
@@ -1749,7 +1749,7 @@ package bh.platform
          {
             try
             {
-               d.method_5548();
+               d.DestroyPaperDoll();
             }
             catch(e:Error)
             {
@@ -1762,7 +1762,7 @@ package bh.platform
       private function doll(parent:Sprite) : PaperDoll
       {
          var d:PaperDoll = new PaperDoll(owner != null ? owner : ScreenManager.owner,new MovieClip(),null,0,0,null,1);
-         parent.addChild(d.var_219);
+         parent.addChild(d.mHolder);
          dolls.push(d);
          return d;
       }
@@ -1791,7 +1791,7 @@ package bh.platform
 
       private function showcase(prof:Object, x:Number, y:Number, w:Number, h:Number) : void
       {
-         var hero:HeroType = int(prof.legend) > 0 ? HeroType.method_7110(uint(prof.legend)) : null;
+         var hero:HeroType = int(prof.legend) > 0 ? HeroType.method_7260(uint(prof.legend)) : null;
          if(hero == null || h < 40)
          {
             return;
@@ -1811,26 +1811,26 @@ package bh.platform
          stage.addChild(group);
          try
          {
-            var costume:CostumeType = int(prof.costume) > 0 && CostumeType.var_12721 != null ?
-               CostumeType.var_12721[int(prof.costume)] as CostumeType : null;
-            if(costume == null || costume.var_7289 != hero)
+            var costume:CostumeType = int(prof.costume) > 0 && CostumeType.gCostumeById != null ?
+               CostumeType.gCostumeById[int(prof.costume)] as CostumeType : null;
+            if(costume == null || costume.var_7417 != hero)
             {
-               costume = hero.var_10527;
+               costume = hero.var_10718;
             }
-            var colour:class_76 = int(prof.colour) > 0 && class_76.var_12696 != null ? class_76.var_12696[int(prof.colour)] as
-               class_76 : null;
+            var colour:ColorSchemeType = int(prof.colour) > 0 && ColorSchemeType.gColorSchemeById != null ? ColorSchemeType.gColorSchemeById[int(prof.colour)] as
+               ColorSchemeType : null;
             if(colour == null)
             {
-               colour = class_76.NO_COLOR_SCHEME;
+               colour = ColorSchemeType.NO_COLOR_SCHEME;
             }
             var heroHolder:Sprite = new Sprite();
             group.addChild(heroHolder);
             var hd:PaperDoll = doll(heroHolder);
-            hd.method_5191(0,0,1);
-            hd.method_4082();
-            PaperDoll.method_5580(costume,colour,hero,costume.var_15258,hd,PaperDoll.method_4400(hero,costume),null,null);
-            hd.method_4082();
-            hd.method_9137();
+            hd.method_5303(0,0,1);
+            hd.ShowPaperDoll();
+            PaperDoll.BuildBasicPaperDoll(costume,colour,hero,costume.mWeaponSkinValues,hd,PaperDoll.method_4492(hero,costume),null,null);
+            hd.ShowPaperDoll();
+            hd.PlayFromRandomFrame();
             toFit.push({"group":group,"hero":heroHolder,"width":w,"height":h});
          }
          catch(e:Error)
@@ -1874,7 +1874,7 @@ package bh.platform
                   var b:Rectangle = clip.getBounds(holder);
                   var first:DisplayObject = clip is MovieClip && MovieClip(clip).numChildren > 0 ?
                      MovieClip(clip).getChildAt(0) : null;
-                  if(b.width > 0 && b.height > 0 && !(first is Bitmap && class_687.method_3680(Bitmap(first))))
+                  if(b.width > 0 && b.height > 0 && !(first is Bitmap && UIManager.method_3755(Bitmap(first))))
                   {
                      var px:int = size * 2;
                      var sc:Number = Math.min(px / b.width,px / b.height);
@@ -1910,12 +1910,12 @@ package bh.platform
          var notch:int = notchOf(tier,rating);
          return picture("tier " + tier + (notch >= 0 ? " notch " + notch : ""),size,function():DisplayObject
          {
-            var bm:Bitmap = class_51.method_782(path,true);
+            var bm:Bitmap = GameUtil.method_792(path,true);
             if(bm == null && !(path in asked))
             {
                asked[path] = true;
-               ArchiveLoader.method_7065("LevelArt");
-               ArchiveLoader.method_21(path,"LevelArt");
+               ArchiveLoader.BeginStage("LevelArt");
+               ArchiveLoader.QueueFileLoad(path,"LevelArt");
             }
             tierArtState = path + (bm != null ? " loaded" : " loading");
             return bm != null && notch >= 0 ? withNotches(bm,notch) : bm;
@@ -1939,8 +1939,8 @@ package bh.platform
          rating = Math.max(1,rating);
          try
          {
-            var stars:uint = class_189.method_5563(uint(rating));
-            return class_700.method_6508(stars) ? -1 : int(class_189.method_1542(stars));
+            var stars:uint = RatingInfo.CalculateStarRating(uint(rating));
+            return UIRank.ShouldHideNotches(stars) ? -1 : int(RatingInfo.GetNotchFromIndex(stars));
          }
          catch(e:Error)
          {
@@ -1957,12 +1957,12 @@ package bh.platform
          holder.addChild(b);
          if(!ApplicationDomain.currentDomain.hasDefinition("a_UIRank2"))
          {
-            class_687.method_1714("a_UIRank2","UI_1");
+            UIManager.CreateUIObject("a_UIRank2","UI_1");
             return null;
          }
          try
          {
-            var rank:MovieClip = class_687.method_1714("a_UIRank2","UI_1");
+            var rank:MovieClip = UIManager.CreateUIObject("a_UIRank2","UI_1");
             var inner:MovieClip = rank != null ? rank.getChildByName("am_PanelInternal") as MovieClip : null;
             var notches:MovieClip = inner != null ? inner.getChildByName("am_Notches") as MovieClip : null;
             if(notches != null)
@@ -1986,16 +1986,16 @@ package bh.platform
 
       public static function legendIcon(id:int, size:int) : Bitmap
       {
-         var hero:HeroType = id > 0 ? HeroType.method_7110(uint(id)) : null;
-         if(hero == null || !hero.var_12260)
+         var hero:HeroType = id > 0 ? HeroType.method_7260(uint(id)) : null;
+         if(hero == null || !hero.mPortrait)
          {
             return null;
          }
-         var name:String = hero.var_12260 + "M";
-         var file:String = hero.var_6330;
+         var name:String = hero.mPortrait + "M";
+         var file:String = hero.var_6446;
          return picture("roster " + name,size,function():DisplayObject
          {
-            var clip:MovieClip = class_687.method_1714(name,file);
+            var clip:MovieClip = UIManager.CreateUIObject(name,file);
             if(clip != null)
             {
                clip.gotoAndStop(1);
@@ -2007,18 +2007,18 @@ package bh.platform
 
       internal static function avatar(id:int, size:int) : Bitmap
       {
-         var type:Object = id > 0 && class_16.var_3275 != null ? class_16.var_3275[id] : null;
+         var type:Object = id > 0 && AvatarType.gAvatarTypesByID != null ? AvatarType.gAvatarTypesByID[id] : null;
          if(type == null)
          {
-            type = class_16.var_13871;
+            type = AvatarType.DEFAULT_AVATAR;
          }
          if(type == null)
          {
             return null;
          }
-         return picture("avatar " + type.var_9656,size,function():DisplayObject
+         return picture("avatar " + type.mAvatarID,size,function():DisplayObject
          {
-            var clip:MovieClip = type.method_7036() as MovieClip;
+            var clip:MovieClip = type.method_7185() as MovieClip;
             UiKit.gotoLabel(clip,"Ready");
             if(clip != null)
             {
@@ -2030,10 +2030,10 @@ package bh.platform
 
       public static function legendName(id:int, fallback:Object = null) : String
       {
-         var hero:HeroType = id > 0 ? HeroType.method_7110(uint(id)) : null;
-         if(hero != null && hero.var_4421)
+         var hero:HeroType = id > 0 ? HeroType.method_7260(uint(id)) : null;
+         if(hero != null && hero.mBioName)
          {
-            return String(hero.var_4421);
+            return String(hero.mBioName);
          }
          return fallback ? String(fallback).replace(/([a-z])([A-Z])/g,"$1 $2") : "Legend " + id;
       }
@@ -2042,7 +2042,7 @@ package bh.platform
       {
          try
          {
-            return key ? class_256.method_2800(String(key)) : null;
+            return key ? class_262.method_2851(String(key)) : null;
          }
          catch(e:Error)
          {
@@ -2054,7 +2054,7 @@ package bh.platform
       {
          try
          {
-            return id > 0 && class_279.var_369 != null ? class_279.var_369.method_4935(id) : null;
+            return id > 0 && class_285.var_377 != null ? class_285.var_377.method_5042(id) : null;
          }
          catch(e:Error)
          {
@@ -2071,7 +2071,7 @@ package bh.platform
       internal static function monikerColour(id:int) : uint
       {
          var t:Object = moniker(id);
-         return t != null && uint(t.var_11356) != 0 ? uint(t.var_11356) : UiKit.TEAL;
+         return t != null && uint(t.var_11560) != 0 ? uint(t.var_11560) : UiKit.TEAL;
       }
 
       private static function day(t:Number) : String
@@ -2103,7 +2103,7 @@ package bh.platform
       {
          try
          {
-            return m.map ? LevelType.method_2845(String(m.map)) : null;
+            return m.map ? LevelType.GetLevelByName(String(m.map)) : null;
          }
          catch(e:Error)
          {
@@ -2119,9 +2119,9 @@ package bh.platform
          for each(var n:String in [name,base,"Big" + base,"Small" + base])
          {
             var level:LevelType = mapLevel({"map":n});
-            if(level != null && level.var_14988 && level.var_14988.indexOf("testmap") < 0)
+            if(level != null && level.mThumbnail && level.mThumbnail.indexOf("testmap") < 0)
             {
-               path = level.var_14988;
+               path = level.mThumbnail;
                break;
             }
          }
@@ -2134,14 +2134,14 @@ package bh.platform
          {
             try
             {
-               var src:Bitmap = class_51.method_782(path,true);
+               var src:Bitmap = GameUtil.method_792(path,true);
                if(src == null || src.bitmapData == null)
                {
                   if(!(path in asked))
                   {
                      asked[path] = true;
-                     ArchiveLoader.method_7065("LevelArt");
-                     ArchiveLoader.method_21(path,"LevelArt");
+                     ArchiveLoader.BeginStage("LevelArt");
+                     ArchiveLoader.QueueFileLoad(path,"LevelArt");
                   }
                   waitingArt = true;
                   return null;

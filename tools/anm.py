@@ -1,6 +1,6 @@
 """read and write the game's animation files (``.anm``), losslessly.
 
-    python tools/anm.py roundtrip versions/10.11/anims/*.anm      # decode, encode, compare every file
+    python tools/anm.py roundtrip versions/<ver>/anims/*.anm      # decode, encode, compare every file
     python tools/anm.py json Animation_Viking.anm out.json          # the decoded form, as JSON
     python tools/anm.py build in.json Animation_New.anm             # JSON back to an .anm
 

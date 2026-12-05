@@ -51,7 +51,7 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(ASK);
             packet.writeString(query);
             if(core.sendToServer(packet))
@@ -63,7 +63,7 @@ package bh.platform.net
                   Busy.start("stats:" + query,label);
                }
             }
-            packet.method_839();
+            packet.DestroyPacket();
          }
          catch(e:Error)
          {
@@ -101,15 +101,15 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var inv:Object = core != null ? core.var_8329 : null;
+            var core:Object = Object(GameApp.mainInstance).game;
+            var inv:Object = core != null ? core.mUnlockManager : null;
             if(inv == null || PrivateServer.host == null)
             {
                return;
             }
-            var podiums:Object = inv.var_5174 != null ? inv.var_5174.method_2469() : [];
-            var avatarId:uint = uint(inv.var_13799) != 0 ? uint(inv.var_13799) : uint(class_16.var_13871.var_9656);
-            var values:Array = [avatarId,uint(inv.var_15092),podiums.length > 0 ? uint(podiums[0]) : 0,
+            var podiums:Object = inv.var_5263 != null ? inv.var_5263.GetOwnedGeneralList() : [];
+            var avatarId:uint = uint(inv.mEquippedAvatar) != 0 ? uint(inv.mEquippedAvatar) : uint(AvatarType.DEFAULT_AVATAR.mAvatarID);
+            var values:Array = [avatarId,uint(inv.var_15373),podiums.length > 0 ? uint(podiums[0]) : 0,
                uint(lockIn[0]),uint(lockIn[1]),uint(lockIn[2])];
             var key:String = values.join(",");
             if(!force && key == lastProfile)
@@ -126,15 +126,15 @@ package bh.platform.net
             {
                lastProfile = key;
             }
-            packet.method_839();
+            packet.DestroyPacket();
             if(!namesSent)
             {
                var names:Array = [];
-               for each(var hero:Object in HeroType.var_1273)
+               for each(var hero:Object in HeroType.gHeroTypesByID)
                {
-                  if(hero != null && uint(hero.var_12172) > 0 && hero.var_4421)
+                  if(hero != null && uint(hero.var_12393) > 0 && hero.mBioName)
                   {
-                     names.push([uint(hero.var_12172),String(hero.var_4421).substr(0,40)]);
+                     names.push([uint(hero.var_12393),String(hero.mBioName).substr(0,40)]);
                   }
                }
                packet = new NetPacket(LEGEND_NAMES);
@@ -145,7 +145,7 @@ package bh.platform.net
                   packet.writeString(n[1]);
                }
                namesSent = core.sendToServer(packet);
-               packet.method_839();
+               packet.DestroyPacket();
             }
          }
          catch(e:Error)
@@ -160,11 +160,11 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(REGION);
             packet.writeUint(index);
             core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
             forget();
          }
          catch(e:Error)
@@ -179,11 +179,11 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(BIO);
             packet.writeString(text);
             core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
          }
          catch(e:Error)
          {
@@ -195,8 +195,8 @@ package bh.platform.net
       {
          try
          {
-            lockIn = [pl.var_13881 != null ? uint(pl.var_13881.var_12172) : 0,pl.var_108 != null ? uint(pl.var_108.var_14823) : 0,
-               pl.var_14421 != null ? uint(pl.var_14421.var_9518) : 0];
+            lockIn = [pl.mHeroType != null ? uint(pl.mHeroType.var_12393) : 0,pl.mCostumeType != null ? uint(pl.mCostumeType.mCostumeID) : 0,
+               pl.mColorScheme != null ? uint(pl.mColorScheme.mColorSchemeID) : 0];
          }
          catch(e:Error)
          {

@@ -73,13 +73,13 @@ package bh.platform
          {
             game.worldUILayer3D.isActive = on;
          }
-         if(game.var_14987 != null)
+         if(game.var_15265 != null)
          {
-            game.var_14987.isActive = on;
+            game.var_15265.isActive = on;
          }
-         if(game.var_8248 != null)
+         if(game.var_8390 != null)
          {
-            game.var_8248.isActive = on;
+            game.var_8390.isActive = on;
          }
       }
 

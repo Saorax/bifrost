@@ -38,9 +38,9 @@ package bh.platform
          {
             window = new FriendsWindow(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!window.isActive)
@@ -416,15 +416,15 @@ package bh.platform
          {
             try
             {
-               var tab:Object = ScreenManager.var_1534;
+               var tab:Object = ScreenManager.hubScreenFriends;
                var at:int = -1;
                if(tab != null && tab.isActive && uint(f.pid) != 0)
                {
-                  tab.method_1964();
-                  var list:Object = tab.owner.var_2825;
+                  tab.RedrawFriendsListDisplay();
+                  var list:Object = tab.owner.mFriendList;
                   for(var i:int = 0; i < int(list.length); i++)
                   {
-                     if(uint(list[i].var_14656) == uint(f.pid))
+                     if(uint(list[i].var_14924) == uint(f.pid))
                      {
                         at = i;
                         break;
@@ -437,14 +437,14 @@ package bh.platform
                   build();
                   return;
                }
-               var per:uint = uint(tab.var_12235);
-               tab.var_7257 = uint(at / per);
-               tab.method_1964();
+               var per:uint = uint(tab.mFriendsPerPage);
+               tab.var_7383 = uint(at / per);
+               tab.RedrawFriendsListDisplay();
                back();
-               tab.var_12346 = uint(at % per);
-               tab.var_243 = true;
-               tab.method_6666(false);
-               tab.method_3789();
+               tab.mNameIndex = uint(at % per);
+               tab.mbRedrawFriendsList = true;
+               tab.ToggleDropdownMenu(false);
+               tab.Refresh();
             }
             catch(e:Error)
             {

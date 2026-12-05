@@ -66,7 +66,7 @@ package bh.platform
 
       private static function names() : Vector.<String>
       {
-         var live:Vector.<String> = class_38.var_6967;
+         var live:Vector.<String> = class_36.var_7087;
          if(live == null)
          {
             return null;
@@ -85,7 +85,7 @@ package bh.platform
 
       public static function keep(report:Array) : void
       {
-         if(added.length == 0 || class_38.var_6967 == null || class_38.var_6967 === list)
+         if(added.length == 0 || class_36.var_7087 == null || class_36.var_7087 === list)
          {
             return;
          }

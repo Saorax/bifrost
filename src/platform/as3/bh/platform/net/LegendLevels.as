@@ -30,7 +30,7 @@ package bh.platform.net
          }
          try
          {
-            var inventory:Object = Object(GameApp.mainInstance).var_13259.var_8329;
+            var inventory:Object = Object(GameApp.mainInstance).game.mUnlockManager;
             var n:uint = Math.min(4096,packet.readUint());
             for(var i:uint = 0; i < n; i++)
             {
@@ -39,9 +39,9 @@ package bh.platform.net
                var xp:uint = packet.readUint();
                var start:uint = packet.readUint();
                var next:uint = packet.readUint();
-               if(HeroType.var_1273[hero] != null)
+               if(HeroType.gHeroTypesByID[hero] != null)
                {
-                  inventory.method_4336(hero,level,xp,start,next);
+                  inventory.method_4428(hero,level,xp,start,next);
                }
             }
             PrivateServer.log("legend levels: " + n + " from the server");

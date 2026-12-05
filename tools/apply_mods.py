@@ -47,6 +47,7 @@ sys.path.insert(0, str(ROOT))
 from tools.workspace_paths import checked_output
 from tools.asasm_check import check as check_asasm
 from tools.abc_roundtrip import newest_version
+from tools import game_version
 
 MODS = ROOT / "src/mods"
 BUILD = ROOT / "build"
@@ -250,7 +251,7 @@ def available_mods(folder: Path | None = None) -> list[str]:
 
 
 def main():
-    ver = newest_version() or "10.11"
+    ver = newest_version() or game_version.current()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--mod", action="append", help="mod to apply (repeatable; default: all in src/mods)")
     p.add_argument("--swf", default=str(ROOT / f"versions/{ver}/BrawlhallaAir.swf"),

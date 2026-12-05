@@ -155,18 +155,18 @@ package bh.platform
 
       private static function find(hero:HeroType, item:ItemType, slot:uint) : String
       {
-         var key:String = hero.mHeroName + "\n" + item.var_12885 + "\n" + slot;
+         var key:String = hero.mHeroName + "\n" + item.mItemName + "\n" + slot;
          if(moves[key] != null && on[owners[key]])
          {
             return key;
          }
-         key = EVERY + "\n" + item.var_12885 + "\n" + slot;
+         key = EVERY + "\n" + item.mItemName + "\n" + slot;
          return moves[key] != null && on[owners[key]] ? key : null;
       }
 
       private static function usable(key:String) : Boolean
       {
-         if(PowerType.method_6087(moves[key]) != null)
+         if(PowerType.GetPowerByName(moves[key]) != null)
          {
             return true;
          }
@@ -200,10 +200,10 @@ package bh.platform
          {
             return 0;
          }
-         var key:String = hero.mHeroName + "\n" + item.var_12885 + "\n" + name;
+         var key:String = hero.mHeroName + "\n" + item.mItemName + "\n" + name;
          if(slots[key] == null)
          {
-            key = EVERY + "\n" + item.var_12885 + "\n" + name;
+            key = EVERY + "\n" + item.mItemName + "\n" + name;
          }
          if(slots[key] == null)
          {

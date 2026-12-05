@@ -1,6 +1,6 @@
 """find which methods of the AS3 tree were edited since it was exported.
 
-    python tools/as3_edits.py [--version 10.11]        # list edited files and methods
+    python tools/as3_edits.py [--version <ver>]        # list edited files and methods
 
 ``tools/as3_fixups.py`` writes a manifest of the pristine
 tree (``build/as3/<ver>/as3-pristine.json``): for every ``.as`` file, a hash
@@ -28,6 +28,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import game_version
 
 HEADER = re.compile(r"\bfunction\s+(?:(get|set)\s+)?([A-Za-z_$][\w$]*)\s*\(")
 CLASS = re.compile(r"\b(?:class|interface)\s+([A-Za-z_$][\w$]*)")
@@ -181,7 +183,7 @@ def pristine_path(version: str) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--version", default="10.11")
+    p.add_argument("--version", default=game_version.current(), help="game version (default: the newest in versions/)")
     p.add_argument("--tree", type=Path)
     args = p.parse_args(argv)
     tree = args.tree or ROOT / "src" / "as3" / args.version / "scripts"

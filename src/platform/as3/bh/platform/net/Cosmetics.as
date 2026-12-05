@@ -6,7 +6,7 @@ package bh.platform.net
    {
       public static const PACKET:int = 11018;
 
-      private static const FIELDS:Array = ["var_4349","var_11159","var_11804","var_2464","var_2379","var_15112","var_6061"];
+      private static const FIELDS:Array = ["mAvatar","var_11357","mPlayerThemeID","mTrailEffectID","mWinTaunt","mLoseTaunt","var_6171"];
 
       private static const TABLES:Array = ["avatarTypes","SeasonBorderTypes","PlayerThemeTypes","TrailEffectTypes","TauntTypes",
          "TauntTypes","MonikerTypes"];
@@ -41,15 +41,15 @@ package bh.platform.net
 
       public static function mine() : Array
       {
-         var core:Object = Object(GameApp.mainInstance).var_13259;
-         var inv:Object = core.var_8329;
+         var core:Object = Object(GameApp.mainInstance).game;
+         var inv:Object = core.mUnlockManager;
          var from:String = picksOf(inv);
          if(rolled != null && from == rolledFrom)
          {
             return rolled.concat();
          }
-         var l:class_294 = new class_294();
-         inv.method_206(l);
+         var l:PlayerData = new PlayerData();
+         inv.FillPlayerData(l);
          var out:Array = [];
          for each(var f:String in FIELDS)
          {
@@ -57,9 +57,9 @@ package bh.platform.net
          }
          for(var i:int = 0; i < 8; i++)
          {
-            out.push(uint(l.var_7882[i]));
+            out.push(uint(l.mTaunt0[i]));
          }
-         out.push(uint(inv.method_7366()));
+         out.push(uint(inv.method_7527()));
          rolledFrom = from;
          rolled = out;
          return out.concat();
@@ -67,16 +67,16 @@ package bh.platform.net
 
       private static function picksOf(inv:Object) : String
       {
-         var from:String = uint(inv.var_13799) + "," + uint(inv.var_15092) + ";";
-         for each(var set:Object in [inv.var_6605,inv.var_9090,inv.var_13887,inv.var_3278,inv.var_4493,inv.var_5174])
+         var from:String = uint(inv.mEquippedAvatar) + "," + uint(inv.var_15373) + ";";
+         for each(var set:Object in [inv.var_6723,inv.var_9251,inv.var_14137,inv.var_3339,inv.var_4570,inv.var_5263])
          {
-            for each(var w:* in set.var_3813)
+            for each(var w:* in set.var_3879)
             {
                from += uint(w) + ",";
             }
             from += ";";
          }
-         for each(var emote:* in inv.var_15310)
+         for each(var emote:* in inv.mEquippedTaunts)
          {
             from += uint(emote) + ",";
          }
@@ -85,9 +85,9 @@ package bh.platform.net
 
       private static function defaults() : Array
       {
-         var out:Array = [uint(class_16.var_13871.var_9656),uint(class_559.var_12515.var_6438),
-            uint(class_297.var_11954.var_11804),uint(class_650.var_3690.var_4967),uint(class_629.var_1295.var_13006),
-            uint(class_629.var_6374.var_13006),0];
+         var out:Array = [uint(AvatarType.DEFAULT_AVATAR.mAvatarID),uint(class_581.var_12742.var_6554),
+            uint(PlayerThemeType.DEFAULT_THEME.mPlayerThemeID),uint(TrailEffectType.DEFAULT_TRAIL.mDataID),uint(TauntType.TAUNT_DEFAULT.mTauntID),
+            uint(TauntType.TAUNT_DEFAULT_DEFEAT.mTauntID),0];
          for(var i:int = 0; i < 8; i++)
          {
             out.push(0);
@@ -100,7 +100,7 @@ package bh.platform.net
          try
          {
             var values:Array = mine();
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(PACKET);
             packet.writeUint(uint(values.length));
             for each(var v:uint in values)
@@ -108,7 +108,7 @@ package bh.platform.net
                packet.writeUint(v);
             }
             core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
          }
          catch(e:Error)
          {
@@ -120,9 +120,9 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
-            var id:uint = uint(member.var_14656);
-            if(id == uint(core.var_14656) || !P2PSession.active)
+            var core:Object = Object(GameApp.mainInstance).game;
+            var id:uint = uint(member.var_14924);
+            if(id == uint(core.var_14924) || !P2PSession.active)
             {
                return;
             }
@@ -138,12 +138,12 @@ package bh.platform.net
             }
             for(var j:int = 0; j < 8 && FIELDS.length + j < v.length; j++)
             {
-               loadout.var_7882[j] = ModItems.id("TauntTypes",id,uint(v[FIELDS.length + j]));
+               loadout.mTaunt0[j] = ModItems.id("TauntTypes",id,uint(v[FIELDS.length + j]));
             }
          }
          catch(e:Error)
          {
-            PrivateServer.log("cosmetics: could not apply player " + member.var_14656 + "'s (" + e.message + ")");
+            PrivateServer.log("cosmetics: could not apply player " + member.var_14924 + "'s (" + e.message + ")");
          }
       }
 

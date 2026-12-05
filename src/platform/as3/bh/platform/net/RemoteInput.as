@@ -8,30 +8,30 @@ package bh.platform.net
 
       public static function feed(state:Object, time:uint, bits:uint) : void
       {
-         var history:Array = state.var_11813;
+         var history:Array = state.mConfirmedInputs;
          var last:Object = history.length > 0 ? history[history.length - 1] : null;
-         if(last != null && last.var_5941 == time)
+         if(last != null && last.mInputTime == time)
          {
-            last.var_1212 = bits;
+            last.mInputData = bits;
          }
-         else if(last != null && last.var_5941 > time)
+         else if(last != null && last.mInputTime > time)
          {
-            state.method_6960(new class_224(time,bits));
+            state.InsertInConfirmedInOrder(new InputState(time,bits));
          }
          else
          {
-            history.push(new class_224(time,bits));
+            history.push(new InputState(time,bits));
          }
       }
 
       public static function bitsAt(state:Object, time:uint) : uint
       {
-         var history:Array = state.var_11813;
+         var history:Array = state.mConfirmedInputs;
          for(var i:int = history.length - 1; i >= 0; i--)
          {
-            if(history[i].var_5941 <= time)
+            if(history[i].mInputTime <= time)
             {
-               return history[i].var_1212;
+               return history[i].mInputData;
             }
          }
          return 0;

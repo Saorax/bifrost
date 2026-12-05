@@ -205,8 +205,8 @@ package bh.platform.net
             account = cfg.account ? String(cfg.account) : null;
             readP2PSettings(cfg);
             GameTls.setting = cfg.hasOwnProperty("tls") ? cfg.tls === true : undefined;
-            GameApp.var_8102 = host;
-            GameApp.var_8980 = port;
+            GameApp.var_8240 = host;
+            GameApp.var_9140 = port;
             log("private server " + host + ":" + port + (token ? " (with a token)" : "") + "; the game connects there and nowhere else");
             if(started)
             {
@@ -279,7 +279,7 @@ package bh.platform.net
          try
          {
             GameApp.forceOffline = false;
-            var core:GameCore = Object(GameApp.mainInstance).var_13259 as GameCore;
+            var core:GameCore = Object(GameApp.mainInstance).game as GameCore;
             if(core != null)
             {
                core.disconnectFromServer();
@@ -307,13 +307,13 @@ package bh.platform.net
       {
          try
          {
-            var g:Object = Object(GameApp.mainInstance).var_13259;
-            var d:class_166 = new class_166();
-            d.method_624(ScoringType.STOCK);
+            var g:Object = Object(GameApp.mainInstance).game;
+            var d:GameSettings = new GameSettings();
+            d.LoadDefaultModeForScoringType(ScoringType.STOCK);
             var p:NetPacket = new NetPacket(ROOM_DEFAULTS);
-            d.method_4231(p);
+            d.method_4317(p);
             g.sendToServer(p);
-            p.method_839();
+            p.DestroyPacket();
             log("sent the custom room defaults");
          }
          catch(e:Error)
@@ -326,11 +326,11 @@ package bh.platform.net
       {
          try
          {
-            var g:Object = Object(GameApp.mainInstance).var_13259;
+            var g:Object = Object(GameApp.mainInstance).game;
             var p:NetPacket = new NetPacket(LINK_TOKEN);
             p.writeString(token);
             g.sendToServer(p);
-            p.method_839();
+            p.DestroyPacket();
             log("sent the account token");
          }
          catch(e:Error)
@@ -370,13 +370,13 @@ package bh.platform.net
          var i:int = 0;
          try
          {
-            for(i = 0; i < int(class_51.var_8023); i++)
+            for(i = 0; i < int(GameUtil.var_8161); i++)
             {
-               out.push("199.229.253." + class_51.var_5701[i]);
+               out.push("199.229.253." + GameUtil.var_5804[i]);
             }
-            for(i = 0; i < int(class_51.var_2796); i++)
+            for(i = 0; i < int(GameUtil.var_2845); i++)
             {
-               out.push([class_51.var_6503[i],class_51.var_6787[i],class_51.var_963[i],class_51.var_8155[i]].join("."));
+               out.push([GameUtil.var_6619[i],GameUtil.var_6907[i],GameUtil.var_986[i],GameUtil.var_8295[i]].join("."));
             }
          }
          catch(e:Error)

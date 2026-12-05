@@ -12,18 +12,18 @@ package bh.platform.net
       {
          var out:ByteArray = new ByteArray();
          var type:uint = uint(packet.type);
-         var first:Boolean = LinkUpdater.method_6298(packet);
-         var second:Boolean = LinkUpdater.method_1357(packet);
+         var first:Boolean = LinkUpdater.RequireRecipient(packet);
+         var second:Boolean = LinkUpdater.RequireSender(packet);
          out.writeShort(first || second ? type | 0x8000 : type);
          if(first)
          {
-            out.writeUnsignedInt(packet.var_960);
+            out.writeUnsignedInt(packet.recipient);
          }
          else if(second)
          {
-            out.writeUnsignedInt(packet.var_924);
+            out.writeUnsignedInt(packet.sender);
          }
-         var payload:ByteArray = packet.var_5085.var_15327;
+         var payload:ByteArray = packet.payload.mByteList;
          out.writeShort(payload.length);
          out.writeBytes(payload);
          out.position = 0;
@@ -65,7 +65,7 @@ package bh.platform.net
             bytes.readBytes(payload,0,length);
          }
          var packet:NetPacket = new NetPacket(type & 0x7FFF,payload);
-         packet.method_1608(extra);
+         packet.SetRecipient(extra);
          return packet;
       }
    }

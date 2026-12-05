@@ -68,7 +68,7 @@ package bh.platform.net
          }
          try
          {
-            recorder = Object(GameApp.mainInstance).var_13259.var_7524;
+            recorder = Object(GameApp.mainInstance).game.mReplayWrite;
          }
          catch(e:Error)
          {
@@ -95,15 +95,15 @@ package bh.platform.net
          var current:Object = null;
          try
          {
-            current = Object(GameApp.mainInstance).var_13259.var_7524;
+            current = Object(GameApp.mainInstance).game.mReplayWrite;
          }
          catch(e:Error)
          {
          }
-         if(recorder.var_8217)
+         if(recorder.var_8359)
          {
             watching = false;
-            upload(recorder.var_12162.var_15327 as ByteArray);
+            upload(recorder.mBitStream.mByteList as ByteArray);
             recorder = null;
          }
          else if(current !== recorder || getTimer() > watchUntil)
@@ -124,7 +124,7 @@ package bh.platform.net
          }
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var total:uint = bytes.length;
             var parts:int = 0;
             ModCheck.refresh();
@@ -141,16 +141,16 @@ package bh.platform.net
                packet.writeUint(n);
                for(var i:uint = 0; i < n; i++)
                {
-                  packet.method_7572(bytes[off + i]);
+                  packet.method_7737(bytes[off + i]);
                }
                writeMods(packet,off == 0 ? mods : []);
                if(!core.sendToServer(packet))
                {
-                  packet.method_839();
+                  packet.DestroyPacket();
                   PrivateServer.log("replay share: not connected, the replay of room " + room + " wasn't sent");
                   return;
                }
-               packet.method_839();
+               packet.DestroyPacket();
                parts++;
             }
             last = "sent " + total + " bytes for room " + room + " seed " + seed + " in " + parts + " parts";
@@ -179,7 +179,7 @@ package bh.platform.net
                done(null,"the file is empty or too large");
                return;
             }
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var nonce:uint = uint(Math.random() * 0x7FFFFFFF);
             ModCheck.refresh();
             var mods:Array = ModCheck.list();
@@ -194,12 +194,12 @@ package bh.platform.net
                packet.writeUint(n);
                for(var i:uint = 0; i < n; i++)
                {
-                  packet.method_7572(bytes[off + i]);
+                  packet.method_7737(bytes[off + i]);
                }
                writeMods(packet,off == 0 ? mods : []);
                packet.writeString(f.name);
                var sent:Boolean = core.sendToServer(packet);
-               packet.method_839();
+               packet.DestroyPacket();
                if(!sent)
                {
                   done(null,"not connected to the server");
@@ -229,11 +229,11 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(GET_CODE);
             packet.writeString(code);
             var sent:Boolean = core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
             if(!sent)
             {
                done(null,"not connected to the server");
@@ -274,12 +274,12 @@ package bh.platform.net
          playWhenSaved = play ? roomNumber + "-" + matchSeed : null;
          try
          {
-            var core:Object = Object(GameApp.mainInstance).var_13259;
+            var core:Object = Object(GameApp.mainInstance).game;
             var packet:NetPacket = new NetPacket(GET);
             packet.writeUint(roomNumber);
             packet.writeUint(matchSeed);
             var sent:Boolean = core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
             incoming = null;
             modsOffer = null;
             last = sent ? "asked for " + roomNumber + "-" + matchSeed : "not connected";
@@ -326,7 +326,7 @@ package bh.platform.net
             }
             if(packet.type == STORED)
             {
-               var kept:Boolean = packet.method_5885();
+               var kept:Boolean = packet.ReceiveBool();
                var message:String = packet.readString();
                last = (kept ? "kept: " : "refused: ") + message;
                PrivateServer.log("replay share: the server says " + last);
@@ -387,7 +387,7 @@ package bh.platform.net
          var bytes:ByteArray = incoming.bytes;
          for(var i:uint = 0; i < n; i++)
          {
-            bytes.writeByte(packet.method_7061());
+            bytes.writeByte(packet.method_7211());
          }
          var name:String = packet.readString();
          var mods:Array = readMods(packet);
@@ -522,7 +522,7 @@ package bh.platform.net
 
       public static function play(name:String) : Boolean
       {
-         if(ReplayIndex.play(class_51.method_3608().resolvePath(name)))
+         if(ReplayIndex.play(GameUtil.method_3682().resolvePath(name)))
          {
             PrivateServer.log("replay share: playing " + name);
             return true;
@@ -541,7 +541,7 @@ package bh.platform.net
             PrivateServer.log("replay share: " + last);
             return false;
          }
-         var dir:File = class_51.method_3608();
+         var dir:File = GameUtil.method_3682();
          dir.createDirectory();
          var file:File = dir.resolvePath(name);
          if(!file.exists)

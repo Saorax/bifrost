@@ -37,16 +37,16 @@ package bh.platform.net
       {
          Hooks.stringsLoaded.add(function(language:Localization):void
          {
-            language.var_15061.method_65(ROW,"Login with Discord");
+            language.var_15341.method_65(ROW,"Login with Discord");
          });
          Hooks.optionsMenuBuilding.add(function(screen:Object, list:Object):void
          {
-            list.method_7864(ROW,function(e:MouseEvent, index:uint, change:int):void
+            list.method_8036(ROW,function(e:MouseEvent, index:uint, change:int):void
             {
                start();
             },function(e:MouseEvent, index:uint):void
             {
-               screen.method_1986(e,index);
+               screen.MouseOverOption(e,index);
             },null,"a_MenuBtnForOptionUI");
          });
          Hooks.packetReceived.add(onPacket);
@@ -62,7 +62,7 @@ package bh.platform.net
       {
          try
          {
-            var core:Object = GameApp.mainInstance != null ? Object(GameApp.mainInstance).var_13259 : null;
+            var core:Object = GameApp.mainInstance != null ? Object(GameApp.mainInstance).game : null;
             if(core == null || core.serverConnection == null || !core.serverConnection.isConnected())
             {
                Modal.show(TITLE,"Not connected to a Bifrost server. Check the server address in Documents\\Bifrost\\bh-server.json.");
@@ -70,7 +70,7 @@ package bh.platform.net
             }
             var packet:NetPacket = new NetPacket(LOGIN_START);
             core.sendToServer(packet);
-            packet.method_839();
+            packet.DestroyPacket();
             PrivateServer.log("asked the server for a Discord sign-in link (11007)");
          }
          catch(e:Error)
@@ -118,7 +118,7 @@ package bh.platform.net
          {
             if(packet.type == LOGIN_LINK)
             {
-               var ok:Boolean = packet.method_5885();
+               var ok:Boolean = packet.ReceiveBool();
                var text:String = packet.readString();
                if(!ok)
                {
@@ -147,7 +147,7 @@ package bh.platform.net
             }
             else if(packet.type == LOGIN_RESULT)
             {
-               var signedIn:Boolean = packet.method_5885();
+               var signedIn:Boolean = packet.ReceiveBool();
                var tokenOrMessage:String = packet.readString();
                var name:String = packet.readString();
                if(signedIn)
@@ -184,7 +184,7 @@ package bh.platform.net
          }
          try
          {
-            if(ScreenManager.var_10617 != null && ScreenManager.var_10617.isActive)
+            if(ScreenManager.screenMainMenu != null && ScreenManager.screenMainMenu.isActive)
             {
                pending = false;
                Modal.show("Sign in on " + PrivateServer.host,"This server needs your Discord sign-in once.\n" +

@@ -9,9 +9,9 @@ few strings for names it had to split), so the two SWFs are matched index by ind
   - strings/namespaces: every constant-pool entry whose text changed.
 
 usage:
-  python tools/symbol_map.py build --original versions/10.11/BrawlhallaAir.swf \
-      --renamed build/ffdec/renamed.swf --out client/symbols/10.11.json
-  python tools/symbol_map.py check client/symbols/10.11.json [--as3 src/as3/10.11]
+  python tools/symbol_map.py build --original versions/<ver>/BrawlhallaAir.swf \
+      --renamed build/ffdec/renamed.swf --out client/symbols/<ver>.json
+  python tools/symbol_map.py check client/symbols/<ver>.json [--as3 src/as3/<ver>]
 
 `check` validates the map's coverage (every class and method_info index of every ABC block) and, with --as3, that
 every class has an exported `.as` file.

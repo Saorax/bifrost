@@ -21,11 +21,11 @@ package bh.platform.net
          {
             try
             {
-               var rows:Object = panel.var_11375;
+               var rows:Object = panel.var_11579;
                var shift:int = gold == 0 ? 1 : 0;
                for(var i:int = 0; rows != null && i < int(rows.length); i++)
                {
-                  var clip:Object = rows[i].var_5063;
+                  var clip:Object = rows[i].var_5148;
                   if(i < shift)
                   {
                      clip.visible = false;

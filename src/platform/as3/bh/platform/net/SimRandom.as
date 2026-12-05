@@ -23,9 +23,9 @@ package bh.platform.net
       {
          stop();
          sim = new Random();
-         sim.method_4224(uint(seed ^ 0x5EED5EED));
+         sim.Seed(uint(seed ^ 0x5EED5EED));
          brain = new Random();
-         brain.method_4224(uint(seed ^ 0xB4A1B4A1));
+         brain.Seed(uint(seed ^ 0xB4A1B4A1));
          states = {};
          savedCount = restoredCount = missing = brainCalls = 0;
       }
@@ -49,8 +49,8 @@ package bh.platform.net
          {
             return;
          }
-         outside = class_50.var_5617;
-         class_50.var_5617 = sim;
+         outside = MathUtil.var_5720;
+         MathUtil.var_5720 = sim;
          swapped = true;
       }
 
@@ -61,7 +61,7 @@ package bh.platform.net
          {
             return;
          }
-         class_50.var_5617 = outside;
+         MathUtil.var_5720 = outside;
          outside = null;
          swapped = false;
       }
@@ -72,7 +72,7 @@ package bh.platform.net
          {
             return;
          }
-         class_50.var_5617 = brain;
+         MathUtil.var_5720 = brain;
          inBrain = true;
          brainCalls++;
       }
@@ -83,7 +83,7 @@ package bh.platform.net
          {
             return;
          }
-         class_50.var_5617 = sim;
+         MathUtil.var_5720 = sim;
          inBrain = false;
       }
 
@@ -99,10 +99,10 @@ package bh.platform.net
             v = new Vector.<uint>(17,true);
             states[time] = v;
          }
-         v[0] = sim.var_12730;
+         v[0] = sim.var_12964;
          for(var i:int = 0; i < 16; i++)
          {
-            v[i + 1] = sim.var_12512[i];
+            v[i + 1] = sim.var_12739[i];
          }
          savedCount++;
          if(time > KEEP)
@@ -123,10 +123,10 @@ package bh.platform.net
             missing++;
             return;
          }
-         sim.var_12730 = v[0];
+         sim.var_12964 = v[0];
          for(var i:int = 0; i < 16; i++)
          {
-            sim.var_12512[i] = v[i + 1];
+            sim.var_12739[i] = v[i + 1];
          }
          restoredCount++;
       }

@@ -17,7 +17,7 @@ package bh.platform.net
       {
          try
          {
-            return Object(GameApp.mainInstance).var_13259;
+            return Object(GameApp.mainInstance).game;
          }
          catch(e:Error)
          {
@@ -28,7 +28,7 @@ package bh.platform.net
       public static function myId() : uint
       {
          var core:Object = game();
-         return core != null ? uint(core.var_14656) : 0;
+         return core != null ? uint(core.var_14924) : 0;
       }
 
       public static function inMatch() : Boolean
@@ -41,7 +41,7 @@ package bh.platform.net
       {
          if(inMatch())
          {
-            ScreenManager.var_4724.method_598(null,0,0);
+            ScreenManager.screenPause.LeaveMatch(null,0,0);
          }
       }
 
@@ -50,17 +50,17 @@ package bh.platform.net
          var core:Object = game();
          var out:Array = [];
          var seen:Object = {};
-         var list:Object = core != null ? core.var_6244.method_3153() : null;
+         var list:Object = core != null ? core.mCustomGameData.GetLevelOptions() : null;
          for(var i:int = 0; list != null && i < int(list.length); i++)
          {
             var level:Object = list[i];
-            if(level == null || seen[uint(level.var_8543)])
+            if(level == null || seen[uint(level.mLevelID)])
             {
                continue;
             }
-            seen[uint(level.var_8543)] = true;
-            out.push([uint(level.var_8543),String(level.mDisplayName || level.var_8543),String(level.var_14988 || ""),
-               setsOf(String(level.var_5173))]);
+            seen[uint(level.mLevelID)] = true;
+            out.push([uint(level.mLevelID),String(level.mDisplayName || level.mLevelID),String(level.mThumbnail || ""),
+               setsOf(String(level.mLevelName))]);
          }
          out.sort(function(a:Array, b:Array):int
          {
@@ -76,12 +76,12 @@ package bh.platform.net
          if(setsByLevel == null)
          {
             setsByLevel = {};
-            var all:Object = class_248.var_6011;
+            var all:Object = LevelSetType.var_6120;
             for(var i:int = 0; all != null && i < int(all.length); i++)
             {
                var set:Object = all[i];
                var label:String = setLabel(set);
-               var names:Object = set.var_188;
+               var names:Object = set.mLevelTypeNames;
                for(var j:int = 0; names != null && j < int(names.length); j++)
                {
                   var key:String = String(names[j]);
@@ -102,17 +102,17 @@ package bh.platform.net
          var label:String = null;
          try
          {
-            label = set.mDisplayNameKey ? String(class_256.method_2800(set.mDisplayNameKey)) : null;
+            label = set.mDisplayNameKey ? String(class_262.method_2851(set.mDisplayNameKey)) : null;
          }
          catch(e:Error)
          {
          }
-         return label && label != set.mDisplayNameKey ? label : String(set.var_11695);
+         return label && label != set.mDisplayNameKey ? label : String(set.mLevelSetName);
       }
 
       public static function currentMap() : String
       {
-         var level:Object = LevelType.var_3683[levelId()];
+         var level:Object = LevelType.gLevelById[levelId()];
          return level != null ? String(level.mDisplayName || levelId()) : "";
       }
 
@@ -120,19 +120,19 @@ package bh.platform.net
       {
          var core:Object = game();
          var out:Array = [];
-         var members:Object = core.var_6244.var_1751;
-         var players:Object = core.var_7050;
+         var members:Object = core.mCustomGameData.mPlayers;
+         var players:Object = core.mEntities;
          var bots:Array = [];
          var humans:Object = {};
          for(var j:int = 0; players != null && j < int(players.length); j++)
          {
-            if(players[j].var_8233 != null)
+            if(players[j].mBrain != null)
             {
                bots.push(players[j]);
             }
             else
             {
-               humans[uint(players[j].var_14656)] = players[j];
+               humans[uint(players[j].var_14924)] = players[j];
             }
          }
          var bot:int = 0;
@@ -141,7 +141,7 @@ package bh.platform.net
             var m:Object = members[i];
             if(m != null)
             {
-               out.push(asPlaying(record(m),m.method_4289() ? (bot < bots.length ? bots[bot++] : null) : humans[uint(m.var_14656)]));
+               out.push(asPlaying(record(m),m.IsABot() ? (bot < bots.length ? bots[bot++] : null) : humans[uint(m.var_14924)]));
             }
          }
          return out;
@@ -158,19 +158,19 @@ package bh.platform.net
       public static function offlineId(id:uint) : void
       {
          var core:Object = game();
-         if(core == null || uint(core.var_14656) != 0 || id == 0)
+         if(core == null || uint(core.var_14924) != 0 || id == 0)
          {
             return;
          }
-         var members:Object = core.var_6244.var_1751;
+         var members:Object = core.mCustomGameData.mPlayers;
          for(var i:int = 0; i < int(members.length); i++)
          {
-            if(members[i] != null && !members[i].method_4289() && uint(members[i].var_14656) == 0)
+            if(members[i] != null && !members[i].IsABot() && uint(members[i].var_14924) == 0)
             {
-               members[i].var_14656 = id;
+               members[i].var_14924 = id;
             }
          }
-         core.var_14656 = id;
+         core.var_14924 = id;
          PrivateServer.log("peer training: offline, playing as id " + id);
       }
 
@@ -182,14 +182,14 @@ package bh.platform.net
             return "no game";
          }
          var out:Array = [];
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; players != null && i < int(players.length); i++)
          {
             var p:Object = players[i];
-            out.push(uint(p.var_14656) + (p.var_8233 != null ? " bot" : "") + " " + (p.var_13881 != null ? p.var_13881.mHeroName : "?") +
-               " at " + Number(p.method_338()).toFixed(0) + "," + Number(p.method_4344()).toFixed(0));
+            out.push(uint(p.var_14924) + (p.mBrain != null ? " bot" : "") + " " + (p.mHeroType != null ? p.mHeroType.mHeroName : "?") +
+               " at " + Number(p.get_mPhysPosX()).toFixed(0) + "," + Number(p.get_mPhysPosY()).toFixed(0));
          }
-         return "me " + core.var_14656 + ", training " + OnlineTraining.active + ", " + out.join("; ");
+         return "me " + core.var_14924 + ", training " + OnlineTraining.active + ", " + out.join("; ");
       }
 
       public static function notReady() : String
@@ -203,20 +203,20 @@ package bh.platform.net
          {
             return "online training is already running";
          }
-         var mode:uint = uint(core.var_3595);
+         var mode:uint = uint(core.mGameState);
          if((mode & 32) != 0)
          {
-            mode = uint(core.var_13582);
+            mode = uint(core.mGameStateBeforePause);
          }
          if(!Platform.matchRunning || (mode & TRAINING_MODE) == 0)
          {
             return "start Training first";
          }
-         var members:Object = core.var_6244.var_1751;
+         var members:Object = core.mCustomGameData.mPlayers;
          var humans:int = 0;
          for(var i:int = 0; i < int(members.length); i++)
          {
-            if(members[i] != null && !members[i].method_4289())
+            if(members[i] != null && !members[i].IsABot())
             {
                humans++;
             }
@@ -231,26 +231,26 @@ package bh.platform.net
       public static function levelId() : uint
       {
          var core:Object = game();
-         var level:Object = core != null ? core.var_6244.method_8645() : null;
-         return level != null ? uint(level.var_8543) : 0;
+         var level:Object = core != null ? core.mCustomGameData.GetLevelToLoad() : null;
+         return level != null ? uint(level.mLevelID) : 0;
       }
 
       public static function localRecords(core:Object = null) : Array
       {
          core = core || game();
          var out:Array = [];
-         var members:Object = core.var_6244.var_1751;
-         var players:Object = core.var_7050;
+         var members:Object = core.mCustomGameData.mPlayers;
+         var players:Object = core.mEntities;
          var mine:Object = null;
          var bots:Array = [];
          for(var j:int = 0; players != null && j < int(players.length); j++)
          {
             var pl:Object = players[j];
-            if(pl.var_8233 != null)
+            if(pl.mBrain != null)
             {
                bots.push(pl);
             }
-            else if(uint(pl.var_14656) == uint(core.var_14656))
+            else if(uint(pl.var_14924) == uint(core.var_14924))
             {
                mine = pl;
             }
@@ -263,12 +263,12 @@ package bh.platform.net
             {
                continue;
             }
-            if(m.method_4289())
+            if(m.IsABot())
             {
                out.push(asPlaying(record(m),bot < bots.length ? bots[bot] : null));
                bot++;
             }
-            else if(uint(m.var_14656) == uint(core.var_14656))
+            else if(uint(m.var_14924) == uint(core.var_14924))
             {
                out.push(asPlaying(record(m),mine));
             }
@@ -278,28 +278,28 @@ package bh.platform.net
 
       private static function asPlaying(r:Array, player:Object) : Array
       {
-         if(player == null || player.var_13881 == null)
+         if(player == null || player.mHeroType == null)
          {
             return r;
          }
-         var costume:Object = player.var_108;
-         if(costume != null && costume.var_9162 && player.var_10767 != null)
+         var costume:Object = player.mCostumeType;
+         if(costume != null && costume.var_9323 && player.var_10958 != null)
          {
-            costume = player.var_10767[0];
+            costume = player.var_10958[0];
          }
          var slot:int = Math.max(0,Math.min(SLOTS - 1,int(r[19])));
-         var look:uint = HeroType.method_5610(player.var_13881,costume);
+         var look:uint = HeroType.method_5732(player.mHeroType,costume);
          r[22][slot][4] = look;
          r[23][0] = look;
          if(costume != null)
          {
-            r[22][slot][6] = uint(costume.var_14823);
-            r[23][1] = uint(costume.var_14823);
+            r[22][slot][6] = uint(costume.mCostumeID);
+            r[23][1] = uint(costume.mCostumeID);
          }
-         if(player.var_14421 != null)
+         if(player.mColorScheme != null)
          {
-            r[9] = uint(player.var_14421.var_9518);
-            r[23][2] = uint(player.var_14421.var_9518);
+            r[9] = uint(player.mColorScheme.mColorSchemeID);
+            r[23][2] = uint(player.mColorScheme.mColorSchemeID);
          }
          return r;
       }
@@ -309,82 +309,82 @@ package bh.platform.net
          var slots:Array = [];
          for(var i:int = 0; i < SLOTS; i++)
          {
-            var s:Object = member.var_12798[i];
-            slots.push([s.var_12905 ? 1 : 0,uint(s.var_13852),uint(s.var_15258),uint(s.var_3173),uint(s.var_11835),uint(s.var_9049),
-               uint(s.var_14823)]);
+            var s:Object = member.mHeroDataList[i];
+            slots.push([s.mbRandom ? 1 : 0,uint(s.mXPPercent),uint(s.mWeaponSkinValues),uint(s.mRuneIndex),uint(s.var_12052),uint(s.mHeroLevel),
+               uint(s.mCostumeID)]);
          }
-         var stats:Object = member.var_9478;
-         return [uint(member.var_12512),uint(member.var_14656),String(member.var_6307 != null ? member.var_6307.var_14792 : ""),
-            String(member.var_1077 != null ? member.var_1077.var_14792 : ""),uint(member.var_2826),uint(member.var_7621),
-            uint(member.var_9352),String(member.var_7572 || ""),uint(member.var_3540),uint(member.var_7774),int(member.var_8790),
-            uint(member.var_8173),uint(member.var_12935),uint(member.var_8902),uint(member.var_6607),uint(member.var_14618),
-            uint(member.var_9656),uint(member.var_7600),uint(member.var_14291),uint(member.var_10722),int(member.var_8079),
-            [uint(stats.var_13360),uint(stats.var_11025),uint(stats.var_4371)],slots,
-            [member.var_5540 != null ? uint(member.var_5540.var_11835) : 0,member.var_2483 != null ? uint(member.var_2483.var_14823) : 0,
-            member.var_13724 != null ? uint(member.var_13724.var_9518) : 0,uint(member.var_5158),uint(member.var_12551),
-            uint(member.var_12740),uint(member.var_5378),uint(member.var_12121)]];
+         var stats:Object = member.var_9643;
+         return [uint(member.var_12739),uint(member.var_14924),String(member.var_6422 != null ? member.var_6422.mCharName : ""),
+            String(member.clanName != null ? member.clanName.mCharName : ""),uint(member.var_2876),uint(member.var_7757),
+            uint(member.var_9516),String(member.var_7708 || ""),uint(member.mTeam),uint(member.mColorID),int(member.mBotDifficulty),
+            uint(member.mSpawnbotID),uint(member.var_13173),uint(member.var_9062),uint(member.var_6725),uint(member.var_14885),
+            uint(member.mAvatarID),uint(member.var_7736),uint(member.mOrderID),uint(member.mPendingRelayIdx),int(member.var_8217),
+            [uint(stats.var_13605),uint(stats.var_11217),uint(stats.var_4446)],slots,
+            [member.mPendingHero != null ? uint(member.mPendingHero.var_12052) : 0,member.mPendingCostume != null ? uint(member.mPendingCostume.mCostumeID) : 0,
+            member.mPendingColor != null ? uint(member.mPendingColor.mColorSchemeID) : 0,uint(member.mPendingRuneIndex),uint(member.mPendingWeaponSkinValues),
+            uint(member.mPendingSpawnbotID),uint(member.var_5473),uint(member.var_12342)]];
       }
 
       private static function build(core:Object, r:Array) : Object
       {
-         var m:Object = new class_107(core,String(r[2]),uint(r[1]),uint(r[6]),String(r[7]),String(r[3]),uint(r[4]),uint(r[5]));
-         m.var_12512 = uint(r[0]);
-         m.var_3540 = uint(r[8]);
-         m.var_7774 = uint(r[9]);
-         m.var_8790 = int(r[10]);
-         m.var_8173 = uint(r[11]);
-         m.var_12935 = uint(r[12]);
-         m.var_8902 = uint(r[13]);
-         m.var_6607 = uint(r[14]);
-         m.var_14618 = uint(r[15]);
-         m.var_9656 = uint(r[16]);
-         m.var_7600 = uint(r[17]);
-         m.var_14291 = uint(r[18]);
-         m.var_10722 = uint(r[19]);
-         m.var_8079 = int(r[20]);
-         m.var_9478.var_13360 = uint(r[21][0]);
-         m.var_9478.var_11025 = uint(r[21][1]);
-         m.var_9478.var_4371 = uint(r[21][2]);
+         var m:Object = new CustomGamePlayer(core,String(r[2]),uint(r[1]),uint(r[6]),String(r[7]),String(r[3]),uint(r[4]),uint(r[5]));
+         m.var_12739 = uint(r[0]);
+         m.mTeam = uint(r[8]);
+         m.mColorID = uint(r[9]);
+         m.mBotDifficulty = int(r[10]);
+         m.mSpawnbotID = uint(r[11]);
+         m.var_13173 = uint(r[12]);
+         m.var_9062 = uint(r[13]);
+         m.var_6725 = uint(r[14]);
+         m.var_14885 = uint(r[15]);
+         m.mAvatarID = uint(r[16]);
+         m.var_7736 = uint(r[17]);
+         m.mOrderID = uint(r[18]);
+         m.mPendingRelayIdx = uint(r[19]);
+         m.var_8217 = int(r[20]);
+         m.var_9643.var_13605 = uint(r[21][0]);
+         m.var_9643.var_11217 = uint(r[21][1]);
+         m.var_9643.var_4446 = uint(r[21][2]);
          look(m,r);
          var view:Array = r[23];
-         m.var_5158 = uint(view[3]);
-         m.var_12551 = uint(view[4]);
-         m.var_12740 = uint(view[5]);
-         m.var_5378 = uint(view[6]);
-         m.var_12121 = uint(view[7]);
-         m.var_3605 = true;
+         m.mPendingRuneIndex = uint(view[3]);
+         m.mPendingWeaponSkinValues = uint(view[4]);
+         m.mPendingSpawnbotID = uint(view[5]);
+         m.var_5473 = uint(view[6]);
+         m.var_12342 = uint(view[7]);
+         m.var_3667 = true;
          return m;
       }
 
       private static function look(m:Object, r:Array) : void
       {
-         m.var_7774 = uint(r[9]);
+         m.mColorID = uint(r[9]);
          for(var i:int = 0; i < SLOTS; i++)
          {
-            var s:Object = m.var_12798[i];
+            var s:Object = m.mHeroDataList[i];
             var v:Array = r[22][i];
-            s.var_12905 = int(v[0]) != 0;
-            s.var_13852 = uint(v[1]);
-            s.var_15258 = uint(v[2]);
-            s.var_3173 = uint(v[3]);
-            s.var_11835 = uint(v[4]);
-            s.var_9049 = uint(v[5]);
-            s.var_14823 = uint(v[6]);
+            s.mbRandom = int(v[0]) != 0;
+            s.mXPPercent = uint(v[1]);
+            s.mWeaponSkinValues = uint(v[2]);
+            s.mRuneIndex = uint(v[3]);
+            s.var_12052 = uint(v[4]);
+            s.mHeroLevel = uint(v[5]);
+            s.mCostumeID = uint(v[6]);
          }
          var view:Array = r[23];
-         m.var_5540 = uint(view[0]) != 0 ? HeroType.var_2158.method_4935(uint(view[0])) : null;
-         m.var_2483 = uint(view[1]) != 0 ? CostumeType.var_12721[uint(view[1])] : null;
-         m.var_13724 = uint(view[2]) != 0 ? class_76.var_12696[uint(view[2])] : null;
+         m.mPendingHero = uint(view[0]) != 0 ? HeroType.var_2197.method_5042(uint(view[0])) : null;
+         m.mPendingCostume = uint(view[1]) != 0 ? CostumeType.gCostumeById[uint(view[1])] : null;
+         m.mPendingColor = uint(view[2]) != 0 ? ColorSchemeType.gColorSchemeById[uint(view[2])] : null;
       }
 
       public static function apply(core:Object, records:Array) : void
       {
          core = core || game();
-         var members:Object = core.var_6244.var_1751;
+         var members:Object = core.mCustomGameData.mPlayers;
          var mine:Object = null;
          for(var i:int = 0; i < int(members.length); i++)
          {
-            if(members[i] != null && !members[i].method_4289() && uint(members[i].var_14656) == uint(core.var_14656))
+            if(members[i] != null && !members[i].IsABot() && uint(members[i].var_14924) == uint(core.var_14924))
             {
                mine = members[i];
             }
@@ -392,16 +392,16 @@ package bh.platform.net
          var list:Array = [];
          for each(var r:Array in records)
          {
-            if(uint(r[0]) != 3 && uint(r[1]) == uint(core.var_14656) && mine != null)
+            if(uint(r[0]) != 3 && uint(r[1]) == uint(core.var_14924) && mine != null)
             {
-               mine.var_4125 = 0;
+               mine.mInputIndex = 0;
                look(mine,r);
                list.push(mine);
             }
             else
             {
                var m:Object = build(core,r);
-               m.var_4125 = uint(r[0]) == 3 ? 0 : uint(-1);
+               m.mInputIndex = uint(r[0]) == 3 ? 0 : uint(-1);
                list.push(m);
             }
          }
@@ -415,24 +415,24 @@ package bh.platform.net
       public static function launch(core:Object, room:uint, seed:uint, levelID:uint) : Boolean
       {
          core = core || game();
-         var level:Object = LevelType.var_3683[levelID];
+         var level:Object = LevelType.gLevelById[levelID];
          if(level == null)
          {
             PrivateServer.log("peer training " + room + " refused unknown level " + levelID);
             return false;
          }
-         core.var_10906 = 0;
-         P2PSession.begin(room,uint(core.var_14656),core);
-         core.var_6244.var_14860 = level;
-         class_50.var_5617.method_4224(seed);
+         core.mOnlineGroupType = 0;
+         P2PSession.begin(room,uint(core.var_14924),core);
+         core.mCustomGameData.mTargetLevelType = level;
+         MathUtil.var_5720.Seed(seed);
          SimRandom.start(seed);
          CheckpointExtras.reset();
          PrivateServer.log("peer training " + room + " launching level " + levelID + " from shared seed " + seed);
-         alignColours(core.var_6244.var_1751);
+         alignColours(core.mCustomGameData.mPlayers);
          OnlineTraining.launch(core);
-         remotePlayers(core,uint(core.var_14656));
+         remotePlayers(core,uint(core.var_14924));
          sharedKeys(core,seed);
-         PrivateServer.log("peer training " + room + " local match seed " + core.var_10040);
+         PrivateServer.log("peer training " + room + " local match seed " + core.mRandomSeed);
          return true;
       }
 
@@ -443,10 +443,10 @@ package bh.platform.net
             try
             {
                var m:Object = members[i];
-               if(!m.method_4289() && m.var_13724 != null && uint(m.var_13724.var_9518) != uint(m.var_7774))
+               if(!m.IsABot() && m.mPendingColor != null && uint(m.mPendingColor.mColorSchemeID) != uint(m.mColorID))
                {
-                  PrivateServer.log("P2P colour of player " + m.var_14656 + ": " + m.var_7774 + " -> " + m.var_13724.var_9518);
-                  m.method_939(uint(m.var_13724.var_9518),true);
+                  PrivateServer.log("P2P colour of player " + m.var_14924 + ": " + m.mColorID + " -> " + m.mPendingColor.mColorSchemeID);
+                  m.SetColor(uint(m.mPendingColor.mColorSchemeID),true);
                }
             }
             catch(e:Error)
@@ -458,18 +458,18 @@ package bh.platform.net
       public static function remotePlayers(core:Object, me:uint) : uint
       {
          var local:uint = 0;
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length); i++)
          {
             var p:Object = players[i];
-            if(uint(p.var_14656) == me && local == 0)
+            if(uint(p.var_14924) == me && local == 0)
             {
-               local = uint(p.var_11355);
+               local = uint(p.mEntID);
             }
-            var f:uint = uint(p.var_1249);
-            if(uint(p.var_14656) != me && (f & 8) != 0 && (f & (32 | 128)) == 0)
+            var f:uint = uint(p.mEntFlags);
+            if(uint(p.var_14924) != me && (f & 8) != 0 && (f & (32 | 128)) == 0)
             {
-               p.var_1249 = (f & ~8) | 4;
+               p.mEntFlags = (f & ~8) | 4;
             }
          }
          return local;
@@ -477,28 +477,28 @@ package bh.platform.net
 
       public static function sharedKeys(core:Object, seed:uint) : void
       {
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          var keys:Random = new Random();
          var drifted:Array = [];
          for(var i:int = 0; i < int(players.length); i++)
          {
             var p:Object = players[i];
-            keys.method_4224(uint(seed ^ 0x6A4B3C2D ^ uint(uint(p.var_14656) * 2654435761)));
-            var key:uint = keys.method_207();
-            var unset:Boolean = uint(p.var_6333) == 0;
-            var value:uint = unset ? key : uint(p.method_5661());
+            keys.Seed(uint(seed ^ 0x6A4B3C2D ^ uint(uint(p.var_14924) * 2654435761)));
+            var key:uint = keys.Rand();
+            var unset:Boolean = uint(p.var_6449) == 0;
+            var value:uint = unset ? key : uint(p.method_5784());
             if(unset)
             {
-               drifted.push(uint(p.var_14656) + ":" + uint(p.var_3596).toString(16));
+               drifted.push(uint(p.var_14924) + ":" + uint(p.m3OUXkhECurrentAerialJumpCount_key).toString(16));
             }
-            p.var_3596 = key;
-            p.method_3321(value);
+            p.m3OUXkhECurrentAerialJumpCount_key = key;
+            p.method_3385(value);
          }
-         var general:Random = class_50.var_5617;
-         var h:uint = uint(2166136261 ^ general.var_12730);
+         var general:Random = MathUtil.var_5720;
+         var h:uint = uint(2166136261 ^ general.var_12964);
          for(var w:int = 0; w < 16; w++)
          {
-            h = uint((h ^ general.var_12512[w]) * 16777619);
+            h = uint((h ^ general.var_12739[w]) * 16777619);
          }
          PrivateServer.log("P2P shared player keys set; the build's own keys " + drifted.join(" ") +
             ", general generator after the build " + h.toString(16));

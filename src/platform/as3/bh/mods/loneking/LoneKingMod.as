@@ -12,7 +12,7 @@ package bh.mods.loneking
 
       public static function register() : void
       {
-         ModModes.registerRules(MODE,function(game:GameCore):class_334
+         ModModes.registerRules(MODE,function(game:GameCore):class_340
          {
             return new LoneKingRules(game);
          });

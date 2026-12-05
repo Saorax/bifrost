@@ -163,7 +163,7 @@ package bh.platform
 
       private static function inTraining(core:Object) : Boolean
       {
-         return core != null && (uint(core.var_3595) & TRAINING_MODE) != 0;
+         return core != null && (uint(core.mGameState) & TRAINING_MODE) != 0;
       }
 
       private static function onKey(event:Object) : Boolean
@@ -200,7 +200,7 @@ package bh.platform
          }
          if(!inTraining(core))
          {
-            if((uint(core.var_3595) & PAUSED) == 0)
+            if((uint(core.mGameState) & PAUSED) == 0)
             {
                wantSave = wantLoad = false;
             }
@@ -228,8 +228,8 @@ package bh.platform
 
       private static function trySave(core:Object) : void
       {
-         var now:uint = uint(core.var_13849);
-         var players:Object = core.var_7050;
+         var now:uint = uint(core.mServerTimeLastTick);
+         var players:Object = core.mEntities;
          if(saveFrom == 0 || saveFrom > now)
          {
             saveFrom = now;
@@ -237,10 +237,10 @@ package bh.platform
          var missing:Boolean = false;
          for(var i:int = 0; i < int(players.length); i++)
          {
-            if(players[i].var_7944 == null)
+            if(players[i].mSavedStates == null)
             {
-               players[i].var_7944 = new class_361();
-               players[i].var_9577 = new IntMap();
+               players[i].mSavedStates = new class_367();
+               players[i].mPlayedSounds = new IntMap();
                missing = true;
             }
          }
@@ -260,15 +260,15 @@ package bh.platform
                return;
             }
          }
-         var items:Object = core.var_14281.var_14445;
-         var s:Object = {"key":key,"match":core.var_13110.method_3072(int(key)),"players":[],
+         var items:Object = core.mItemManager.mSavedItemStates;
+         var s:Object = {"key":key,"match":core.mSavedGameStates.GetState(int(key)),"players":[],
             "items":items != null ? items.h[key] : null,"inMap":true,"brains":[]};
          for(i = 0; i < int(players.length); i++)
          {
-            s.players.push(players[i].var_7944.method_3072(int(key)));
-            var b:Object = players[i].var_8233;
-            s.brains.push(b != null && b.var_13063 != null ? {"brain":b,"state":Type.getClass(b.var_13063),"values":scalars(b,players),
-               "pad":scalars(b.var_12188,null),"plan":scalars(b.var_5119,null),"threat":scalars(b.var_14739,null)} : null);
+            s.players.push(players[i].mSavedStates.GetState(int(key)));
+            var b:Object = players[i].mBrain;
+            s.brains.push(b != null && b.mCurrState != null ? {"brain":b,"state":Type.getClass(b.mCurrState),"values":scalars(b,players),
+               "pad":scalars(b.mKeyboardInput,null),"plan":scalars(b.var_5203,null),"threat":scalars(b.var_15006,null)} : null);
          }
          s.random = randomState();
          slots[saveInto] = s;
@@ -291,14 +291,14 @@ package bh.platform
 
       private static function complete(core:Object, key:uint) : Boolean
       {
-         if(key < 16 || core.var_13110 == null || core.var_13110.method_3072(int(key)) == null)
+         if(key < 16 || core.mSavedGameStates == null || core.mSavedGameStates.GetState(int(key)) == null)
          {
             return false;
          }
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length); i++)
          {
-            if(players[i].var_7944 == null || players[i].var_7944.method_3072(int(key)) == null)
+            if(players[i].mSavedStates == null || players[i].mSavedStates.GetState(int(key)) == null)
             {
                return false;
             }
@@ -309,14 +309,14 @@ package bh.platform
       private static function inMaps(core:Object, s:Object) : Boolean
       {
          var key:int = int(s.key);
-         if(core.var_13110.method_3072(key) !== s.match)
+         if(core.mSavedGameStates.GetState(key) !== s.match)
          {
             return false;
          }
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length) && i < s.players.length; i++)
          {
-            if(players[i].var_7944 == null || players[i].var_7944.method_3072(key) !== s.players[i])
+            if(players[i].mSavedStates == null || players[i].mSavedStates.GetState(key) !== s.players[i])
             {
                return false;
             }
@@ -326,7 +326,7 @@ package bh.platform
 
       private static function usable(core:Object, s:Object) : Boolean
       {
-         if(int(core.var_7050.length) != s.players.length)
+         if(int(core.mEntities.length) != s.players.length)
          {
             return false;
          }
@@ -341,19 +341,19 @@ package bh.platform
          }
          s.inMap = false;
          var key:int = int(s.key);
-         if(core.var_13110.method_3072(key) === s.match)
+         if(core.mSavedGameStates.GetState(key) === s.match)
          {
-            core.var_13110.class_481(key,null);
+            core.mSavedGameStates.class_503(key,null);
          }
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length) && i < s.players.length; i++)
          {
-            if(players[i].var_7944 != null && players[i].var_7944.method_3072(key) === s.players[i])
+            if(players[i].mSavedStates != null && players[i].mSavedStates.GetState(key) === s.players[i])
             {
-               players[i].var_7944.class_481(key,null);
+               players[i].mSavedStates.class_503(key,null);
             }
          }
-         var items:Object = core.var_14281.var_14445;
+         var items:Object = core.mItemManager.mSavedItemStates;
          if(items != null && s.items != null && items.h[key] === s.items)
          {
             items.remove(key);
@@ -363,16 +363,16 @@ package bh.platform
       private static function unpark(core:Object, s:Object) : void
       {
          var key:int = int(s.key);
-         core.var_13110.class_481(key,s.match);
-         var players:Object = core.var_7050;
+         core.mSavedGameStates.class_503(key,s.match);
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length) && i < s.players.length; i++)
          {
-            if(players[i].var_7944 != null)
+            if(players[i].mSavedStates != null)
             {
-               players[i].var_7944.class_481(key,s.players[i]);
+               players[i].mSavedStates.class_503(key,s.players[i]);
             }
          }
-         var items:Object = core.var_14281.var_14445;
+         var items:Object = core.mItemManager.mSavedItemStates;
          if(items != null && s.items != null)
          {
             items.h[key] = s.items;
@@ -388,7 +388,7 @@ package bh.platform
 
       private static function parkOld(core:Object) : void
       {
-         var now:uint = uint(core.var_13849);
+         var now:uint = uint(core.mServerTimeLastTick);
          for each(var s:Object in slots)
          {
             if(s != null && s.inMap && now >= uint(s.key) + KEEP_AFTER)
@@ -413,7 +413,7 @@ package bh.platform
          }
          if(!usable(core,s))
          {
-            Platform.log("training state slot " + (i + 1) + " at " + s.key + " ms expired (match time now " + core.var_13849 + ")");
+            Platform.log("training state slot " + (i + 1) + " at " + s.key + " ms expired (match time now " + core.mServerTimeLastTick + ")");
             slots[i] = null;
             show("Saved state expired  (slot " + (i + 1) + ")");
             return null;
@@ -432,7 +432,7 @@ package bh.platform
       private static function doLoad(core:Object, i:int) : void
       {
          var s:Object = slots[i];
-         var was:uint = uint(core.var_13849);
+         var was:uint = uint(core.mServerTimeLastTick);
          if(s != null && s === lastLoaded && was >= uint(s.key) && was < uint(s.key) + 2 * STEP_MS && usable(core,s))
          {
             show("State loaded  (slot " + (i + 1) + ")");
@@ -446,7 +446,7 @@ package bh.platform
          var key:uint = uint(s.key);
          cutInputs(core,key);
          rollBack(core,key);
-         core.var_12659 = key;
+         core.mServerTimeThisTick = key;
          loaded(core,s,i);
          Platform.log("training state loaded: slot " + (i + 1) + ", " + key + " ms (from " + was + ")");
       }
@@ -489,15 +489,15 @@ package bh.platform
 
       private static function rollBack(core:Object, saved:uint) : void
       {
-         var longCursor:uint = uint(core.var_1185);
-         core.var_10941 = 0;
-         core.var_1185 = 0;
-         core.method_4383(saved,true);
-         core.var_10941 = saved > 60016 ? alignedAtOrBefore(saved - 60000) : 0;
-         core.var_1185 = longCursor < saved ? longCursor : 0;
-         if(uint(core.var_7830) + 16 != saved)
+         var longCursor:uint = uint(core.mLastTimeHardClearedOldSaveStates);
+         core.mLastTimeSoftClearedOldSaveStates = 0;
+         core.mLastTimeHardClearedOldSaveStates = 0;
+         core.CheckShouldRollback(saved,true);
+         core.mLastTimeSoftClearedOldSaveStates = saved > 60016 ? alignedAtOrBefore(saved - 60000) : 0;
+         core.mLastTimeHardClearedOldSaveStates = longCursor < saved ? longCursor : 0;
+         if(uint(core.mServerTimeRollback) + 16 != saved)
          {
-            Platform.log("training state: rollback went to " + core.var_7830 + " for " + saved);
+            Platform.log("training state: rollback went to " + core.mServerTimeRollback + " for " + saved);
          }
       }
 
@@ -518,52 +518,52 @@ package bh.platform
 
       private static function wakeBrains(core:Object, t:uint) : void
       {
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length); i++)
          {
-            var b:Object = players[i] != null ? players[i].var_8233 : null;
+            var b:Object = players[i] != null ? players[i].mBrain : null;
             if(b == null)
             {
                continue;
             }
-            if(uint(b.var_5696) > t)
+            if(uint(b.mNextThinkTime) > t)
             {
-               b.var_5696 = t;
+               b.mNextThinkTime = t;
             }
-            if(uint(b.var_1859) > t)
+            if(uint(b.var_1893) > t)
             {
-               b.var_1859 = 0;
+               b.var_1893 = 0;
             }
          }
       }
 
       private static function randomState() : Vector.<uint>
       {
-         var r:Object = class_50.var_5617;
+         var r:Object = MathUtil.var_5720;
          if(SimRandom.active || r == null)
          {
             return null;
          }
          var v:Vector.<uint> = new Vector.<uint>(17,true);
-         v[0] = uint(r.var_12730);
+         v[0] = uint(r.var_12964);
          for(var i:int = 0; i < 16; i++)
          {
-            v[i + 1] = uint(r.var_12512[i]);
+            v[i + 1] = uint(r.var_12739[i]);
          }
          return v;
       }
 
       private static function restoreRandom(v:Vector.<uint>) : void
       {
-         var r:Object = class_50.var_5617;
+         var r:Object = MathUtil.var_5720;
          if(v == null || SimRandom.active || r == null)
          {
             return;
          }
-         r.var_12730 = v[0];
+         r.var_12964 = v[0];
          for(var i:int = 0; i < 16; i++)
          {
-            r.var_12512[i] = v[i + 1];
+            r.var_12739[i] = v[i + 1];
          }
       }
 
@@ -612,94 +612,94 @@ package bh.platform
 
       private static function restoreBrains(core:Object, s:Object) : void
       {
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          var brains:Array = s.brains as Array;
          for(var i:int = 0; brains != null && i < int(players.length) && i < brains.length; i++)
          {
             var saved:Object = brains[i];
-            var b:Object = players[i] != null ? players[i].var_8233 : null;
-            if(saved == null || b == null || b !== saved.brain || b.var_13063 == null)
+            var b:Object = players[i] != null ? players[i].mBrain : null;
+            if(saved == null || b == null || b !== saved.brain || b.mCurrState == null)
             {
                continue;
             }
-            var was:String = getQualifiedClassName(b.var_13063);
-            b.var_13063.method_7875();
-            b.var_13063.method_470();
-            b.var_13063 = Type.createInstance(saved.state,[players[i]]);
-            b.var_13063.method_1270();
-            var level:uint = uint(b.var_9930);
-            var kinds:* = b.var_13033;
+            var was:String = getQualifiedClassName(b.mCurrState);
+            b.mCurrState.ExitState();
+            b.mCurrState.DestroyState();
+            b.mCurrState = Type.createInstance(saved.state,[players[i]]);
+            b.mCurrState.EnterState();
+            var level:uint = uint(b.mDifficulty);
+            var kinds:* = b.var_13275;
             putBack(b,saved.values);
-            b.var_9930 = level;
-            b.var_13033 = kinds;
-            putBack(b.var_12188,saved.pad);
-            putBack(b.var_5119,saved.plan);
-            putBack(b.var_14739,saved.threat);
-            Platform.log("training state: brain " + i + " back to " + getQualifiedClassName(b.var_13063) + " (was " + was + ")");
+            b.mDifficulty = level;
+            b.var_13275 = kinds;
+            putBack(b.mKeyboardInput,saved.pad);
+            putBack(b.var_5203,saved.plan);
+            putBack(b.var_15006,saved.threat);
+            Platform.log("training state: brain " + i + " back to " + getQualifiedClassName(b.mCurrState) + " (was " + was + ")");
          }
       }
 
       private static function cutInputs(core:Object, time:uint) : void
       {
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length); i++)
          {
-            var state:Object = players[i].var_10012;
-            if(state == null || state.var_11813 == null)
+            var state:Object = players[i].mPlayerInput;
+            if(state == null || state.mConfirmedInputs == null)
             {
                continue;
             }
-            var history:Array = state.var_11813;
-            while(history.length > 1 && uint(history[history.length - 1].var_5941) >= time)
+            var history:Array = state.mConfirmedInputs;
+            while(history.length > 1 && uint(history[history.length - 1].mInputTime) >= time)
             {
                history.pop();
             }
-            if(int(state.var_14092) >= history.length)
+            if(int(state.var_14348) >= history.length)
             {
-               state.var_14092 = history.length - 1;
+               state.var_14348 = history.length - 1;
             }
-            var held:uint = uint(state.var_13831);
-            if(uint(history[history.length - 1].var_1212) != held)
+            var held:uint = uint(state.var_14079);
+            if(uint(history[history.length - 1].mInputData) != held)
             {
-               history.push(new class_224(time,held));
+               history.push(new InputState(time,held));
             }
          }
       }
 
       private static function shiftInputs(core:Object, from:uint, to:uint) : void
       {
-         var players:Object = core.var_7050;
+         var players:Object = core.mEntities;
          for(var i:int = 0; i < int(players.length); i++)
          {
-            var state:Object = players[i].var_10012;
-            if(state == null || state.var_11813 == null)
+            var state:Object = players[i].mPlayerInput;
+            if(state == null || state.mConfirmedInputs == null)
             {
                continue;
             }
-            var history:Array = state.var_11813;
+            var history:Array = state.mConfirmedInputs;
             var bits:uint = RemoteInput.bitsAt(state,to);
             var kept:Array = [];
             var later:Array = [];
             for each(var e:Object in history)
             {
-               var t:uint = uint(e.var_5941);
+               var t:uint = uint(e.mInputTime);
                if(t < from && t <= to)
                {
                   kept.push(e);
                }
                else if(t > to)
                {
-                  later.push(new class_224(uint(Number(t) + Number(from) - Number(to)),uint(e.var_1212)));
+                  later.push(new InputState(uint(Number(t) + Number(from) - Number(to)),uint(e.mInputData)));
                }
             }
-            kept.push(new class_224(from,bits));
+            kept.push(new InputState(from,bits));
             var at:int = kept.length - 1;
             history.length = 0;
             for each(e in kept.concat(later))
             {
                history.push(e);
             }
-            state.var_14092 = at;
+            state.var_14348 = at;
          }
       }
 
@@ -714,16 +714,16 @@ package bh.platform
          {
             var core:Object = game();
             var parts:Array = [];
-            var match:Object = new class_363(core as GameCore);
-            parts.push(fnv(match.var_5133));
-            diffMatch(match.var_5133);
-            match.method_470();
-            var players:Object = core.var_7050;
+            var match:Object = new SavedGameState(core as GameCore);
+            parts.push(fnv(match.mByteArray));
+            diffMatch(match.mByteArray);
+            match.DestroyState();
+            var players:Object = core.mEntities;
             for(var i:int = 0; i < int(players.length); i++)
             {
-               var one:Object = new class_362(players[i]);
-               parts.push(fnv(one.var_5133));
-               one.method_470();
+               var one:Object = new SavedEntityState(players[i]);
+               parts.push(fnv(one.mByteArray));
+               one.DestroyState();
             }
             lastHash = parts.join(" ");
             Platform.log("training state after load " + loads + " (" + loadedAt + " ms): " + lastHash);

@@ -149,7 +149,7 @@ package bh.platform
       {
          try
          {
-            return !Platform.matchRunning && ScreenManager.var_10617 != null && ScreenManager.var_10617.isActive;
+            return !Platform.matchRunning && ScreenManager.screenMainMenu != null && ScreenManager.screenMainMenu.isActive;
          }
          catch(e:Error)
          {

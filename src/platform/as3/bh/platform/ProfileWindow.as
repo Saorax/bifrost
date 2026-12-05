@@ -59,9 +59,9 @@ package bh.platform
          {
             window = new ProfileWindow(ScreenManager.owner);
             ScreenManager.registerScreen(window);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               window.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               window.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          if(!listening)
@@ -185,7 +185,7 @@ package bh.platform
          var bio:String = p.bio != null ? String(p.bio) : "";
          try
          {
-            return bio ? class_406.method_3025(bio,false) : "";
+            return bio ? ScreenChatBox.ProfanityFilter(bio,false) : "";
          }
          catch(e:Error)
          {
@@ -379,12 +379,12 @@ package bh.platform
                if(d == null)
                {
                   d = new PaperDoll(ScreenManager.owner,new MovieClip(),null,0,0,null,1);
-                  PaperDoll.method_2875(d,class_559.method_7416(uint(id)));
+                  PaperDoll.method_2927(d,class_581.method_7577(uint(id)));
                   frameDolls[id] = d;
                }
                var holder:Sprite = new Sprite();
-               holder.addChild(d.var_219);
-               var b:Rectangle = d.var_219.getBounds(holder);
+               holder.addChild(d.mHolder);
+               var b:Rectangle = d.mHolder.getBounds(holder);
                if(b.width <= 0 || b.height <= 0)
                {
                   return null;
@@ -394,8 +394,8 @@ package bh.platform
                bd.draw(holder,new Matrix(sc,0,0,sc,(size - b.width * sc) / 2 - b.x * sc,(size - b.height * sc) / 2 -
                   b.y * sc),null,null,null,true);
                frames[k] = bd;
-               holder.removeChild(d.var_219);
-               d.method_5548();
+               holder.removeChild(d.mHolder);
+               d.DestroyPaperDoll();
                delete frameDolls[id];
             }
             catch(e:Error)
@@ -414,12 +414,12 @@ package bh.platform
          {
             try
             {
-               var type:Object = class_297.var_11158 != null ? class_297.var_11158[theme] : null;
-               if(type == null || !type.var_5894 || !type.clipLibrary)
+               var type:Object = PlayerThemeType.gPlayerThemesByID != null ? PlayerThemeType.gPlayerThemesByID[theme] : null;
+               if(type == null || !type.mNameplateAsset || !type.clipLibrary)
                {
                   return null;
                }
-               var clip:MovieClip = class_687.method_1714(String(type.var_5894),String(type.clipLibrary));
+               var clip:MovieClip = UIManager.CreateUIObject(String(type.mNameplateAsset),String(type.clipLibrary));
                if(clip == null)
                {
                   return null;
@@ -858,7 +858,7 @@ package bh.platform
       {
          try
          {
-            var clip:MovieClip = weapon ? class_687.method_1714("a_WeaponIcon_" + weapon,"UI_Icons") : null;
+            var clip:MovieClip = weapon ? UIManager.CreateUIObject("a_WeaponIcon_" + weapon,"UI_Icons") : null;
             if(clip != null)
             {
                clip.stopAllMovieClips();

@@ -36,15 +36,15 @@ package bh.mods.examplescreen
 
       private static function addStrings() : void
       {
-         if(Localization.var_14676 == null)
+         if(Localization.var_14944 == null)
          {
             return;
          }
          for(var key:String in STRINGS)
          {
-            if(!Localization.var_14676.var_15061.exists(key))
+            if(!Localization.var_14944.var_15341.exists(key))
             {
-               Localization.var_14676.var_15061.method_65(key,STRINGS[key]);
+               Localization.var_14944.var_15341.method_65(key,STRINGS[key]);
             }
          }
       }
@@ -53,17 +53,17 @@ package bh.mods.examplescreen
       {
          addStrings();
          menu = m;
-         if(m.var_9668 != null && m.var_5281 != null && m.var_9668[STORE] != KEY_BUTTON)
+         if(m.var_9842 != null && m.var_5372 != null && m.var_9842[STORE] != KEY_BUTTON)
          {
-            m.var_9668[STORE] = KEY_BUTTON;
-            m.var_5281[STORE] = KEY_BUTTON_DESC;
+            m.var_9842[STORE] = KEY_BUTTON;
+            m.var_5372[STORE] = KEY_BUTTON_DESC;
             m.rebuildButtons();
             return;
          }
          var store:UiClip = m.buttons[STORE];
          if(store != null)
          {
-            store.var_15122 = onClick;
+            store.mButtonClickFunc = onClick;
          }
       }
 
@@ -76,12 +76,12 @@ package bh.mods.examplescreen
          open();
       }
 
-      private static function onInput(m:ScreenMainMenu, input:int, device:class_223) : Boolean
+      private static function onInput(m:ScreenMainMenu, input:int, device:InputDevice) : Boolean
       {
-         if((input == 11 || input == 17 || input == 23) && m.method_688() == STORE && device != null)
+         if((input == 11 || input == 17 || input == 23) && m.GetCursorIndex() == STORE && device != null)
          {
-            class_112.method_3429();
-            if(class_112.method_8187(device.mType,device.mControllerID) != null)
+            DeviceManager.UnassignAllDevices();
+            if(DeviceManager.ActivateAndGetDevice(device.mType,device.mControllerID) != null)
             {
                open();
             }
@@ -96,9 +96,9 @@ package bh.mods.examplescreen
          {
             screen = new ModsScreen(ScreenManager.owner);
             ScreenManager.registerScreen(screen);
-            if(ScreenManager.var_14744 != null)
+            if(ScreenManager.screenNewsPage != null)
             {
-               screen.registrationIndex = ScreenManager.var_14744.registrationIndex;
+               screen.registrationIndex = ScreenManager.screenNewsPage.registrationIndex;
             }
          }
          screen.Display();

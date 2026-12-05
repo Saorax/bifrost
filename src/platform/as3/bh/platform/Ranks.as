@@ -28,8 +28,8 @@ package bh.platform
       {
          try
          {
-            class_189.var_2469 = steps();
-            class_189.var_11921 = int(class_189.var_2469.length);
+            RatingInfo.STAR_RANKING = steps();
+            RatingInfo.STAR_RANKING_LENGTH = int(RatingInfo.STAR_RANKING.length);
          }
          catch(e:Error)
          {
@@ -40,7 +40,7 @@ package bh.platform
 
       private static function applyRankedRules() : void
       {
-         if(class_163.var_12703 == null || class_163.method_7804(RANKED_MODES[0]) == null)
+         if(GameModeType.sGameModeDict == null || GameModeType.GetGameModeByName(RANKED_MODES[0]) == null)
          {
             return;
          }
@@ -59,22 +59,22 @@ package bh.platform
          {
             if(warmUp == null)
             {
-               warmUp = class_163.method_7804("TrainingModeQueue");
+               warmUp = GameModeType.GetGameModeByName("TrainingModeQueue");
                if(warmUp == null)
                {
                   Hooks.frameStarting.remove(warmUpRules);
                   return;
                }
-               warmUpItems = warmUp.var_139;
+               warmUpItems = warmUp.var_144;
             }
             var core:Object = ScreenManager.owner;
-            var pl:Object = core != null && core.var_6244 != null ? core.var_6244.var_2390 : null;
-            var ranked:Boolean = pl != null && pl.var_9135;
+            var pl:Object = core != null && core.mCustomGameData != null ? core.mCustomGameData.var_2432 : null;
+            var ranked:Boolean = pl != null && pl.mbRanked;
             if(ranked != warmUpRanked)
             {
                warmUpRanked = ranked;
-               warmUp.var_139 = ranked ? "StandardNoGadgets" : warmUpItems;
-               Platform.log("ranks: the queue's warm-up plays with " + warmUp.var_139 + (ranked ? " (ranked queue)" : ""));
+               warmUp.var_144 = ranked ? "StandardNoGadgets" : warmUpItems;
+               Platform.log("ranks: the queue's warm-up plays with " + warmUp.var_144 + (ranked ? " (ranked queue)" : ""));
             }
          }
          catch(e:Error)
@@ -88,17 +88,17 @@ package bh.platform
          {
             try
             {
-               var row:Object = class_163.method_7804(name);
+               var row:Object = GameModeType.GetGameModeByName(name);
                if(row == null)
                {
                   continue;
                }
-               if(row.var_9821)
+               if(row.var_10001)
                {
-                  row.var_11695 = row.var_9821;
+                  row.mLevelSetName = row.var_10001;
                }
-               row.var_139 = "StandardNoGadgets";
-               Platform.log("ranks: " + name + " plays " + row.var_11695 + " with " + row.var_139);
+               row.var_144 = "StandardNoGadgets";
+               Platform.log("ranks: " + name + " plays " + row.mLevelSetName + " with " + row.var_144);
             }
             catch(e:Error)
             {
@@ -113,8 +113,8 @@ package bh.platform
          {
             return 0;
          }
-         var stars:uint = class_189.method_5563(uint(Math.max(1,rating)));
-         return stars == 0 ? 0 : 6 - int(class_189.method_1542(stars));
+         var stars:uint = RatingInfo.CalculateStarRating(uint(Math.max(1,rating)));
+         return stars == 0 ? 0 : 6 - int(RatingInfo.GetNotchFromIndex(stars));
       }
    }
 }

@@ -57,7 +57,7 @@ package bh.platform
          {
             return type;
          }
-         var base:String = rules[type.var_12666];
+         var base:String = rules[type.mScoringName];
          if(base == null)
          {
             return type;
@@ -65,9 +65,9 @@ package bh.platform
          if(types[base] === undefined)
          {
             types[base] = null;
-            for each(var t:ScoringType in ScoringType.var_11790)
+            for each(var t:ScoringType in ScoringType.gScoringList)
             {
-               if(t.var_12666 == base)
+               if(t.mScoringName == base)
                {
                   types[base] = t;
                }
@@ -76,25 +76,25 @@ package bh.platform
          return types[base] != null ? types[base] : type;
       }
 
-      public static function rulesCreated(manager:class_345) : void
+      public static function rulesCreated(manager:RulesManager) : void
       {
-         var type:ScoringType = manager.owner.var_8999.var_615;
-         var factory:Function = type != null ? factories[type.var_12666] : null;
+         var type:ScoringType = manager.owner.mGameSettings.mScoringType;
+         var factory:Function = type != null ? factories[type.mScoringName] : null;
          if(factory == null)
          {
             return;
          }
          try
          {
-            var made:class_334 = factory(manager.owner) as class_334;
+            var made:class_340 = factory(manager.owner) as class_340;
             if(made != null)
             {
-               manager.var_1712 = made;
+               manager.var_1745 = made;
             }
          }
          catch(e:Error)
          {
-            Platform.log("mode " + type.var_12666 + ": the code mod's rules failed, playing with the copied rules: " +
+            Platform.log("mode " + type.mScoringName + ": the code mod's rules failed, playing with the copied rules: " +
                e.getStackTrace());
          }
       }

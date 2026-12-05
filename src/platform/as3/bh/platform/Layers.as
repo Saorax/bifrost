@@ -13,13 +13,13 @@ package bh.platform
 
       public static function screens() : DisplayObjectContainer
       {
-         return class_687.var_15207;
+         return UIManager.var_15490;
       }
 
       public static function screenOf(d:DisplayObject) : DisplayObjectContainer
       {
-         var top:DisplayObjectContainer = class_687.var_15207;
-         var low:DisplayObjectContainer = class_687.var_8390;
+         var top:DisplayObjectContainer = UIManager.var_15490;
+         var low:DisplayObjectContainer = UIManager.var_8534;
          while(d != null && d.parent != null)
          {
             if(d.parent === top || d.parent === low)

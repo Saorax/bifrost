@@ -33,10 +33,10 @@ package bh.platform
          return p == 0 ? "Off" : p + "%";
       }
 
-      private static function placed(camera:class_52) : void
+      private static function placed(camera:Camera) : void
       {
-         var dx:Number = camera.var_5344.x;
-         var dy:Number = camera.var_5344.y;
+         var dx:Number = camera.mShakeVector.x;
+         var dy:Number = camera.mShakeVector.y;
          if(dx == 0 && dy == 0)
          {
             return;
@@ -51,12 +51,12 @@ package bh.platform
          }
          var cut:Number = (100 - percent) / 100;
          var game:GameCore = camera.owner;
-         game.var_9075.x -= dx * cut;
-         game.var_9075.y -= dy * cut;
+         game.levelLayer.x -= dx * cut;
+         game.levelLayer.y -= dy * cut;
          if(game.levelLayer3D != null)
          {
-            game.levelLayer3D.x = game.var_9075.x;
-            game.levelLayer3D.y = game.var_9075.y;
+            game.levelLayer3D.x = game.levelLayer.x;
+            game.levelLayer3D.y = game.levelLayer.y;
          }
       }
    }

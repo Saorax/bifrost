@@ -62,7 +62,7 @@ package bh.platform
       {
          try
          {
-            return Boolean(game.method_8786());
+            return Boolean(game.IsSettingsHubLockedForUser());
          }
          catch(e:Error)
          {
@@ -79,7 +79,7 @@ package bh.platform
          try
          {
             var t:Object = tabEnum(i);
-            return t != null && Boolean(game.method_2191(t));
+            return t != null && Boolean(game.method_2231(t));
          }
          catch(e:Error)
          {
@@ -113,7 +113,7 @@ package bh.platform
 
       protected function tabEnum(i:int) : Object
       {
-         var tabs:Array = game != null ? game.var_6777 as Array : null;
+         var tabs:Array = game != null ? game.var_6897 as Array : null;
          return tabs != null && i < tabs.length ? tabs[i] : null;
       }
 
@@ -125,13 +125,13 @@ package bh.platform
          {
             return out;
          }
-         var list:Object = Object(game.var_12155).method_4935(t);
+         var list:Object = Object(game.var_12376).method_5042(t);
          for(var k:int = 0; list != null && k < int(list.length); k++)
          {
             try
             {
-               game.method_7359(list[k]);
-               game.method_610(list[k]);
+               game.method_7520(list[k]);
+               game.UpdateValuesFromExternalSource(list[k]);
             }
             catch(e:Error)
             {
@@ -145,7 +145,7 @@ package bh.platform
       {
          try
          {
-            return lt != null && lt.var_2544 != null ? String(lt.var_2544.text) : "";
+            return lt != null && lt.var_2586 != null ? String(lt.var_2586.text) : "";
          }
          catch(e:Error)
          {
@@ -155,12 +155,12 @@ package bh.platform
 
       protected static function kindOf(w:Object) : String
       {
-         return String(w.var_987);
+         return String(w.var_1009);
       }
 
       protected static function optionName(w:Object) : String
       {
-         return String(w.var_5108);
+         return String(w.var_5193);
       }
 
       protected static function isIcons(w:Object) : Boolean
@@ -171,7 +171,7 @@ package bh.platform
 
       protected static function labelOf(w:Object) : String
       {
-         var s:String = textOf(w.var_8347);
+         var s:String = textOf(w.var_8491);
          if(s == "" || s == "DESCRIPTION" || s == "-")
          {
             var name:String = optionName(w).replace(/^(Game|Lobby|Player|Bot)_/,"");
@@ -185,20 +185,20 @@ package bh.platform
       {
          if(kindOf(w) == "InputText")
          {
-            return w.var_1544 != null ? String(w.var_1544) : "";
+            return w.var_1571 != null ? String(w.var_1571) : "";
          }
-         if(w.var_6220)
+         if(w.var_6333)
          {
-            return textOf(w.var_3587);
+            return textOf(w.var_3650);
          }
-         return w.var_1421 != null ? textOf(w.var_1421) : "";
+         return w.var_1444 != null ? textOf(w.var_1444) : "";
       }
 
       protected static function localized(key:String) : String
       {
          try
          {
-            var s:String = class_256.method_1351(key);
+            var s:String = class_262.method_1369(key);
             return s != null && s != "" ? s : key;
          }
          catch(e:Error)
@@ -209,16 +209,16 @@ package bh.platform
 
       protected static function iconSelected(w:Object, icon:Object) : Boolean
       {
-         if(w.var_15084)
+         if(w.var_15364)
          {
-            return (uint(w.var_11019) & (1 << uint(icon.var_6750))) == 0;
+            return (uint(w.var_11210) & (1 << uint(icon.mValue))) == 0;
          }
-         return uint(icon.var_12730) == uint(w.var_11419);
+         return uint(icon.var_12964) == uint(w.var_11625);
       }
 
       protected function editable(w:Object) : Boolean
       {
-         return w != null && canEdit() && !w.var_3019 && w.var_3713;
+         return w != null && canEdit() && !w.var_3074 && w.var_3779;
       }
 
       protected function change(w:Object, dir:int) : void
@@ -229,7 +229,7 @@ package bh.platform
          }
          try
          {
-            w.method_3428(null,dir);
+            w.method_3497(null,dir);
          }
          catch(e:Error)
          {
@@ -246,7 +246,7 @@ package bh.platform
          }
          try
          {
-            w.method_3941(null,icon);
+            w.method_4019(null,icon);
          }
          catch(e:Error)
          {
@@ -257,14 +257,14 @@ package bh.platform
 
       protected function select(w:Object) : void
       {
-         if(!editable(w) || !w.var_11986)
+         if(!editable(w) || !w.var_12205)
          {
             return;
          }
          try
          {
-            game.method_591(w);
-            w.method_5698();
+            game.method_599(w);
+            w.method_5823();
          }
          catch(e:Error)
          {
@@ -275,7 +275,7 @@ package bh.platform
 
       protected function editText(w:Object) : void
       {
-         if(w == null || !canEdit() || w.var_3019)
+         if(w == null || !canEdit() || w.var_3074)
          {
             return;
          }
@@ -284,10 +284,10 @@ package bh.platform
          {
             try
             {
-               var box:class_419 = ScreenManager.var_11000;
-               box.method_6837(game as class_433,w.var_11333,w.var_9809,w.var_3050);
+               var box:ScreenEnterRoomDescription = ScreenManager.var_11191;
+               box.DisplayWithParams(game as ScreenSettingsHub,w.var_11536,w.var_9989,w.var_3106);
                box.method_201(v);
-               box.method_7498();
+               box.OnConfirmButton();
             }
             catch(e:Error)
             {
@@ -332,11 +332,11 @@ package bh.platform
          {
             editText(it.w);
          }
-         else if(it.w != null && it.w.var_11986)
+         else if(it.w != null && it.w.var_12205)
          {
             select(it.w);
          }
-         else if(it.w != null && isIcons(it.w) && it.w.var_15084)
+         else if(it.w != null && isIcons(it.w) && it.w.var_15364)
          {
             change(it.w,0);
          }
@@ -348,7 +348,7 @@ package bh.platform
 
       override protected function optionItem(it:Object) : void
       {
-         if(it.w != null && isIcons(it.w) && it.w.var_15084)
+         if(it.w != null && isIcons(it.w) && it.w.var_15364)
          {
             change(it.w,0);
          }
@@ -371,7 +371,7 @@ package bh.platform
             hideGame(false);
             if(apply && game != null && game.isActive)
             {
-               game.method_6245();
+               game.OnConfirmHelper();
             }
          }
          catch(e:Error)
@@ -460,7 +460,7 @@ package bh.platform
          {
             for each(var w:Object in widgets(i))
             {
-               parts.push(optionName(w) + w.var_3713 + w.var_3019 + w.var_11419 + w.var_11019 + valueOf(w));
+               parts.push(optionName(w) + w.var_3779 + w.var_3074 + w.var_11625 + w.var_11210 + valueOf(w));
             }
          }
          return parts.join("|") + extraSignature();
@@ -491,7 +491,7 @@ package bh.platform
 
       private static function wraps(w:Object, width:Number) : Boolean
       {
-         var list:Object = w.var_11509;
+         var list:Object = w.mIconList;
          return width > 0 && list != null && width * 0.44 + int(list.length) * 38 > width;
       }
 
@@ -502,12 +502,12 @@ package bh.platform
          line.x = x;
          line.y = y;
          parent.addChild(line);
-         var canChange:Boolean = canEdit() && !w.var_3019;
+         var canChange:Boolean = canEdit() && !w.var_3074;
          var icons:Boolean = isIcons(w);
          var wrapped:Boolean = icons && wraps(w,width);
          var h:Number = icons ? (wrapped ? 70 : 46) : 30;
          var extra:Number = about != null && about != "" ? 16 : 0;
-         var indent:Number = w.var_475 ? 18 : 0;
+         var indent:Number = w.var_484 ? 18 : 0;
          var bg:Shape = UiKit.rect(line,0,0,width,h + extra - 3,UiKit.BODY,6);
          UiKit.fit(UiKit.text(line,label != null ? label : labelOf(w),10 + indent,icons && !wrapped ? 12 : 5,14,canChange ? UiKit.WHITE : UiKit.GREY,
             UiKit.BOLD),width * 0.42 - indent);
@@ -518,10 +518,10 @@ package bh.platform
          var cursor:Shape = null;
          if(icons)
          {
-            var list:Object = w.var_11509;
+            var list:Object = w.mIconList;
             var ix:Number = wrapped ? 10 + indent : width * 0.44;
             var iy:Number = wrapped ? 28 : 4;
-            var multi:Boolean = Boolean(w.var_15084);
+            var multi:Boolean = Boolean(w.var_15364);
             for(var i:int = 0; list != null && i < int(list.length); i++)
             {
                var icon:Object = list[i];
@@ -533,15 +533,15 @@ package bh.platform
                line.addChild(cell);
                UiKit.rect(cell,0,0,34,34,on ? UiKit.TEAL : UiKit.LINE,6);
                UiKit.rect(cell,2,2,30,30,on ? UiKit.ROW_SELECTED : UiKit.BODY,6);
-               var art:MovieClip = class_687.method_1714(icon.var_2697,"UI_GameSettings") ||
-                  class_687.method_1714(ScoringType.TIMED.var_2697,"UI_GameSettings");
+               var art:MovieClip = UIManager.CreateUIObject(icon.mIconName,"UI_GameSettings") ||
+                  UIManager.CreateUIObject(ScoringType.TIMED.mIconName,"UI_GameSettings");
                if(art != null)
                {
                   UiKit.gotoLabel(art,on ? "Ready" : "Inactive");
                }
                UiKit.icon(cell,art,4,4,26);
                cell.addEventListener(MouseEvent.CLICK,iconPicker(w,icon));
-               if(multi && i == int(w.var_11419))
+               if(multi && i == int(w.var_11625))
                {
                   cursor = new Shape();
                   cursor.graphics.lineStyle(2,UiKit.WHITE);
@@ -577,7 +577,7 @@ package bh.platform
                {
                   change(w,1);
                });
-               if(w.var_11986)
+               if(w.var_12205)
                {
                   smallButton(line,"DO",width * 0.5 - 56,3,48,function():void
                   {

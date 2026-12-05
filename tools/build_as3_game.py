@@ -26,8 +26,9 @@ export's fixups, the symbol maps, the SWFs they read, the tools they run, the
 compiler and RABCDAsm) hash to a kept result in ``build/cache/as3-build``
 (the last 8 kept); ``--no-cache`` always runs them.
 
-for another ``--version``, ``port_platform.py`` first carries ``src/platform``
-and ``src/mods`` to that version's names, and the SWF goes to ``build/as3-modded/<ver>/``.
+when ``--version`` isn't the version the layer's names are written in (``src/platform/names-version.txt``),
+``port_platform.py`` first carries ``src/platform`` and ``src/mods`` to that version's names. the SWF of any version
+but 10.11 goes to ``build/as3-modded/<ver>/``.
 
 the last line printed is the SWF to copy into the game folder (``docs/smoke-test.md``).
 """
@@ -46,6 +47,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools import game_version
 BASE_VERSION = "10.11"
 
 
@@ -134,9 +136,9 @@ def cache_store(key: str, out_dir: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--version", default="11.01.36", help="game version to build (default 11.01.36, the current one "
-                   "since 2026-11-19; 10.11 for the old copy). src/platform and src/mods name 10.11's symbols and are "
-                   "ported to it")
+    p.add_argument("--version", default=game_version.current(), help="game version to build (default: the newest "
+                   "in versions/). src/platform and src/mods are ported to it when their names "
+                   "(src/platform/names-version.txt) are another version's")
     p.add_argument("--export", action="store_true", help="re-export the AS3 tree first (wipes edits in it)")
     p.add_argument("--no-mods", action="store_true", help="stop after renaming back")
     p.add_argument("--no-platform", action="store_true", help="leave out the extension layer (src/platform)")
@@ -154,8 +156,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.export or not tree.exists():
         step("export", ["export_as3.py", "--version", ver])
     platform, mods_dir = [], []
-    if ver != BASE_VERSION:
-        step("port", ["port_platform.py", "--from", BASE_VERSION, "--to", ver])
+    from tools.port_platform import layer_version
+    if ver != layer_version():
+        step("port", ["port_platform.py", "--from", layer_version(), "--to", ver])
         port = ROOT / "build" / f"port-{ver}"
         platform, mods_dir = ["--platform", str(port / "platform")], ["--mods", str(port / "mods")]
     if not args.no_platform:

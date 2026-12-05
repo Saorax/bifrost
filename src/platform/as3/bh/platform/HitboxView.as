@@ -74,16 +74,16 @@ package bh.platform
       {
          var casts:Array = [];
          var f:int = 0;
-         if(p != null && p.var_13330 != null)
+         if(p != null && p.castTimeList != null)
          {
-            for(var i:int = 0; i < int(p.var_13330.length); i++)
+            for(var i:int = 0; i < int(p.castTimeList.length); i++)
             {
-               var c:int = int(p.var_13330[i]);
+               var c:int = int(p.castTimeList[i]);
                f = i == 0 ? c : f + Math.max(1,c);
-               casts.push({"frame":f,"cast":i,"entry":p.var_6679 != null && i < int(p.var_6679.length) ? int(p.var_6679[i]) : i});
+               casts.push({"frame":f,"cast":i,"entry":p.mPECastIndexToSetIndex != null && i < int(p.mPECastIndexToSetIndex.length) ? int(p.mPECastIndexToSetIndex[i]) : i});
             }
          }
-         var recover:Number = p != null ? Number(p.var_6131) + Number(p.var_13412) : 0;
+         var recover:Number = p != null ? Number(p.fixedRecoverTime) + Number(p.recoverTime) : 0;
          var end:int = f + (isNaN(recover) ? 0 : int(Math.floor(Math.max(0,recover))));
          return {"casts":casts,"end":Math.max(casts.length != 0 ? f + 1 : 1,end)};
       }
@@ -149,36 +149,36 @@ package bh.platform
       public static function parts(p:PowerType) : Array
       {
          var out:Array = [];
-         if(p == null || p.var_13330 == null)
+         if(p == null || p.castTimeList == null)
          {
             return out;
          }
          var seen:Object = {};
-         var method:int = int(p.var_8335);
-         for(var i:int = 0; i < int(p.var_13330.length); i++)
+         var method:int = int(p.targetMethod);
+         for(var i:int = 0; i < int(p.castTimeList.length); i++)
          {
-            var entry:int = p.var_6679 != null && i < int(p.var_6679.length) ? int(p.var_6679[i]) : i;
+            var entry:int = p.mPECastIndexToSetIndex != null && i < int(p.mPECastIndexToSetIndex.length) ? int(p.mPECastIndexToSetIndex[i]) : i;
             if(seen[entry])
             {
                continue;
             }
-            var first:uint = p.method_1416(i);
-            var count:uint = p.method_6801(i);
+            var first:uint = p.GetAoeIndex(i);
+            var count:uint = p.GetAoeLength(i);
             var shapes:Array = [];
             for(var s:uint = first; s < first + count; s++)
             {
-               if(p.var_6883 == null || s >= uint(p.var_6883.length))
+               if(p.novaRadiusXList == null || s >= uint(p.novaRadiusXList.length))
                {
                   break;
                }
-               var sx:Number = method == 3 ? 0 : Number(p.var_7762[s]);
-               var sy:Number = method == 3 ? 0 : Number(p.var_9003[s]);
+               var sx:Number = method == 3 ? 0 : Number(p.centerOffsetListX[s]);
+               var sy:Number = method == 3 ? 0 : Number(p.centerOffsetListY[s]);
                if(method == 13)
                {
-                  sx -= Number(p.var_7762[first]);
-                  sy -= Number(p.var_9003[first]);
+                  sx -= Number(p.centerOffsetListX[first]);
+                  sy -= Number(p.centerOffsetListY[first]);
                }
-               shapes.push({"x":sx,"y":sy,"rx":Number(p.var_6883[s]),"ry":Number(p.var_12276[s])});
+               shapes.push({"x":sx,"y":sy,"rx":Number(p.novaRadiusXList[s]),"ry":Number(p.novaRadiusYList[s])});
             }
             if(shapes.length != 0)
             {
@@ -193,12 +193,12 @@ package bh.platform
       {
          try
          {
-            var d:Object = Object(class_123).var_3204;
+            var d:Object = Object(Entity).zzDebugHurtFrame;
             if(d != null)
             {
-               var hh:Number = Number(d.var_2831) * 0.5;
+               var hh:Number = Number(d.var_2881) * 0.5;
                var off:Point = drawnOffset();
-               return {"x":Number(d.var_15379) + off.x,"y":Number(d.var_34) - hh + off.y,"rx":Number(d.var_7160) * 0.5,"ry":hh};
+               return {"x":Number(d.mOffsetX) + off.x,"y":Number(d.mOffsetY) - hh + off.y,"rx":Number(d.var_7286) * 0.5,"ry":hh};
             }
          }
          catch(e:Error)
@@ -214,9 +214,9 @@ package bh.platform
          {
             try
             {
-               var at:Object = legend.var_10228;
-               var dx:Number = Number(at.method_113(legend.var_5109)) - Number(at.method_113(legend.var_6005));
-               var dy:Number = Number(at.method_113(legend.var_1217)) - Number(at.method_113(legend.var_4126));
+               var at:Object = legend.var_6320;
+               var dx:Number = Number(at.GetFloat(legend.mAppearPosX_index)) - Number(at.GetFloat(legend.mPhysCenterX_index));
+               var dy:Number = Number(at.GetFloat(legend.mAppearPosY_index)) - Number(at.GetFloat(legend.mPhysCenterY_index));
                if(!isNaN(dx) && !isNaN(dy) && Math.abs(dx) <= 400 && Math.abs(dy) <= 400)
                {
                   return new Point(dx,dy);
@@ -239,7 +239,7 @@ package bh.platform
          {
             return int(legend.frames[f]);
          }
-         return int(f * Number(class_51.var_12355));
+         return int(f * Number(GameUtil.PHYSICS_TIMESTEP));
       }
 
       public static function gameFrames(p:PowerType, who:Object) : Array
@@ -251,11 +251,11 @@ package bh.platform
          try
          {
             var end:int = int(timeline(p).end);
-            var cast:class_5 = new class_5(ScreenManager.owner,p,who as class_123,1);
-            cast.var_13001 = 1;
-            cast.var_402 = uint(1 + end);
-            cast.method_6427();
-            var map:Array = cast.var_6191;
+            var cast:ActivePower = new ActivePower(ScreenManager.owner,p,who as Entity,1);
+            cast.var_13242 = 1;
+            cast.mRecoverTime = uint(1 + end);
+            cast.method_6566();
+            var map:Array = cast.mAnimFrameAtTick;
             var out:Array = [];
             var at:Number = 0;
             for(var s:int = 0; s < end; s++)
@@ -279,7 +279,7 @@ package bh.platform
       {
          try
          {
-            var players:* = ScreenManager.owner.var_7050;
+            var players:* = ScreenManager.owner.mEntities;
             return players != null && players.length > 0 ? players[0] : null;
          }
          catch(e:Error)
