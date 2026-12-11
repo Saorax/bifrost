@@ -40,7 +40,7 @@ from tools import engine_stamp, game_files, port_base
 
 DEFAULT_OUT = ROOT / "build" / "player-kit"
 DEFAULT_ENGINE = Path("C:/Coding/BRAWLHALLA PROJECTS/bifrost/bifrost-main")
-VERSION = "11.02.34"
+VERSION = "11.02.38"
 
 METADATA = [
     "client/symbols/plain-names.json",
