@@ -40,7 +40,7 @@ from tools import engine_stamp, game_files, port_base
 
 DEFAULT_OUT = ROOT / "build" / "player-kit"
 DEFAULT_ENGINE = Path("C:/Coding/BRAWLHALLA PROJECTS/bifrost/bifrost-main")
-VERSION = "11.02.38"
+VERSION = "11.02.43"
 
 METADATA = [
     "client/symbols/plain-names.json",
@@ -202,15 +202,27 @@ def build(out: Path, engine: Path, server: str | None = None, release: str | Non
             raise KitError(f"missing {repo / src}")
         copy(repo / src, air / dst)
     rabcdasm_notice(repo, air / ".tools" / "rabcdasm")
-    layer = subprocess.run(["git", "-C", str(repo), "archive", "--format=tar", commit, "src/platform", "src/mods",
-                            "examples/mods"], capture_output=True)
-    if layer.returncode != 0:
-        raise KitError(f"git archive: {layer.stderr.decode(errors='replace')}")
-    import io
-    import tarfile
-    with tarfile.open(fileobj=io.BytesIO(layer.stdout)) as tar:
-        tar.extractall(air, filter="data")
-    (air / "PIN.txt").write_text(f"{repo.name} {commit}\n", encoding="utf-8")
+    from tools import bifrost_hookmap
+    try:
+        layer_tree = bifrost_hookmap.air_tree(commit)
+    except bifrost_hookmap.HookMapError as e:
+        raise KitError(str(e))
+    if layer_tree is not None:
+        for rel in ("src/platform", "src/mods", "examples/mods"):
+            if (layer_tree / rel).exists():
+                shutil.copytree(layer_tree / rel, air / rel, dirs_exist_ok=True)
+        (air / "PIN.txt").write_text(f"{repo.name}-worktree {commit}\n", encoding="utf-8")
+        print(f"player kit: Bifrost layer from the working tree {layer_tree} (on top of {commit})", flush=True)
+    else:
+        layer = subprocess.run(["git", "-C", str(repo), "archive", "--format=tar", commit, "src/platform", "src/mods",
+                                "examples/mods"], capture_output=True)
+        if layer.returncode != 0:
+            raise KitError(f"git archive: {layer.stderr.decode(errors='replace')}")
+        import io
+        import tarfile
+        with tarfile.open(fileobj=io.BytesIO(layer.stdout)) as tar:
+            tar.extractall(air, filter="data")
+        (air / "PIN.txt").write_text(f"{repo.name} {commit}\n", encoding="utf-8")
     dropped = drop_test_mods(air)
     if dropped:
         hooks_path = out / "bifrost" / "hooks-as3.json"
