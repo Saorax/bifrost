@@ -88,23 +88,23 @@ package bh.platform
             return note;
          }
          var path:Array = paths[tab];
-         return PrefixedName(tab) + (path.length > 0 ? " > " + path.join(" > ") : "");
+         return StoreName(tab) + (path.length > 0 ? " > " + path.join(" > ") : "");
       }
 
-      private static function PrefixedName(i:int) : String
+      private static function StoreName(i:int) : String
       {
-         return SaveCopy.PREFIX + STORES[i][1];
+         return STORES[i][1];
       }
 
       private function store(i:int) : SharedObject
       {
          try
          {
-            return SharedObject.getLocal(PrefixedName(i),"/");
+            return SharedObject.getLocal(StoreName(i),"/");
          }
          catch(e:Error)
          {
-            Platform.log("save editor: can't open " + PrefixedName(i) + ": " + e.message);
+            Platform.log("save editor: can't open " + StoreName(i) + ": " + e.message);
          }
          return null;
       }
@@ -298,7 +298,7 @@ package bh.platform
          {
             so.flush();
             note = k + ": " + describe(before) + " -> " + describe(value) + ". Saved; some changes show after a restart.";
-            Platform.log("save editor: " + PrefixedName(tab) + " " + (paths[tab] as Array).concat([k]).join(".") + " " +
+            Platform.log("save editor: " + StoreName(tab) + " " + (paths[tab] as Array).concat([k]).join(".") + " " +
                describe(before) + " -> " + describe(value));
          }
          catch(e:Error)

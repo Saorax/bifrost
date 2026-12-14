@@ -13,8 +13,8 @@ package bh.platform
       public static const DELETE:int = 11024;
       public static const FORMAT:uint = 1;
       public static const SETTINGS:Array = ["legendSetups","keyboardProfile","controllerProfiles","profilePicks"];
-      public static const STATE:String = "Bifrost/cloud-save.json";
-      public static const PENDING:String = "Bifrost/cloud-save-pending.bin";
+      public static const STATE:String = "cloud-save.json";
+      public static const PENDING:String = "cloud-save-pending.bin";
       public static const OFF:String = "cloudSaveOff";
       public static const LOCAL:Array = ["bhAbsolutePlayTime","bhDisabledControllers"];
       private static const CHECK_EVERY:int = 540;
@@ -69,7 +69,7 @@ package bh.platform
             var stores:Array = [];
             for(var name:String in save.stores)
             {
-               var so:SharedObject = SharedObject.getLocal(SaveCopy.PREFIX + name,"/");
+               var so:SharedObject = SharedObject.getLocal(name,"/");
                var olds:Array = [];
                for(var old:String in so.data)
                {
@@ -113,7 +113,7 @@ package bh.platform
          var names:Array = [];
          for each(var name:String in SaveCopy.STORES)
          {
-            var so:SharedObject = SharedObject.getLocal(SaveCopy.PREFIX + name,"/");
+            var so:SharedObject = SharedObject.getLocal(name,"/");
             var any:Boolean = false;
             var kept:Object = {};
             for(var k:String in so.data)

@@ -107,7 +107,7 @@ Related: [bifrost-server](https://github.com/Saorax/bifrost-server) (the server 
 | Path | Contents |
 | --- | --- |
 | `src/platform/as3/bh/` | Bifrost's AS3: the platform (hooks into the game, networking, windows) and its mods |
-| `src/mods/` | small changes to the game's own code (offline switch, separate saves, ID limits) |
+| `src/mods/` | small changes to the game's own code (offline switch, ID limits) |
 | `client/symbols/` | maps between the game's obfuscated names and readable ones (names only, no code) |
 | `tools/` | Python tools: exporting and building (`export_as3.py`, `build_as3_game.py`), the map editor, the native P2P relay (C#), the Discord bridge |
 | `examples/mods/` | example content mods |
